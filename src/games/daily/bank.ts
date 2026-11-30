@@ -7,12 +7,15 @@ export const MIN_ANSWERS = 6;
 const MIN_RARITIES = 3;
 
 const FIELDS = ["id", "question", "source", ...RARITIES.map((r) => `rarity${r}`)];
+/** "Coin a name": the wrong verb for a prompt that asks the player to tell one, บอกชื่อ. */
+const WRONG_VERB = "ตั้งชื่อ";
 
 /**
  * Every problem with a title's open-questions.json, empty when it is fit to
- * ship: the shape, repeated ids, too few answers or rarities, a name that two
- * answers (or one answer twice) spell alike once normalized, and a source
- * that isn't an https URL.
+ * ship: the shape, repeated ids, a prompt that says ตั้งชื่อ (coin a name) for
+ * บอกชื่อ (tell the name), too few answers or rarities, a name that two answers
+ * (or one answer twice) spell alike once normalized, and a source that isn't
+ * an https URL.
  */
 export function dailyIssues(raw: unknown): string[] {
   return read(raw).issues;
@@ -44,6 +47,7 @@ function read(raw: unknown): { questions: OpenQuestion[]; issues: string[] } {
     else if (ids.has(q.id)) issue("duplicate id");
     else ids.add(q.id);
     if (typeof q.question !== "string" || q.question.trim() === "") issue("question must be text");
+    else if (q.question.includes(WRONG_VERB)) issue(`question says ${WRONG_VERB}, ask with บอกชื่อ`);
     if (typeof q.source !== "string" || !isHttpsUrl(q.source)) issue("source must be an https URL");
 
     const answers: OpenAnswer[] = [];

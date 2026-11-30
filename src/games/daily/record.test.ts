@@ -28,7 +28,7 @@ const alpha = {
   id: "alpha",
   name: "Alpha",
   questions: parseOpenQuestions(
-    Array.from({ length: 7 }, (_, i) => ({ id: `q${i}`, question: `ตั้งชื่อตัวละคร 1 คน (${i})`, source: `https://example.org/${i}`, ...ANSWERS })),
+    Array.from({ length: 7 }, (_, i) => ({ id: `q${i}`, question: `บอกชื่อตัวละคร 1 คน (${i})`, source: `https://example.org/${i}`, ...ANSWERS })),
   ),
 };
 const daily = createDaily([alpha]);

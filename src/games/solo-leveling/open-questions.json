@@ -1,7 +1,7 @@
 [
   {
     "id": "shadow-soldier",
-    "question": "ตั้งชื่อทหารเงาที่มีชื่อของซองจินอู 1 ตน",
+    "question": "บอกชื่อทหารเงาที่มีชื่อของซองจินอู 1 ตน",
     "source": "https://solo-leveling.fandom.com/wiki/Shadows",
     "rarity1": [
       ["อิกริส", "Igris"],
@@ -27,7 +27,7 @@
   },
   {
     "id": "monarch",
-    "question": "ตั้งชื่อหนึ่งในเหล่าราชา (Monarch) 1 ตน",
+    "question": "บอกชื่อหนึ่งในเหล่าราชา (Monarch) 1 ตน",
     "source": "https://solo-leveling.fandom.com/wiki/Monarchs",
     "rarity1": [
       ["แอชบอร์น", "Ashborn", "Aseubon", "ราชาแห่งเงา", "Monarch of Shadows", "Shadow Monarch", "King of the Dead"],
@@ -51,7 +51,7 @@
   },
   {
     "id": "ruler-vessel",
-    "question": "ตั้งชื่อฮันเตอร์ที่เป็นภาชนะของเหล่าผู้ปกครอง 1 คน",
+    "question": "บอกชื่อฮันเตอร์ที่เป็นภาชนะของเหล่าผู้ปกครอง 1 คน",
     "source": "https://solo-leveling.fandom.com/wiki/Rulers",
     "rarity1": [
       ["โทมัส อังเดร", "โทมัส", "Thomas Andre", "Thomas", "โกไลแอธ", "Goliath"],
@@ -72,7 +72,7 @@
   },
   {
     "id": "korean-s-rank",
-    "question": "ตั้งชื่อฮันเตอร์แรงก์ S ชาวเกาหลี 1 คน",
+    "question": "บอกชื่อฮันเตอร์แรงก์ S ชาวเกาหลี 1 คน",
     "source": "https://solo-leveling.fandom.com/wiki/S-Rank",
     "rarity1": [
       ["ซองจินอู", "จินอู", "Sung Jinwoo", "Seong Jinu", "Jinwoo"],
@@ -97,7 +97,7 @@
   },
   {
     "id": "draw-sword-s-rank",
-    "question": "ตั้งชื่อฮันเตอร์แรงก์ S ของกิลด์ชักดาบ 1 คน",
+    "question": "บอกชื่อฮันเตอร์แรงก์ S ของกิลด์ชักดาบ 1 คน",
     "source": "https://solo-leveling.fandom.com/wiki/Draw_Sword_Guild",
     "rarity1": [
       ["โกโตะ ริวจิ", "โกโตะ", "Goto Ryuji", "Ryuji Goto", "Goto"]
@@ -123,7 +123,7 @@
   },
   {
     "id": "hunter-guild",
-    "question": "ตั้งชื่อกิลด์ฮันเตอร์ 1 กิลด์",
+    "question": "บอกชื่อกิลด์ฮันเตอร์ 1 กิลด์",
     "source": "https://solo-leveling.fandom.com/wiki/Guilds",
     "rarity1": [
       ["กิลด์ฮันเตอร์ส", "Hunters Guild", "Heonteoseu Gildeu"],
@@ -144,7 +144,7 @@
   },
   {
     "id": "hunter-class",
-    "question": "ตั้งชื่อสายอาชีพ (คลาส) ของฮันเตอร์ 1 สาย",
+    "question": "บอกชื่อสายอาชีพ (คลาส) ของฮันเตอร์ 1 สาย",
     "source": "https://solo-leveling.fandom.com/wiki/Hunters",
     "rarity1": [
       ["ไฟเตอร์", "Fighter", "Fighters", "นักสู้"],
@@ -163,7 +163,7 @@
   },
   {
     "id": "hunters-guild-member",
-    "question": "ตั้งชื่อสมาชิกกิลด์ฮันเตอร์ส 1 คน",
+    "question": "บอกชื่อสมาชิกกิลด์ฮันเตอร์ส 1 คน",
     "source": "https://solo-leveling.fandom.com/wiki/Hunters_Guild",
     "rarity1": [
       ["ชาแฮอิน", "แฮอิน", "Cha Hae-In", "Hae-In"],
@@ -191,7 +191,7 @@
   },
   {
     "id": "white-tiger-guild-member",
-    "question": "ตั้งชื่อสมาชิกหรือพนักงานกิลด์เสือขาว 1 คน",
+    "question": "บอกชื่อสมาชิกหรือพนักงานกิลด์เสือขาว 1 คน",
     "source": "https://solo-leveling.fandom.com/wiki/White_Tiger_Guild",
     "rarity1": [
       ["แบคยุนโฮ", "ยุนโฮ", "Baek Yoonho", "Baek Yunho", "Yoonho"]
@@ -215,7 +215,7 @@
   },
   {
     "id": "jinwoo-active-skill",
-    "question": "ตั้งชื่อสกิลแอ็กทีฟหรือสกิลอาชีพของซองจินอู 1 สกิล",
+    "question": "บอกชื่อสกิลแอ็กทีฟหรือสกิลอาชีพของซองจินอู 1 สกิล",
     "source": "https://solo-leveling.fandom.com/wiki/Sung_Jinwoo",
     "rarity1": [
       ["สกัดเงา", "Shadow Extraction", "Geurimja Chuchul", "อาไรส์", "Arise"]
@@ -240,7 +240,7 @@
   },
   {
     "id": "jinwoo-passive-skill",
-    "question": "ตั้งชื่อสกิลติดตัว (พาสซีฟ) ของซองจินอู 1 สกิล",
+    "question": "บอกชื่อสกิลติดตัว (พาสซีฟ) ของซองจินอู 1 สกิล",
     "source": "https://solo-leveling.fandom.com/wiki/Sung_Jinwoo",
     "rarity1": [
       ["ทรหด", "Tenacity"],
@@ -261,7 +261,7 @@
   },
   {
     "id": "jinwoo-weapon",
-    "question": "ตั้งชื่ออาวุธของซองจินอู 1 อย่าง",
+    "question": "บอกชื่ออาวุธของซองจินอู 1 อย่าง",
     "source": "https://solo-leveling.fandom.com/wiki/Sung_Jinwoo/Items",
     "rarity1": [
       ["กริชของราชาปีศาจ", "Demon King's Daggers", "Demon King's Dagger"],
@@ -281,7 +281,7 @@
   },
   {
     "id": "jinwoo-dungeon",
-    "question": "ตั้งชื่อดันเจี้ยนที่ซองจินอูเคยบุก 1 แห่ง",
+    "question": "บอกชื่อดันเจี้ยนที่ซองจินอูเคยบุก 1 แห่ง",
     "source": "https://solo-leveling.fandom.com/wiki/Dungeons",
     "rarity1": [
       ["ดันเจี้ยนคู่", "วิหารคาร์เทนอน", "Double Dungeon", "Cartenon Temple"],
@@ -303,7 +303,7 @@
   },
   {
     "id": "system-quest",
-    "question": "ตั้งชื่อเควสต์ที่ระบบมอบให้ซองจินอู 1 เควสต์",
+    "question": "บอกชื่อเควสต์ที่ระบบมอบให้ซองจินอู 1 เควสต์",
     "source": "https://solo-leveling.fandom.com/wiki/Quests",
     "rarity1": [
       ["การเตรียมตัวเพื่อเป็นผู้แข็งแกร่ง", "เควสต์รายวัน", "The Preparation To Become Powerful", "Preparation To Become Powerful", "Daily Quest"],
@@ -323,7 +323,7 @@
   },
   {
     "id": "s-rank-magic-beast",
-    "question": "ตั้งชื่อสัตว์อสูรแรงก์ S 1 ตัว",
+    "question": "บอกชื่อสัตว์อสูรแรงก์ S 1 ตัว",
     "source": "https://solo-leveling.fandom.com/wiki/Magic_Beasts",
     "rarity1": [
       ["ราชามด", "Ant King", "Gaemiwang"],
@@ -350,7 +350,7 @@
   },
   {
     "id": "magic-beast-species",
-    "question": "ตั้งชื่อเผ่าพันธุ์สัตว์อสูร 1 ชนิด",
+    "question": "บอกชื่อเผ่าพันธุ์สัตว์อสูร 1 ชนิด",
     "source": "https://solo-leveling.fandom.com/wiki/Magic_Beasts",
     "rarity1": [
       ["ก็อบลิน", "Goblins", "Goblin"],
@@ -381,7 +381,7 @@
   },
   {
     "id": "insects-dungeon-raider",
-    "question": "ตั้งชื่อคนที่ร่วมบุกดันเจี้ยนแมลงกับซองจินอู 1 คน",
+    "question": "บอกชื่อคนที่ร่วมบุกดันเจี้ยนแมลงกับซองจินอู 1 คน",
     "source": "https://solo-leveling.fandom.com/wiki/Insects_Dungeon",
     "rarity1": [
       ["ยูจินโฮ", "จินโฮ", "Yoo Jinho", "Yu Jinho", "Jinho"],
@@ -402,7 +402,7 @@
   },
   {
     "id": "double-dungeon-raider",
-    "question": "ตั้งชื่อฮันเตอร์ในทีมที่ติดอยู่ในดันเจี้ยนคู่ครั้งแรก 1 คน",
+    "question": "บอกชื่อฮันเตอร์ในทีมที่ติดอยู่ในดันเจี้ยนคู่ครั้งแรก 1 คน",
     "source": "https://solo-leveling.fandom.com/wiki/D-Rank_Dungeon_Arc",
     "rarity1": [
       ["ซองจินอู", "จินอู", "Sung Jinwoo", "Seong Jinu", "Jinwoo"],
@@ -424,7 +424,7 @@
   },
   {
     "id": "jinwoo-inventory-item",
-    "question": "ตั้งชื่อไอเท็มในช่องเก็บของของซองจินอูที่ไม่ใช่อาวุธหรือชุดเกราะ 1 อย่าง",
+    "question": "บอกชื่อไอเท็มในช่องเก็บของของซองจินอูที่ไม่ใช่อาวุธหรือชุดเกราะ 1 อย่าง",
     "source": "https://solo-leveling.fandom.com/wiki/Sung_Jinwoo/Items",
     "rarity1": [
       ["น้ำศักดิ์สิทธิ์แห่งชีวิต", "Holy Water of Life"],
@@ -453,7 +453,7 @@
   },
   {
     "id": "scavenger-guild-member",
-    "question": "ตั้งชื่อสมาชิกหรือพนักงานกิลด์สกาเวนเจอร์ 1 คน",
+    "question": "บอกชื่อสมาชิกหรือพนักงานกิลด์สกาเวนเจอร์ 1 คน",
     "source": "https://solo-leveling.fandom.com/wiki/Scavenger_Guild",
     "rarity1": [
       ["โทมัส อังเดร", "โทมัส", "Thomas Andre", "Thomas", "โกไลแอธ", "Goliath"]

@@ -1,7 +1,7 @@
 [
   {
     "id": "karasuno-player",
-    "question": "ตั้งชื่อผู้เล่นชมรมวอลเลย์บอลชายคาราสุโนะในปีที่ฮินาตะเข้าชมรม 1 คน",
+    "question": "บอกชื่อผู้เล่นชมรมวอลเลย์บอลชายคาราสุโนะในปีที่ฮินาตะเข้าชมรม 1 คน",
     "source": "https://haikyuu.fandom.com/wiki/Karasuno_High",
     "rarity1": [
       ["ฮินาตะ โชโย", "ฮินาตะ", "Shōyō Hinata", "Hinata Shōyō", "Hinata", "โชโย", "Shōyō"],
@@ -28,7 +28,7 @@
   },
   {
     "id": "karasuno-alumni",
-    "question": "ตั้งชื่ออดีตผู้เล่นชมรมวอลเลย์บอลชายคาราสุโนะที่จบไปก่อนฮินาตะเข้าชมรม 1 คน",
+    "question": "บอกชื่ออดีตผู้เล่นชมรมวอลเลย์บอลชายคาราสุโนะที่จบไปก่อนฮินาตะเข้าชมรม 1 คน",
     "source": "https://haikyuu.fandom.com/wiki/Karasuno_High",
     "rarity1": [
       ["อุได เท็นมะ", "อุได", "Tenma Udai", "Udai Tenma", "Udai", "ยักษ์ใหญ่ตัวจิ๋ว", "Little Giant", "Small Giant", "Chiisana Kyojin"],
@@ -52,7 +52,7 @@
   },
   {
     "id": "nekoma-player",
-    "question": "ตั้งชื่อผู้เล่นชมรมวอลเลย์บอลชายเนโคมะ 1 คน",
+    "question": "บอกชื่อผู้เล่นชมรมวอลเลย์บอลชายเนโคมะ 1 คน",
     "source": "https://haikyuu.fandom.com/wiki/Nekoma_High",
     "rarity1": [
       ["โคซึเมะ เค็นมะ", "โคซึเมะ", "Kenma Kozume", "Kozume Kenma", "Kozume", "เค็นมะ", "Kenma"],
@@ -77,7 +77,7 @@
   },
   {
     "id": "aoba-johsai-player",
-    "question": "ตั้งชื่อผู้เล่นชมรมวอลเลย์บอลชายอาโอบะโจไซ 1 คน",
+    "question": "บอกชื่อผู้เล่นชมรมวอลเลย์บอลชายอาโอบะโจไซ 1 คน",
     "source": "https://haikyuu.fandom.com/wiki/Aoba_Johsai_High",
     "rarity1": [
       ["โออิคาวะ โทรุ", "โออิคาวะ", "Tōru Oikawa", "Oikawa Tōru", "Oikawa"],
@@ -104,7 +104,7 @@
   },
   {
     "id": "shiratorizawa-player",
-    "question": "ตั้งชื่อผู้เล่นหรืออดีตผู้เล่นชมรมวอลเลย์บอลชายชิราโทริซาวะ 1 คน",
+    "question": "บอกชื่อผู้เล่นหรืออดีตผู้เล่นชมรมวอลเลย์บอลชายชิราโทริซาวะ 1 คน",
     "source": "https://haikyuu.fandom.com/wiki/Shiratorizawa_Academy",
     "rarity1": [
       ["อุชิจิมะ วาคาโทชิ", "อุชิจิมะ", "Wakatoshi Ushijima", "Ushijima Wakatoshi", "Ushijima", "อุชิวากะ", "Ushiwaka"],
@@ -135,7 +135,7 @@
   },
   {
     "id": "date-tech-player",
-    "question": "ตั้งชื่อผู้เล่นหรืออดีตผู้เล่นชมรมวอลเลย์บอลชายดาเตะโค 1 คน",
+    "question": "บอกชื่อผู้เล่นหรืออดีตผู้เล่นชมรมวอลเลย์บอลชายดาเตะโค 1 คน",
     "source": "https://haikyuu.fandom.com/wiki/Date_Tech_High",
     "rarity1": [
       ["อาโอเนะ ทาคาโนบุ", "อาโอเนะ", "Takanobu Aone", "Aone Takanobu", "Aone"]
@@ -160,7 +160,7 @@
   },
   {
     "id": "fukurodani-player",
-    "question": "ตั้งชื่อผู้เล่นชมรมวอลเลย์บอลชายฟุคุโรดานิ 1 คน",
+    "question": "บอกชื่อผู้เล่นชมรมวอลเลย์บอลชายฟุคุโรดานิ 1 คน",
     "source": "https://haikyuu.fandom.com/wiki/Fukurōdani_Academy",
     "rarity1": [
       ["โบคุโตะ โคทาโร่", "โบคุโตะ", "Kōtarō Bokuto", "Bokuto Kōtarō", "Bokuto"]
@@ -183,7 +183,7 @@
   },
   {
     "id": "inarizaki-player",
-    "question": "ตั้งชื่อผู้เล่นชมรมวอลเลย์บอลชายอินาริซากิ 1 คน",
+    "question": "บอกชื่อผู้เล่นชมรมวอลเลย์บอลชายอินาริซากิ 1 คน",
     "source": "https://haikyuu.fandom.com/wiki/Inarizaki_High",
     "rarity1": [
       ["มิยะ อัตสึมุ", "Atsumu Miya", "Miya Atsumu", "อัตสึมุ", "Atsumu"],
@@ -208,7 +208,7 @@
   },
   {
     "id": "kamomedai-player",
-    "question": "ตั้งชื่อผู้เล่นชมรมวอลเลย์บอลชายคาโมเมะได 1 คน",
+    "question": "บอกชื่อผู้เล่นชมรมวอลเลย์บอลชายคาโมเมะได 1 คน",
     "source": "https://haikyuu.fandom.com/wiki/Kamomedai_High",
     "rarity1": [
       ["โฮชิอุมิ โคไร", "โฮชิอุมิ", "Kōrai Hoshiumi", "Hoshiumi Kōrai", "Hoshiumi"]
@@ -232,7 +232,7 @@
   },
   {
     "id": "johzenji-player",
-    "question": "ตั้งชื่อผู้เล่นหรืออดีตผู้เล่นชมรมวอลเลย์บอลชายโจเซ็นจิ 1 คน",
+    "question": "บอกชื่อผู้เล่นหรืออดีตผู้เล่นชมรมวอลเลย์บอลชายโจเซ็นจิ 1 คน",
     "source": "https://haikyuu.fandom.com/wiki/Johzenji_High",
     "rarity1": [
       ["เทรุชิมะ ยูจิ", "เทรุชิมะ", "Yūji Terushima", "Terushima Yūji", "Terushima"]
@@ -255,7 +255,7 @@
   },
   {
     "id": "wakutani-minami-player",
-    "question": "ตั้งชื่อผู้เล่นหรืออดีตผู้เล่นชมรมวอลเลย์บอลชายวาคุทานิมินามิ 1 คน",
+    "question": "บอกชื่อผู้เล่นหรืออดีตผู้เล่นชมรมวอลเลย์บอลชายวาคุทานิมินามิ 1 คน",
     "source": "https://haikyuu.fandom.com/wiki/Wakutani_Minami_High",
     "rarity1": [
       ["นาคาชิมะ ทาเครุ", "นาคาชิมะ", "Takeru Nakashima", "Nakashima Takeru", "Nakashima"]
@@ -277,7 +277,7 @@
   },
   {
     "id": "kakugawa-player",
-    "question": "ตั้งชื่อผู้เล่นคาคุกาวะที่ลงสนามพบคาราสุโนะในศึกคัดเลือกตัวแทนจังหวัดมิยางิ 1 คน",
+    "question": "บอกชื่อผู้เล่นคาคุกาวะที่ลงสนามพบคาราสุโนะในศึกคัดเลือกตัวแทนจังหวัดมิยางิ 1 คน",
     "source": "https://haikyuu.fandom.com/wiki/Karasuno_vs_Kakugawa",
     "rarity1": [
       ["เฮียคุซาวะ ยูได", "เฮียคุซาวะ", "Yūdai Hyakuzawa", "Hyakuzawa Yūdai", "Hyakuzawa"]
@@ -299,7 +299,7 @@
   },
   {
     "id": "ohgiminami-player",
-    "question": "ตั้งชื่อผู้เล่นหรืออดีตผู้เล่นโองิมินามิที่ปรากฏในแมตช์พบคาราสุโนะ 1 คน",
+    "question": "บอกชื่อผู้เล่นหรืออดีตผู้เล่นโองิมินามิที่ปรากฏในแมตช์พบคาราสุโนะ 1 คน",
     "source": "https://haikyuu.fandom.com/wiki/Karasuno_vs_Ohgiminami",
     "rarity1": [
       ["โทวาดะ โยชิกิ", "โทวาดะ", "Yoshiki Towada", "Towada Yoshiki", "Towada"]
@@ -322,7 +322,7 @@
   },
   {
     "id": "msby-black-jackal-player",
-    "question": "ตั้งชื่อผู้เล่นทีมเอ็มเอสบีวาย แบล็คแจ็คคัลส์ 1 คน",
+    "question": "บอกชื่อผู้เล่นทีมเอ็มเอสบีวาย แบล็คแจ็คคัลส์ 1 คน",
     "source": "https://haikyuu.fandom.com/wiki/MSBY_Black_Jackal",
     "rarity1": [
       ["ฮินาตะ โชโย", "ฮินาตะ", "Shōyō Hinata", "Hinata Shōyō", "Hinata", "โชโย", "Shōyō"],
@@ -346,7 +346,7 @@
   },
   {
     "id": "schweiden-adlers-player",
-    "question": "ตั้งชื่อผู้เล่นทีมชไวเดน แอดเลอร์ส 1 คน",
+    "question": "บอกชื่อผู้เล่นทีมชไวเดน แอดเลอร์ส 1 คน",
     "source": "https://haikyuu.fandom.com/wiki/Schweiden_Adlers",
     "rarity1": [
       ["คาเงยามะ โทบิโอะ", "คาเงยามะ", "Tobio Kageyama", "Kageyama Tobio", "Kageyama", "โทบิโอะ", "Tobio"],
@@ -370,7 +370,7 @@
   },
   {
     "id": "pro-club",
-    "question": "ตั้งชื่อทีมวอลเลย์บอลอาชีพระดับสโมสรที่ตัวละครไปเล่นหลังข้ามเวลา 1 ทีม",
+    "question": "บอกชื่อทีมวอลเลย์บอลอาชีพระดับสโมสรที่ตัวละครไปเล่นหลังข้ามเวลา 1 ทีม",
     "source": "https://haikyuu.fandom.com/wiki/Professional_Teams",
     "rarity1": [
       ["เอ็มเอสบีวาย แบล็คแจ็คคัลส์", "แบล็คแจ็คคัลส์", "MSBY Black Jackals", "MSBY Black Jackal", "Black Jackals", "MSBY"],
@@ -407,7 +407,7 @@
   },
   {
     "id": "karasuno-miyagi-opponent",
-    "question": "ตั้งชื่อโรงเรียนที่คาราสุโนะเคยเจอในศึกคัดเลือกตัวแทนจังหวัดมิยางิ 1 โรงเรียน",
+    "question": "บอกชื่อโรงเรียนที่คาราสุโนะเคยเจอในศึกคัดเลือกตัวแทนจังหวัดมิยางิ 1 โรงเรียน",
     "source": "https://haikyuu.fandom.com/wiki/List_of_Matches",
     "rarity1": [
       ["อาโอบะโจไซ", "เซโจ", "Aoba Johsai", "Aoba Jōsai", "Seijoh", "Seijō"],
@@ -430,7 +430,7 @@
   },
   {
     "id": "spring-high-quarterfinalist",
-    "question": "ตั้งชื่อโรงเรียนที่เข้ารอบ 8 ทีมสุดท้ายของฮารุโคในปีแรกของฮินาตะ 1 โรงเรียน",
+    "question": "บอกชื่อโรงเรียนที่เข้ารอบ 8 ทีมสุดท้ายของฮารุโคในปีแรกของฮินาตะ 1 โรงเรียน",
     "source": "https://haikyuu.fandom.com/wiki/Spring_Tournament",
     "rarity1": [
       ["คาราสุโนะ", "Karasuno"],
@@ -453,7 +453,7 @@
   },
   {
     "id": "serve-type",
-    "question": "ตั้งชื่อรูปแบบการเสิร์ฟ 1 แบบ",
+    "question": "บอกชื่อรูปแบบการเสิร์ฟ 1 แบบ",
     "source": "https://haikyuu.fandom.com/wiki/Volleyball",
     "rarity1": [
       ["เสิร์ฟกระโดด", "จัมป์เสิร์ฟ", "Jump Serve"],
@@ -473,7 +473,7 @@
   },
   {
     "id": "block-type",
-    "question": "ตั้งชื่อรูปแบบการบล็อก 1 แบบ",
+    "question": "บอกชื่อรูปแบบการบล็อก 1 แบบ",
     "source": "https://haikyuu.fandom.com/wiki/Volleyball",
     "rarity1": [
       ["รีดบล็อก", "Read Block", "Read"],

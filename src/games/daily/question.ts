@@ -20,7 +20,7 @@ export interface OpenAnswer {
 export interface OpenQuestion {
   /** Stable, so a saved play survives a reordered bank. */
   readonly id: string;
-  /** Thai, such as "ตั้งชื่อสมาชิกแสงอุษา 1 คน". */
+  /** Thai, such as "บอกชื่อสมาชิกแสงอุษา 1 คน". */
   readonly question: string;
   /** An https page that names every answer. */
   readonly source: string;

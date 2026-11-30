@@ -26,7 +26,7 @@ const ANSWERS = {
 function fixtureTitle(id: string, count: number) {
   const raw = Array.from({ length: count }, (_, i) => ({
     id: `q${String(i).padStart(2, "0")}`,
-    question: `ตั้งชื่อตัวละคร 1 คน (${i})`,
+    question: `บอกชื่อตัวละคร 1 คน (${i})`,
     source: `https://example.org/${i}`,
     ...ANSWERS,
   }));

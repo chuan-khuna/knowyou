@@ -10,7 +10,7 @@ byou's anime quizzes test one fact per question with four options, so a fan alwa
 
 ## Solution
 
-A **Daily**: seven **Open questions** a day, such as "ตั้งชื่อสมาชิกแสงอุษา 1 คน", each with 30 seconds. The player types a name. Any right answer scores, and its **Rarity** (N, R, SR, SSR, UR) sets how much: a rarer right answer scores more. Everyone who picks the same **Title selection** on the same day gets the same seven questions, so friends can compare. All anime is the default selection; a player may instead pick one title or several. Advanced settings take a seed code, so any play can be shared or replayed. The first daily play of each day keeps the **Streak**; later plays are practice. A refresh keeps the play, the result and the streak.
+A **Daily**: seven **Open questions** a day, such as "บอกชื่อสมาชิกแสงอุษา 1 คน", each with 30 seconds. The player types a name. Any right answer scores, and its **Rarity** (N, R, SR, SSR, UR) sets how much: a rarer right answer scores more. Everyone who picks the same **Title selection** on the same day gets the same seven questions, so friends can compare. All anime is the default selection; a player may instead pick one title or several. Advanced settings take a seed code, so any play can be shared or replayed. The first daily play of each day keeps the **Streak**; later plays are practice. A refresh keeps the play, the result and the streak.
 
 ## User Stories
 
@@ -60,7 +60,7 @@ A **Daily**: seven **Open questions** a day, such as "ตั้งชื่อ�
   ```json
   {
     "id": "akatsuki-member",
-    "question": "ตั้งชื่อสมาชิกแสงอุษา 1 คน",
+    "question": "บอกชื่อสมาชิกแสงอุษา 1 คน",
     "source": "https://naruto.fandom.com/wiki/Akatsuki",
     "rarity1": [["อุจิวะ อิทาจิ", "อิทาจิ", "Itachi Uchiha", "Uchiha Itachi", "Itachi"]],
     "rarity2": [["เพน", "Pain", "Pein"]],

@@ -1,7 +1,7 @@
 [
   {
     "id": "vongola-decimo-guardian",
-    "question": "ตั้งชื่อผู้พิทักษ์ของวองโกเล่รุ่นที่ 10 1 คน",
+    "question": "บอกชื่อผู้พิทักษ์ของวองโกเล่รุ่นที่ 10 1 คน",
     "source": "https://reborn.fandom.com/wiki/Vongola_Decimo_&_Guardians",
     "rarity1": [
       ["โกคุเดระ ฮายาโตะ", "โกคุเดระ", "Hayato Gokudera", "Gokudera Hayato", "Gokudera"],
@@ -21,7 +21,7 @@
   },
   {
     "id": "vongola-primo-family",
-    "question": "ตั้งชื่อวองโกเล่รุ่นที่ 1 หรือผู้พิทักษ์ของเขา 1 คน",
+    "question": "บอกชื่อวองโกเล่รุ่นที่ 1 หรือผู้พิทักษ์ของเขา 1 คน",
     "source": "https://reborn.fandom.com/wiki/Vongola_Primo_&_Guardians",
     "rarity1": [
       ["จีอ็อตโต้", "Giotto", "วองโกเล่รุ่นที่ 1", "Vongola Primo", "Primo"],
@@ -41,7 +41,7 @@
   },
   {
     "id": "vongola-nono-family",
-    "question": "ตั้งชื่อวองโกเล่รุ่นที่ 9 หรือผู้พิทักษ์ของเขา 1 คน",
+    "question": "บอกชื่อวองโกเล่รุ่นที่ 9 หรือผู้พิทักษ์ของเขา 1 คน",
     "source": "https://reborn.fandom.com/wiki/Vongola_Nono_&_Guardians",
     "rarity1": [
       ["ทิโมเตโอ", "Timoteo", "วองโกเล่รุ่นที่ 9", "Vongola Nono", "Nono"]
@@ -61,7 +61,7 @@
   },
   {
     "id": "vongola-boss",
-    "question": "ตั้งชื่อบอสวองโกเล่รุ่นใดก็ได้ 1 คน",
+    "question": "บอกชื่อบอสวองโกเล่รุ่นใดก็ได้ 1 คน",
     "source": "https://reborn.fandom.com/wiki/Vongola_Boss",
     "rarity1": [
       ["ซาวาดะ สึนะโยชิ", "สึนะ", "Tsunayoshi Sawada", "Sawada Tsunayoshi", "Tsuna", "วองโกเล่รุ่นที่ 10", "Vongola Decimo", "Decimo"],
@@ -81,7 +81,7 @@
   },
   {
     "id": "varia-member",
-    "question": "ตั้งชื่อสมาชิกหน่วยวาเรีย 1 คน",
+    "question": "บอกชื่อสมาชิกหน่วยวาเรีย 1 คน",
     "source": "https://reborn.fandom.com/wiki/Varia",
     "rarity1": [
       ["ซันซัส", "Xanxus"],
@@ -104,7 +104,7 @@
   },
   {
     "id": "arcobaleno",
-    "question": "ตั้งชื่ออัลโกบาเลโน่หรืออดีตอัลโกบาเลโน่ 1 คน",
+    "question": "บอกชื่ออัลโกบาเลโน่หรืออดีตอัลโกบาเลโน่ 1 คน",
     "source": "https://reborn.fandom.com/wiki/Arcobaleno",
     "rarity1": [
       ["รีบอร์น", "Reborn"],
@@ -135,7 +135,7 @@
   },
   {
     "id": "funeral-wreath",
-    "question": "ตั้งชื่อ 6 บุปผาอาลัยของมิลฟีโอเล่ ตัวจริงหรือตัวปลอมก็ได้ 1 คน",
+    "question": "บอกชื่อสมาชิก 6 บุปผาอาลัยของมิลฟีโอเล่ ตัวจริงหรือตัวปลอมก็ได้ 1 คน",
     "source": "https://reborn.fandom.com/wiki/Six_Funeral_Wreaths",
     "rarity1": [
       ["คิเคียว", "Kikyo"],
@@ -160,7 +160,7 @@
   },
   {
     "id": "millefiore-member",
-    "question": "ตั้งชื่อสมาชิกมิลฟีโอเล่แฟมิลี่ที่ไม่เคยเป็น 6 บุปผาอาลัย 1 คน",
+    "question": "บอกชื่อสมาชิกมิลฟีโอเล่แฟมิลี่ที่ไม่เคยเป็น 6 บุปผาอาลัย 1 คน",
     "source": "https://reborn.fandom.com/wiki/Millefiore_Famiglia",
     "rarity1": [
       ["เบียคุรัน", "Byakuran"],
@@ -187,7 +187,7 @@
   },
   {
     "id": "simon-famiglia",
-    "question": "ตั้งชื่อสมาชิกชิม่อนแฟมิลี่ 1 คน",
+    "question": "บอกชื่อสมาชิกชิม่อนแฟมิลี่ 1 คน",
     "source": "https://reborn.fandom.com/wiki/Simon_Famiglia",
     "rarity1": [
       ["โคซาโตะ เอ็นมะ", "เอ็นมะ", "Enma Kozato", "Kozato Enma", "Enma"]
@@ -209,7 +209,7 @@
   },
   {
     "id": "kokuyo-gang",
-    "question": "ตั้งชื่อสมาชิกแก๊งโกคุโย 1 คน",
+    "question": "บอกชื่อสมาชิกแก๊งโกคุโย 1 คน",
     "source": "https://reborn.fandom.com/wiki/Kokuyo_Junior_High_Gang",
     "rarity1": [
       ["โรคุโด มุคุโร่", "มุคุโร่", "Mukuro Rokudō", "Rokudō Mukuro", "Mukuro"],
@@ -232,7 +232,7 @@
   },
   {
     "id": "cedef-member",
-    "question": "ตั้งชื่อสมาชิกผู้ดูแลนอกแก๊ง (CEDEF) 1 คน",
+    "question": "บอกชื่อสมาชิกผู้ดูแลนอกแก๊ง (CEDEF) 1 คน",
     "source": "https://reborn.fandom.com/wiki/CEDEF",
     "rarity1": [
       ["ซาวาดะ อิเอมิสึ", "อิเอมิสึ", "Iemitsu Sawada", "Sawada Iemitsu", "Iemitsu"],
@@ -253,7 +253,7 @@
   },
   {
     "id": "mafia-famiglia",
-    "question": "ตั้งชื่อแฟมิลี่มาเฟียในเรื่อง 1 แฟมิลี่",
+    "question": "บอกชื่อแฟมิลี่มาเฟียในเรื่อง 1 แฟมิลี่",
     "source": "https://reborn.fandom.com/wiki/Mafia",
     "rarity1": [
       ["วองโกเล่", "Vongola Famiglia", "Vongola"],
@@ -282,7 +282,7 @@
   },
   {
     "id": "vongola-box-animal",
-    "question": "ตั้งชื่อสัตว์กล่องวองโกเล่ 1 ตัว",
+    "question": "บอกชื่อสัตว์กล่องวองโกเล่ 1 ตัว",
     "source": "https://reborn.fandom.com/wiki/Box_Weapon",
     "rarity1": [
       ["นัตสึ", "Natsu", "Nuts", "Leone di Cieli ver. Vongola", "Leone di Cieli"],
@@ -303,7 +303,7 @@
   },
   {
     "id": "dying-will-flame",
-    "question": "ตั้งชื่อธาตุของไฟดับเครื่องชน 1 ธาตุ",
+    "question": "บอกชื่อธาตุของไฟดับเครื่องชน 1 ธาตุ",
     "source": "https://reborn.fandom.com/wiki/Dying_Will_Flame",
     "rarity1": [
       ["นภา", "ไฟนภา", "Ōzora", "Sky Flame", "Sky"],
@@ -334,7 +334,7 @@
   },
   {
     "id": "six-paths-realm",
-    "question": "ตั้งชื่อภพในดวงตาวัฏสงสารของมุคุโร่ 1 ภพ",
+    "question": "บอกชื่อภพในดวงตาวัฏสงสารของมุคุโร่ 1 ภพ",
     "source": "https://reborn.fandom.com/wiki/Six_Paths_of_Reincarnation",
     "rarity1": [
       ["พิภพนรก", "นรก", "Jigokudou", "Realm of Hell", "Hell Path", "Naraka Path"],
@@ -353,7 +353,7 @@
   },
   {
     "id": "tsuna-technique",
-    "question": "ตั้งชื่อท่าของสึนะ 1 ท่า",
+    "question": "บอกชื่อท่าของสึนะ 1 ท่า",
     "source": "https://reborn.fandom.com/wiki/Tsunayoshi_Sawada",
     "rarity1": [
       ["เอ็กซ์เบอร์เนอร์", "X-Burner"],
@@ -378,7 +378,7 @@
   },
   {
     "id": "gokudera-technique",
-    "question": "ตั้งชื่อท่าของโกคุเดระ 1 ท่า",
+    "question": "บอกชื่อท่าของโกคุเดระ 1 ท่า",
     "source": "https://reborn.fandom.com/wiki/Hayato_Gokudera",
     "rarity1": [
       ["ร็อกเก็ต บอมบ์", "Rocket Bombs", "Rocket Bomb"],
@@ -406,7 +406,7 @@
   },
   {
     "id": "special-bullet",
-    "question": "ตั้งชื่อกระสุนพิเศษในเรื่อง 1 แบบ",
+    "question": "บอกชื่อกระสุนพิเศษในเรื่อง 1 แบบ",
     "source": "https://reborn.fandom.com/wiki/Dying_Will_Bullet",
     "rarity1": [
       ["กระสุนดับเครื่องชน", "Shinu Ki Dan", "Dying Will Bullet"]
@@ -434,7 +434,7 @@
   },
   {
     "id": "ring-kind",
-    "question": "ตั้งชื่อแหวนชนิดหนึ่งในเรื่อง 1 ชนิด",
+    "question": "บอกชื่อแหวนชนิดหนึ่งในเรื่อง 1 ชนิด",
     "source": "https://reborn.fandom.com/wiki/Ring",
     "rarity1": [
       ["แหวนวองโกเล่", "Vongola Ring"],
@@ -460,7 +460,7 @@
   },
   {
     "id": "animal-partner",
-    "question": "ตั้งชื่อสัตว์คู่ใจที่ไม่ใช่อาวุธกล่อง 1 ตัว",
+    "question": "บอกชื่อสัตว์คู่ใจที่ไม่ใช่อาวุธกล่อง 1 ตัว",
     "source": "https://reborn.fandom.com/wiki/List_of_characters",
     "rarity1": [
       ["เลออน", "Leon"],

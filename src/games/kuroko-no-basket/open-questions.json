@@ -1,7 +1,7 @@
 [
   {
     "id": "seirin-member",
-    "question": "ตั้งชื่อผู้เล่นหรือทีมงานของชมรมบาสเซย์ริน 1 คน",
+    "question": "บอกชื่อผู้เล่นหรือทีมงานของชมรมบาสเซย์ริน 1 คน",
     "source": "https://kurokonobasuke.fandom.com/wiki/Seirin_High",
     "rarity1": [
       ["คุโรโกะ เท็ตสึยะ", "คุโรโกะ", "Tetsuya Kuroko", "Kuroko Tetsuya", "Kuroko"],
@@ -31,7 +31,7 @@
   },
   {
     "id": "kaijo-member",
-    "question": "ตั้งชื่อผู้เล่นหรือโค้ชของไคโจ 1 คน",
+    "question": "บอกชื่อผู้เล่นหรือโค้ชของไคโจ 1 คน",
     "source": "https://kurokonobasuke.fandom.com/wiki/Kaijō_High",
     "rarity1": [
       ["คิเสะ เรียวตะ", "คิเสะ", "Ryōta Kise", "Kise Ryōta", "Kise"]
@@ -53,7 +53,7 @@
   },
   {
     "id": "shutoku-member",
-    "question": "ตั้งชื่อผู้เล่นหรือโค้ชของชูโตคุ 1 คน",
+    "question": "บอกชื่อผู้เล่นหรือโค้ชของชูโตคุ 1 คน",
     "source": "https://kurokonobasuke.fandom.com/wiki/Shūtoku_High",
     "rarity1": [
       ["มิโดริมะ ชินทาโร่", "มิโดริมะ", "Shintarō Midorima", "Midorima Shintarō", "Midorima"]
@@ -75,7 +75,7 @@
   },
   {
     "id": "too-member",
-    "question": "ตั้งชื่อผู้เล่นหรือทีมงานของโทโอ 1 คน",
+    "question": "บอกชื่อผู้เล่นหรือทีมงานของโทโอ 1 คน",
     "source": "https://kurokonobasuke.fandom.com/wiki/Tōō_Academy",
     "rarity1": [
       ["อาโอมิเนะ ไดกิ", "อาโอมิเนะ", "Daiki Aomine", "Aomine Daiki", "Aomine"]
@@ -97,7 +97,7 @@
   },
   {
     "id": "yosen-member",
-    "question": "ตั้งชื่อผู้เล่นหรือโค้ชของโยเซ็น 1 คน",
+    "question": "บอกชื่อผู้เล่นหรือโค้ชของโยเซ็น 1 คน",
     "source": "https://kurokonobasuke.fandom.com/wiki/Yōsen_High",
     "rarity1": [
       ["มุราซากิบาระ อัตสึชิ", "มุราซากิบาระ", "Atsushi Murasakibara", "Murasakibara Atsushi", "Murasakibara"]
@@ -118,7 +118,7 @@
   },
   {
     "id": "rakuzan-member",
-    "question": "ตั้งชื่อผู้เล่นหรือทีมงานของราคุซัน 1 คน",
+    "question": "บอกชื่อผู้เล่นหรือทีมงานของราคุซัน 1 คน",
     "source": "https://kurokonobasuke.fandom.com/wiki/Rakuzan_High",
     "rarity1": [
       ["อาคาชิ เซย์จูโร่", "อาคาชิ", "Seijūrō Akashi", "Akashi Seijūrō", "Akashi"]
@@ -141,7 +141,7 @@
   },
   {
     "id": "kirisaki-daiichi-player",
-    "question": "ตั้งชื่อผู้เล่นของคิริซากิ ไดอิจิ 1 คน",
+    "question": "บอกชื่อผู้เล่นของคิริซากิ ไดอิจิ 1 คน",
     "source": "https://kurokonobasuke.fandom.com/wiki/Kirisaki_Daiichi_High",
     "rarity1": [
       ["ฮานามิยะ มาโคโตะ", "ฮานามิยะ", "Makoto Hanamiya", "Hanamiya Makoto", "Hanamiya"]
@@ -162,7 +162,7 @@
   },
   {
     "id": "seiho-member",
-    "question": "ตั้งชื่อผู้เล่นหรือโค้ชของเซย์โฮ 1 คน",
+    "question": "บอกชื่อผู้เล่นหรือโค้ชของเซย์โฮ 1 คน",
     "source": "https://kurokonobasuke.fandom.com/wiki/Seihō_High",
     "rarity1": [
       ["อิวามูระ สึโตมุ", "อิวามูระ", "Tsutomu Iwamura", "Iwamura Tsutomu", "Iwamura"],
@@ -183,7 +183,7 @@
   },
   {
     "id": "josei-member",
-    "question": "ตั้งชื่อผู้เล่นหรือโค้ชของโจเซย์ 1 คน",
+    "question": "บอกชื่อผู้เล่นหรือโค้ชของโจเซย์ 1 คน",
     "source": "https://kurokonobasuke.fandom.com/wiki/Josei_High",
     "rarity1": [
       ["นารุมิ ไดสุเกะ", "นารุมิ", "Daisuke Narumi", "Narumi Daisuke", "Narumi"]
@@ -204,7 +204,7 @@
   },
   {
     "id": "teiko-member",
-    "question": "ตั้งชื่อคนในชมรมบาสเทย์โคที่ไม่ใช่ 5 คนของรุ่นปาฏิหาริย์ 1 คน",
+    "question": "บอกชื่อคนในชมรมบาสเทย์โคที่ไม่ใช่ 5 คนของรุ่นปาฏิหาริย์ 1 คน",
     "source": "https://kurokonobasuke.fandom.com/wiki/Teikō_Junior_High",
     "rarity1": [
       ["คุโรโกะ เท็ตสึยะ", "คุโรโกะ", "Tetsuya Kuroko", "Kuroko Tetsuya", "Kuroko"]
@@ -228,7 +228,7 @@
   },
   {
     "id": "vorpal-swords-member",
-    "question": "ตั้งชื่อผู้เล่นหรือทีมงานของทีมวอร์พัล ซอร์ดส์ 1 คน",
+    "question": "บอกชื่อผู้เล่นหรือทีมงานของทีมวอร์พัล ซอร์ดส์ 1 คน",
     "source": "https://kurokonobasuke.fandom.com/wiki/Team_Vorpal_Swords",
     "rarity1": [
       ["คุโรโกะ เท็ตสึยะ", "คุโรโกะ", "Tetsuya Kuroko", "Kuroko Tetsuya", "Kuroko"],
@@ -256,7 +256,7 @@
   },
   {
     "id": "jabberwock-vs-strky-player",
-    "question": "ตั้งชื่อผู้เล่นที่ลงสนามในนัดทีมแจ็บเบอร์วอคพบทีมสตรีคกี้ 1 คน",
+    "question": "บอกชื่อผู้เล่นที่ลงสนามในนัดทีมแจ็บเบอร์วอคพบทีมสตรีคกี้ 1 คน",
     "source": "https://kurokonobasuke.fandom.com/wiki/Team_Jabberwock_vs_Team_Strky",
     "rarity1": [
       ["แนช โกลด์ จูเนียร์", "แนช", "Nash Gold Jr.", "Nash Gold", "Nash"],
@@ -281,7 +281,7 @@
   },
   {
     "id": "high-school-coach",
-    "question": "ตั้งชื่อโค้ชทีมบาสโรงเรียนมัธยมปลาย 1 คน",
+    "question": "บอกชื่อโค้ชทีมบาสโรงเรียนมัธยมปลาย 1 คน",
     "source": "https://kurokonobasuke.fandom.com/wiki/List_of_Characters",
     "rarity1": [
       ["ไอดะ ริโกะ", "ริโกะ", "Riko Aida", "Aida Riko", "Riko"]
@@ -304,7 +304,7 @@
   },
   {
     "id": "tokyo-high-school",
-    "question": "ตั้งชื่อโรงเรียนมัธยมปลายในโตเกียวที่มีทีมบาสในเรื่อง 1 แห่ง",
+    "question": "บอกชื่อโรงเรียนมัธยมปลายในโตเกียวที่มีทีมบาสในเรื่อง 1 แห่ง",
     "source": "https://kurokonobasuke.fandom.com/wiki/Tokyo",
     "rarity1": [
       ["เซย์ริน", "Seirin High", "Seirin"],
@@ -335,7 +335,7 @@
   },
   {
     "id": "winter-cup-school",
-    "question": "ตั้งชื่อโรงเรียนนอกโตเกียวที่ได้ลงแข่งวินเทอร์คัพ 1 แห่ง",
+    "question": "บอกชื่อโรงเรียนนอกโตเกียวที่ได้ลงแข่งวินเทอร์คัพ 1 แห่ง",
     "source": "https://kurokonobasuke.fandom.com/wiki/Winter_Cup/Tournament",
     "rarity1": [
       ["ราคุซัน", "Rakuzan High", "Rakuzan"],
@@ -359,7 +359,7 @@
   },
   {
     "id": "junior-high-school",
-    "question": "ตั้งชื่อโรงเรียนมัธยมต้นที่มีทีมบาสในเรื่อง 1 แห่ง",
+    "question": "บอกชื่อโรงเรียนมัธยมต้นที่มีทีมบาสในเรื่อง 1 แห่ง",
     "source": "https://kurokonobasuke.fandom.com/wiki/Teams",
     "rarity1": [
       ["เทย์โค", "Teikō Junior High", "Teikō"]
@@ -391,7 +391,7 @@
   },
   {
     "id": "kuroko-technique",
-    "question": "ตั้งชื่อท่าหรือความสามารถของคุโรโกะ 1 อย่าง",
+    "question": "บอกชื่อท่าหรือความสามารถของคุโรโกะ 1 อย่าง",
     "source": "https://kurokonobasuke.fandom.com/wiki/Tetsuya_Kuroko",
     "rarity1": [
       ["มิสไดเร็คชั่น", "Misdirection"],
@@ -416,7 +416,7 @@
   },
   {
     "id": "kagami-technique",
-    "question": "ตั้งชื่อท่าหรือความสามารถของคางามิ 1 อย่าง",
+    "question": "บอกชื่อท่าหรือความสามารถของคางามิ 1 อย่าง",
     "source": "https://kurokonobasuke.fandom.com/wiki/Taiga_Kagami",
     "rarity1": [
       ["เมเทียร์แจม", "Meteo Jamu", "Meteor Jam"],
@@ -439,7 +439,7 @@
   },
   {
     "id": "akashi-ability",
-    "question": "ตั้งชื่อท่าหรือความสามารถของอาคาชิ 1 อย่าง",
+    "question": "บอกชื่อท่าหรือความสามารถของอาคาชิ 1 อย่าง",
     "source": "https://kurokonobasuke.fandom.com/wiki/Seijūrō_Akashi",
     "rarity1": [
       ["จักษุจักรพรรดิ", "Enperā Ai", "Emperor Eye"]
@@ -460,7 +460,7 @@
   },
   {
     "id": "seirin-play",
-    "question": "ตั้งชื่อแผนการเล่นของเซย์ริน 1 อย่าง",
+    "question": "บอกชื่อแผนการเล่นของเซย์ริน 1 อย่าง",
     "source": "https://kurokonobasuke.fandom.com/wiki/Seirin_High",
     "rarity1": [
       ["รันแอนด์กัน", "Run & Gun", "Run and Gun"],

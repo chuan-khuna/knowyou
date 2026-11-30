@@ -1,7 +1,7 @@
 [
   {
     "id": "akatsuki-member",
-    "question": "ตั้งชื่อสมาชิกแสงอุษา 1 คน",
+    "question": "บอกชื่อสมาชิกแสงอุษา 1 คน",
     "source": "https://naruto.fandom.com/wiki/Akatsuki",
     "rarity1": [
       ["อุจิวะ อิทาจิ", "อิทาจิ", "Itachi Uchiha", "Uchiha Itachi", "Itachi"],
@@ -27,7 +27,7 @@
   },
   {
     "id": "jinchuriki",
-    "question": "ตั้งชื่อพลังสถิตร่างของสัตว์หาง 1 คน",
+    "question": "บอกชื่อพลังสถิตร่างของสัตว์หาง 1 คน",
     "source": "https://naruto.fandom.com/wiki/Jinchūriki",
     "rarity1": [
       ["อุซึมากิ นารูโตะ", "นารูโตะ", "Naruto Uzumaki", "Uzumaki Naruto", "Naruto"],
@@ -57,7 +57,7 @@
   },
   {
     "id": "tailed-beast",
-    "question": "ตั้งชื่อจริงของสัตว์หาง 1 ตัว",
+    "question": "บอกชื่อจริงของสัตว์หาง 1 ตัว",
     "source": "https://naruto.fandom.com/wiki/Tailed_Beast",
     "rarity1": [
       ["คุรามะ", "Kurama"],
@@ -80,7 +80,7 @@
   },
   {
     "id": "hokage",
-    "question": "ตั้งชื่อคนที่เคยเป็นโฮคาเงะ 1 คน",
+    "question": "บอกชื่อคนที่เคยเป็นโฮคาเงะ 1 คน",
     "source": "https://naruto.fandom.com/wiki/Hokage",
     "rarity1": [
       ["อุซึมากิ นารูโตะ", "นารูโตะ", "Naruto Uzumaki", "Uzumaki Naruto", "Naruto"],
@@ -100,7 +100,7 @@
   },
   {
     "id": "seven-swordsmen-member",
-    "question": "ตั้งชื่อสมาชิกเจ็ดนินจาดาบแห่งหมอก 1 คน",
+    "question": "บอกชื่อสมาชิกเจ็ดนินจาดาบแห่งหมอก 1 คน",
     "source": "https://naruto.fandom.com/wiki/Seven_Ninja_Swordsmen_of_the_Mist",
     "rarity1": [
       ["โมโมจิ ซาบุสะ", "ซาบุสะ", "Zabuza Momochi", "Momochi Zabuza", "Zabuza"],
@@ -125,7 +125,7 @@
   },
   {
     "id": "seven-swords",
-    "question": "ตั้งชื่อดาบของเจ็ดนินจาดาบแห่งหมอก 1 เล่ม",
+    "question": "บอกชื่อดาบของเจ็ดนินจาดาบแห่งหมอก 1 เล่ม",
     "source": "https://naruto.fandom.com/wiki/Seven_Ninja_Swordsmen_of_the_Mist",
     "rarity1": [
       ["ดาบหนังฉลาม", "ซาเมะฮาดะ", "Samehada"],
@@ -146,7 +146,7 @@
   },
   {
     "id": "mangekyo-sharingan-technique",
-    "question": "ตั้งชื่อคาถาของเนตรวงแหวนกระจกเงาหมื่นบุปผา 1 อย่าง",
+    "question": "บอกชื่อคาถาของเนตรวงแหวนกระจกเงาหมื่นบุปผา 1 อย่าง",
     "source": "https://naruto.fandom.com/wiki/Mangekyō_Sharingan",
     "rarity1": [
       ["อ่านจันทรา", "สึคุโยมิ", "Tsukuyomi"],
@@ -168,7 +168,7 @@
   },
   {
     "id": "rinnegan-technique",
-    "question": "ตั้งชื่อคาถาของเนตรสังสาระ 1 อย่าง",
+    "question": "บอกชื่อคาถาของเนตรสังสาระ 1 อย่าง",
     "source": "https://naruto.fandom.com/wiki/Rinnegan",
     "rarity1": [
       ["ชินระเทนเซ", "Shinra Tensei", "Almighty Push"]
@@ -197,7 +197,7 @@
   },
   {
     "id": "impure-world-reincarnation-revived",
-    "question": "ตั้งชื่อคนที่ถูกปลุกด้วยคาถาสัมภเวสีคืนชีพ 1 คน",
+    "question": "บอกชื่อคนที่ถูกปลุกด้วยคาถาสัมภเวสีคืนชีพ 1 คน",
     "source": "https://naruto.fandom.com/wiki/Summoning:_Impure_World_Reincarnation",
     "rarity1": [
       ["อุจิวะ อิทาจิ", "อิทาจิ", "Itachi Uchiha", "Uchiha Itachi", "Itachi"],
@@ -255,7 +255,7 @@
   },
   {
     "id": "uchiha-clan-member",
-    "question": "ตั้งชื่อคนในตระกูลอุจิวะ 1 คน",
+    "question": "บอกชื่อคนในตระกูลอุจิวะ 1 คน",
     "source": "https://naruto.fandom.com/wiki/Uchiha_Clan",
     "rarity1": [
       ["อุจิวะ ซาสึเกะ", "ซาสึเกะ", "Sasuke Uchiha", "Uchiha Sasuke", "Sasuke"],
@@ -286,7 +286,7 @@
   },
   {
     "id": "hyuga-clan-member",
-    "question": "ตั้งชื่อคนในตระกูลฮิวงะ 1 คน",
+    "question": "บอกชื่อคนในตระกูลฮิวงะ 1 คน",
     "source": "https://naruto.fandom.com/wiki/Hyūga_Clan",
     "rarity1": [
       ["ฮิวงะ ฮินาตะ", "ฮินาตะ", "Hinata Hyūga", "Hyūga Hinata", "Hinata"],
@@ -309,7 +309,7 @@
   },
   {
     "id": "senju-clan-member",
-    "question": "ตั้งชื่อคนในตระกูลเซนจู 1 คน",
+    "question": "บอกชื่อคนในตระกูลเซนจู 1 คน",
     "source": "https://naruto.fandom.com/wiki/Senju_Clan",
     "rarity1": [
       ["เซนจู ฮาชิรามะ", "ฮาชิรามะ", "Hashirama Senju", "Senju Hashirama", "Hashirama"],
@@ -332,7 +332,7 @@
   },
   {
     "id": "konoha-clan",
-    "question": "ตั้งชื่อตระกูลในหมู่บ้านโคโนฮะ 1 ตระกูล",
+    "question": "บอกชื่อตระกูลในหมู่บ้านโคโนฮะ 1 ตระกูล",
     "source": "https://naruto.fandom.com/wiki/Konohagakure",
     "rarity1": [
       ["อุจิวะ", "ตระกูลอุจิวะ", "Uchiha", "Uchiha Clan"],
@@ -358,7 +358,7 @@
   },
   {
     "id": "chunin-exam-examinee",
-    "question": "ตั้งชื่อคนที่เข้าสอบจูนินในภาคแรก 1 คน",
+    "question": "บอกชื่อคนที่เข้าสอบจูนินในภาคแรก 1 คน",
     "source": "https://naruto.fandom.com/wiki/Chūnin_Exams_(Arc)",
     "rarity1": [
       ["อุซึมากิ นารูโตะ", "นารูโตะ", "Naruto Uzumaki", "Uzumaki Naruto", "Naruto"],
@@ -394,7 +394,7 @@
   },
   {
     "id": "sage-mode-user",
-    "question": "ตั้งชื่อผู้ใช้โหมดเซียน 1 คน",
+    "question": "บอกชื่อผู้ใช้โหมดเซียน 1 คน",
     "source": "https://naruto.fandom.com/wiki/Sage_Mode",
     "rarity1": [
       ["อุซึมากิ นารูโตะ", "นารูโตะ", "Naruto Uzumaki", "Uzumaki Naruto", "Naruto"],
@@ -416,7 +416,7 @@
   },
   {
     "id": "allied-shinobi-forces-leader",
-    "question": "ตั้งชื่อผู้นำทัพหรือหัวหน้าหน่วยในกองกำลังพันธมิตรนินจา 1 คน",
+    "question": "บอกชื่อผู้นำทัพหรือหัวหน้าหน่วยในกองกำลังพันธมิตรนินจา 1 คน",
     "source": "https://naruto.fandom.com/wiki/Allied_Shinobi_Forces",
     "rarity1": [
       ["กาอาระ", "Gaara"],
@@ -441,7 +441,7 @@
   },
   {
     "id": "mount-myoboku-toad",
-    "question": "ตั้งชื่อกบแห่งภูเขาเมียวโบคุ 1 ตัว",
+    "question": "บอกชื่อกบแห่งภูเขาเมียวโบคุ 1 ตัว",
     "source": "https://naruto.fandom.com/wiki/Mount_Myōboku",
     "rarity1": [
       ["กามะบุนตะ", "Gamabunta"]
@@ -464,7 +464,7 @@
   },
   {
     "id": "eight-gates-technique",
-    "question": "ตั้งชื่อท่าที่ใช้ได้เมื่อเปิดแปดประตู 1 ท่า",
+    "question": "บอกชื่อท่าที่ใช้ได้เมื่อเปิดแปดประตู 1 ท่า",
     "source": "https://naruto.fandom.com/wiki/Eight_Gates",
     "rarity1": [
       ["บัวหน้า", "Front Lotus", "Omote Renge"],
@@ -483,7 +483,7 @@
   },
   {
     "id": "konoha-place",
-    "question": "ตั้งชื่อสถานที่ในหมู่บ้านโคโนฮะ 1 แห่ง",
+    "question": "บอกชื่อสถานที่ในหมู่บ้านโคโนฮะ 1 แห่ง",
     "source": "https://naruto.fandom.com/wiki/Konohagakure",
     "rarity1": [
       ["ผาโฮคาเงะ", "หน้าผาโฮคาเงะ", "Hokage Rock"],
@@ -511,7 +511,7 @@
   },
   {
     "id": "sound-four-member",
-    "question": "ตั้งชื่อสมาชิกสี่นินจาเสียง 1 คน",
+    "question": "บอกชื่อสมาชิกสี่นินจาเสียง 1 คน",
     "source": "https://naruto.fandom.com/wiki/Sound_Four",
     "rarity1": [
       ["คิมิมาโร่", "Kimimaro"]

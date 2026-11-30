@@ -37,7 +37,7 @@ Something a local recognises as their own. For a province it is a food, traditio
 _Avoid_: Landmark, specialty, OTOP
 
 **Open question**:
-A daily's question that asks the player to name one thing of a kind, such as "ตั้งชื่อสมาชิกแสงอุษา 1 คน", with no options and many right answers.
+A daily's question that asks the player to name one thing of a kind, such as "บอกชื่อสมาชิกแสงอุษา 1 คน", with no options and many right answers.
 _Avoid_: Prompt, free-text question
 
 **Rarity**:

@@ -1,7 +1,7 @@
 [
   {
     "id": "seigaku-member",
-    "question": "ตั้งชื่อสมาชิกชมรมเทนนิสชายเซชุน 1 คน",
+    "question": "บอกชื่อสมาชิกชมรมเทนนิสชายเซชุน 1 คน",
     "source": "https://princeoftennis.fandom.com/wiki/Seishun_Academy",
     "rarity1": [
       ["เอจิเซ็น เรียวมะ", "เรียวมะ", "Ryōma Echizen", "Echizen Ryōma", "Ryōma"],
@@ -34,7 +34,7 @@
   },
   {
     "id": "hyotei-member",
-    "question": "ตั้งชื่อสมาชิกชมรมเทนนิสเฮียวเท 1 คน",
+    "question": "บอกชื่อสมาชิกชมรมเทนนิสเฮียวเท 1 คน",
     "source": "https://princeoftennis.fandom.com/wiki/Hyotei_Academy",
     "rarity1": [
       ["อาโตเบะ เคย์โกะ", "อาโตเบะ", "Keigo Atobe", "Atobe Keigo", "Atobe"],
@@ -57,7 +57,7 @@
   },
   {
     "id": "rikkai-member",
-    "question": "ตั้งชื่อสมาชิกชมรมเทนนิสริคไค 1 คน",
+    "question": "บอกชื่อสมาชิกชมรมเทนนิสริคไค 1 คน",
     "source": "https://princeoftennis.fandom.com/wiki/Rikkai_Dai_Fuzoku_Chuu",
     "rarity1": [
       ["ยูคิมูระ เซอิจิ", "ยูคิมูระ", "Seiichi Yukimura", "Yukimura Seiichi", "Yukimura"],
@@ -80,7 +80,7 @@
   },
   {
     "id": "fudomine-member",
-    "question": "ตั้งชื่อสมาชิกชมรมเทนนิสฟุโดมิเนะ 1 คน",
+    "question": "บอกชื่อสมาชิกชมรมเทนนิสฟุโดมิเนะ 1 คน",
     "source": "https://princeoftennis.fandom.com/wiki/Fudomine_Junior_High",
     "rarity1": [
       ["ทาจิบานะ คิปเป", "ทาจิบานะ", "Kippei Tachibana", "Tachibana Kippei", "Tachibana"]
@@ -101,7 +101,7 @@
   },
   {
     "id": "yamabuki-member",
-    "question": "ตั้งชื่อสมาชิกชมรมเทนนิสยามาบุกิ 1 คน",
+    "question": "บอกชื่อสมาชิกชมรมเทนนิสยามาบุกิ 1 คน",
     "source": "https://princeoftennis.fandom.com/wiki/Yamabuki_Junior_High",
     "rarity1": [
       ["เซนโงคุ คิโยสุมิ", "เซนโงคุ", "Kiyosumi Sengoku", "Sengoku Kiyosumi", "Sengoku"],
@@ -125,7 +125,7 @@
   },
   {
     "id": "st-rudolph-member",
-    "question": "ตั้งชื่อสมาชิกชมรมเทนนิสเซนต์รูดอล์ฟ 1 คน",
+    "question": "บอกชื่อสมาชิกชมรมเทนนิสเซนต์รูดอล์ฟ 1 คน",
     "source": "https://princeoftennis.fandom.com/wiki/St._Rudolph_Academy",
     "rarity1": [
       ["ฟูจิ ยูตะ", "ยูตะ", "Yūta Fuji", "Fuji Yūta", "Yūta"],
@@ -145,7 +145,7 @@
   },
   {
     "id": "rokkaku-member",
-    "question": "ตั้งชื่อสมาชิกชมรมเทนนิสรคคาคุ 1 คน",
+    "question": "บอกชื่อสมาชิกชมรมเทนนิสรคคาคุ 1 คน",
     "source": "https://princeoftennis.fandom.com/wiki/Rokkaku_Junior_High",
     "rarity1": [
       ["ซาเอกิ โคจิโร่", "ซาเอกิ", "Kojirō Saeki", "Saeki Kojirō", "Saeki"],
@@ -166,7 +166,7 @@
   },
   {
     "id": "shitenhoji-member",
-    "question": "ตั้งชื่อสมาชิกชมรมเทนนิสชิเทนโฮจิ 1 คน",
+    "question": "บอกชื่อสมาชิกชมรมเทนนิสชิเทนโฮจิ 1 คน",
     "source": "https://princeoftennis.fandom.com/wiki/Shitenh%C5%8Dji_Junior_High",
     "rarity1": [
       ["ชิราอิชิ คุราโนะสุเกะ", "ชิราอิชิ", "Kuranosuke Shiraishi", "Shiraishi Kuranosuke", "Shiraishi"],
@@ -189,7 +189,7 @@
   },
   {
     "id": "higa-member",
-    "question": "ตั้งชื่อสมาชิกชมรมเทนนิสฮิงะ 1 คน",
+    "question": "บอกชื่อสมาชิกชมรมเทนนิสฮิงะ 1 คน",
     "source": "https://princeoftennis.fandom.com/wiki/Higa_Junior_High",
     "rarity1": [
       ["คิเทะ เอชิโร่", "คิเทะ", "Eishirō Kite", "Kite Eishirō", "Kite"],
@@ -210,7 +210,7 @@
   },
   {
     "id": "josei-shonan-member",
-    "question": "ตั้งชื่อสมาชิกชมรมเทนนิสโจเซโชนัน 1 คน",
+    "question": "บอกชื่อสมาชิกชมรมเทนนิสโจเซโชนัน 1 คน",
     "source": "https://princeoftennis.fandom.com/wiki/Josei_Shonan_Junior_High",
     "rarity1": [
       ["คาจิโมโตะ ทาคาฮิสะ", "คาจิโมโตะ", "Takahisa Kajimoto", "Kajimoto Takahisa", "Kajimoto"]
@@ -235,7 +235,7 @@
   },
   {
     "id": "midoriyama-member",
-    "question": "ตั้งชื่อสมาชิกชมรมเทนนิสมิโดริยามะ 1 คน",
+    "question": "บอกชื่อสมาชิกชมรมเทนนิสมิโดริยามะ 1 คน",
     "source": "https://princeoftennis.fandom.com/wiki/Midoriyama_Junior_High",
     "rarity1": [
       ["คิราคุ ยาสึยูกิ", "Yasuyuki Kiraku", "Kiraku Yasuyuki"]
@@ -257,7 +257,7 @@
   },
   {
     "id": "nagoya-seitoku-member",
-    "question": "ตั้งชื่อสมาชิกชมรมเทนนิสนาโงยะเซโทคุ 1 คน",
+    "question": "บอกชื่อสมาชิกชมรมเทนนิสนาโงยะเซโทคุ 1 คน",
     "source": "https://princeoftennis.fandom.com/wiki/Nagoya_Seitoku",
     "rarity1": [
       ["ลิลิอาเดนท์ เคราเซอร์", "เคราเซอร์", "Liliadent Krauser", "Krauser"]
@@ -282,7 +282,7 @@
   },
   {
     "id": "national-tournament-school",
-    "question": "ตั้งชื่อโรงเรียนที่ได้ไปแข่งระดับประเทศ 1 โรงเรียน",
+    "question": "บอกชื่อโรงเรียนที่ได้ไปแข่งระดับประเทศ 1 โรงเรียน",
     "source": "https://princeoftennis.fandom.com/wiki/National_Tournament",
     "rarity1": [
       ["เซชุน", "เซงาคุ", "Seishun Academy", "Seishun Gakuen", "Seigaku"],
@@ -321,7 +321,7 @@
   },
   {
     "id": "tokyo-district-school",
-    "question": "ตั้งชื่อโรงเรียนที่ลงแข่งระดับเขตของโตเกียว 1 โรงเรียน",
+    "question": "บอกชื่อโรงเรียนที่ลงแข่งระดับเขตของโตเกียว 1 โรงเรียน",
     "source": "https://princeoftennis.fandom.com/wiki/Tokyo_District_Preliminary_Tournament",
     "rarity1": [
       ["เซชุน", "เซงาคุ", "Seishun Academy", "Seishun Gakuen", "Seigaku"],
@@ -348,7 +348,7 @@
   },
   {
     "id": "fuji-counter",
-    "question": "ตั้งชื่อเคาน์เตอร์ของฟูจิ ชูสึเกะ 1 ท่า",
+    "question": "บอกชื่อเคาน์เตอร์ของฟูจิ ชูสึเกะ 1 ท่า",
     "source": "https://princeoftennis.fandom.com/wiki/Triple_Counters",
     "rarity1": [
       ["นางแอ่นหวนกลับ", "สึบาเมะ กาเอชิ", "Tsubame Gaeshi", "Swallow Return"]
@@ -371,7 +371,7 @@
   },
   {
     "id": "muga-no-kyochi-user",
-    "question": "ตั้งชื่อผู้เล่นที่เคยใช้สภาวะไร้ตัวตน (มุกะโนะเคียวจิ) 1 คน",
+    "question": "บอกชื่อผู้เล่นที่เคยใช้สภาวะไร้ตัวตน (มุกะโนะเคียวจิ) 1 คน",
     "source": "https://princeoftennis.fandom.com/wiki/Muga_no_Ky%C5%8Dchi",
     "rarity1": [
       ["เอจิเซ็น เรียวมะ", "เรียวมะ", "Ryōma Echizen", "Echizen Ryōma", "Ryōma"],
@@ -397,7 +397,7 @@
   },
   {
     "id": "snake-shot",
-    "question": "ตั้งชื่อสเน็คหรือท่าที่แตกแขนงมาจากสเน็ค 1 ท่า",
+    "question": "บอกชื่อสเน็คหรือท่าที่แตกแขนงมาจากสเน็ค 1 ท่า",
     "source": "https://princeoftennis.fandom.com/wiki/Snake",
     "rarity1": [
       ["สเน็ค", "Snake", "Buggy Whip Shot", "Buggy Whip"]
@@ -417,7 +417,7 @@
   },
   {
     "id": "hadokyu-shot",
-    "question": "ตั้งชื่อลูกถล่มปฐพีหรือท่าที่แตกแขนงมาจากลูกถล่มปฐพี 1 ท่า",
+    "question": "บอกชื่อลูกถล่มปฐพีหรือท่าที่แตกแขนงมาจากลูกถล่มปฐพี 1 ท่า",
     "source": "https://princeoftennis.fandom.com/wiki/Had%C5%8Dky%C5%AB",
     "rarity1": [
       ["ลูกถล่มปฐพี", "ฮาโดคิว", "Hadōkyū", "Hadoukyū", "Wave-Motion Ball"]
@@ -439,7 +439,7 @@
   },
   {
     "id": "kabaji-copied-player",
-    "question": "ตั้งชื่อผู้เล่นที่คาบาจิเคยลอกท่ามาใช้ 1 คน",
+    "question": "บอกชื่อผู้เล่นที่คาบาจิเคยลอกท่ามาใช้ 1 คน",
     "source": "https://princeoftennis.fandom.com/wiki/Super_Copy",
     "rarity1": [
       ["เทะสึกะ คุนิมิสึ", "เทะสึกะ", "Kunimitsu Tezuka", "Tezuka Kunimitsu", "Tezuka"]
@@ -461,7 +461,7 @@
   },
   {
     "id": "street-tennis-player",
-    "question": "ตั้งชื่อคนที่เคยเล่นเทนนิสที่สนามสตรีทเทนนิส 1 คน",
+    "question": "บอกชื่อคนที่เคยเล่นเทนนิสที่สนามสตรีทเทนนิส 1 คน",
     "source": "https://princeoftennis.fandom.com/wiki/Street_Tennis_Courts",
     "rarity1": [
       ["เอจิเซ็น เรียวมะ", "เรียวมะ", "Ryōma Echizen", "Echizen Ryōma", "Ryōma"],

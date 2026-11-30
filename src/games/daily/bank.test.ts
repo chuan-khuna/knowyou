@@ -3,7 +3,7 @@ import { dailyIssues, parseOpenQuestions } from "@/games/daily";
 
 const question = {
   id: "espada-member",
-  question: "ตั้งชื่อเอสปาด้า 1 คน",
+  question: "บอกชื่อเอสปาด้า 1 คน",
   source: "https://bleach.fandom.com/wiki/Espada",
   rarity1: [["อุลคิโอร่า ชิฟเฟอร์", "Ulquiorra Cifer"], ["กริมจอว์ เจเกอร์แจ๊คส์", "Grimmjow"]],
   rarity2: [["คอยโยตี้ สตาร์ค", "Coyote Starrk"]],
@@ -31,6 +31,7 @@ describe("reading open-questions.json", () => {
     ["a repeated id", [question, question], "espada-member: duplicate id"],
     ["an id that isn't kebab-case", [{ ...question, id: "Espada_Member" }], "Espada_Member: id must be lowercase kebab-case"],
     ["an empty question", [{ ...question, question: " " }], "espada-member: question must be text"],
+    ["a prompt that coins a name instead of telling one", [{ ...question, question: "ตั้งชื่อเอสปาด้า 1 คน" }], "espada-member: question says ตั้งชื่อ, ask with บอกชื่อ"],
     ["a rarity that isn't a list of name lists", [{ ...question, rarity4: ["Yammy"] }], "espada-member: rarity4 must be a list of answers, each a list of names"],
     ["an answer with no names", [{ ...question, rarity4: [[]] }], "espada-member: rarity4 must be a list of answers"],
     ["a misspelled field", [{ ...question, rarty4: [] }], "espada-member: unknown field rarty4"],

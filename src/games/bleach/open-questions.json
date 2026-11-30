@@ -1,7 +1,7 @@
 [
   {
     "id": "espada-member",
-    "question": "ตั้งชื่อเอสปาด้าหรืออดีตเอสปาด้า 1 คน",
+    "question": "บอกชื่อเอสปาด้าหรืออดีตเอสปาด้า 1 คน",
     "source": "https://bleach.fandom.com/wiki/Espada",
     "rarity1": [
       ["อุลคิโอร่า ชิฟเฟอร์", "อุลคิโอร่า", "Ulquiorra Cifer", "Ulquiorra"],
@@ -32,7 +32,7 @@
   },
   {
     "id": "sternritter-member",
-    "question": "ตั้งชื่อสเติร์นริทเทอร์ 1 คน",
+    "question": "บอกชื่อสเติร์นริทเทอร์ 1 คน",
     "source": "https://bleach.fandom.com/wiki/Sternritter",
     "rarity1": [
       ["ยูแกรม ฮัชวัลธ์", "ฮัชวัลธ์", "Jugram Haschwalth", "Haschwalth", "ยูแกรม", "Jugram"],
@@ -73,7 +73,7 @@
   },
   {
     "id": "visored-member",
-    "question": "ตั้งชื่อไวเซิร์ด 1 คน",
+    "question": "บอกชื่อไวเซิร์ด 1 คน",
     "source": "https://bleach.fandom.com/wiki/Visored",
     "rarity1": [
       ["ฮิราโกะ ชินจิ", "ชินจิ", "Shinji Hirako", "Hirako Shinji", "Shinji"],
@@ -96,7 +96,7 @@
   },
   {
     "id": "fullbringer",
-    "question": "ตั้งชื่อฟูลบริงเกอร์ 1 คน",
+    "question": "บอกชื่อฟูลบริงเกอร์ 1 คน",
     "source": "https://bleach.fandom.com/wiki/Fullbringer",
     "rarity1": [
       ["กินโจ คูโกะ", "คูโกะ", "Kūgo Ginjō", "Ginjō Kūgo", "Kūgo", "กินโจ", "Ginjō"],
@@ -119,7 +119,7 @@
   },
   {
     "id": "gotei-13-captain",
-    "question": "ตั้งชื่อคนที่เคยเป็นหัวหน้าหน่วยในหน่วยพิทักษ์ 13 หน่วย 1 คน",
+    "question": "บอกชื่อคนที่เคยเป็นหัวหน้าหน่วยในหน่วยพิทักษ์ 13 หน่วย 1 คน",
     "source": "https://bleach.fandom.com/wiki/Gotei_13",
     "rarity1": [
       ["คุจิกิ เบียคุยะ", "เบียคุยะ", "Byakuya Kuchiki", "Kuchiki Byakuya", "Byakuya"],
@@ -162,7 +162,7 @@
   },
   {
     "id": "hado-spell",
-    "question": "ตั้งชื่อคิโดสายฮาโด 1 อย่าง",
+    "question": "บอกชื่อคิโดสายฮาโด 1 อย่าง",
     "source": "https://bleach.fandom.com/wiki/Kidō",
     "rarity1": [
       ["ชักคาโฮ", "Shakkahō", "Red Fire Cannon"],
@@ -186,7 +186,7 @@
   },
   {
     "id": "bakudo-spell",
-    "question": "ตั้งชื่อคิโดสายบาคุโด 1 อย่าง",
+    "question": "บอกชื่อคิโดสายบาคุโด 1 อย่าง",
     "source": "https://bleach.fandom.com/wiki/Kidō",
     "rarity1": [
       ["ไซ", "Sai", "Restrain"],
@@ -206,7 +206,7 @@
   },
   {
     "id": "shinigami-womens-association-member",
-    "question": "ตั้งชื่อสมาชิกสมาคมยมทูตหญิง 1 คน",
+    "question": "บอกชื่อสมาชิกสมาคมยมทูตหญิง 1 คน",
     "source": "https://bleach.fandom.com/wiki/Shinigami_Women's_Association",
     "rarity1": [
       ["มัตสึโมโตะ รันงิคุ", "รันงิคุ", "Rangiku Matsumoto", "Matsumoto Rangiku", "Rangiku"],
@@ -231,7 +231,7 @@
   },
   {
     "id": "zanpakuto-name",
-    "question": "ตั้งชื่อดาบฟันวิญญาณ 1 เล่ม",
+    "question": "บอกชื่อดาบฟันวิญญาณ 1 เล่ม",
     "source": "https://bleach.fandom.com/wiki/Zanpakutō",
     "rarity1": [
       ["ซันเก็ตสึ", "Zangetsu", "Slaying Moon"],
@@ -280,7 +280,7 @@
   },
   {
     "id": "espada-fraccion",
-    "question": "ตั้งชื่อฟรัคซิออนของเอสปาด้า 1 คน",
+    "question": "บอกชื่อฟรัคซิออนของเอสปาด้า 1 คน",
     "source": "https://bleach.fandom.com/wiki/Números",
     "rarity1": [
       ["เทสลา ลินโดครูซ", "เทสลา", "Tesra Lindocruz", "Tesra"],
@@ -305,7 +305,7 @@
   },
   {
     "id": "shinigami-mens-association-member",
-    "question": "ตั้งชื่อสมาชิกสมาคมยมทูตชาย 1 คน",
+    "question": "บอกชื่อสมาชิกสมาคมยมทูตชาย 1 คน",
     "source": "https://bleach.fandom.com/wiki/Shinigami_Men's_Association",
     "rarity1": [
       ["อิบะ เท็ตสึซาเอมอน", "เท็ตสึซาเอมอน", "Tetsuzaemon Iba", "Iba Tetsuzaemon", "Tetsuzaemon", "อิบะ", "Iba"],
@@ -328,7 +328,7 @@
   },
   {
     "id": "karakura-high-student",
-    "question": "ตั้งชื่อคนที่เคยเรียนที่โรงเรียนมัธยมปลายคาราคุระ 1 คน",
+    "question": "บอกชื่อคนที่เคยเรียนที่โรงเรียนมัธยมปลายคาราคุระ 1 คน",
     "source": "https://bleach.fandom.com/wiki/Karakura_High_School",
     "rarity1": [
       ["คุโรซากิ อิจิโกะ", "อิจิโกะ", "Ichigo Kurosaki", "Kurosaki Ichigo", "Ichigo"],
@@ -361,7 +361,7 @@
   },
   {
     "id": "noble-house",
-    "question": "ตั้งชื่อตระกูลขุนนางของโซลโซไซตี้ ทั้งที่ยังเป็นและเคยเป็น 1 ตระกูล",
+    "question": "บอกชื่อตระกูลขุนนางของโซลโซไซตี้ ทั้งที่ยังเป็นและเคยเป็น 1 ตระกูล",
     "source": "https://bleach.fandom.com/wiki/Noble_Houses",
     "rarity1": [
       ["ตระกูลคุจิกิ", "คุจิกิ", "Kuchiki Clan", "Kuchiki"],
@@ -383,7 +383,7 @@
   },
   {
     "id": "seireitei-place",
-    "question": "ตั้งชื่อสถานที่ในเซย์เรย์เทย์ 1 ที่",
+    "question": "บอกชื่อสถานที่ในเซย์เรย์เทย์ 1 ที่",
     "source": "https://bleach.fandom.com/wiki/Seireitei",
     "rarity1": [
       ["หอสำนึกผิด (เซ็นไซคิว)", "หอสำนึกผิด", "เซ็นไซคิว", "Senzaikyū", "Palace of Penitence"],
@@ -414,7 +414,7 @@
   },
   {
     "id": "bankai-name",
-    "question": "ตั้งชื่อบังไค 1 อย่าง",
+    "question": "บอกชื่อบังไค 1 อย่าง",
     "source": "https://bleach.fandom.com/wiki/Zanpakutō",
     "rarity1": [
       ["เท็นสะ ซันเก็ตสึ", "Tensa Zangetsu", "Heaven Chain Slaying Moon"],
@@ -450,7 +450,7 @@
   },
   {
     "id": "resurreccion-name",
-    "question": "ตั้งชื่อเรซูเรคซิออนของอารันคาร์ 1 อย่าง",
+    "question": "บอกชื่อเรซูเรคซิออนของอารันคาร์ 1 อย่าง",
     "source": "https://bleach.fandom.com/wiki/Resurrección",
     "rarity1": [
       ["มูร์ซีเอลาโก", "Murciélago", "Bat"],
@@ -497,7 +497,7 @@
   },
   {
     "id": "arrancar-ability",
-    "question": "ตั้งชื่อความสามารถของอารันคาร์ 1 อย่าง",
+    "question": "บอกชื่อความสามารถของอารันคาร์ 1 อย่าง",
     "source": "https://bleach.fandom.com/wiki/Arrancar",
     "rarity1": [
       ["เซโร่", "Cero", "Hollow Flash"],
@@ -522,7 +522,7 @@
   },
   {
     "id": "quincy-technique",
-    "question": "ตั้งชื่อเทคนิคหรือพลังของควินซี่ 1 อย่าง",
+    "question": "บอกชื่อเทคนิคหรือพลังของควินซี่ 1 อย่าง",
     "source": "https://bleach.fandom.com/wiki/Quincy",
     "rarity1": [
       ["ฮิเร็นเคียคุ", "Hirenkyaku", "Pure Flying Step"],
@@ -555,7 +555,7 @@
   },
   {
     "id": "schrift-name",
-    "question": "ตั้งชื่อชริฟท์ 1 อย่าง",
+    "question": "บอกชื่อชริฟท์ 1 อย่าง",
     "source": "https://bleach.fandom.com/wiki/Schrift",
     "rarity1": [
       ["ดิ ออลไมตี้", "ออลไมตี้", "The Almighty", "Almighty"],
@@ -596,7 +596,7 @@
   },
   {
     "id": "fullbring-name",
-    "question": "ตั้งชื่อฟูลบริงของฟูลบริงเกอร์ 1 อย่าง",
+    "question": "บอกชื่อฟูลบริงของฟูลบริงเกอร์ 1 อย่าง",
     "source": "https://bleach.fandom.com/wiki/Xcution",
     "rarity1": [
       ["บุ๊ค ออฟ ดิ เอนด์", "Book of the End"],

@@ -14,3 +14,4 @@
 - [ ] Move the route from `/daily` to `/rarest` (the user's pick); the share link and every mention in code, docs and tickets follow.
 - [ ] Wire every title whose open questions are merged (Bleach, Haikyu!!, Kuroko no Basket, Naruto, Prince of Tennis, Reborn, Solo Leveling now; Dragon Ball waits on the user's Super decision), so adding a title is one entry. Until mixed questions exist (ticket 14), all anime asks one question from each of 7 titles chosen by the seed.
 - [ ] Ticket 04's scrolled result shot (`36-light-reveal-expanded.png`) shows เล่นอีกครั้ง sitting over the reveal list; check whether it is a sticky bar or a capture artifact, and keep it off content.
+- [x] Every open question asks with บอกชื่อ (tell the name), not ตั้งชื่อ (coin a name): the 140 prompts are swapped, Reborn's 6 บุปผาอาลัย prompt reads บอกชื่อสมาชิก, and `dailyIssues` reports a prompt that says ตั้งชื่อ.
