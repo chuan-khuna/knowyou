@@ -1,0 +1,29 @@
+/**
+ * The anime daily: seven open questions a day, 30 seconds each, where any
+ * right answer scores and a rarer one scores more. The module's only entry
+ * point; code outside src/games/daily imports from here, and
+ * boundaries.test.ts fails on any deeper import. A title is data: its
+ * open-questions.json, read by `parseOpenQuestions` into a `DailyTitle`.
+ */
+
+export { RESULT_BANDS } from "@/games/daily/bands";
+export { MIN_ANSWERS, dailyIssues, parseOpenQuestions } from "@/games/daily/bank";
+export {
+  MAX_POINTS,
+  QUESTIONS_PER_DAILY,
+  QUESTION_MS,
+  createDaily,
+  type AskedQuestion,
+  type AskingDailyPlay,
+  type Daily,
+  type DailyEvent,
+  type DailyLog,
+  type DailyPlay,
+  type DailyTry,
+  type FinishedDailyPlay,
+  type HitTry,
+  type Suggestion,
+} from "@/games/daily/daily";
+export { MAX_SUGGESTIONS, normalizeName } from "@/games/daily/names";
+export { RARITIES, RARITY, type DailyTitle, type OpenAnswer, type OpenQuestion, type Rarity } from "@/games/daily/question";
+export { dailySeed } from "@/games/daily/seed";
