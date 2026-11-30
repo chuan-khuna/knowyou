@@ -58,8 +58,28 @@ Prefer the Kuroko way for a new title. The agent that writes a question reads on
     - Start `bun run dev`, open `/<slug>` and play one round.
 11. **Close the work.** Update the table and the score bands in [quiz.md](quiz.md), add the title's scope under "How to add a question" there, and fix the counts in its spec. Set the spec to `Status: done` with a `## Comments` line for the commit. Keep `tmp/<slug>/` out of the commit.
 
+## Check open questions for the daily
+
+A title's daily bank is `src/games/<slug>/open-questions.json`. The same script checks it against the saved pages in `tmp/<slug>/`, and proposes rarities from them. Every command takes `--tmp <dir>` when the pages are saved outside `tmp/`.
+
+1. Save the source pages as in step 2 above.
+2. Run `bun scripts/quiz-sources.ts check <slug>`.
+   - The script finds the saved page for each question's `source`.
+   - It requires one name of each answer in that page's text.
+   - It compares names as whole words, ignoring case, long-vowel marks, spaces and hyphens. "Gokakyu" finds "Gōkakyū"; "Nel" does not find "channel".
+3. If an answer fails, add the spelling the page uses as an alias. If no spelling is on the page, drop the answer.
+4. Ship only when the check prints `N/N open questions`. When `questions.json` exists too, the check also prints its quote count.
+5. Run `bun scripts/quiz-sources.ts rarity <slug>`. The command does not edit the bank.
+   - For each answer, it counts the saved pages that mention any of its names.
+   - It ranks the question's answers by that count. The top 15% get N, then R to 40%, SR to 65%, SSR to 85%, and UR for the rest. Tied answers get the same rarity; an answer on no page gets UR.
+   - It prints each answer's count, bank rarity and proposed rarity. `~` marks one rarity apart, and `!` marks more.
+6. Read the proposal as evidence, not a verdict. Set the final rarity in the bank yourself.
+
+The proposal is weakest where navigation boxes repeat a group's names on every page: most of Bleach's Sternritter answers sit between 48 and 77 pages, and its Kidō answers between 77 and 110. Short aliases that are also English words, such as "Love" or "Rose", add pages that do not name the character. On Bleach's first ten questions the proposal matched the hand-set rarity for 62 of 158 answers, and was within one rarity for 139.
+
 ## Limits
 
 - `scripts/quiz-sources.ts` checks that a quote is on its page, not that the page backs the answer. A reviewer still reads the question against the quote.
+- The open-question check finds a name on the page, not a statement that the answer fits the question. Mixed questions, with a `sources` map, are not checked yet.
 - For Naruto, Dragon Ball and Reborn, the source notes live outside the repo. Ask the user for them before you extend those banks.
 - Thai move names are the weakest data. A name with no Thai edition behind it is a guess; flag it.
