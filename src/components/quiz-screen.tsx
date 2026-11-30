@@ -15,7 +15,6 @@ import {
   shareQuery,
   type AnsweredQuizQuestion,
   type FinishedQuizPlay,
-  type Gloss,
   type Quiz,
   type QuizCard,
   type QuizOption,
@@ -28,6 +27,7 @@ import { sound } from "@/lib/sound";
 import { AdsCafe, AdsFigure, AdsManga, AdsRamen, AdsSketchbook } from "@/components/ads";
 import { BigButton, optionButton, PlayAgainBar, Shell, type Press } from "@/components/play-screen";
 import { ResultHeading } from "@/components/result-heading";
+import { GlossLines, NameWithAka, TermNotes } from "@/components/glosses";
 import { AnimeSwitch } from "@/components/anime-switch";
 import { SeedCodeField, SettingPicker, fieldOf } from "@/components/play-settings";
 
@@ -479,20 +479,7 @@ function QuestionHeading({ card }: { card: QuizCard }) {
       <h2 key={card.id} className="mt-3 max-w-none text-xl text-pretty">
         {card.prompt}
       </h2>
-      {card.terms.length > 0 ? (
-        <dl className="term-notes mt-3">
-          {card.terms.map((term) => (
-            <div key={term.label}>
-              <dt>
-                <NameWithAka label={term.label} gloss={term.gloss} />
-              </dt>
-              <dd>
-                <GlossLines gloss={term.gloss} />
-              </dd>
-            </div>
-          ))}
-        </dl>
-      ) : null}
+      <TermNotes terms={card.terms} />
     </>
   );
 }
@@ -544,32 +531,6 @@ function OptionLabel({ option, className = "" }: { option: QuizOption; className
       </span>
       {option.gloss ? <GlossLines gloss={option.gloss} /> : null}
     </span>
-  );
-}
-
-/** A label and, when its gloss has other Thai names, those names in small muted text after it: โกคู โงกุน. */
-function NameWithAka({ label, gloss }: { label: string; gloss?: Gloss | undefined }) {
-  const aka = gloss?.aka ?? [];
-  return (
-    <>
-      {label}
-      {aka.length > 0 ? <span className="aka">{aka.join(", ")}</span> : null}
-    </>
-  );
-}
-
-/** Two lines: the original name, `Romaji, 漢字` or `romanization, 한글`, then the English name. */
-function GlossLines({ gloss }: { gloss: Gloss }) {
-  const [latin, native, lang] = "hangul" in gloss ? [gloss.romanization, gloss.hangul, "ko"] : [gloss.romaji, gloss.kanji, "ja"];
-  return (
-    <>
-      <span lang={`${lang}-Latn`} className="block text-sm font-normal text-muted">
-        {latin}, <span lang={lang}>{native}</span>
-      </span>
-      <span lang="en" className="block text-sm font-normal text-muted">
-        {gloss.english}
-      </span>
-    </>
   );
 }
 

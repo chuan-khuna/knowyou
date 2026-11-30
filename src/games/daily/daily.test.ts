@@ -12,6 +12,7 @@ import {
   type DailyLog,
   type DailyPlay,
 } from "@/games/daily";
+import type { Gloss } from "@/games/quiz";
 
 /** The same six answers for every question, so a test can answer whichever question the draw puts first. */
 const ANSWERS = {
@@ -25,14 +26,14 @@ const ANSWERS = {
   rarity5: [["อาโรนิเอโร่ อาร์รูรูเอรี", "Aaroniero Arruruerie", "Aaroniero"]],
 };
 
-function fixtureTitle(id: string, count: number, answers: Record<string, string[][]> = ANSWERS) {
+function fixtureTitle(id: string, count: number, answers: Record<string, string[][]> = ANSWERS, glosses: Readonly<Record<string, Gloss>> = {}) {
   const raw = Array.from({ length: count }, (_, i) => ({
     id: `q${String(i).padStart(2, "0")}`,
     question: `บอกชื่อตัวละคร 1 คน (${i})`,
     source: `https://example.org/${i}`,
     ...answers,
   }));
-  return { id, name: id.toUpperCase(), questions: parseOpenQuestions(raw) };
+  return { id, name: id.toUpperCase(), questions: parseOpenQuestions(raw), glosses };
 }
 
 const daily = createDaily([fixtureTitle("alpha", 14), fixtureTitle("beta", 7)]);
@@ -219,7 +220,7 @@ describe("name parts and order", () => {
       { names: ["โซระ ไคโตะ", "Sora Kaito"], rarity: 5 },
     ] as const;
     const questions = Array.from({ length: 7 }, (_, i) => ({ id: `q${i}`, question: "บอกชื่อ 1 คน", source: "https://example.org", answers }));
-    const one = createDaily([{ id: "one", name: "ONE", questions }]);
+    const one = createDaily([{ id: "one", name: "ONE", questions, glosses: {} }]);
     for (const [text, canonical] of [["Sora Kaito", "โซระ ไคโตะ"], ["Kaito Sora", "ไคโตะ โซระ"], ["โซระ ไคโตะ", "โซระ ไคโตะ"]]) {
       const question = asking(one.play(one.answer(one.start(["one"], 0, T0), text!, T0 + 1000), T0 + 1000));
       expect(question.status === "hit" && question.hit.answer.names[0]).toBe(canonical!);
@@ -473,6 +474,44 @@ describe("the draw", () => {
     expect(() => createDaily([fixtureTitle("tiny", 6)])).toThrow("tiny has 6 open questions");
     const titles = ["bleach", "naruto"].map((id) => fixtureTitle(id, 7));
     expect(() => createDaily(titles, fixtureMixed(1))).toThrow("mixed question m00 has an answer from haikyu, which the daily lacks");
+  });
+});
+
+describe("prompt terms", () => {
+  const gloss = (english: string): Gloss => ({ romaji: english, kanji: "語", english });
+  /** Bleach glosses ผมสีทอง, Naruto glosses ตัวละคร, Haikyu!! glosses nothing the prompts name. */
+  const titles = [
+    fixtureTitle("bleach", 7, ANSWERS, { ผมสีทอง: gloss("Blond hair") }),
+    fixtureTitle("naruto", 7, ANSWERS, { ตัวละคร: gloss("Character"), ละคร: gloss("Drama") }),
+    fixtureTitle("haikyu", 7, ANSWERS, { สมาชิก: gloss("Member") }),
+  ];
+  const glossed = createDaily(titles, fixtureMixed(1));
+  const asked = (selection: readonly string[]) => {
+    let log = glossed.start(selection, 0, T0);
+    for (let i = 1; i <= 7; i++) log = glossed.next(glossed.skip(log, T0 + i), T0 + i);
+    return glossed.play(log, T0 + 8).asked;
+  };
+
+  test("a title's question shows the terms its prompt names from that title's glossary only", () => {
+    const naruto = asked(["naruto"])[0]!;
+    expect(naruto.question).toStartWith("บอกชื่อตัวละคร 1 คน");
+    expect(naruto.terms).toEqual([{ label: "ตัวละคร", gloss: gloss("Character") }]);
+    expect(asked(["bleach"])[0]!.terms).toEqual([]);
+  });
+
+  test("a mixed question shows the terms its prompt names from every title's glossary, in prompt order", () => {
+    const mixed = asked(["bleach", "haikyu", "naruto"]).find((q) => q.title.id === "mixed")!;
+    expect(mixed.question).toStartWith("บอกชื่อตัวละครผมสีทอง 1 คน");
+    expect(mixed.terms).toEqual([
+      { label: "ตัวละคร", gloss: gloss("Character") },
+      { label: "ผมสีทอง", gloss: gloss("Blond hair") },
+    ]);
+  });
+
+  test("the daily reads any prompt the way a play does, for the coverage command", () => {
+    expect(glossed.terms("mixed", "บอกชื่อตัวละครผมสีทอง 1 คน").map((t) => t.label)).toEqual(["ตัวละคร", "ผมสีทอง"]);
+    expect(glossed.terms("bleach", "บอกชื่อตัวละครผมสีทอง 1 คน").map((t) => t.label)).toEqual(["ผมสีทอง"]);
+    expect(() => glossed.terms("gamma", "บอกชื่อ")).toThrow("no title gamma");
   });
 });
 

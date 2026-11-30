@@ -6,7 +6,7 @@ import { bleachDaily } from "@/games/bleach/daily";
 import openQuestions from "@/games/bleach/open-questions.json";
 
 test("the shipped questions, glosses and bands pass every rule", () => {
-  expect(quizIssues(bleachQuiz)).toEqual([]);
+  expect(quizIssues(bleachQuiz, bleachDaily.questions.map((q) => q.question))).toEqual([]);
 });
 
 test("the shipped open questions pass every rule and fill a daily", () => {

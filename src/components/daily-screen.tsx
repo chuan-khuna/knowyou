@@ -38,6 +38,7 @@ import { sound } from "@/lib/sound";
 import { BigButton, Shell } from "@/components/play-screen";
 import { SeedCodeField, SettingPicker } from "@/components/play-settings";
 import { ResultHeading } from "@/components/result-heading";
+import { TermNotes } from "@/components/glosses";
 
 interface DailyScreenProps {
   readonly daily: Daily;
@@ -367,6 +368,7 @@ function QuestionView({
         </span>
       </p>
       <h2 className="mt-3 max-w-none text-2xl text-pretty">{question.question}</h2>
+      <TermNotes terms={question.terms} />
       <Timer left={left} />
 
       {/* A rare hit's card takes the field's place, as the gacha pull it is. */}
@@ -730,6 +732,7 @@ function RevealBlock({ question }: { question: AskedQuestion }) {
             <span className="sr-only">ข้อ {question.number} </span>
             {question.question}
           </h3>
+          <TermNotes terms={question.terms} />
         </div>
       </div>
       <div className="reveal-you" data-hit={hit ? "" : undefined}>

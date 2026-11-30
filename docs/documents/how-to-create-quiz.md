@@ -76,8 +76,12 @@ A title's daily bank is `src/games/<slug>/open-questions.json`. The same script 
    - It ranks the question's answers by that count. The top 15% get N, then R to 40%, SR to 65%, SSR to 85%, and UR for the rest. Tied answers get the same rarity; an answer on no page gets UR.
    - It prints each answer's count, bank rarity and proposed rarity. `~` marks one rarity apart, and `!` marks more.
 6. Read the proposal as evidence, not a verdict. Set the final rarity in the bank yourself.
-7. Add `src/games/<slug>/daily.ts`, exporting the title's `DailyTitle` from `parseOpenQuestions(openQuestions)`. Import only `@/games/daily` and the open questions in it; `boundaries.test.ts` fails on anything else, so the daily's page never ships the quiz bank.
-8. Add the title to `ANIME_DAILY_TITLES` in `src/games/anime-daily.ts`, in the home page's order. That one entry puts it in all anime and in ขั้นสูง's title picker, and lets a mixed question take answers from it.
+7. Add `src/games/<slug>/daily.ts`, exporting the title's `DailyTitle` with `questions: parseOpenQuestions(openQuestions)` and `glosses: parseGlossary(glossary)`. Import only `@/games/daily`, `@/games/quiz`, the open questions and the glossary in it; `boundaries.test.ts` fails on anything else, so the daily's page never ships the quiz bank.
+8. Run `bun scripts/daily-terms.ts <slug>`. The command lists each prompt that names a glossary term (`+`, with its terms) and each that names none (`-`). `bun scripts/daily-terms.ts mixed` reads the mixed questions against every title's glossary.
+   - The daily shows a term's gloss under the prompt, as the quiz does.
+   - For each proper noun a `-` prompt names (a group, school, team, technique or place), add a glossary entry from a saved page: `romaji`, `kanji` and `english` for a Japanese name, or `romanization`, `hangul` and `english` for a Korean one (`quiz.md`, How to add a question). Write the label exactly as the prompt spells it.
+   - The title's bank test passes the open questions to `quizIssues`, so an entry for a term only the daily names passes.
+9. Add the title to `ANIME_DAILY_TITLES` in `src/games/anime-daily.ts`, in the home page's order. That one entry puts it in all anime and in ขั้นสูง's title picker, and lets a mixed question take answers from it.
 
 The proposal is weakest where navigation boxes repeat a group's names on every page: most of Bleach's Sternritter answers sit between 48 and 77 pages, and its Kidō answers between 77 and 110. Short aliases that are also English words, such as "Love" or "Rose", add pages that do not name the character. On Bleach's first ten questions the proposal matched the hand-set rarity for 62 of 158 answers, and was within one rarity for 139.
 

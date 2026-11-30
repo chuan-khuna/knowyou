@@ -6,7 +6,7 @@ import { soloLevelingDaily } from "@/games/solo-leveling/daily";
 import openQuestions from "@/games/solo-leveling/open-questions.json";
 
 test("the shipped questions, glosses and bands pass every rule", () => {
-  expect(quizIssues(soloLevelingQuiz)).toEqual([]);
+  expect(quizIssues(soloLevelingQuiz, soloLevelingDaily.questions.map((q) => q.question))).toEqual([]);
 });
 
 test("the shipped open questions pass every rule and fill a daily", () => {

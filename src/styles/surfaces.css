@@ -58,8 +58,7 @@
     font-size: clamp(2rem, 8vw, 3rem);
   }
 
-  /* Under a quiz prompt: each move or term it names, with its original and English names. */
-  /* The glossary terms a prompt names: one small card each, two across from sm up. */
+  /* Under a quiz or daily prompt, and a daily reveal's: each glossary term it names, one small card each, two across from sm up. */
   .term-notes {
     display: grid;
     gap: var(--space-sm);

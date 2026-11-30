@@ -26,7 +26,7 @@ const ANSWERS = {
 const questions = parseOpenQuestions(
   Array.from({ length: 7 }, (_, i) => ({ id: `q${i}`, question: `บอกชื่อตัวละคร 1 คน (${i})`, source: `https://example.org/${i}`, ...ANSWERS })),
 );
-const daily = createDaily([{ id: "bleach", name: "Bleach", questions }]);
+const daily = createDaily([{ id: "bleach", name: "Bleach", questions, glosses: {} }]);
 const T0 = Date.parse("2026-12-01T09:00:00+07:00");
 const LINK = "https://byou.example/rarest";
 

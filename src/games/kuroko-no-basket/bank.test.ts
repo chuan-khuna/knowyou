@@ -6,7 +6,7 @@ import { kurokoNoBasketDaily } from "@/games/kuroko-no-basket/daily";
 import openQuestions from "@/games/kuroko-no-basket/open-questions.json";
 
 test("the shipped questions, glosses and bands pass every rule", () => {
-  expect(quizIssues(kurokoNoBasketQuiz)).toEqual([]);
+  expect(quizIssues(kurokoNoBasketQuiz, kurokoNoBasketDaily.questions.map((q) => q.question))).toEqual([]);
 });
 
 test("the shipped open questions pass every rule and fill a daily", () => {

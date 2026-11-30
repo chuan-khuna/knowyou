@@ -6,7 +6,7 @@
  * replays exactly and nothing here reads the time itself.
  */
 
-import { bandFor, type ScoreBand } from "@/games/quiz";
+import { bandFor, termsIn, type Gloss, type PromptTerm, type ScoreBand } from "@/games/quiz";
 import { RESULT_BANDS } from "@/games/daily/bands";
 import { createMarker, type Marker } from "@/games/daily/names";
 import { MIXED, RARITY, type DailyTitle, type MixedAnswer, type MixedQuestion, type OpenAnswer, type OpenQuestion, type TitleTag } from "@/games/daily/question";
@@ -58,6 +58,8 @@ interface AskedBase {
   readonly number: number;
   /** The question's title, or `MIXED` for a mixed question. */
   readonly title: TitleTag;
+  /** The glossary terms the prompt names, such as แสงอุษา, shown with their original names under it. */
+  readonly terms: readonly PromptTerm[];
   /** When the question opened: the play's start, or the `next` that moved past the one before. */
   readonly openedAt: number;
   /** `openedAt` plus QUESTION_MS. A try at or after it is ignored. */
@@ -112,6 +114,11 @@ export interface Daily {
   next(log: DailyLog, at: number): DailyLog;
   /** The play the log describes at `now`. Throws when the selection names a title the daily lacks. */
   play(log: DailyLog, now: number): DailyPlay;
+  /**
+   * The glossary terms a prompt of the title `id` names, as a play shows them: from that title's glossary,
+   * or for `MIXED` from every title's, the first title's gloss where two share a term. Throws on an unknown id.
+   */
+  terms(id: string, prompt: string): readonly PromptTerm[];
 }
 
 type DailyQuestion = OpenQuestion | MixedQuestion;
@@ -136,6 +143,21 @@ export function createDaily(titles: readonly DailyTitle[], mixed: readonly Mixed
     if (stray) throw new Error(`mixed question ${question.id} has an answer from ${stray.title.id}, which the daily lacks`);
   }
   const mixedCycle = cycleOf(MIXED.id, mixed);
+
+  const glossaries = new Map<string, Readonly<Record<string, Gloss>>>(titles.map((title) => [title.id, title.glosses]));
+  const everyGloss: Record<string, Gloss> = {};
+  for (const title of titles) for (const [label, gloss] of Object.entries(title.glosses)) everyGloss[label] ??= gloss;
+  glossaries.set(MIXED.id, everyGloss);
+  // A play is re-read on every tick of the clock, so each prompt is read once.
+  const termsRead = new Map<string, readonly PromptTerm[]>();
+  const terms = (id: string, prompt: string): readonly PromptTerm[] => {
+    const glosses = glossaries.get(id);
+    if (!glosses) throw new Error(`the daily has no title ${id}`);
+    const key = `${id}\n${prompt}`;
+    let found = termsRead.get(key);
+    if (!found) termsRead.set(key, (found = termsIn(prompt, glosses)));
+    return found;
+  };
 
   const markers = new Map<DailyQuestion, Marker<DailyAnswer>>();
   const markerOf = (question: DailyQuestion): Marker<DailyAnswer> => {
@@ -201,6 +223,7 @@ export function createDaily(titles: readonly DailyTitle[], mixed: readonly Mixed
         answers: question.answers,
         number: asked.length + 1,
         title: { id: title.id, name: title.name },
+        terms: terms(title.id, question.question),
         openedAt,
         deadline,
         tries,
@@ -244,6 +267,7 @@ export function createDaily(titles: readonly DailyTitle[], mixed: readonly Mixed
     skip: (log, at) => ({ ...log, events: [...log.events, { kind: "skip", at }] }),
     next: (log, at) => ({ ...log, events: [...log.events, { kind: "next", at }] }),
     play,
+    terms,
   };
 }
 

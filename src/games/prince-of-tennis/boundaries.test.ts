@@ -23,8 +23,11 @@ test("nothing outside the prince-of-tennis module imports past its entry points"
   expect(offenders).toEqual([]);
 });
 
-test("daily.ts imports only the daily module and the open questions, so the daily's page ships no quiz bank", async () => {
+/** All daily.ts may import: the daily module, the quiz module for its glossary parser, the open questions and the glossary. */
+const DAILY_IMPORTS = ["@/games/daily", "@/games/quiz", "@/games/prince-of-tennis/open-questions.json", "@/games/prince-of-tennis/glossary.json"];
+
+test("daily.ts imports only the daily and quiz modules, the open questions and the glossary, so the daily's page ships no quiz bank", async () => {
   const source = await Bun.file(join(root, moduleDir, "daily.ts")).text();
   const imports = [...source.matchAll(/from\s+["']([^"']+)["']/g)].map(([, spec]) => spec);
-  expect(imports.filter((spec) => spec !== "@/games/daily" && spec !== "@/games/prince-of-tennis/open-questions.json")).toEqual([]);
+  expect(imports.filter((spec) => !DAILY_IMPORTS.includes(spec!))).toEqual([]);
 });

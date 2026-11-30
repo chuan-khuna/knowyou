@@ -1,3 +1,5 @@
+import type { Gloss } from "@/games/quiz";
+
 export const RARITIES = [1, 2, 3, 4, 5] as const;
 /** How uncommon a right answer is, from 1 (N, the most common) to 5 (UR, the rarest). */
 export type Rarity = (typeof RARITIES)[number];
@@ -28,13 +30,15 @@ export interface OpenQuestion {
   readonly answers: readonly OpenAnswer[];
 }
 
-/** One title's open questions. A title module builds it from its open-questions.json. */
+/** One title's open questions and glossary. A title module builds it from its open-questions.json and glossary.json. */
 export interface DailyTitle {
   /** The title's route slug, such as "bleach". */
   readonly id: string;
   /** The name on the question's title tag, such as "Bleach". */
   readonly name: string;
   readonly questions: readonly OpenQuestion[];
+  /** The title's quiz glossary, which the terms a prompt names, such as แสงอุษา, are shown from. */
+  readonly glosses: Readonly<Record<string, Gloss>>;
 }
 
 /** What a question, or a mixed question's answer, is tagged with: a title's id and name. */

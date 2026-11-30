@@ -4,8 +4,12 @@ import { QUESTIONS_PER_PLAY, type QuizContent } from "./quiz";
 
 export const MIN_QUESTIONS_PER_TIER = 15;
 
-/** The rules the types can't express, over a title's bank, glosses and bands. Empty when the title is fit to ship. */
-export function quizIssues({ bank, glosses, bands }: QuizContent): string[] {
+/**
+ * The rules the types can't express, over a title's bank, glosses and bands. Empty when the title is fit to ship.
+ * `otherPrompts` are the title's prompts outside the quiz, such as its daily's open questions: a gloss may name a
+ * term only they name.
+ */
+export function quizIssues({ bank, glosses, bands }: QuizContent, otherPrompts: readonly string[] = []): string[] {
   const issues: string[] = [];
   for (const tier of TIERS) {
     const count = Object.values(bank).filter((q) => q.tier === tier).length;
@@ -23,9 +27,10 @@ export function quizIssues({ bank, glosses, bands }: QuizContent): string[] {
     if (!isHttpsUrl(q.source)) issues.push(`${id}: source is not an https URL`);
   }
 
-  const named = new Set(
-    Object.values(bank).flatMap((q) => [q.answer, ...q.decoys, ...termsIn(q.prompt, glosses).map((t) => t.label)]),
-  );
+  const named = new Set([
+    ...Object.values(bank).flatMap((q) => [q.answer, ...q.decoys, ...termsIn(q.prompt, glosses).map((t) => t.label)]),
+    ...otherPrompts.flatMap((prompt) => termsIn(prompt, glosses).map((t) => t.label)),
+  ]);
   for (const label of Object.keys(glosses)) {
     if (!named.has(label)) issues.push(`gloss ${label}: names no option or prompt term`);
   }
