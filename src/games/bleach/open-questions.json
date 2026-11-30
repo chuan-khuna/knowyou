@@ -1,0 +1,306 @@
+[
+  {
+    "id": "espada-member",
+    "question": "ตั้งชื่อเอสปาด้าหรืออดีตเอสปาด้า 1 คน",
+    "source": "https://bleach.fandom.com/wiki/Espada",
+    "rarity1": [
+      ["อุลคิโอร่า ชิฟเฟอร์", "อุลคิโอร่า", "Ulquiorra Cifer", "Ulquiorra"],
+      ["กริมจอว์ เจเกอร์แจ๊คส์", "กริมจอว์", "Grimmjow Jaegerjaquez", "Grimmjow"]
+    ],
+    "rarity2": [
+      ["คอยโยตี้ สตาร์ค", "สตาร์ค", "Coyote Starrk", "Starrk"],
+      ["เทียร์ ฮาลิเบล", "ฮาลิเบล", "Tier Harribel", "Harribel"],
+      ["โนอิตร้า กิลก้า", "โนอิตร้า", "Nnoitra Gilga", "Nnoitra"],
+      ["ยามี่ ลีอาโก้", "ยามี่", "Yammy Llargo", "Yammy"],
+      ["ซาเอลอัปโปโร กรานซ์", "ซาเอลอัปโปโร", "Szayelaporro Granz", "Szayelaporro"]
+    ],
+    "rarity3": [
+      ["บารากัน ลุยเซ็นบาร์น", "บารากัน", "Baraggan Louisenbairn", "Baraggan"],
+      ["โซมาริ เลอโร", "โซมาริ", "Zommari Rureaux", "Zommari"],
+      ["อาโรนิเอโร่ อาร์รูรูเอรี", "อาโรนิเอโร่", "Aaroniero Arruruerie", "Aaroniero"],
+      ["เนลลิเอล ทู โอเดลชวานค์", "เนลลิเอล", "Nelliel Tu Odelschwanck", "Nelliel", "เนล", "Nel"]
+    ],
+    "rarity4": [
+      ["ลิลลี่เน็ตต์", "Lilynette Gingerbuck", "Lilynette"],
+      ["ลุปปี้ อันเทนอร์", "ลุปปี้", "Luppi Antenor", "Luppi"],
+      ["ดอร์โดนี่", "Dordoni Alessandro Del Socaccio", "Dordoni"]
+    ],
+    "rarity5": [
+      ["ซิรุชชี่ ซันเดอร์วิชชี่", "ซิรุชชี่", "Cirucci Sanderwicci", "Cirucci"],
+      ["กันเตนไบเน่ มอสเกด้า", "กันเตนไบเน่", "Gantenbainne Mosqueda", "Gantenbainne"]
+    ]
+  },
+  {
+    "id": "sternritter-member",
+    "question": "ตั้งชื่อสเติร์นริทเทอร์ 1 คน",
+    "source": "https://bleach.fandom.com/wiki/Sternritter",
+    "rarity1": [
+      ["ยูแกรม ฮัชวัลธ์", "ฮัชวัลธ์", "Jugram Haschwalth", "Haschwalth", "ยูแกรม", "Jugram"],
+      ["แบมบีเอตต้า บาสเตอร์ไบน์", "แบมบีเอตต้า", "Bambietta Basterbine", "Bambietta"],
+      ["แอสกิน นัคค์ เลอ วาร์", "แอสกิน", "Askin Nakk Le Vaar", "Askin"]
+    ],
+    "rarity2": [
+      ["อิชิดะ อุริว", "อุริว", "Uryū Ishida", "Ishida Uryū", "Uryū"],
+      ["บาซซ์-บี", "Bazz-B"],
+      ["แอส โนดท์", "Äs Nödt"],
+      ["มาสก์ เดอ มาสคิวลีน", "Mask De Masculine"],
+      ["เจอราร์ด วัลคิรี", "เจอราร์ด", "Gerard Valkyrie", "Gerard"],
+      ["ลิลเล บาร์โร", "ลิลเล", "Lille Barro", "Lille"],
+      ["ซางตู", "Cang Du"],
+      ["ควิลเก โอพี", "ควิลเก", "Quilge Opie", "Quilge"]
+    ],
+    "rarity3": [
+      ["ลิลทอตโต้ แลมเพิร์ด", "ลิลทอตโต้", "Liltotto Lamperd", "Liltotto"],
+      ["แคนดิซ แคทนิปป์", "แคนดิซ", "Candice Catnipp", "Candice"],
+      ["จีเซลล์ เกเวลล์", "จีเซลล์", "Giselle Gewelle", "Giselle"],
+      ["เมนินาส แม็คอัลลอน", "เมนินาส", "Meninas McAllon", "Meninas"],
+      ["เกรมมี่ ธูโม", "เกรมมี่", "Gremmy Thoumeaux", "Gremmy"],
+      ["เพอร์นิดา พาร์นค์กยาส", "เพอร์นิดา", "Pernida Parnkgjas", "Pernida"],
+      ["บีจีไนน์", "BG9"]
+    ],
+    "rarity4": [
+      ["ดริสคอลล์ เบอร์ซี", "ดริสคอลล์", "Driscoll Berci", "Driscoll"],
+      ["รอยด์ ลอยด์", "Royd Lloyd", "Royd"],
+      ["ลอยด์ ลอยด์", "Loyd Lloyd", "Loyd"],
+      ["นานานา นาจาคูป", "นานานา", "NaNaNa Najahkoop", "NaNaNa"],
+      ["เปเป้ วัคคาบราด้า", "เปเป้", "PePe Waccabrada", "PePe"]
+    ],
+    "rarity5": [
+      ["โรเบิร์ต แอคคิวโทรน", "โรเบิร์ต", "Robert Accutrone", "Robert"],
+      ["เบเรนิซ กาเบรียลลี", "เบเรนิซ", "Berenice Gabrielli", "Berenice"],
+      ["เนียนซอล ไวซอล", "เนียนซอล", "Nianzol Weizol", "Nianzol"]
+    ]
+  },
+  {
+    "id": "visored-member",
+    "question": "ตั้งชื่อไวเซิร์ด 1 คน",
+    "source": "https://bleach.fandom.com/wiki/Visored",
+    "rarity1": [
+      ["ฮิราโกะ ชินจิ", "ชินจิ", "Shinji Hirako", "Hirako Shinji", "Shinji"],
+      ["ซารุงาคิ ฮิโยริ", "ฮิโยริ", "Hiyori Sarugaki", "Sarugaki Hiyori", "Hiyori"]
+    ],
+    "rarity2": [
+      ["มุงูรุมะ เคนเซย์", "เคนเซย์", "Kensei Muguruma", "Muguruma Kensei", "Kensei"],
+      ["ยาโดมารุ ลิซ่า", "ลิซ่า", "Lisa Yadōmaru", "Yadōmaru Lisa", "Lisa"],
+      ["คุโรซากิ อิจิโกะ", "อิจิโกะ", "Ichigo Kurosaki", "Kurosaki Ichigo", "Ichigo"]
+    ],
+    "rarity3": [
+      ["โอโตริบาชิ โรจูโร่", "โรจูโร่", "Rōjūrō Ōtoribashi", "Ōtoribashi Rōjūrō", "Rōjūrō", "Rose"],
+      ["ไอคาวะ เลิฟ", "เลิฟ", "Love Aikawa", "Aikawa Love", "Love"],
+      ["คุนะ มาชิโระ", "มาชิโระ", "Mashiro Kuna", "Kuna Mashiro", "Mashiro"]
+    ],
+    "rarity4": [
+      ["อุโชดะ ฮาจิเก็น", "ฮาจิเก็น", "Hachigen Ushōda", "Ushōda Hachigen", "Hachigen", "Hachi"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "fullbringer",
+    "question": "ตั้งชื่อฟูลบริงเกอร์ 1 คน",
+    "source": "https://bleach.fandom.com/wiki/Fullbringer",
+    "rarity1": [
+      ["กินโจ คูโกะ", "คูโกะ", "Kūgo Ginjō", "Ginjō Kūgo", "Kūgo", "กินโจ", "Ginjō"],
+      ["ซาโดะ ยาสึโทระ", "Yasutora Sado", "Sado Yasutora", "Yasutora", "แชด", "Sado", "Chad"]
+    ],
+    "rarity2": [
+      ["สึคิชิมะ ชูคุโร", "ชูคุโร", "Shūkurō Tsukishima", "Tsukishima Shūkurō", "Shūkurō", "สึคิชิมะ", "Tsukishima"],
+      ["โดคุกามิเนะ ริรุกะ", "ริรุกะ", "Riruka Dokugamine", "Dokugamine Riruka", "Riruka"],
+      ["คุโรซากิ อิจิโกะ", "อิจิโกะ", "Ichigo Kurosaki", "Kurosaki Ichigo", "Ichigo"]
+    ],
+    "rarity3": [
+      ["ยูกิโอะ ฮันส์ โฟราร์ลเบอร์นา", "ยูกิโอะ", "Yukio Hans Vorarlberna", "Yukio"],
+      ["คุตสึซาวะ กิริโกะ", "กิริโกะ", "Giriko Kutsuzawa", "Kutsuzawa Giriko", "Giriko"],
+      ["แจ็คกี้ ทริสตัน", "แจ็คกี้", "Jackie Tristan", "Jackie"]
+    ],
+    "rarity4": [
+      ["ชิชิงาวาระ โมเอะ", "โมเอะ", "Moe Shishigawara", "Shishigawara Moe", "Moe"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "gotei-13-captain",
+    "question": "ตั้งชื่อคนที่เคยเป็นหัวหน้าหน่วยในหน่วยพิทักษ์ 13 หน่วย 1 คน",
+    "source": "https://bleach.fandom.com/wiki/Gotei_13",
+    "rarity1": [
+      ["คุจิกิ เบียคุยะ", "เบียคุยะ", "Byakuya Kuchiki", "Kuchiki Byakuya", "Byakuya"],
+      ["ฮิตสึกายะ โทชิโร่", "โทชิโร่", "Tōshirō Hitsugaya", "Hitsugaya Tōshirō", "Tōshirō", "ฮิตสึกายะ", "Hitsugaya"],
+      ["ซาราคิ เคนปาจิ", "เคนปาจิ", "Kenpachi Zaraki", "Zaraki Kenpachi", "Kenpachi", "Zaraki"],
+      ["ไอเซ็น โซสึเกะ", "โซสึเกะ", "Sousuke Aizen", "Aizen Sousuke", "Sousuke", "ไอเซ็น", "Aizen", "Sōsuke Aizen", "Aizen Sōsuke", "Sōsuke"],
+      ["ยามาโมโตะ เก็นริวไซ ชิเงคุนิ", "ยามาโมโตะ", "เก็นริวไซ", "Genryūsai Shigekuni Yamamoto", "Yamamoto Genryūsai Shigekuni", "Yamamoto Genryūsai", "Yamamoto", "Genryūsai"]
+    ],
+    "rarity2": [
+      ["เคียวราคุ ชุนซุย", "ชุนซุย", "Shunsui Kyōraku", "Kyōraku Shunsui", "Shunsui", "เคียวราคุ", "Kyōraku"],
+      ["อุคิทาเกะ จูชิโร่", "จูชิโร่", "Jūshirō Ukitake", "Ukitake Jūshirō", "Jūshirō", "อุคิทาเกะ", "Ukitake"],
+      ["ซอยฟง", "Suì-Fēng", "Soi Fon"],
+      ["คุโรซึจิ มายูริ", "มายูริ", "Mayuri Kurotsuchi", "Kurotsuchi Mayuri", "Mayuri"],
+      ["อุโนฮานะ เร็ตสึ", "เร็ตสึ", "Retsu Unohana", "Unohana Retsu", "Retsu", "อุโนฮานะ", "Unohana"],
+      ["อิจิมารุ กิน", "กิน", "Gin Ichimaru", "Ichimaru Gin", "Gin", "Ichimaru"],
+      ["โคมามูระ ซาจิน", "ซาจิน", "Sajin Komamura", "Komamura Sajin", "Sajin", "โคมามูระ", "Komamura"],
+      ["โทเซ็น คานาเมะ", "คานาเมะ", "Kaname Tōsen", "Tōsen Kaname", "Kaname", "โทเซ็น", "Tōsen"],
+      ["อุราฮาระ คิสุเกะ", "คิสุเกะ", "Kisuke Urahara", "Urahara Kisuke", "Kisuke", "อุราฮาระ", "Urahara"]
+    ],
+    "rarity3": [
+      ["คุจิกิ รูเคีย", "รูเคีย", "Rukia Kuchiki", "Kuchiki Rukia", "Rukia"],
+      ["ฮิราโกะ ชินจิ", "ชินจิ", "Shinji Hirako", "Hirako Shinji", "Shinji"],
+      ["มุงูรุมะ เคนเซย์", "เคนเซย์", "Kensei Muguruma", "Muguruma Kensei", "Kensei"],
+      ["โอโตริบาชิ โรจูโร่", "โรจูโร่", "Rōjūrō Ōtoribashi", "Ōtoribashi Rōjūrō", "Rōjūrō", "Rose"],
+      ["ชิโฮวอิน โยรุอิจิ", "โยรุอิจิ", "Yoruichi Shihōin", "Shihōin Yoruichi", "Yoruichi"],
+      ["คุโรซากิ อิชชิน", "อิชชิน", "Isshin Shiba", "Shiba Isshin", "Isshin", "Isshin Kurosaki", "Kurosaki Isshin"]
+    ],
+    "rarity4": [
+      ["ยาโดมารุ ลิซ่า", "ลิซ่า", "Lisa Yadōmaru", "Yadōmaru Lisa", "Lisa"],
+      ["ไอคาวะ เลิฟ", "เลิฟ", "Love Aikawa", "Aikawa Love", "Love"],
+      ["โคเท็ตสึ อิซาเนะ", "อิซาเนะ", "Isane Kotetsu", "Kotetsu Isane", "Isane"],
+      ["อิบะ เท็ตสึซาเอมอน", "เท็ตสึซาเอมอน", "Tetsuzaemon Iba", "Iba Tetsuzaemon", "Tetsuzaemon"],
+      ["คุจิกิ กินเร", "กินเร", "Ginrei Kuchiki", "Kuchiki Ginrei", "Ginrei"]
+    ],
+    "rarity5": [
+      ["ฮิคิฟุเนะ คิริโอะ", "คิริโอะ", "Kirio Hikifune", "Hikifune Kirio", "Kirio"],
+      ["คิรินจิ เท็นจิโร่", "เท็นจิโร่", "Tenjirō Kirinji", "Kirinji Tenjirō", "Tenjirō"],
+      ["ชูทาระ เซ็นจูมารุ", "เซ็นจูมารุ", "Senjumaru Shutara", "Shutara Senjumaru", "Senjumaru"]
+    ]
+  },
+  {
+    "id": "hado-spell",
+    "question": "ตั้งชื่อคิโดสายฮาโด 1 อย่าง",
+    "source": "https://bleach.fandom.com/wiki/Kidō",
+    "rarity1": [
+      ["ชักคาโฮ", "Shakkahō", "Red Fire Cannon"],
+      ["เบียคุไร", "Byakurai", "Pale Lightning"]
+    ],
+    "rarity2": [
+      ["โซคัตซุย", "Sōkatsui", "Blue Fire, Crash Down"],
+      ["คุโรฮิตสึงิ", "Kurohitsugi", "Black Coffin"],
+      ["ไรโคโฮ", "Raikōhō", "Thunder Roar Sear"]
+    ],
+    "rarity3": [
+      ["อิตโต คาโซ", "Ittō Kasō", "Single Blade Cremation"]
+    ],
+    "rarity4": [
+      ["เซ็นจู โคเท็น ไทโฮ", "Senju Kōten Taihō", "Thousand-Hand Incandent Heaven Culling-Sear"],
+      ["ฮิริว เกคิโซคุ ชินเท็น ไรโฮ", "Hiryū Gekizoku Shinten Raihō", "Flying Dragon-Striking Heaven-Shaking Thunder Cannon"]
+    ],
+    "rarity5": [
+      ["โกริวเท็นเม็ตสึ", "Goryūtenmetsu", "Five Swirling Dragons of Destruction"]
+    ]
+  },
+  {
+    "id": "bakudo-spell",
+    "question": "ตั้งชื่อคิโดสายบาคุโด 1 อย่าง",
+    "source": "https://bleach.fandom.com/wiki/Kidō",
+    "rarity1": [
+      ["ไซ", "Sai", "Restrain"],
+      ["ริคุโจโคโร", "Rikujōkōrō", "Six Rods Prison of Light"]
+    ],
+    "rarity2": [
+      ["ไฮนาวะ", "Hainawa", "Crawling Rope"]
+    ],
+    "rarity3": [
+      ["ดังคู", "Dankū", "Splitting Void"]
+    ],
+    "rarity4": [
+      ["สึริโบชิ", "Tsuriboshi", "Suspending Star"],
+      ["เท็นเทย์คูระ", "Tenteikūra", "Heavenly Rickshaws in Silken Air"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "shinigami-womens-association-member",
+    "question": "ตั้งชื่อสมาชิกสมาคมยมทูตหญิง 1 คน",
+    "source": "https://bleach.fandom.com/wiki/Shinigami_Women's_Association",
+    "rarity1": [
+      ["มัตสึโมโตะ รันงิคุ", "รันงิคุ", "Rangiku Matsumoto", "Matsumoto Rangiku", "Rangiku"],
+      ["อิเสะ นานาโอะ", "นานาโอะ", "Nanao Ise", "Ise Nanao", "Nanao"],
+      ["คุซาจิชิ ยาจิรุ", "ยาจิรุ", "Yachiru Kusajishi", "Kusajishi Yachiru", "Yachiru"]
+    ],
+    "rarity2": [
+      ["คุจิกิ รูเคีย", "รูเคีย", "Rukia Kuchiki", "Kuchiki Rukia", "Rukia"],
+      ["ฮินาโมริ โมโมะ", "โมโมะ", "Momo Hinamori", "Hinamori Momo", "Momo", "ฮินาโมริ", "Hinamori"],
+      ["คุโรซึจิ เนมุ", "เนมุ", "Nemu Kurotsuchi", "Kurotsuchi Nemu", "Nemu"]
+    ],
+    "rarity3": [
+      ["โคเท็ตสึ อิซาเนะ", "อิซาเนะ", "Isane Kotetsu", "Kotetsu Isane", "Isane"],
+      ["อุโนฮานะ เร็ตสึ", "เร็ตสึ", "Retsu Unohana", "Unohana Retsu", "Retsu", "อุโนฮานะ", "Unohana"]
+    ],
+    "rarity4": [
+      ["โคเท็ตสึ คิโยเนะ", "คิโยเนะ", "Kiyone Kotetsu", "Kotetsu Kiyone", "Kiyone"]
+    ],
+    "rarity5": [
+      ["ซอยฟง", "Suì-Fēng", "Soi Fon"]
+    ]
+  },
+  {
+    "id": "zanpakuto-name",
+    "question": "ตั้งชื่อดาบฟันวิญญาณ 1 เล่ม",
+    "source": "https://bleach.fandom.com/wiki/Zanpakutō",
+    "rarity1": [
+      ["ซันเก็ตสึ", "Zangetsu", "Slaying Moon"],
+      ["เซ็มบงซากุระ", "Senbonzakura", "Thousand Cherry Blossoms"],
+      ["เฮียวรินมารุ", "Hyōrinmaru", "Ice Ring"],
+      ["ซาบิมารุ", "Zabimaru", "Snake Tail"]
+    ],
+    "rarity2": [
+      ["โซเดะ โนะ ชิรายูกิ", "Sode no Shirayuki", "Sleeved White Snow"],
+      ["ริวจิน จักกะ", "Ryūjin Jakka", "Flowing Blade-like Flame"],
+      ["เคียวกะ ซุยเก็ตสึ", "Kyōka Suigetsu", "Mirror Flower, Water Moon"],
+      ["ซุซุเมะบาจิ", "Suzumebachi", "Hornet"],
+      ["เบนิฮิเมะ", "Benihime", "Crimson Princess"],
+      ["ชินโซ", "Shinsō", "God Spear"],
+      ["ไฮเนโกะ", "Haineko", "Ash Cat"],
+      ["โทบิอุเมะ", "Tobiume", "Flying Plum Tree"]
+    ],
+    "rarity3": [
+      ["คาเท็น เคียวคตสึ", "Katen Kyōkotsu", "Bones of Heavenly Blooming Madness"],
+      ["โซเกียว โนะ โคโตวาริ", "Sōgyo no Kotowari", "Truth of Pisces"],
+      ["อาชิโซกิ จิโซ", "Ashisogi Jizō"],
+      ["โฮซึกิมารุ", "Hōzukimaru", "Demon Light"],
+      ["ฟุจิ คุจาคุ", "Fuji Kujaku", "รุริอิโระ คุจาคุ", "Ruri'iro Kujaku", "Azure Peacock"],
+      ["วาบิสุเกะ", "Wabisuke", "The Wretched One"],
+      ["ซุซุมุชิ", "Suzumushi", "Cricket"],
+      ["เท็นเค็น", "Tenken", "Heavenly Punishment"],
+      ["มินาซึกิ", "Minazuki"],
+      ["คาเซะชินิ", "Kazeshini", "Wind of Death"],
+      ["โนซาราชิ", "Nozarashi", "Weather-Beaten One"]
+    ],
+    "rarity4": [
+      ["ซาคานาเดะ", "Sakanade", "Counter Stroke"],
+      ["คินชาระ", "Kinshara", "Golden Sal Tree"],
+      ["ทาจิคาเซะ", "Tachikaze", "Earth-Severing Wind"],
+      ["เอ็นเก็ตสึ", "Engetsu", "Scathing Moon"],
+      ["เนจิบานะ", "Nejibana", "Spiranthes"],
+      ["เกะเก็ตสึบุริ", "Gegetsuburi", "Five-Formed Head"],
+      ["อิจิมอนจิ", "Ichimonji", "Straight Line"]
+    ],
+    "rarity5": [
+      ["กนเรียวมารุ", "Gonryōmaru", "Stern Spirit"],
+      ["อิเทะกุโมะ", "Itegumo", "Frozen Cloud"],
+      ["ฮิซาโกะมารุ", "Hisagomaru", "Gourd"],
+      ["คุบิคิริ โอโรจิ", "Kubikiri Orochi", "Beheading Serpent"]
+    ]
+  },
+  {
+    "id": "espada-fraccion",
+    "question": "ตั้งชื่อฟรัคซิออนของเอสปาด้า 1 คน",
+    "source": "https://bleach.fandom.com/wiki/Números",
+    "rarity1": [
+      ["เทสลา ลินโดครูซ", "เทสลา", "Tesra Lindocruz", "Tesra"],
+      ["อาปาชี่", "Emilou Apacci", "Apacci", "Emilou"],
+      ["มิลา โรส", "Franceska Mila Rose", "Mila Rose", "Franceska"],
+      ["ซุนซุน", "Cyan Sung-Sun", "Sung-Sun", "Cyan"]
+    ],
+    "rarity2": [
+      ["จีโอ เวก้า", "จีโอ", "Ggio Vega", "Ggio"],
+      ["ชาลอง คูฟาง", "ชาลอง", "Shawlong Koufang", "Shawlong"],
+      ["ดีรอย", "Di Roy Rinker", "Di Roy"]
+    ],
+    "rarity3": [
+      ["อิลฟอร์ท กรานซ์", "อิลฟอร์ท", "Yylfordt Granz", "Yylfordt"],
+      ["เปสเช่", "Pesche Guatiche", "Pesche"],
+      ["ดอนโดจักกะ", "Dondochakka Birstanne", "Dondochakka"]
+    ],
+    "rarity4": [
+      ["ลิลลี่เน็ตต์", "Lilynette Gingerbuck", "Lilynette"]
+    ],
+    "rarity5": []
+  }
+]
