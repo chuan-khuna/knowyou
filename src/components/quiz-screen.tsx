@@ -23,12 +23,13 @@ import {
   type Tier,
 } from "@/games/quiz";
 import { setRevealOn, useRevealOn } from "@/lib/quiz-reveal";
-import { answerEffect, copyEffect, expectLanding, finishEffect, nextEffect, pickEffect, pressPoint, rollEffect, startEffect, stepEffect, warmEffects } from "@/lib/anime-fx";
+import { answerEffect, copyEffect, expectLanding, finishEffect, nextEffect, pressPoint, startEffect, stepEffect, warmEffects } from "@/lib/anime-fx";
 import { sound } from "@/lib/sound";
 import { AdsCafe, AdsFigure, AdsManga, AdsRamen, AdsSketchbook } from "@/components/ads";
 import { BigButton, optionButton, PlayAgainBar, Shell, type Press } from "@/components/play-screen";
 import { ResultHeading } from "@/components/result-heading";
 import { AnimeSwitch } from "@/components/anime-switch";
+import { SeedCodeField, SettingPicker, fieldOf } from "@/components/play-settings";
 
 interface QuizScreenProps {
   readonly quiz: Quiz;
@@ -216,11 +217,20 @@ export function QuizScreen({ quiz, title, intro }: QuizScreenProps) {
       <Shell>
         <h1 className="mt-10 text-3xl sm:text-[2.75rem]">{title}</h1>
         <div className="mt-5 space-y-3 text-lg">{intro}</div>
-        <SettingPicker setting={setting} onChange={setSetting} />
+        <SettingPicker
+          choices={[...PRESET_COUNTS.map((count) => ({ value: count, label: `${count} ข้อ` })), { value: "advanced", label: "ขั้นสูง" }]}
+          value={setting}
+          onChange={setSetting}
+        />
         {advanced ? (
           <div className="mt-6 grid gap-8 sm:grid-cols-2">
             <CountField size={quiz.size} text={countText} valid={countValid} onChange={setCountText} />
-            <SeedCodeField text={codeText} onChange={setCodeText} />
+            <SeedCodeField
+              text={codeText}
+              onChange={setCodeText}
+              placeholder="สุ่ม"
+              hint={`A ถึง Z หรือ 0 ถึง 9 ไม่เกิน ${SEED_CODE_LENGTH} ตัว เว้นว่างเพื่อสุ่ม ใส่รหัสและจำนวนข้อเดียวกับเพื่อนเพื่อเล่นชุดเดียวกัน`}
+            />
           </div>
         ) : null}
         <label className="toggle-row mt-8">
@@ -295,49 +305,6 @@ export function QuizScreen({ quiz, title, intro }: QuizScreenProps) {
   );
 }
 
-/** The intro's setting: 20 ข้อ, 30 ข้อ, or ขั้นสูง for any count and a seed code. */
-function SettingPicker({ setting, onChange }: { setting: Setting; onChange: (setting: Setting) => void }) {
-  const choices: { setting: Setting; label: string }[] = [
-    ...PRESET_COUNTS.map((count) => ({ setting: count, label: `${count} ข้อ` })),
-    { setting: "advanced", label: "ขั้นสูง" },
-  ];
-  return (
-    <fieldset className="mt-8">
-      <legend className="font-semibold">ตั้งค่า</legend>
-      <div className="mt-3 grid grid-cols-3 gap-3">
-        {choices.map((choice) => (
-          <button
-            key={choice.setting}
-            type="button"
-            className="stock num"
-            aria-pressed={setting === choice.setting}
-            onClick={(event) => {
-              if (setting !== choice.setting) pickEffect(event.currentTarget);
-              onChange(choice.setting);
-            }}
-          >
-            {choice.label}
-          </button>
-        ))}
-      </div>
-    </fieldset>
-  );
-}
-
-/** A die showing five, for the seed code field's random button. */
-function DiceIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
-      <rect x="3" y="3" width="14" height="14" rx="3.5" />
-      <circle cx="7.25" cy="7.25" r="1" fill="currentColor" stroke="none" />
-      <circle cx="12.75" cy="7.25" r="1" fill="currentColor" stroke="none" />
-      <circle cx="10" cy="10" r="1" fill="currentColor" stroke="none" />
-      <circle cx="7.25" cy="12.75" r="1" fill="currentColor" stroke="none" />
-      <circle cx="12.75" cy="12.75" r="1" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
-
 function StepIcon({ plus }: { plus: boolean }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
@@ -398,55 +365,6 @@ function CountField({ size, text, valid, onChange }: { size: number; text: strin
       </div>
       <p id="count-range" className={`mt-2 text-sm ${valid ? "text-muted" : "verdict--wrong"}`}>
         ใส่ได้ {MIN_QUESTIONS_PER_PLAY} ถึง {size} ข้อ (ทั้งหมด {size})
-      </p>
-    </div>
-  );
-}
-
-/**
- * The intro's seed code: up to 6 letters or digits, uppercased as typed, with
- * any other character dropped. Empty means a random play.
- */
-/** The input in the same `.stepper` as `button`, for an effect that pops its value. */
-function fieldOf(button: Element): HTMLInputElement | null {
-  return button.closest(".stepper")?.querySelector("input") ?? null;
-}
-
-function SeedCodeField({ text, onChange }: { text: string; onChange: (text: string) => void }) {
-  return (
-    <div className="min-w-0">
-      <label htmlFor="seed-code-field" className="block font-semibold">
-        รหัสชุดคำถาม
-      </label>
-      <div className="stepper seed-input mt-3">
-        <input
-          id="seed-code-field"
-          type="text"
-          inputMode="text"
-          autoCapitalize="characters"
-          autoComplete="off"
-          spellCheck={false}
-          maxLength={SEED_CODE_LENGTH}
-          placeholder="สุ่ม"
-          value={text}
-          onChange={(event) => onChange(event.target.value.toUpperCase().replace(/[^0-9A-Z]/g, "").slice(0, SEED_CODE_LENGTH))}
-          aria-describedby="seed-code-hint"
-          className="seed-code uppercase"
-        />
-        <button
-          type="button"
-          aria-label="สุ่มรหัส"
-          title="สุ่มรหัส"
-          onClick={(event) => {
-            rollEffect(event.currentTarget, fieldOf(event.currentTarget));
-            onChange(seedCode(randomSeed()));
-          }}
-        >
-          <DiceIcon />
-        </button>
-      </div>
-      <p id="seed-code-hint" className="mt-2 text-sm text-muted">
-        A ถึง Z หรือ 0 ถึง 9 ไม่เกิน {SEED_CODE_LENGTH} ตัว เว้นว่างเพื่อสุ่ม ใส่รหัสและจำนวนข้อเดียวกับเพื่อนเพื่อเล่นชุดเดียวกัน
       </p>
     </div>
   );
