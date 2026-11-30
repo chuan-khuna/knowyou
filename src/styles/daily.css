@@ -1,6 +1,6 @@
 /* The daily's question screen: the title tag, the timer, the answer field, the miss and its suggestions,
    the tries so far, the rarity badge, the hit panel and the card pull; then the result's rarity marks
-   and its reveal list. */
+   and its reveal list; last, ขั้นสูง's title cards. */
 @layer components {
   .title-tag {
     display: inline-flex;
@@ -519,5 +519,253 @@
     text-decoration: underline;
     text-underline-offset: 3px;
     cursor: pointer;
+  }
+
+  /* ขั้นสูง's title picker: each title an anime card (title-card.tsx, its shapes from crack.ts).
+     Whole, it is card stock with a screentone corner and an inner frame. Picked, it swaps for its
+     two pieces in ink, an impact frame: one piece breaks off, hairlines run out of the impact and
+     chips fly. Unpicked, the pieces mend and the whole card fades back over them. */
+  .title-card {
+    --drop-x: 3px;
+    --drop-y: 4px;
+    --drop-tone: var(--color-drop);
+    --face: var(--color-card);
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 160 / 70;
+    padding: var(--space-xs) var(--space-md);
+    border: 0;
+    border-radius: var(--radius-stock);
+    background: none;
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: var(--text-md);
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .title-card:hover {
+    --drop-x: 4px;
+    --drop-y: 5px;
+    translate: -1px -1px;
+  }
+
+  .title-card:active {
+    --drop-x: 0px;
+    --drop-y: 0px;
+    translate: 3px 4px;
+    scale: 1.015 0.97;
+  }
+
+  .title-card[aria-pressed="true"] {
+    --drop-x: 1px;
+    --drop-y: 2px;
+    --face: var(--color-ink);
+    color: var(--color-paper);
+    translate: 2px 2px;
+  }
+
+  .title-card-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(var(--drop-x) var(--drop-y) 0 var(--drop-tone));
+  }
+
+  /* A halo in the card's own colour keeps the name whole over the tone and the cracks. */
+  .title-card-name {
+    position: relative;
+    text-shadow:
+      1.5px 0 0 var(--face), -1.5px 0 0 var(--face), 0 1.5px 0 var(--face), 0 -1.5px 0 var(--face),
+      1px 1px 0 var(--face), -1px 1px 0 var(--face), 1px -1px 0 var(--face), -1px -1px 0 var(--face),
+      0 0 4px var(--face);
+  }
+
+  .title-card-fill,
+  .title-card-chip {
+    fill: var(--face);
+  }
+
+  .title-card-rim,
+  .title-card-chip {
+    stroke: var(--color-line);
+    stroke-width: 2px;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .title-card-rim {
+    fill: none;
+  }
+
+  .title-card-tone {
+    fill: var(--mark);
+    opacity: 0.18;
+  }
+
+  .title-card-frame {
+    fill: none;
+    stroke: var(--mark);
+    stroke-opacity: 0.28;
+    stroke-width: 1px;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .title-card-rays {
+    fill: var(--mark);
+    transform-box: view-box;
+    scale: 0;
+  }
+
+  /* Each layer keeps its own colours whatever the state, so the pieces stay ink while they mend. */
+  .title-card-whole {
+    --face: var(--color-card);
+    --mark: var(--color-line);
+  }
+
+  .title-card-broken {
+    --face: var(--color-ink);
+    --mark: var(--color-paper);
+    opacity: 0;
+  }
+
+  .title-card-piece {
+    transform-box: view-box;
+  }
+
+  .title-card-piece--break,
+  [data-side="right"] .title-card-piece--stay {
+    transform-origin: 0 70px;
+  }
+
+  .title-card-piece--stay,
+  [data-side="right"] .title-card-piece--break {
+    transform-origin: 160px 70px;
+  }
+
+  .title-card-chip {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .title-card[aria-pressed="true"] {
+    .title-card-whole {
+      opacity: 0;
+    }
+
+    .title-card-broken {
+      opacity: 1;
+    }
+
+    .title-card-rays {
+      scale: 1;
+    }
+
+    .title-card-piece--break {
+      transform: translate(-1px, 1px) rotate(-2deg);
+    }
+
+    .title-card-piece--stay {
+      transform: rotate(0.6deg);
+    }
+
+    .title-card-chip {
+      opacity: 0;
+      transform: translate(var(--chip-x), var(--chip-y)) rotate(var(--chip-turn));
+    }
+  }
+
+  .title-card[aria-pressed="true"][data-side="right"] {
+    .title-card-piece--break {
+      transform: translate(1px, 1px) rotate(2deg);
+    }
+
+    .title-card-piece--stay {
+      transform: rotate(-0.6deg);
+    }
+  }
+
+  @media (min-width: 40rem) {
+    .title-card {
+      font-size: var(--text-lg);
+    }
+  }
+
+  /* The crack takes about 400 ms and the mend about 360 ms. The crack is instant: the whole
+     card and the name's colours swap for the ink pieces at once. The mend ends with the whole
+     card fading back in over the pieces, so the swap back is the last thing that happens. */
+  @media (prefers-reduced-motion: no-preference) {
+    .title-card {
+      transition:
+        translate var(--dur-micro) var(--ease-spring),
+        scale var(--dur-micro) var(--ease-spring),
+        color 120ms linear 240ms;
+    }
+
+    .title-card-name {
+      transition: text-shadow 120ms linear 240ms;
+    }
+
+    .title-card:active {
+      transition-duration: 60ms;
+    }
+
+    .title-card-art {
+      transition: filter var(--dur-micro) var(--ease-spring);
+    }
+
+    .title-card-whole {
+      transition: opacity 120ms linear 240ms;
+    }
+
+    .title-card-broken {
+      transition: opacity 0s linear 360ms;
+    }
+
+    .title-card-rays {
+      transition: scale 160ms var(--ease-in) 60ms;
+    }
+
+    .title-card-piece {
+      transition: transform 220ms var(--ease-in-out);
+    }
+
+    .title-card-chip {
+      transition:
+        transform 220ms var(--ease-out),
+        opacity 100ms linear;
+    }
+
+    .title-card[aria-pressed="true"] {
+      transition:
+        translate var(--dur-short) var(--ease-spring),
+        scale var(--dur-micro) var(--ease-spring);
+
+      .title-card-name,
+      .title-card-whole,
+      .title-card-broken {
+        transition: none;
+      }
+
+      .title-card-rays {
+        transition: scale 240ms var(--ease-out) 20ms;
+      }
+
+      .title-card-piece {
+        transition: transform 380ms var(--ease-spring) 30ms;
+      }
+
+      .title-card-chip {
+        transition:
+          transform 320ms var(--ease-out),
+          opacity 120ms linear 140ms;
+      }
+    }
   }
 }

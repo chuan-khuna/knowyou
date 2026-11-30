@@ -39,6 +39,7 @@ import { BigButton, Shell } from "@/components/play-screen";
 import { SeedCodeField, SettingPicker } from "@/components/play-settings";
 import { ResultHeading } from "@/components/result-heading";
 import { TermNotes } from "@/components/glosses";
+import { TitleCard } from "@/components/title-card";
 
 interface DailyScreenProps {
   readonly daily: Daily;
@@ -580,18 +581,16 @@ function TitlePicker({ titles, picks, onChange }: { titles: Daily["titles"]; pic
         {titles.map((title) => {
           const on = picks.includes(title.id);
           return (
-            <button
+            <TitleCard
               key={title.id}
-              type="button"
-              className="stock px-3"
-              aria-pressed={on}
-              onClick={(event) => {
-                pickEffect(event.currentTarget);
+              id={title.id}
+              name={title.name}
+              on={on}
+              onClick={(el) => {
+                pickEffect(el);
                 onChange(on ? picks.filter((id) => id !== title.id) : [...picks, title.id]);
               }}
-            >
-              {title.name}
-            </button>
+            />
           );
         })}
       </div>
