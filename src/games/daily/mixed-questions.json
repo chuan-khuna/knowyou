@@ -1,1 +1,1712 @@
-[]
+[
+  {
+    "id": "blond-hair",
+    "question": "บอกชื่อตัวละครผมสีทอง 1 คน",
+    "sources": {
+      "bleach": {
+        "อุราฮาระ คิสุเกะ": "https://bleach.fandom.com/wiki/Kisuke_Urahara",
+        "มัตสึโมโตะ รันงิคุ": "https://bleach.fandom.com/wiki/Rangiku_Matsumoto",
+        "โอโตริบาชิ โรจูโร่": "https://bleach.fandom.com/wiki/Rōjūrō_Ōtoribashi",
+        "ฮิราโกะ ชินจิ": "https://bleach.fandom.com/wiki/Shinji_Hirako",
+        "ซารุงาคิ ฮิโยริ": "https://bleach.fandom.com/wiki/Hiyori_Sarugaki",
+        "คิระ อิซึรุ": "https://bleach.fandom.com/wiki/Izuru_Kira",
+        "เทียร์ ฮาลิเบล": "https://bleach.fandom.com/wiki/Tier_Harribel",
+        "คุโรซากิ ยูซุ": "https://bleach.fandom.com/wiki/Yuzu_Kurosaki"
+      },
+      "haikyu": {
+        "สึกิชิมะ เคย์": "https://haikyuu.fandom.com/wiki/Kei_Tsukishima",
+        "มิยะ อัตสึมุ": "https://haikyuu.fandom.com/wiki/Atsumu_Miya",
+        "โคซึเมะ เค็นมะ": "https://haikyuu.fandom.com/wiki/Kenma_Kozume",
+        "ยาจิ ฮิโตกะ": "https://haikyuu.fandom.com/wiki/Hitoka_Yachi",
+        "อุไค เคย์ชิน": "https://haikyuu.fandom.com/wiki/Keishin_Ukai",
+        "ยามาโมโตะ ทาเคโทระ": "https://haikyuu.fandom.com/wiki/Taketora_Yamamoto",
+        "เคียวทานิ เคนทาโร่": "https://haikyuu.fandom.com/wiki/Kentarō_Kyōtani"
+      },
+      "kuroko-no-basket": {
+        "คิเสะ เรียวตะ": "https://kurokonobasuke.fandom.com/wiki/Ryōta_Kise",
+        "วาคามัตสึ โคสุเกะ": "https://kurokonobasuke.fandom.com/wiki/Kōsuke_Wakamatsu",
+        "อเล็กซานดร้า การ์เซีย": "https://kurokonobasuke.fandom.com/wiki/Alexandra_Garcia",
+        "ฮายามะ โคทาโร่": "https://kurokonobasuke.fandom.com/wiki/Kotarō_Hayama"
+      },
+      "naruto": {
+        "อุซึมากิ นารูโตะ": "https://naruto.fandom.com/wiki/Naruto_Uzumaki",
+        "นามิคาเสะ มินาโตะ": "https://naruto.fandom.com/wiki/Minato_Namikaze",
+        "สึนาเดะ": "https://naruto.fandom.com/wiki/Tsunade",
+        "ยามานากะ อิโนะ": "https://naruto.fandom.com/wiki/Ino_Yamanaka",
+        "เดดาระ": "https://naruto.fandom.com/wiki/Deidara",
+        "เท็มาริ": "https://naruto.fandom.com/wiki/Temari",
+        "คิลเลอร์บี": "https://naruto.fandom.com/wiki/Killer_B",
+        "ยามานากะ อิโนอิจิ": "https://naruto.fandom.com/wiki/Inoichi_Yamanaka"
+      },
+      "prince-of-tennis": {
+        "อาคุตางาวะ จิโร่": "https://princeoftennis.fandom.com/wiki/Jirō_Akutagawa",
+        "เบียวโดอิน โฮโอ": "https://princeoftennis.fandom.com/wiki/Hōō_Byōdōin",
+        "ฮิราโคบะ ริน": "https://princeoftennis.fandom.com/wiki/Rin_Hirakoba",
+        "อิริเอะ คานาตะ": "https://princeoftennis.fandom.com/wiki/Kanata_Irie"
+      },
+      "reborn": {
+        "ดีโน่": "https://reborn.fandom.com/wiki/Dino",
+        "เบลเฟกอล": "https://reborn.fandom.com/wiki/Belphegor",
+        "จีอ็อตโต้": "https://reborn.fandom.com/wiki/Giotto",
+        "โคโรเนโร่": "https://reborn.fandom.com/wiki/Colonnello",
+        "ซาวาดะ อิเอมิสึ": "https://reborn.fandom.com/wiki/Iemitsu_Sawada",
+        "บาจิล": "https://reborn.fandom.com/wiki/Basil"
+      },
+      "solo-leveling": {
+        "ชาแฮอิน": "https://solo-leveling.fandom.com/wiki/Cha_Hae-In",
+        "โทมัส อังเดร": "https://solo-leveling.fandom.com/wiki/Thomas_Andre",
+        "อูจินชอล": "https://solo-leveling.fandom.com/wiki/Woo_Jinchul"
+      }
+    },
+    "rarity1": [
+      ["อุซึมากิ นารูโตะ", "นารูโตะ", "Naruto Uzumaki", "Uzumaki Naruto", "Naruto"],
+      ["อุราฮาระ คิสุเกะ", "คิสุเกะ", "Kisuke Urahara", "Urahara Kisuke", "Kisuke", "อุราฮาระ", "Urahara"],
+      ["สึกิชิมะ เคย์", "สึกิชิมะ", "Kei Tsukishima", "Tsukishima Kei", "Tsukishima", "สึกกี้", "Tsukki"],
+      ["สึนาเดะ", "Tsunade"],
+      ["คิเสะ เรียวตะ", "คิเสะ", "Ryōta Kise", "Kise Ryōta", "Kise"],
+      ["ฮิราโกะ ชินจิ", "ชินจิ", "Shinji Hirako", "Hirako Shinji", "Shinji"],
+      ["นามิคาเสะ มินาโตะ", "มินาโตะ", "Minato Namikaze", "Namikaze Minato", "Minato"]
+    ],
+    "rarity2": [
+      ["จีอ็อตโต้", "Giotto", "วองโกเล่รุ่นที่ 1", "Vongola Primo", "Primo"],
+      ["เดดาระ", "Deidara"],
+      ["มัตสึโมโตะ รันงิคุ", "รันงิคุ", "Rangiku Matsumoto", "Matsumoto Rangiku", "Rangiku"],
+      ["โอโตริบาชิ โรจูโร่", "โรจูโร่", "Rōjūrō Ōtoribashi", "Ōtoribashi Rōjūrō", "Rōjūrō", "Rose"],
+      ["มิยะ อัตสึมุ", "Atsumu Miya", "Miya Atsumu", "อัตสึมุ", "Atsumu", "มิยะ", "Miya"],
+      ["คิระ อิซึรุ", "อิซึรุ", "Izuru Kira", "Kira Izuru", "Izuru", "คิระ", "Kira"],
+      ["ดีโน่", "ดีโน", "Dino"],
+      ["ซารุงาคิ ฮิโยริ", "ฮิโยริ", "Hiyori Sarugaki", "Sarugaki Hiyori", "Hiyori"],
+      ["เทียร์ ฮาลิเบล", "ฮาลิเบล", "Tier Harribel", "Harribel"],
+      ["โคซึเมะ เค็นมะ", "โคซึเมะ", "Kenma Kozume", "Kozume Kenma", "Kozume", "เค็นมะ", "Kenma"],
+      ["ยามานากะ อิโนะ", "อิโนะ", "Ino Yamanaka", "Yamanaka Ino", "Ino"]
+    ],
+    "rarity3": [
+      ["คิลเลอร์บี", "บี", "Killer B", "Killer Bee"],
+      ["ชาแฮอิน", "แฮอิน", "Cha Hae-In", "Hae-In"],
+      ["เคียวทานิ เคนทาโร่", "เคียวทานิ", "Kentarō Kyōtani", "Kyōtani Kentarō", "Kyōtani"],
+      ["ยามาโมโตะ ทาเคโทระ", "ยามาโมโตะ", "Taketora Yamamoto", "Yamamoto Taketora", "Yamamoto", "ทาเคโทระ", "Taketora"],
+      ["อูจินชอล", "จินชอล", "Woo Jinchul", "Jinchul"],
+      ["เท็มาริ", "Temari"],
+      ["ยาจิ ฮิโตกะ", "ฮิโตกะ", "Hitoka Yachi", "Yachi Hitoka", "Yachi", "ยาจิ"],
+      ["โทมัส อังเดร", "โทมัส", "Thomas Andre", "Thomas", "โกไลแอธ", "Goliath"],
+      ["โคโรเนโร่", "Colonnello", "Collonello"],
+      ["เบลเฟกอล", "Belphegor", "Bel"],
+      ["อุไค เคย์ชิน", "Keishin Ukai", "Ukai Keishin", "เคย์ชิน", "Keishin"]
+    ],
+    "rarity4": [
+      ["ฮายามะ โคทาโร่", "ฮายามะ", "Kotarō Hayama", "Hayama Kotarō", "Hayama"],
+      ["บาจิล", "Basil"],
+      ["เบียวโดอิน โฮโอ", "เบียวโดอิน", "Hōō Byōdōin", "Byōdōin Hōō", "Byōdōin"],
+      ["อิริเอะ คานาตะ", "อิริเอะ", "Kanata Irie", "Irie Kanata", "Irie"],
+      ["วาคามัตสึ โคสุเกะ", "วาคามัตสึ", "Kōsuke Wakamatsu", "Wakamatsu Kōsuke", "Wakamatsu"],
+      ["ซาวาดะ อิเอมิสึ", "อิเอมิสึ", "Iemitsu Sawada", "Sawada Iemitsu", "Iemitsu"],
+      ["คุโรซากิ ยูซุ", "ยูซุ", "Yuzu Kurosaki", "Kurosaki Yuzu", "Yuzu"],
+      ["ยามานากะ อิโนอิจิ", "อิโนอิจิ", "Inoichi Yamanaka", "Yamanaka Inoichi", "Inoichi"]
+    ],
+    "rarity5": [
+      ["อเล็กซานดร้า การ์เซีย", "อเล็กซ์", "Alexandra Garcia", "Alex"],
+      ["อาคุตางาวะ จิโร่", "อาคุตางาวะ", "จิโร่", "Jirō Akutagawa", "Akutagawa Jirō", "Akutagawa", "Jirō"],
+      ["ฮิราโคบะ ริน", "ฮิราโคบะ", "Rin Hirakoba", "Hirakoba Rin", "Hirakoba"]
+    ]
+  },
+  {
+    "id": "red-hair",
+    "question": "บอกชื่อตัวละครผมสีแดง 1 คน",
+    "sources": {
+      "bleach": {
+        "อาบาราอิ เร็นจิ": "https://bleach.fandom.com/wiki/Renji_Abarai",
+        "บาซซ์-บี": "https://bleach.fandom.com/wiki/Bazz-B",
+        "ฮานาคาริ จินตะ": "https://bleach.fandom.com/wiki/Jinta_Hanakari"
+      },
+      "haikyu": {
+        "เท็นโด ซาโตริ": "https://haikyuu.fandom.com/wiki/Satori_Tendō",
+        "คาวาตาบิ ชุนกิ": "https://haikyuu.fandom.com/wiki/Shunki_Kawatabi"
+      },
+      "kuroko-no-basket": {
+        "อาคาชิ เซย์จูโร่": "https://kurokonobasuke.fandom.com/wiki/Seijūrō_Akashi",
+        "คางามิ ไทกะ": "https://kurokonobasuke.fandom.com/wiki/Taiga_Kagami"
+      },
+      "naruto": {
+        "กาอาระ": "https://naruto.fandom.com/wiki/Gaara",
+        "นางาโตะ": "https://naruto.fandom.com/wiki/Nagato",
+        "ซาโซริ": "https://naruto.fandom.com/wiki/Sasori",
+        "คาริน": "https://naruto.fandom.com/wiki/Karin",
+        "อุซึมากิ คุชินะ": "https://naruto.fandom.com/wiki/Kushina_Uzumaki",
+        "ราสะ": "https://naruto.fandom.com/wiki/Rasa",
+        "เทรุมิ เมย์": "https://naruto.fandom.com/wiki/Mei_Terumī",
+        "ทายูยะ": "https://naruto.fandom.com/wiki/Tayuya",
+        "คารุย": "https://naruto.fandom.com/wiki/Karui",
+        "โรชิ": "https://naruto.fandom.com/wiki/Rōshi",
+        "ยามานากะ ฟู": "https://naruto.fandom.com/wiki/Fū_Yamanaka",
+        "ริงโกะ อาเมยูริ": "https://naruto.fandom.com/wiki/Ameyuri_Ringo"
+      },
+      "prince-of-tennis": {
+        "คิคุมารุ เอจิ": "https://princeoftennis.fandom.com/wiki/Eiji_Kikumaru",
+        "โทยามะ คินทาโร่": "https://princeoftennis.fandom.com/wiki/Kintarō_Tōyama",
+        "มารุอิ บุนตะ": "https://princeoftennis.fandom.com/wiki/Bunta_Marui",
+        "เซนโงคุ คิโยสุมิ": "https://princeoftennis.fandom.com/wiki/Kiyosumi_Sengoku",
+        "มุคาฮิ งาคุโตะ": "https://princeoftennis.fandom.com/wiki/Gakuto_Mukahi",
+        "คามิโอะ อากิระ": "https://princeoftennis.fandom.com/wiki/Akira_Kamio",
+        "โอนิ จูจิโร่": "https://princeoftennis.fandom.com/wiki/Jūjirō_Oni",
+        "อุรายามะ ชีตะ": "https://princeoftennis.fandom.com/wiki/Shīta_Urayama"
+      },
+      "reborn": {
+        "จี": "https://reborn.fandom.com/wiki/G",
+        "โคซาโตะ เอ็นมะ": "https://reborn.fandom.com/wiki/Enma_Kozato",
+        "M.M": "https://reborn.fandom.com/wiki/M.M",
+        "อิริเอะ โชอิจิ": "https://reborn.fandom.com/wiki/Shoichi_Irie",
+        "ซาคุโร่": "https://reborn.fandom.com/wiki/Zakuro",
+        "ชิม่อน โคซาร์ต": "https://reborn.fandom.com/wiki/Simon_Cozzato"
+      },
+      "solo-leveling": {
+        "ชเวจงอิน": "https://solo-leveling.fandom.com/wiki/Choi_Jong-In",
+        "แอนทาเรส": "https://solo-leveling.fandom.com/wiki/Antares"
+      }
+    },
+    "rarity1": [
+      ["นางาโตะ", "เพน", "Nagato", "Pain", "Pein"],
+      ["คางามิ ไทกะ", "คางามิ", "Taiga Kagami", "Kagami Taiga", "Kagami"],
+      ["อาบาราอิ เร็นจิ", "เร็นจิ", "Renji Abarai", "Abarai Renji", "Renji"],
+      ["อาคาชิ เซย์จูโร่", "อาคาชิ", "Seijūrō Akashi", "Akashi Seijūrō", "Akashi"],
+      ["กาอาระ", "Gaara"]
+    ],
+    "rarity2": [
+      ["ซาโซริ", "Sasori"],
+      ["โอนิ จูจิโร่", "จูจิโร่", "Jūjirō Oni", "Oni Jūjirō", "Oni"],
+      ["อิริเอะ โชอิจิ", "โชอิจิ", "Shōichi Irie", "Irie Shōichi", "Shōichi"],
+      ["คิคุมารุ เอจิ", "คิคุมารุ", "เอจิ", "Eiji Kikumaru", "Kikumaru Eiji", "Kikumaru", "Eiji"],
+      ["เท็นโด ซาโตริ", "เท็นโด", "Satori Tendō", "Tendō Satori", "Tendō"],
+      ["คาริน", "Karin"],
+      ["โคซาโตะ เอ็นมะ", "เอ็นมะ", "Enma Kozato", "Kozato Enma", "Enma"],
+      ["อุซึมากิ คุชินะ", "คุชินะ", "Kushina Uzumaki", "Uzumaki Kushina", "Kushina"]
+    ],
+    "rarity3": [
+      ["บาซซ์-บี", "Bazz-B"],
+      ["ชเวจงอิน", "จงอิน", "Choi Jong-In", "Choe Jongin", "Jong-In"],
+      ["โทยามะ คินทาโร่", "คินทาโร่", "Kintarō Tōyama", "Tōyama Kintarō", "Kintarō"],
+      ["จี", "G"],
+      ["แอนทาเรส", "Antares", "ราชาแห่งการทำลายล้าง", "ราชามังกร", "Monarch of Destruction", "King of Dragons"],
+      ["เทรุมิ เมย์", "เมย์", "Mei Terumī", "Terumī Mei", "Mei"],
+      ["ราสะ", "คาเซคาเงะรุ่นที่สี่", "Rasa", "Fourth Kazekage"],
+      ["ฮานาคาริ จินตะ", "จินตะ", "Jinta Hanakari", "Hanakari Jinta", "Jinta"],
+      ["มารุอิ บุนตะ", "มารุอิ", "Bunta Marui", "Marui Bunta", "Marui"],
+      ["ชิม่อน โคซาร์ต", "โคซาร์ต", "Simon Cozzato", "Cozart Simon", "Cozzato", "Cozart"],
+      ["คามิโอะ อากิระ", "คามิโอะ", "Akira Kamio", "Kamio Akira", "Kamio"]
+    ],
+    "rarity4": [
+      ["ทายูยะ", "Tayuya"],
+      ["มุคาฮิ งาคุโตะ", "มุคาฮิ", "Gakuto Mukahi", "Mukahi Gakuto", "Mukahi"],
+      ["เซนโงคุ คิโยสุมิ", "เซนโงคุ", "Kiyosumi Sengoku", "Sengoku Kiyosumi", "Sengoku"],
+      ["โรชิ", "Rōshi"],
+      ["คารุย", "Karui"],
+      ["M.M", "เอ็มเอ็ม"]
+    ],
+    "rarity5": [
+      ["คาวาตาบิ ชุนกิ", "คาวาตาบิ", "Shunki Kawatabi", "Kawatabi Shunki", "Kawatabi"],
+      ["ซาคุโร่", "Zakuro"],
+      ["ริงโกะ อาเมยูริ", "อาเมยูริ", "Ameyuri Ringo", "Ringo Ameyuri", "Ameyuri"],
+      ["อุรายามะ ชีตะ", "อุรายามะ", "Shīta Urayama", "Urayama Shīta", "Urayama"],
+      ["ยามานากะ ฟู", "Fū Yamanaka", "Yamanaka Fū"]
+    ]
+  },
+  {
+    "id": "white-or-silver-hair",
+    "question": "บอกชื่อตัวละครผมสีขาวหรือสีเงิน 1 คน",
+    "sources": {
+      "bleach": {
+        "ฮิตสึกายะ โทชิโร่": "https://bleach.fandom.com/wiki/Tōshirō_Hitsugaya",
+        "อิจิมารุ กิน": "https://bleach.fandom.com/wiki/Gin_Ichimaru",
+        "อุคิทาเกะ จูชิโร่": "https://bleach.fandom.com/wiki/Jūshirō_Ukitake",
+        "มุงูรุมะ เคนเซย์": "https://bleach.fandom.com/wiki/Kensei_Muguruma",
+        "โคเท็ตสึ อิซาเนะ": "https://bleach.fandom.com/wiki/Isane_Kotetsu",
+        "ลิลเล บาร์โร": "https://bleach.fandom.com/wiki/Lille_Barro",
+        "อิชิดะ ริวเคน": "https://bleach.fandom.com/wiki/Ryūken_Ishida"
+      },
+      "haikyu": {
+        "โบคุโตะ โคทาโร่": "https://haikyuu.fandom.com/wiki/Kōtarō_Bokuto",
+        "สึกะวาระ โคชิ": "https://haikyuu.fandom.com/wiki/Kōshi_Sugawara",
+        "ไฮบะ เลฟ": "https://haikyuu.fandom.com/wiki/Lev_Haiba",
+        "คิตะ ชินสุเกะ": "https://haikyuu.fandom.com/wiki/Shinsuke_Kita"
+      },
+      "kuroko-no-basket": {
+        "ชิโรกาเนะ เอย์จิ": "https://kurokonobasuke.fandom.com/wiki/Eiji_Shirogane",
+        "เจสัน ซิลเวอร์": "https://kurokonobasuke.fandom.com/wiki/Jason_Silver"
+      },
+      "naruto": {
+        "ฮาตาเกะ คาคาชิ": "https://naruto.fandom.com/wiki/Kakashi_Hatake",
+        "จิไรยะ": "https://naruto.fandom.com/wiki/Jiraiya",
+        "เซนจู โทบิรามะ": "https://naruto.fandom.com/wiki/Tobirama_Senju",
+        "คิมิมาโร่": "https://naruto.fandom.com/wiki/Kimimaro",
+        "คิลเลอร์บี": "https://naruto.fandom.com/wiki/Killer_B",
+        "โอสึสึกิ คางุยะ": "https://naruto.fandom.com/wiki/Kaguya_Ōtsutsuki",
+        "โฮซึกิ ซุยเง็ตสึ": "https://naruto.fandom.com/wiki/Suigetsu_Hōzuki",
+        "โอโมอิ": "https://naruto.fandom.com/wiki/Omoi",
+        "มิซึกิ": "https://naruto.fandom.com/wiki/Mizuki"
+      },
+      "prince-of-tennis": {
+        "นิโอ มาซาฮารุ": "https://princeoftennis.fandom.com/wiki/Masaharu_Niō",
+        "อาคุสึ จิน": "https://princeoftennis.fandom.com/wiki/Jin_Akutsu",
+        "โอโทริ โชทาโร่": "https://princeoftennis.fandom.com/wiki/Chōtarō_Ōtori",
+        "ทาเนกาชิมะ ชูจิ": "https://princeoftennis.fandom.com/wiki/Shūji_Tanegashima",
+        "คิมิจิมะ อิคุโตะ": "https://princeoftennis.fandom.com/wiki/Ikuto_Kimijima",
+        "ซูซูกิ ชุน": "https://princeoftennis.fandom.com/wiki/Shun_Suzuki",
+        "ซาคากิ ทาโร่": "https://princeoftennis.fandom.com/wiki/Tarō_Sakaki"
+      },
+      "reborn": {
+        "โกคุเดระ ฮายาโตะ": "https://reborn.fandom.com/wiki/Hayato_Gokudera",
+        "เบียคุรัน": "https://reborn.fandom.com/wiki/Byakuran",
+        "สเปลบี สควอโล่": "https://reborn.fandom.com/wiki/Superbia_Squalo",
+        "ซาซางาวะ เรียวเฮ": "https://reborn.fandom.com/wiki/Ryohei_Sasagawa",
+        "คาวาฮิระ": "https://reborn.fandom.com/wiki/Kawahira"
+      },
+      "solo-leveling": {
+        "บารัน": "https://solo-leveling.fandom.com/wiki/Baran",
+        "บารูก้า": "https://solo-leveling.fandom.com/wiki/Baruka"
+      }
+    },
+    "rarity1": [
+      ["ฮาตาเกะ คาคาชิ", "คาคาชิ", "Kakashi Hatake", "Hatake Kakashi", "Kakashi"],
+      ["โกคุเดระ ฮายาโตะ", "โกคุเดระ", "Hayato Gokudera", "Gokudera Hayato", "Gokudera"],
+      ["อุคิทาเกะ จูชิโร่", "จูชิโร่", "Jūshirō Ukitake", "Ukitake Jūshirō", "Jūshirō", "อุคิทาเกะ", "Ukitake"],
+      ["ฮิตสึกายะ โทชิโร่", "โทชิโร่", "Tōshirō Hitsugaya", "Hitsugaya Tōshirō", "Tōshirō", "ฮิตสึกายะ", "Hitsugaya"],
+      ["โบคุโตะ โคทาโร่", "โบคุโตะ", "Kōtarō Bokuto", "Bokuto Kōtarō", "Bokuto"],
+      ["จิไรยะ", "Jiraiya"]
+    ],
+    "rarity2": [
+      ["โอสึสึกิ คางุยะ", "คางุยะ", "Kaguya Ōtsutsuki", "Ōtsutsuki Kaguya", "Kaguya"],
+      ["อิจิมารุ กิน", "กิน", "Gin Ichimaru", "Ichimaru Gin", "Gin", "Ichimaru"],
+      ["สเปลบี สควอโล่", "สควอโล่", "Superbia Squalo", "Squalo"],
+      ["สึกะวาระ โคชิ", "สึกะวาระ", "Kōshi Sugawara", "Sugawara Kōshi", "Sugawara", "สึกะ", "Suga"],
+      ["เบียคุรัน", "Byakuran"],
+      ["ซาซางาวะ เรียวเฮ", "เรียวเฮ", "Ryōhei Sasagawa", "Sasagawa Ryōhei", "Ryōhei"],
+      ["คิลเลอร์บี", "บี", "Killer B", "Killer Bee"],
+      ["มุงูรุมะ เคนเซย์", "เคนเซย์", "Kensei Muguruma", "Muguruma Kensei", "Kensei"],
+      ["ไฮบะ เลฟ", "ไฮบะ", "Lev Haiba", "Haiba Lev", "Haiba", "เลฟ", "Lev"]
+    ],
+    "rarity3": [
+      ["ลิลเล บาร์โร", "ลิลเล", "Lille Barro", "Lille"],
+      ["อาคุสึ จิน", "อาคุสึ", "Jin Akutsu", "Akutsu Jin", "Akutsu"],
+      ["โฮซึกิ ซุยเง็ตสึ", "ซุยเง็ตสึ", "Suigetsu Hōzuki", "Hōzuki Suigetsu", "Suigetsu"],
+      ["โคเท็ตสึ อิซาเนะ", "อิซาเนะ", "Isane Kotetsu", "Kotetsu Isane", "Isane"],
+      ["บารัน", "Baran", "ราชาแห่งเปลวเพลิงขาว", "ราชาปีศาจ", "Monarch of White Flames", "King of Demons"],
+      ["คิมิมาโร่", "Kimimaro"],
+      ["เซนจู โทบิรามะ", "โทบิรามะ", "Tobirama Senju", "Senju Tobirama", "Tobirama"],
+      ["มิซึกิ", "Mizuki"],
+      ["โอโมอิ", "Omoi"]
+    ],
+    "rarity4": [
+      ["คิตะ ชินสุเกะ", "คิตะ", "Shinsuke Kita", "Kita Shinsuke", "Kita"],
+      ["นิโอ มาซาฮารุ", "นิโอ", "Masaharu Niō", "Niō Masaharu", "Niō"],
+      ["อิชิดะ ริวเคน", "ริวเคน", "Ryūken Ishida", "Ishida Ryūken", "Ryūken"],
+      ["คาวาฮิระ", "Kawahira", "Checkerface"],
+      ["ทาเนกาชิมะ ชูจิ", "ทาเนกาชิมะ", "Shūji Tanegashima", "Tanegashima Shūji", "Tanegashima"],
+      ["ชิโรกาเนะ เอย์จิ", "ชิโรกาเนะ", "Eiji Shirogane", "Shirogane Eiji", "Shirogane"],
+      ["คิมิจิมะ อิคุโตะ", "คิมิจิมะ", "Ikuto Kimijima", "Kimijima Ikuto", "Kimijima"]
+    ],
+    "rarity5": [
+      ["บารูก้า", "Baruka"],
+      ["เจสัน ซิลเวอร์", "เจสัน", "Jason Silver", "Jason"],
+      ["โอโทริ โชทาโร่", "โอโทริ", "Chōtarō Ōtori", "Ōtori Chōtarō", "Ōtori"],
+      ["ซูซูกิ ชุน", "Shun Suzuki", "Suzuki Shun"],
+      ["ซาคากิ ทาโร่", "ซาคากิ", "Tarō Sakaki", "Sakaki Tarō", "Sakaki"]
+    ]
+  },
+  {
+    "id": "blue-hair",
+    "question": "บอกชื่อตัวละครผมสีฟ้าหรือสีน้ำเงิน 1 คน",
+    "sources": {
+      "bleach": {
+        "กริมจอว์ เจเกอร์แจ๊คส์": "https://bleach.fandom.com/wiki/Grimmjow_Jaegerjaquez",
+        "คุโรซึจิ มายูริ": "https://bleach.fandom.com/wiki/Mayuri_Kurotsuchi",
+        "อาปาชี่": "https://bleach.fandom.com/wiki/Emilou_Apacci"
+      },
+      "kuroko-no-basket": {
+        "คุโรโกะ เท็ตสึยะ": "https://kurokonobasuke.fandom.com/wiki/Tetsuya_Kuroko",
+        "อาโอมิเนะ ไดกิ": "https://kurokonobasuke.fandom.com/wiki/Daiki_Aomine"
+      },
+      "naruto": {
+        "ฮิวงะ ฮินาตะ": "https://naruto.fandom.com/wiki/Hinata_Hyūga",
+        "โฮชิงากิ คิซาเมะ": "https://naruto.fandom.com/wiki/Kisame_Hoshigaki",
+        "โคนัน": "https://naruto.fandom.com/wiki/Konan",
+        "อาโอะ": "https://naruto.fandom.com/wiki/Ao",
+        "โชจูโร่": "https://naruto.fandom.com/wiki/Chōjūrō",
+        "คาโต้ ดัน": "https://naruto.fandom.com/wiki/Dan_Katō",
+        "คาเซคาเงะรุ่นที่สาม": "https://naruto.fandom.com/wiki/Third_Kazekage"
+      },
+      "prince-of-tennis": {
+        "ยูคิมูระ เซอิจิ": "https://princeoftennis.fandom.com/wiki/Seiichi_Yukimura",
+        "โอชิทาริ ยูชิ": "https://princeoftennis.fandom.com/wiki/Yūshi_Oshitari",
+        "อิบุ ชินจิ": "https://princeoftennis.fandom.com/wiki/Shinji_Ibu",
+        "โอจิ สึกิมิตสึ": "https://princeoftennis.fandom.com/wiki/Tsukimitsu_Ochi",
+        "โทคุงาวะ คาซึยะ": "https://princeoftennis.fandom.com/wiki/Kazuya_Tokugawa",
+        "ดัน ไทจิ": "https://princeoftennis.fandom.com/wiki/Taichi_Dan",
+        "คาจิ คาเซนะ": "https://princeoftennis.fandom.com/wiki/Kazena_Kaji",
+        "ซิลวา เดอ บัมบิเอรี": "https://princeoftennis.fandom.com/wiki/Silva_de_Bambieri",
+        "โนอาห์ ดอร์เกียส": "https://princeoftennis.fandom.com/wiki/Noah_Dorgias"
+      },
+      "reborn": {
+        "โรคุโด มุคุโร่": "https://reborn.fandom.com/wiki/Mukuro_Rokudo",
+        "เดม่อน สเปโด": "https://reborn.fandom.com/wiki/Demon_Spade",
+        "ลูเช่": "https://reborn.fandom.com/wiki/Luce",
+        "ยูนิ": "https://reborn.fandom.com/wiki/Uni",
+        "รัล มิลจิ": "https://reborn.fandom.com/wiki/Lal_Mirch",
+        "บลูเบล": "https://reborn.fandom.com/wiki/Bluebell"
+      }
+    },
+    "rarity1": [
+      ["คุโรโกะ เท็ตสึยะ", "คุโรโกะ", "Tetsuya Kuroko", "Kuroko Tetsuya", "Kuroko"],
+      ["อาโอมิเนะ ไดกิ", "อาโอมิเนะ", "Daiki Aomine", "Aomine Daiki", "Aomine"],
+      ["คุโรซึจิ มายูริ", "มายูริ", "Mayuri Kurotsuchi", "Kurotsuchi Mayuri", "Mayuri"],
+      ["โรคุโด มุคุโร่", "มุคุโร่", "Mukuro Rokudō", "Rokudō Mukuro", "Mukuro"],
+      ["กริมจอว์ เจเกอร์แจ๊คส์", "กริมจอว์", "Grimmjow Jaegerjaquez", "Grimmjow"]
+    ],
+    "rarity2": [
+      ["ฮิวงะ ฮินาตะ", "ฮินาตะ", "Hinata Hyūga", "Hyūga Hinata", "Hinata"],
+      ["อาโอะ", "Ao"],
+      ["โฮชิงากิ คิซาเมะ", "คิซาเมะ", "Kisame Hoshigaki", "Hoshigaki Kisame", "Kisame"],
+      ["ยูนิ", "Uni", "Yuni"],
+      ["ยูคิมูระ เซอิจิ", "ยูคิมูระ", "Seiichi Yukimura", "Yukimura Seiichi", "Yukimura"]
+    ],
+    "rarity3": [
+      ["เดม่อน สเปโด", "เดม่อน", "Demon Spade", "Daemon Spade", "Demon", "Daemon", "สเปโด", "Spade"],
+      ["รัล มิลจิ", "รัล", "Lal Mirch", "Lal"],
+      ["โคนัน", "Konan"],
+      ["โทคุงาวะ คาซึยะ", "โทคุงาวะ", "Kazuya Tokugawa", "Tokugawa Kazuya", "Tokugawa"],
+      ["โอชิทาริ ยูชิ", "โอชิทาริ", "Yūshi Oshitari", "Oshitari Yūshi", "Oshitari", "ยูชิ", "Yūshi"],
+      ["โอจิ สึกิมิตสึ", "โอจิ", "Tsukimitsu Ochi", "Ochi Tsukimitsu", "Ochi"],
+      ["อาปาชี่", "Emilou Apacci", "Apacci", "Emilou"],
+      ["โชจูโร่", "Chōjūrō"]
+    ],
+    "rarity4": [
+      ["อิบุ ชินจิ", "อิบุ", "Shinji Ibu", "Ibu Shinji", "Ibu"],
+      ["ลูเช่", "Luce"],
+      ["คาจิ คาเซนะ", "Kazena Kaji", "Kaji Kazena", "Kaji"],
+      ["คาเซคาเงะรุ่นที่สาม", "Third Kazekage", "Sandaime Kazekage"],
+      ["บลูเบล", "Bluebell"]
+    ],
+    "rarity5": [
+      ["ซิลวา เดอ บัมบิเอรี", "ซิลวา", "Silva de Bambieri", "Silva"],
+      ["โนอาห์ ดอร์เกียส", "โนอาห์", "Noah Dorgias", "Noah"],
+      ["คาโต้ ดัน", "Dan Katō", "Katō Dan"],
+      ["ดัน ไทจิ", "Taiichi Dan", "Dan Taiichi", "Taichi Dan"]
+    ]
+  },
+  {
+    "id": "pink-hair",
+    "question": "บอกชื่อตัวละครผมสีชมพู 1 คน",
+    "sources": {
+      "bleach": {
+        "คุซาจิชิ ยาจิรุ": "https://bleach.fandom.com/wiki/Yachiru_Kusajishi",
+        "อุโชดะ ฮาจิเก็น": "https://bleach.fandom.com/wiki/Hachigen_Ushōda",
+        "ซาเอลอัปโปโร กรานซ์": "https://bleach.fandom.com/wiki/Szayelaporro_Granz",
+        "เมนินาส แม็คอัลลอน": "https://bleach.fandom.com/wiki/Meninas_McAllon",
+        "โดคุกามิเนะ ริรุกะ": "https://bleach.fandom.com/wiki/Riruka_Dokugamine"
+      },
+      "kuroko-no-basket": {
+        "โมโมอิ ซัทสึกิ": "https://kurokonobasuke.fandom.com/wiki/Satsuki_Momoi"
+      },
+      "naruto": {
+        "ฮารุโนะ ซากุระ": "https://naruto.fandom.com/wiki/Sakura_Haruno",
+        "ทายูยะ": "https://naruto.fandom.com/wiki/Tayuya"
+      },
+      "prince-of-tennis": {
+        "มารุอิ บุนตะ": "https://princeoftennis.fandom.com/wiki/Bunta_Marui"
+      },
+      "reborn": {
+        "เบียงกี้": "https://reborn.fandom.com/wiki/Bianchi",
+        "โนซารุ": "https://reborn.fandom.com/wiki/Nosaru"
+      }
+    },
+    "rarity1": [
+      ["ฮารุโนะ ซากุระ", "ซากุระ", "Sakura Haruno", "Haruno Sakura", "Sakura"],
+      ["โมโมอิ ซัทสึกิ", "โมโมอิ", "Satsuki Momoi", "Momoi Satsuki", "Momoi"]
+    ],
+    "rarity2": [
+      ["เบียงกี้", "Bianchi"],
+      ["ซาเอลอัปโปโร กรานซ์", "ซาเอลอัปโปโร", "Szayelaporro Granz", "Szayelaporro"],
+      ["คุซาจิชิ ยาจิรุ", "ยาจิรุ", "Yachiru Kusajishi", "Kusajishi Yachiru", "Yachiru"]
+    ],
+    "rarity3": [
+      ["อุโชดะ ฮาจิเก็น", "ฮาจิเก็น", "Hachigen Ushōda", "Ushōda Hachigen", "Hachigen", "Hachi"],
+      ["เมนินาส แม็คอัลลอน", "เมนินาส", "Meninas McAllon", "Meninas"],
+      ["โดคุกามิเนะ ริรุกะ", "ริรุกะ", "Riruka Dokugamine", "Dokugamine Riruka", "Riruka"]
+    ],
+    "rarity4": [
+      ["มารุอิ บุนตะ", "มารุอิ", "Bunta Marui", "Marui Bunta", "Marui"],
+      ["ทายูยะ", "Tayuya"]
+    ],
+    "rarity5": [
+      ["โนซารุ", "Nosaru"]
+    ]
+  },
+  {
+    "id": "glasses",
+    "question": "บอกชื่อตัวละครที่ใส่แว่นตา 1 คน",
+    "sources": {
+      "bleach": {
+        "ไอเซ็น โซสึเกะ": "https://bleach.fandom.com/wiki/Sousuke_Aizen",
+        "อิชิดะ อุริว": "https://bleach.fandom.com/wiki/Uryū_Ishida",
+        "อิเสะ นานาโอะ": "https://bleach.fandom.com/wiki/Nanao_Ise",
+        "ยาโดมารุ ลิซ่า": "https://bleach.fandom.com/wiki/Lisa_Yadōmaru",
+        "ไอคาวะ เลิฟ": "https://bleach.fandom.com/wiki/Love_Aikawa",
+        "อิบะ เท็ตสึซาเอมอน": "https://bleach.fandom.com/wiki/Tetsuzaemon_Iba",
+        "อิชิดะ ริวเคน": "https://bleach.fandom.com/wiki/Ryūken_Ishida",
+        "สึคาบิชิ เทสไซ": "https://bleach.fandom.com/wiki/Tessai_Tsukabishi",
+        "ซาเอลอัปโปโร กรานซ์": "https://bleach.fandom.com/wiki/Szayelaporro_Granz",
+        "ดอน คันอนจิ": "https://bleach.fandom.com/wiki/Don_Kanonji",
+        "ซันเก็ตสึ": "https://bleach.fandom.com/wiki/Zangetsu_(Quincy_Powers)"
+      },
+      "haikyu": {
+        "สึกิชิมะ เคย์": "https://haikyuu.fandom.com/wiki/Kei_Tsukishima",
+        "ทาเคดะ อิตเท็ตสึ": "https://haikyuu.fandom.com/wiki/Ittetsu_Takeda",
+        "ชิมิซึ คิโยโกะ": "https://haikyuu.fandom.com/wiki/Kiyoko_Shimizu",
+        "ชิมาดะ มาโกโตะ": "https://haikyuu.fandom.com/wiki/Makoto_Shimada"
+      },
+      "kuroko-no-basket": {
+        "มิโดริมะ ชินทาโร่": "https://kurokonobasuke.fandom.com/wiki/Shintarō_Midorima",
+        "ฮิวงะ จุนเปย์": "https://kurokonobasuke.fandom.com/wiki/Junpei_Hyūga",
+        "อเล็กซานดร้า การ์เซีย": "https://kurokonobasuke.fandom.com/wiki/Alexandra_Garcia",
+        "นาคามุระ ชินยะ": "https://kurokonobasuke.fandom.com/wiki/Shinya_Nakamura"
+      },
+      "naruto": {
+        "ยาคุชิ คาบุโตะ": "https://naruto.fandom.com/wiki/Kabuto_Yakushi",
+        "คาริน": "https://naruto.fandom.com/wiki/Karin",
+        "อาบุราเมะ ชิโนะ": "https://naruto.fandom.com/wiki/Shino_Aburame",
+        "คิลเลอร์บี": "https://naruto.fandom.com/wiki/Killer_B",
+        "เอบิสึ": "https://naruto.fandom.com/wiki/Ebisu",
+        "โชจูโร่": "https://naruto.fandom.com/wiki/Chōjūrō",
+        "อิเสะ อุด้ง": "https://naruto.fandom.com/wiki/Udon_Ise"
+      },
+      "prince-of-tennis": {
+        "เทะสึกะ คุนิมิสึ": "https://princeoftennis.fandom.com/wiki/Kunimitsu_Tezuka",
+        "อินูอิ ซาดาฮารุ": "https://princeoftennis.fandom.com/wiki/Sadaharu_Inui",
+        "โอชิทาริ ยูชิ": "https://princeoftennis.fandom.com/wiki/Yūshi_Oshitari",
+        "ยางิว ฮิโรชิ": "https://princeoftennis.fandom.com/wiki/Hiroshi_Yagyū",
+        "คิเทะ เอชิโร่": "https://princeoftennis.fandom.com/wiki/Eishirō_Kite",
+        "อิริเอะ คานาตะ": "https://princeoftennis.fandom.com/wiki/Kanata_Irie",
+        "คิมิจิมะ อิคุโตะ": "https://princeoftennis.fandom.com/wiki/Ikuto_Kimijima"
+      },
+      "reborn": {
+        "อิริเอะ โชอิจิ": "https://reborn.fandom.com/wiki/Shoichi_Irie",
+        "ลุสซูเรีย": "https://reborn.fandom.com/wiki/Lussuria",
+        "คาคิโมโตะ จิกุสะ": "https://reborn.fandom.com/wiki/Chikusa_Kakimoto",
+        "โกคุเดระ ฮายาโตะ": "https://reborn.fandom.com/wiki/Hayato_Gokudera",
+        "อาโอบะ โคโย": "https://reborn.fandom.com/wiki/Kouyou_Aoba"
+      },
+      "solo-leveling": {
+        "อูจินชอล": "https://solo-leveling.fandom.com/wiki/Woo_Jinchul",
+        "โทมัส อังเดร": "https://solo-leveling.fandom.com/wiki/Thomas_Andre"
+      }
+    },
+    "rarity1": [
+      ["ไอเซ็น โซสึเกะ", "โซสึเกะ", "ไอเซ็น", "Sōsuke Aizen", "Aizen Sōsuke", "Sousuke Aizen", "Aizen Sousuke", "Aizen", "Sōsuke", "Sousuke"],
+      ["อิชิดะ อุริว", "อุริว", "Uryū Ishida", "Ishida Uryū", "Uryū"],
+      ["ยาคุชิ คาบุโตะ", "คาบุโตะ", "Kabuto Yakushi", "Yakushi Kabuto", "Kabuto"],
+      ["สึกิชิมะ เคย์", "สึกิชิมะ", "สึกกี้", "Kei Tsukishima", "Tsukishima Kei", "Tsukishima", "Tsukki"],
+      ["มิโดริมะ ชินทาโร่", "มิโดริมะ", "Shintarō Midorima", "Midorima Shintarō", "Midorima"],
+      ["เทะสึกะ คุนิมิสึ", "เทะสึกะ", "Kunimitsu Tezuka", "Tezuka Kunimitsu", "Tezuka"]
+    ],
+    "rarity2": [
+      ["ฮิวงะ จุนเปย์", "ฮิวงะ", "Junpei Hyūga", "Hyūga Junpei", "Hyūga"],
+      ["คิลเลอร์บี", "บี", "Killer B", "Killer Bee"],
+      ["อินูอิ ซาดาฮารุ", "อินูอิ", "Sadaharu Inui", "Inui Sadaharu", "Inui"],
+      ["ทาเคดะ อิตเท็ตสึ", "ทาเคดะ", "Ittetsu Takeda", "Takeda Ittetsu", "Takeda"],
+      ["อิบะ เท็ตสึซาเอมอน", "เท็ตสึซาเอมอน", "อิบะ", "Tetsuzaemon Iba", "Iba Tetsuzaemon", "Tetsuzaemon", "Iba"],
+      ["อาบุราเมะ ชิโนะ", "ชิโนะ", "Shino Aburame", "Aburame Shino", "Shino"],
+      ["อิริเอะ โชอิจิ", "โชอิจิ", "Shōichi Irie", "Irie Shōichi", "Shōichi"]
+    ],
+    "rarity3": [
+      ["โกคุเดระ ฮายาโตะ", "โกคุเดระ", "Hayato Gokudera", "Gokudera Hayato", "Gokudera"],
+      ["ไอคาวะ เลิฟ", "เลิฟ", "Love Aikawa", "Aikawa Love", "Love", "เดอะ เลิฟ", "The Love"],
+      ["ซันเก็ตสึ", "ลุงซันเก็ตสึ", "Zangetsu", "Old Man Zangetsu"],
+      ["อูจินชอล", "จินชอล", "Woo Jinchul", "Jinchul"],
+      ["สึคาบิชิ เทสไซ", "เทสไซ", "Tessai Tsukabishi", "Tsukabishi Tessai", "Tessai"],
+      ["ซาเอลอัปโปโร กรานซ์", "ซาเอลอัปโปโร", "ซาเอล", "Szayelaporro Granz", "Szayelaporro", "Szayel"],
+      ["อิเสะ นานาโอะ", "นานาโอะ", "Nanao Ise", "Ise Nanao", "Nanao"],
+      ["ยาโดมารุ ลิซ่า", "ลิซ่า", "Lisa Yadōmaru", "Yadōmaru Lisa", "Lisa"],
+      ["คาริน", "Karin"],
+      ["โทมัส อังเดร", "โทมัส", "โกไลแอธ", "Thomas Andre", "Thomas", "Goliath"],
+      ["ชิมิซึ คิโยโกะ", "คิโยโกะ", "Kiyoko Shimizu", "Shimizu Kiyoko", "Kiyoko"],
+      ["ดอน คันอนจิ", "คันอนจิ", "Don Kanonji", "Kanonji"],
+      ["โอชิทาริ ยูชิ", "โอชิทาริ", "ยูชิ", "Yūshi Oshitari", "Oshitari Yūshi", "Oshitari", "Yūshi"]
+    ],
+    "rarity4": [
+      ["คาคิโมโตะ จิกุสะ", "จิกุสะ", "Chikusa Kakimoto", "Kakimoto Chikusa", "Chikusa"],
+      ["ชิมาดะ มาโกโตะ", "ชิมาดะ", "Makoto Shimada", "Shimada Makoto", "Shimada"],
+      ["คิเทะ เอชิโร่", "คิเทะ", "Eishirō Kite", "Kite Eishirō", "Kite"],
+      ["อิชิดะ ริวเคน", "ริวเคน", "Ryūken Ishida", "Ishida Ryūken", "Ryūken"],
+      ["คิมิจิมะ อิคุโตะ", "คิมิจิมะ", "Ikuto Kimijima", "Kimijima Ikuto", "Kimijima"],
+      ["โชจูโร่", "Chōjūrō"],
+      ["เอบิสึ", "Ebisu"],
+      ["ลุสซูเรีย", "Lussuria"]
+    ],
+    "rarity5": [
+      ["ยางิว ฮิโรชิ", "ยางิว", "Hiroshi Yagyū", "Yagyū Hiroshi", "Yagyū"],
+      ["อาโอบะ โคโย", "โคโย", "Kouyou Aoba", "Aoba Kouyou", "Kouyou", "Koyo"],
+      ["อเล็กซานดร้า การ์เซีย", "อเล็กซ์", "Alexandra Garcia", "Alex"],
+      ["อิริเอะ คานาตะ", "คานาตะ", "Kanata Irie", "Irie Kanata", "Kanata"],
+      ["นาคามุระ ชินยะ", "นาคามุระ", "Shinya Nakamura", "Nakamura Shinya", "Nakamura"],
+      ["อิเสะ อุด้ง", "อุด้ง", "Udon Ise", "Ise Udon", "Udon"]
+    ]
+  },
+  {
+    "id": "face-scar",
+    "question": "บอกชื่อตัวละครที่มีแผลเป็นบนใบหน้า 1 คน",
+    "sources": {
+      "bleach": {
+        "ซาราคิ เคนปาจิ": "https://bleach.fandom.com/wiki/Kenpachi_Zaraki",
+        "ฮิซางิ ชูเฮ": "https://bleach.fandom.com/wiki/Shūhei_Hisagi",
+        "ยามาโมโตะ เก็นริวไซ ชิเงคุนิ": "https://bleach.fandom.com/wiki/Genryūsai_Shigekuni_Yamamoto",
+        "ซางตู": "https://bleach.fandom.com/wiki/Cang_Du",
+        "บารากัน ลุยเซ็นบาร์น": "https://bleach.fandom.com/wiki/Baraggan_Louisenbairn",
+        "ลอยด์ ลอยด์": "https://bleach.fandom.com/wiki/Loyd_Lloyd",
+        "รอยด์ ลอยด์": "https://bleach.fandom.com/wiki/Royd_Lloyd",
+        "เนลลิเอล ทู โอเดลชวานค์": "https://bleach.fandom.com/wiki/Nelliel_Tu_Odelschwanck",
+        "เคียวราคุ ชุนซุย": "https://bleach.fandom.com/wiki/Shunsui_Kyōraku",
+        "สึคิชิมะ ชูคุโร": "https://bleach.fandom.com/wiki/Shūkurō_Tsukishima"
+      },
+      "naruto": {
+        "ชิมูระ ดันโซ": "https://naruto.fandom.com/wiki/Danzō_Shimura",
+        "กามะบุนตะ": "https://naruto.fandom.com/wiki/Gamabunta",
+        "ฮันโซ": "https://naruto.fandom.com/wiki/Hanzō",
+        "โมริโนะ อิบิกิ": "https://naruto.fandom.com/wiki/Ibiki_Morino",
+        "อุมิโนะ อิรุกะ": "https://naruto.fandom.com/wiki/Iruka_Umino",
+        "บิวะ จูโซ": "https://naruto.fandom.com/wiki/Jūzō_Biwa",
+        "ฮาตาเกะ คาคาชิ": "https://naruto.fandom.com/wiki/Kakashi_Hatake",
+        "อุจิวะ โอบิโตะ": "https://naruto.fandom.com/wiki/Obito_Uchiha",
+        "นามิอาชิ ไรโด": "https://naruto.fandom.com/wiki/Raidō_Namiashi",
+        "นารา ชิกาคุ": "https://naruto.fandom.com/wiki/Shikaku_Nara",
+        "คาราตาจิ ยางุระ": "https://naruto.fandom.com/wiki/Yagura_Karatachi"
+      },
+      "prince-of-tennis": {
+        "ดาเตะ ดันจิ": "https://princeoftennis.fandom.com/wiki/Danji_Date",
+        "เบียวโดอิน โฮ": "https://princeoftennis.fandom.com/wiki/Hōō_Byōdōin",
+        "เซดะ": "https://princeoftennis.fandom.com/wiki/Seda",
+        "ฟูจิ ยูตะ": "https://princeoftennis.fandom.com/wiki/Yūta_Fuji"
+      },
+      "reborn": {
+        "บราบันเตอร์ ชนิทเทน": "https://reborn.fandom.com/wiki/Brabanter_Schnitten",
+        "เดซี่": "https://reborn.fandom.com/wiki/Deisy",
+        "ชิบากิ จิโร่": "https://reborn.fandom.com/wiki/Jiro_Shibaki",
+        "โจชิมะ เคน": "https://reborn.fandom.com/wiki/Ken_Joshima",
+        "รัล มิลจิ": "https://reborn.fandom.com/wiki/Lal_Mirch",
+        "โอลเกิร์ต": "https://reborn.fandom.com/wiki/Olgert",
+        "ซาซางาวะ เรียวเฮ": "https://reborn.fandom.com/wiki/Ryohei_Sasagawa",
+        "ซันซัส": "https://reborn.fandom.com/wiki/Xanxus"
+      },
+      "solo-leveling": {
+        "อิกริส": "https://solo-leveling.fandom.com/wiki/Igris",
+        "ทานากะ เคนโซ": "https://solo-leveling.fandom.com/wiki/Kenzo_Tanaka",
+        "คิมชอล": "https://solo-leveling.fandom.com/wiki/Kim_Chul"
+      }
+    },
+    "rarity1": [
+      ["ฮาตาเกะ คาคาชิ", "คาคาชิ", "Kakashi Hatake", "Hatake Kakashi", "Kakashi"],
+      ["ซาราคิ เคนปาจิ", "เคนปาจิ", "Kenpachi Zaraki", "Zaraki Kenpachi", "Kenpachi", "Zaraki"],
+      ["อุจิวะ โอบิโตะ", "โอบิโตะ", "โทบิ", "Obito Uchiha", "Uchiha Obito", "Obito", "Tobi"],
+      ["ยามาโมโตะ เก็นริวไซ ชิเงคุนิ", "ยามาโมโตะ", "เก็นริวไซ", "Genryūsai Shigekuni Yamamoto", "Yamamoto Genryūsai Shigekuni", "Yamamoto Genryūsai", "Yamamoto", "Genryūsai"]
+    ],
+    "rarity2": [
+      ["ชิมูระ ดันโซ", "ดันโซ", "Danzō Shimura", "Shimura Danzō", "Danzō"],
+      ["ซันซัส", "Xanxus"],
+      ["ฮิซางิ ชูเฮ", "ชูเฮ", "ฮิซางิ", "Shūhei Hisagi", "Hisagi Shūhei", "Shūhei", "Hisagi"],
+      ["ซาซางาวะ เรียวเฮ", "เรียวเฮ", "Ryōhei Sasagawa", "Sasagawa Ryōhei", "Ryōhei"],
+      ["อิกริส", "Igris"],
+      ["สึคิชิมะ ชูคุโร", "ชูคุโร", "สึคิชิมะ", "Shūkurō Tsukishima", "Tsukishima Shūkurō", "Shūkurō", "Tsukishima"],
+      ["บารากัน ลุยเซ็นบาร์น", "บารากัน", "Baraggan Louisenbairn", "Baraggan"],
+      ["เนลลิเอล ทู โอเดลชวานค์", "เนลลิเอล", "เนล", "Nelliel Tu Odelschwanck", "Nelliel", "Nel"],
+      ["ฮันโซ", "Hanzō"],
+      ["รัล มิลจิ", "รัล", "Lal Mirch", "Lal"],
+      ["อุมิโนะ อิรุกะ", "อิรุกะ", "Iruka Umino", "Umino Iruka", "Iruka"]
+    ],
+    "rarity3": [
+      ["เคียวราคุ ชุนซุย", "ชุนซุย", "เคียวราคุ", "Shunsui Kyōraku", "Kyōraku Shunsui", "Shunsui", "Kyōraku"],
+      ["โจชิมะ เคน", "เคน", "Ken Joshima", "Joshima Ken", "Ken"],
+      ["กามะบุนตะ", "Gamabunta"],
+      ["เบียวโดอิน โฮ", "เบียวโดอิน", "Hōō Byōdōin", "Byōdōin Hōō", "Byōdōin"],
+      ["นารา ชิกาคุ", "ชิกาคุ", "Shikaku Nara", "Nara Shikaku", "Shikaku"],
+      ["ซางตู", "Cang Du"],
+      ["รอยด์ ลอยด์", "Royd Lloyd", "Royd"],
+      ["คิมชอล", "คิมชูล", "Kim Chul", "Gim Cheol"],
+      ["โมริโนะ อิบิกิ", "อิบิกิ", "Ibiki Morino", "Morino Ibiki", "Ibiki"]
+    ],
+    "rarity4": [
+      ["ฟูจิ ยูตะ", "ยูตะ", "Yūta Fuji", "Fuji Yūta", "Yūta"],
+      ["ดาเตะ ดันจิ", "ดันจิ", "Danji Date", "Date Danji", "Danji"],
+      ["คาราตาจิ ยางุระ", "ยางุระ", "Yagura Karatachi", "Karatachi Yagura", "Yagura"],
+      ["บิวะ จูโซ", "จูโซ", "Jūzō Biwa", "Biwa Jūzō", "Jūzō"],
+      ["นามิอาชิ ไรโด", "ไรโด", "Raidō Namiashi", "Namiashi Raidō", "Raidō"],
+      ["ทานากะ เคนโซ", "เคนโซ", "Tanaka Kenzo", "Kenzo Tanaka", "Tanaka", "Kenzo"],
+      ["เดซี่", "Deisy", "Daisy"]
+    ],
+    "rarity5": [
+      ["ลอยด์ ลอยด์", "Loyd Lloyd", "Loyd"],
+      ["โอลเกิร์ต", "Olgert"],
+      ["บราบันเตอร์ ชนิทเทน", "บราบันเตอร์", "Brabanter Schnitten", "Brabanter"],
+      ["ชิบากิ จิโร่", "Jiro Shibaki", "Shibaki Jiro"],
+      ["เซดะ", "Seda"]
+    ]
+  },
+  {
+    "id": "tattoo",
+    "question": "บอกชื่อตัวละครที่มีรอยสัก 1 คน",
+    "sources": {
+      "bleach": {
+        "อาบาราอิ เร็นจิ": "https://bleach.fandom.com/wiki/Renji_Abarai",
+        "ฮิซางิ ชูเฮ": "https://bleach.fandom.com/wiki/Shūhei_Hisagi",
+        "ซาโดะ ยาสึโทระ": "https://bleach.fandom.com/wiki/Yasutora_Sado",
+        "มุงูรุมะ เคนเซย์": "https://bleach.fandom.com/wiki/Kensei_Muguruma",
+        "กริมจอว์ เจเกอร์แจ๊คส์": "https://bleach.fandom.com/wiki/Grimmjow_Jaegerjaquez",
+        "อิบะ เท็ตสึซาเอมอน": "https://bleach.fandom.com/wiki/Tetsuzaemon_Iba",
+        "ชิบะ ไคเอน": "https://bleach.fandom.com/wiki/Kaien_Shiba",
+        "ลิลเล บาร์โร": "https://bleach.fandom.com/wiki/Lille_Barro",
+        "เทียร์ ฮาลิเบล": "https://bleach.fandom.com/wiki/Tier_Harribel",
+        "อุลคิโอร่า ชิฟเฟอร์": "https://bleach.fandom.com/wiki/Ulquiorra_Cifer",
+        "ยามี่ ลีอาโก้": "https://bleach.fandom.com/wiki/Yammy_Llargo",
+        "คอยโยตี้ สตาร์ค": "https://bleach.fandom.com/wiki/Coyote_Starrk",
+        "โนอิตร้า กิลก้า": "https://bleach.fandom.com/wiki/Nnoitra_Gilga",
+        "เนลลิเอล ทู โอเดลชวานค์": "https://bleach.fandom.com/wiki/Nelliel_Tu_Odelschwanck",
+        "ชิบะ คูคาคุ": "https://bleach.fandom.com/wiki/Kūkaku_Shiba",
+        "ลุปปี้ อันเทนอร์": "https://bleach.fandom.com/wiki/Luppi_Antenor"
+      },
+      "naruto": {
+        "ฮาตาเกะ คาคาชิ": "https://naruto.fandom.com/wiki/Kakashi_Hatake",
+        "โอโรจิมารุ": "https://naruto.fandom.com/wiki/Orochimaru",
+        "จิไรยะ": "https://naruto.fandom.com/wiki/Jiraiya",
+        "คิลเลอร์บี": "https://naruto.fandom.com/wiki/Killer_B",
+        "ยามาโตะ": "https://naruto.fandom.com/wiki/Yamato",
+        "ไรคาเงะรุ่นที่สี่": "https://naruto.fandom.com/wiki/A_(Fourth_Raikage)",
+        "ดารุย": "https://naruto.fandom.com/wiki/Darui",
+        "ไรคาเงะรุ่นที่สาม": "https://naruto.fandom.com/wiki/A_(Third_Raikage)",
+        "คินคาคุ": "https://naruto.fandom.com/wiki/Kinkaku",
+        "กินคาคุ": "https://naruto.fandom.com/wiki/Ginkaku"
+      },
+      "kuroko-no-basket": {
+        "แนช โกลด์ จูเนียร์": "https://kurokonobasuke.fandom.com/wiki/Nash_Gold_Jr."
+      },
+      "prince-of-tennis": {
+        "ฮาระ เท็ตสึยะ": "https://princeoftennis.fandom.com/wiki/Tetsuya_Hara"
+      },
+      "reborn": {
+        "เบียงกี้": "https://reborn.fandom.com/wiki/Bianchi",
+        "เบียคุรัน": "https://reborn.fandom.com/wiki/Byakuran",
+        "ดีโน่": "https://reborn.fandom.com/wiki/Dino",
+        "ฟง": "https://reborn.fandom.com/wiki/Fon",
+        "จี": "https://reborn.fandom.com/wiki/G",
+        "สกัล": "https://reborn.fandom.com/wiki/Skull",
+        "สปาน่า": "https://reborn.fandom.com/wiki/Spanner",
+        "ยูนิ": "https://reborn.fandom.com/wiki/Uni",
+        "ซันซัส": "https://reborn.fandom.com/wiki/Xanxus"
+      },
+      "solo-leveling": {
+        "โจนัส": "https://solo-leveling.fandom.com/wiki/Jonas",
+        "คาร์กัลกัน": "https://solo-leveling.fandom.com/wiki/Kargalgan",
+        "โทมัส อังเดร": "https://solo-leveling.fandom.com/wiki/Thomas_Andre"
+      }
+    },
+    "rarity1": [
+      ["อาบาราอิ เร็นจิ", "เร็นจิ", "Renji Abarai", "Abarai Renji", "Renji"],
+      ["จิไรยะ", "Jiraiya"],
+      ["ซาโดะ ยาสึโทระ", "ซาโดะ", "แชด", "Yasutora Sado", "Sado Yasutora", "Yasutora", "Sado", "Chad"],
+      ["ซันซัส", "Xanxus"],
+      ["ฮิซางิ ชูเฮ", "ชูเฮ", "ฮิซางิ", "Shūhei Hisagi", "Hisagi Shūhei", "Shūhei", "Hisagi"]
+    ],
+    "rarity2": [
+      ["โอโรจิมารุ", "Orochimaru"],
+      ["กริมจอว์ เจเกอร์แจ๊คส์", "กริมจอว์", "Grimmjow Jaegerjaquez", "Grimmjow"],
+      ["ดีโน่", "Dino", "Dino Cavallone"],
+      ["ยามี่ ลีอาโก้", "ยามี่", "Yammy Llargo", "Yammy"],
+      ["เบียคุรัน", "Byakuran"],
+      ["เบียงกี้", "Bianchi"],
+      ["อุลคิโอร่า ชิฟเฟอร์", "อุลคิโอร่า", "Ulquiorra Cifer", "Ulquiorra"],
+      ["เทียร์ ฮาลิเบล", "ฮาลิเบล", "Tier Harribel", "Harribel", "Halibel"],
+      ["คิลเลอร์บี", "บี", "Killer B", "Killer Bee"],
+      ["ยูนิ", "Uni", "Yuni"]
+    ],
+    "rarity3": [
+      ["ฮาตาเกะ คาคาชิ", "คาคาชิ", "Kakashi Hatake", "Hatake Kakashi", "Kakashi"],
+      ["มุงูรุมะ เคนเซย์", "เคนเซย์", "Kensei Muguruma", "Muguruma Kensei", "Kensei"],
+      ["อิบะ เท็ตสึซาเอมอน", "เท็ตสึซาเอมอน", "อิบะ", "Tetsuzaemon Iba", "Iba Tetsuzaemon", "Tetsuzaemon", "Iba"],
+      ["ลิลเล บาร์โร", "ลิลเล", "Lille Barro", "Lille"],
+      ["เนลลิเอล ทู โอเดลชวานค์", "เนลลิเอล", "เนล", "Nelliel Tu Odelschwanck", "Nelliel", "Nel"],
+      ["โนอิตร้า กิลก้า", "โนอิตร้า", "Nnoitra Gilga", "Nnoitra"],
+      ["ยามาโตะ", "Yamato"],
+      ["โทมัส อังเดร", "โทมัส", "โกไลแอธ", "Thomas Andre", "Thomas", "Goliath"],
+      ["ชิบะ ไคเอน", "ไคเอน", "Kaien Shiba", "Shiba Kaien", "Kaien"],
+      ["สกัล", "Skull"],
+      ["สปาน่า", "Spanner"]
+    ],
+    "rarity4": [
+      ["คอยโยตี้ สตาร์ค", "สตาร์ค", "Coyote Starrk", "Starrk"],
+      ["จี", "G"],
+      ["ดารุย", "Darui"],
+      ["คินคาคุ", "Kinkaku"],
+      ["ลุปปี้ อันเทนอร์", "ลุปปี้", "Luppi Antenor", "Luppi"],
+      ["ชิบะ คูคาคุ", "คูคาคุ", "Kūkaku Shiba", "Shiba Kūkaku", "Kūkaku"],
+      ["คาร์กัลกัน", "Kargalgan"],
+      ["ไรคาเงะรุ่นที่สาม", "ไรคาเงะรุ่นที่ 3", "Third Raikage", "Sandaime Raikage"]
+    ],
+    "rarity5": [
+      ["ไรคาเงะรุ่นที่สี่", "ไรคาเงะรุ่นที่ 4", "Fourth Raikage", "Yondaime Raikage"],
+      ["ฟง", "Fon"],
+      ["กินคาคุ", "Ginkaku"],
+      ["แนช โกลด์ จูเนียร์", "แนช", "Nash Gold Jr.", "Nash Gold", "Nash"],
+      ["ฮาระ เท็ตสึยะ", "Tetsuya Hara", "Hara Tetsuya"],
+      ["โจนัส", "Jonas"]
+    ]
+  },
+  {
+    "id": "eye-patch",
+    "question": "บอกชื่อตัวละครที่ใส่ที่ปิดตา 1 คน",
+    "sources": {
+      "bleach": {
+        "ซาราคิ เคนปาจิ": "https://bleach.fandom.com/wiki/Kenpachi_Zaraki",
+        "โนอิตร้า กิลก้า": "https://bleach.fandom.com/wiki/Nnoitra_Gilga",
+        "เปสเช่": "https://bleach.fandom.com/wiki/Pesche_Guatiche",
+        "เทสลา ลินโดครูซ": "https://bleach.fandom.com/wiki/Tesra_Lindocruz",
+        "คุตสึซาวะ กิริโกะ": "https://bleach.fandom.com/wiki/Giriko_Kutsuzawa",
+        "เคียวราคุ ชุนซุย": "https://bleach.fandom.com/wiki/Shunsui_Kyōraku"
+      },
+      "naruto": {
+        "ฮาตาเกะ คาคาชิ": "https://naruto.fandom.com/wiki/Kakashi_Hatake",
+        "ชิมูระ ดันโซ": "https://naruto.fandom.com/wiki/Danzō_Shimura",
+        "อาโอะ": "https://naruto.fandom.com/wiki/Ao",
+        "โดได": "https://naruto.fandom.com/wiki/Dodai",
+        "มุนาชิ จินปาจิ": "https://naruto.fandom.com/wiki/Jinpachi_Munashi"
+      },
+      "reborn": {
+        "โครม โดคุโร": "https://reborn.fandom.com/wiki/Chrome_Dokuro"
+      },
+      "prince-of-tennis": {
+        "ซานาดะ เก็นอิจิโร่": "https://princeoftennis.fandom.com/wiki/Genichirō_Sanada"
+      }
+    },
+    "rarity1": [
+      ["ฮาตาเกะ คาคาชิ", "คาคาชิ", "Kakashi Hatake", "Hatake Kakashi", "Kakashi"],
+      ["ซาราคิ เคนปาจิ", "เคนปาจิ", "Kenpachi Zaraki", "Zaraki Kenpachi", "Kenpachi", "Zaraki"],
+      ["โครม โดคุโร", "โครม", "นางิ", "Chrome Dokuro", "Chrome", "Nagi"]
+    ],
+    "rarity2": [
+      ["เคียวราคุ ชุนซุย", "ชุนซุย", "เคียวราคุ", "Shunsui Kyōraku", "Kyōraku Shunsui", "Shunsui", "Kyōraku"],
+      ["ชิมูระ ดันโซ", "ดันโซ", "Danzō Shimura", "Shimura Danzō", "Danzō"],
+      ["อาโอะ", "Ao"],
+      ["โนอิตร้า กิลก้า", "โนอิตร้า", "Nnoitra Gilga", "Nnoitra"]
+    ],
+    "rarity3": [
+      ["ซานาดะ เก็นอิจิโร่", "ซานาดะ", "Gen'ichirō Sanada", "Sanada Gen'ichirō", "Sanada"],
+      ["เปสเช่", "Pesche Guatiche", "Pesche"]
+    ],
+    "rarity4": [
+      ["คุตสึซาวะ กิริโกะ", "กิริโกะ", "Giriko Kutsuzawa", "Kutsuzawa Giriko", "Giriko"],
+      ["เทสลา ลินโดครูซ", "เทสลา", "Tesra Lindocruz", "Tesra"],
+      ["โดได", "Dodai"],
+      ["มุนาชิ จินปาจิ", "จินปาจิ", "Jinpachi Munashi", "Munashi Jinpachi", "Jinpachi"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "earrings",
+    "question": "บอกชื่อตัวละครที่ใส่ต่างหู 1 คน",
+    "sources": {
+      "bleach": {
+        "ดอร์โดนี่": "https://bleach.fandom.com/wiki/Dordoni_Alessandro_Del_Socaccio",
+        "โคเท็ตสึ อิซาเนะ": "https://bleach.fandom.com/wiki/Isane_Kotetsu",
+        "มุงูรุมะ เคนเซย์": "https://bleach.fandom.com/wiki/Kensei_Muguruma",
+        "คุโรซึจิ มายูริ": "https://bleach.fandom.com/wiki/Mayuri_Kurotsuchi",
+        "โซมาริ เลอโร": "https://bleach.fandom.com/wiki/Zommari_Rureaux"
+      },
+      "haikyu": {
+        "อุไค เคย์ชิน": "https://haikyuu.fandom.com/wiki/Keishin_Ukai",
+        "ทานากะ ซาเอโกะ": "https://haikyuu.fandom.com/wiki/Saeko_Tanaka",
+        "เทรุชิมะ ยูจิ": "https://haikyuu.fandom.com/wiki/Yūji_Terushima"
+      },
+      "kuroko-no-basket": {
+        "เจสัน ซิลเวอร์": "https://kurokonobasuke.fandom.com/wiki/Jason_Silver",
+        "แนช โกลด์ จูเนียร์": "https://kurokonobasuke.fandom.com/wiki/Nash_Gold_Jr.",
+        "คิเสะ เรียวตะ": "https://kurokonobasuke.fandom.com/wiki/Ryōta_Kise",
+        "ไฮซากิ โชโงะ": "https://kurokonobasuke.fandom.com/wiki/Shōgo_Haizaki"
+      },
+      "naruto": {
+        "อาโอะ": "https://naruto.fandom.com/wiki/Ao",
+        "อาคิมิจิ โจจิ": "https://naruto.fandom.com/wiki/Chōji_Akimichi",
+        "ยามานากะ อิโนะ": "https://naruto.fandom.com/wiki/Ino_Yamanaka",
+        "นารา ชิกามารุ": "https://naruto.fandom.com/wiki/Shikamaru_Nara",
+        "คารุย": "https://naruto.fandom.com/wiki/Karui",
+        "อุทาทาเนะ โคฮารุ": "https://naruto.fandom.com/wiki/Koharu_Utatane",
+        "คาซามัตสึริ โมเอกิ": "https://naruto.fandom.com/wiki/Moegi_Kazamatsuri",
+        "โอโรจิมารุ": "https://naruto.fandom.com/wiki/Orochimaru",
+        "เท็มาริ": "https://naruto.fandom.com/wiki/Temari",
+        "เท็นเท็น": "https://naruto.fandom.com/wiki/Tenten",
+        "ยาฮิโกะ": "https://naruto.fandom.com/wiki/Yahiko"
+      },
+      "prince-of-tennis": {
+        "ไซเซ็น ฮิคารุ": "https://princeoftennis.fandom.com/wiki/Hikaru_Zaizen",
+        "ฮาคามาดะ อิโซ": "https://princeoftennis.fandom.com/wiki/Izō_Hakamada",
+        "เจ. เจ. ดอร์เกียส": "https://princeoftennis.fandom.com/wiki/J._J._Dorgias",
+        "มุตสึ ยูโฮ": "https://princeoftennis.fandom.com/wiki/Yūho_Mutsu"
+      },
+      "reborn": {
+        "โครกองต์ บูช": "https://reborn.fandom.com/wiki/Croquant_Bouche",
+        "เดม่อน สเปโด": "https://reborn.fandom.com/wiki/Demon_Spade",
+        "ไอริส เฮปเบิร์น": "https://reborn.fandom.com/wiki/Iris_Hepburn",
+        "ชิบากิ จิโร่": "https://reborn.fandom.com/wiki/Jiro_Shibaki",
+        "คิเคียว": "https://reborn.fandom.com/wiki/Kikyo",
+        "โรคุโด มุคุโร่": "https://reborn.fandom.com/wiki/Mukuro_Rokudo"
+      }
+    },
+    "rarity1": [
+      ["นารา ชิกามารุ", "ชิกามารุ", "Shikamaru Nara", "Nara Shikamaru", "Shikamaru"],
+      ["คิเสะ เรียวตะ", "คิเสะ", "Ryōta Kise", "Kise Ryōta", "Kise"],
+      ["คุโรซึจิ มายูริ", "มายูริ", "Mayuri Kurotsuchi", "Kurotsuchi Mayuri", "Mayuri"],
+      ["โรคุโด มุคุโร่", "มุคุโร่", "Mukuro Rokudō", "Rokudō Mukuro", "Mukuro"]
+    ],
+    "rarity2": [
+      ["โอโรจิมารุ", "Orochimaru"],
+      ["อุไค เคย์ชิน", "เคย์ชิน", "อุไค", "Keishin Ukai", "Ukai Keishin", "Keishin", "Ukai"],
+      ["เดม่อน สเปโด", "เดม่อน", "สเปโด", "Demon Spade", "Daemon Spade", "Demon", "Daemon", "Spade"],
+      ["อาโอะ", "Ao"],
+      ["ยามานากะ อิโนะ", "อิโนะ", "Ino Yamanaka", "Yamanaka Ino", "Ino"],
+      ["มุงูรุมะ เคนเซย์", "เคนเซย์", "Kensei Muguruma", "Muguruma Kensei", "Kensei"],
+      ["อาคิมิจิ โจจิ", "โจจิ", "Chōji Akimichi", "Akimichi Chōji", "Chōji"],
+      ["ไฮซากิ โชโงะ", "ไฮซากิ", "Shōgo Haizaki", "Haizaki Shōgo", "Haizaki"],
+      ["เจสัน ซิลเวอร์", "ซิลเวอร์", "Jason Silver", "Silver"],
+      ["เท็มาริ", "Temari"]
+    ],
+    "rarity3": [
+      ["ยาฮิโกะ", "เพนวิถีเทวะ", "Yahiko", "Deva Path"],
+      ["โคเท็ตสึ อิซาเนะ", "อิซาเนะ", "Isane Kotetsu", "Kotetsu Isane", "Isane"],
+      ["ทานากะ ซาเอโกะ", "ซาเอโกะ", "Saeko Tanaka", "Tanaka Saeko", "Saeko"],
+      ["เท็นเท็น", "Tenten"],
+      ["เทรุชิมะ ยูจิ", "เทรุชิมะ", "Yūji Terushima", "Terushima Yūji", "Terushima"],
+      ["ดอร์โดนี่", "Dordoni Alessandro Del Socaccio", "Dordoni"],
+      ["คิเคียว", "Kikyo"],
+      ["เจ. เจ. ดอร์เกียส", "ดอร์เกียส", "J. J. Dorgias", "Dorgias"]
+    ],
+    "rarity4": [
+      ["คารุย", "Karui"],
+      ["แนช โกลด์ จูเนียร์", "แนช", "Nash Gold Jr.", "Nash Gold", "Nash"],
+      ["โซมาริ เลอโร", "โซมาริ", "Zommari Rureaux", "Zommari"],
+      ["ไซเซ็น ฮิคารุ", "ไซเซ็น", "Hikaru Zaizen", "Zaizen Hikaru", "Zaizen"],
+      ["ฮาคามาดะ อิโซ", "ฮาคามาดะ", "Izō Hakamada", "Hakamada Izō", "Hakamada"],
+      ["คาซามัตสึริ โมเอกิ", "โมเอกิ", "Moegi Kazamatsuri", "Kazamatsuri Moegi", "Moegi"],
+      ["ไอริส เฮปเบิร์น", "ไอริส", "Iris Hepburn", "Iris"]
+    ],
+    "rarity5": [
+      ["มุตสึ ยูโฮ", "ยูโฮ", "Yūho Mutsu", "Mutsu Yūho", "Yūho"],
+      ["อุทาทาเนะ โคฮารุ", "โคฮารุ", "Koharu Utatane", "Utatane Koharu", "Koharu"],
+      ["โครกองต์ บูช", "Croquant Bouche", "Croquant"],
+      ["ชิบากิ จิโร่", "Jiro Shibaki", "Shibaki Jiro"]
+    ]
+  },
+  {
+    "id": "team-captain",
+    "question": "บอกชื่อกัปตันทีมกีฬา 1 คน",
+    "sources": {
+      "haikyu": {
+        "ซาวามุระ ไดจิ": "https://haikyuu.fandom.com/wiki/Daichi_Sawamura",
+        "โออิคาวะ โทรุ": "https://haikyuu.fandom.com/wiki/Tōru_Oikawa",
+        "คุโรโอะ เท็ตสึโร่": "https://haikyuu.fandom.com/wiki/Tetsurō_Kuroo",
+        "โบคุโตะ โคทาโร่": "https://haikyuu.fandom.com/wiki/Kōtarō_Bokuto",
+        "อุชิจิมะ วาคาโทชิ": "https://haikyuu.fandom.com/wiki/Wakatoshi_Ushijima",
+        "คิตะ ชินสุเกะ": "https://haikyuu.fandom.com/wiki/Shinsuke_Kita",
+        "มิยะ อัตสึมุ": "https://haikyuu.fandom.com/wiki/Atsumu_Miya",
+        "เอ็นโนะชิตะ ชิคาระ": "https://haikyuu.fandom.com/wiki/Chikara_Ennoshita",
+        "ยามากุจิ ทาดาชิ": "https://haikyuu.fandom.com/wiki/Tadashi_Yamaguchi",
+        "ฟุตาคุจิ เคนจิ": "https://haikyuu.fandom.com/wiki/Kenji_Futakuchi",
+        "เทรุชิมะ ยูจิ": "https://haikyuu.fandom.com/wiki/Yūji_Terushima",
+        "คิริว วาคัตสึ": "https://haikyuu.fandom.com/wiki/Wakatsu_Kiryū",
+        "ฮินาตะ โชโย": "https://haikyuu.fandom.com/wiki/Shōyō_Hinata"
+      },
+      "kuroko-no-basket": {
+        "ฮิวงะ จุนเปย์": "https://kurokonobasuke.fandom.com/wiki/Junpei_Hyūga",
+        "อาคาชิ เซย์จูโร่": "https://kurokonobasuke.fandom.com/wiki/Seijūrō_Akashi",
+        "คาซามัตสึ ยูคิโอะ": "https://kurokonobasuke.fandom.com/wiki/Yukio_Kasamatsu",
+        "โอทสึโบะ ไทสุเกะ": "https://kurokonobasuke.fandom.com/wiki/Taisuke_Ōtsubo",
+        "อิมาโยชิ โชอิจิ": "https://kurokonobasuke.fandom.com/wiki/Shoichi_Imayoshi",
+        "วาคามัตสึ โคสุเกะ": "https://kurokonobasuke.fandom.com/wiki/Kōsuke_Wakamatsu",
+        "โอคามูระ เคนอิจิ": "https://kurokonobasuke.fandom.com/wiki/Kenichi_Okamura",
+        "นิจิมูระ ชูโซ": "https://kurokonobasuke.fandom.com/wiki/Shūzō_Nijimura",
+        "ฮานามิยะ มาโคโตะ": "https://kurokonobasuke.fandom.com/wiki/Makoto_Hanamiya",
+        "ฮายาคาวะ มิตสึฮิโระ": "https://kurokonobasuke.fandom.com/wiki/Mitsuhiro_Hayakawa",
+        "ฮิมุโระ ทัตสึยะ": "https://kurokonobasuke.fandom.com/wiki/Tatsuya_Himuro",
+        "คิโยชิ เท็ปเป": "https://kurokonobasuke.fandom.com/wiki/Teppei_Kiyoshi"
+      },
+      "prince-of-tennis": {
+        "เทะสึกะ คุนิมิสึ": "https://princeoftennis.fandom.com/wiki/Kunimitsu_Tezuka",
+        "อาโตเบะ เคย์โกะ": "https://princeoftennis.fandom.com/wiki/Keigo_Atobe",
+        "ยูคิมูระ เซอิจิ": "https://princeoftennis.fandom.com/wiki/Seiichi_Yukimura",
+        "ชิราอิชิ คุราโนะสุเกะ": "https://princeoftennis.fandom.com/wiki/Kuranosuke_Shiraishi",
+        "ทาจิบานะ คิปเป": "https://princeoftennis.fandom.com/wiki/Kippei_Tachibana",
+        "คิเทะ เอชิโร่": "https://princeoftennis.fandom.com/wiki/Eishirō_Kite",
+        "คิริฮาระ อาคายะ": "https://princeoftennis.fandom.com/wiki/Akaya_Kirihara",
+        "ไคโด คาโอรุ": "https://princeoftennis.fandom.com/wiki/Kaoru_Kaidō",
+        "ฮิโยชิ วาคาชิ": "https://princeoftennis.fandom.com/wiki/Wakashi_Hiyoshi",
+        "เบียวโดอิน โฮโอ": "https://princeoftennis.fandom.com/wiki/Hōō_Byōdōin",
+        "โอนิ จูจิโร่": "https://princeoftennis.fandom.com/wiki/Jūjirō_Oni",
+        "โอจิ สึคิมิตสึ": "https://princeoftennis.fandom.com/wiki/Tsukimitsu_Ochi",
+        "ทาเนกาชิมะ ชูจิ": "https://princeoftennis.fandom.com/wiki/Shūji_Tanegashima"
+      },
+      "reborn": {
+        "ซาซางาวะ เรียวเฮ": "https://reborn.fandom.com/wiki/Ryohei_Sasagawa",
+        "โมจิดะ เคนสุเกะ": "https://reborn.fandom.com/wiki/Kensuke_Mochida"
+      }
+    },
+    "rarity1": [
+      ["อาคาชิ เซย์จูโร่", "อาคาชิ", "Seijūrō Akashi", "Akashi Seijūrō", "Akashi"],
+      ["ซาวามุระ ไดจิ", "ซาวามุระ", "Daichi Sawamura", "Sawamura Daichi", "Sawamura", "ไดจิ", "Daichi"],
+      ["ฮิวงะ จุนเปย์", "ฮิวงะ", "Junpei Hyūga", "Hyūga Junpei", "Hyūga"],
+      ["โบคุโตะ โคทาโร่", "โบคุโตะ", "Kōtarō Bokuto", "Bokuto Kōtarō", "Bokuto"],
+      ["อุชิจิมะ วาคาโทชิ", "อุชิจิมะ", "Wakatoshi Ushijima", "Ushijima Wakatoshi", "Ushijima", "อุชิวากะ", "Ushiwaka"],
+      ["โออิคาวะ โทรุ", "โออิคาวะ", "Tōru Oikawa", "Oikawa Tōru", "Oikawa"],
+      ["เทะสึกะ คุนิมิสึ", "เทะสึกะ", "Kunimitsu Tezuka", "Tezuka Kunimitsu", "Tezuka"],
+      ["คุโรโอะ เท็ตสึโร่", "คุโรโอะ", "Tetsurō Kuroo", "Kuroo Tetsurō", "Kuroo"]
+    ],
+    "rarity2": [
+      ["อาโตเบะ เคย์โกะ", "อาโตเบะ", "Keigo Atobe", "Atobe Keigo", "Atobe"],
+      ["ยามากุจิ ทาดาชิ", "ยามากุจิ", "Tadashi Yamaguchi", "Yamaguchi Tadashi", "Yamaguchi"],
+      ["ซาซางาวะ เรียวเฮ", "เรียวเฮ", "Ryōhei Sasagawa", "Sasagawa Ryōhei", "Ryōhei"],
+      ["ชิราอิชิ คุราโนะสุเกะ", "ชิราอิชิ", "Kuranosuke Shiraishi", "Shiraishi Kuranosuke", "Shiraishi"],
+      ["ไคโด คาโอรุ", "ไคโด", "Kaoru Kaidō", "Kaidō Kaoru", "Kaidō", "Kaidoh"],
+      ["คิริฮาระ อาคายะ", "คิริฮาระ", "Akaya Kirihara", "Kirihara Akaya", "Kirihara"]
+    ],
+    "rarity3": [
+      ["ฮินาตะ โชโย", "ฮินาตะ", "Shōyō Hinata", "Hinata Shōyō", "Hinata", "โชโย", "Shōyō"],
+      ["คิโยชิ เท็ปเป", "คิโยชิ", "Teppei Kiyoshi", "Kiyoshi Teppei", "Kiyoshi"],
+      ["มิยะ อัตสึมุ", "Atsumu Miya", "Miya Atsumu", "อัตสึมุ", "Atsumu", "มิยะ", "Miya"],
+      ["ยูคิมูระ เซอิจิ", "ยูคิมูระ", "Seiichi Yukimura", "Yukimura Seiichi", "Yukimura"],
+      ["คาซามัตสึ ยูคิโอะ", "คาซามัตสึ", "Yukio Kasamatsu", "Kasamatsu Yukio", "Kasamatsu"],
+      ["ฮิมุโระ ทัตสึยะ", "ฮิมุโระ", "Tatsuya Himuro", "Himuro Tatsuya", "Himuro"],
+      ["โอนิ จูจิโร่", "โอนิ", "Jūjirō Oni", "Oni Jūjirō", "Oni"],
+      ["อิมาโยชิ โชอิจิ", "อิมาโยชิ", "Shoichi Imayoshi", "Imayoshi Shoichi", "Imayoshi"],
+      ["เอ็นโนะชิตะ ชิคาระ", "เอ็นโนะชิตะ", "Chikara Ennoshita", "Ennoshita Chikara", "Ennoshita"],
+      ["เบียวโดอิน โฮโอ", "เบียวโดอิน", "Hōō Byōdōin", "Byōdōin Hōō", "Byōdōin"],
+      ["โอทสึโบะ ไทสุเกะ", "โอทสึโบะ", "Taisuke Ōtsubo", "Ōtsubo Taisuke", "Ōtsubo"],
+      ["ฮานามิยะ มาโคโตะ", "ฮานามิยะ", "Makoto Hanamiya", "Hanamiya Makoto", "Hanamiya"],
+      ["โอคามูระ เคนอิจิ", "โอคามูระ", "Kenichi Okamura", "Okamura Kenichi", "Okamura"]
+    ],
+    "rarity4": [
+      ["วาคามัตสึ โคสุเกะ", "วาคามัตสึ", "Kōsuke Wakamatsu", "Wakamatsu Kōsuke", "Wakamatsu"],
+      ["ทาจิบานะ คิปเป", "ทาจิบานะ", "Kippei Tachibana", "Tachibana Kippei", "Tachibana"],
+      ["ฟุตาคุจิ เคนจิ", "ฟุตาคุจิ", "Kenji Futakuchi", "Futakuchi Kenji", "Futakuchi"],
+      ["คิตะ ชินสุเกะ", "คิตะ", "Shinsuke Kita", "Kita Shinsuke", "Kita"],
+      ["คิเทะ เอชิโร่", "คิเทะ", "Eishirō Kite", "Kite Eishirō", "Kite"],
+      ["โอจิ สึคิมิตสึ", "โอจิ", "Tsukimitsu Ochi", "Ochi Tsukimitsu", "Ochi"],
+      ["คิริว วาคัตสึ", "คิริว", "Wakatsu Kiryū", "Kiryū Wakatsu", "Kiryū"],
+      ["เทรุชิมะ ยูจิ", "เทรุชิมะ", "Yūji Terushima", "Terushima Yūji", "Terushima"]
+    ],
+    "rarity5": [
+      ["ทาเนกาชิมะ ชูจิ", "ทาเนกาชิมะ", "Shūji Tanegashima", "Tanegashima Shūji", "Tanegashima"],
+      ["ฮายาคาวะ มิตสึฮิโระ", "ฮายาคาวะ", "Mitsuhiro Hayakawa", "Hayakawa Mitsuhiro", "Hayakawa"],
+      ["นิจิมูระ ชูโซ", "นิจิมูระ", "Shūzō Nijimura", "Nijimura Shūzō", "Nijimura"],
+      ["โมจิดะ เคนสุเกะ", "โมจิดะ", "Kensuke Mochida", "Mochida Kensuke", "Mochida"],
+      ["ฮิโยชิ วาคาชิ", "ฮิโยชิ", "Wakashi Hiyoshi", "Hiyoshi Wakashi", "Hiyoshi"]
+    ]
+  },
+  {
+    "id": "vice-captain",
+    "question": "บอกชื่อรองกัปตันทีมกีฬา 1 คน",
+    "sources": {
+      "haikyu": {
+        "สึกะวาระ โคชิ": "https://haikyuu.fandom.com/wiki/Kōshi_Sugawara",
+        "อิวาอิซุมิ ฮาจิเมะ": "https://haikyuu.fandom.com/wiki/Hajime_Iwaizumi",
+        "อาคาอาชิ เคย์จิ": "https://haikyuu.fandom.com/wiki/Keiji_Akaashi",
+        "ไค โนบุยูกิ": "https://haikyuu.fandom.com/wiki/Nobuyuki_Kai",
+        "โอฮิระ เรอง": "https://haikyuu.fandom.com/wiki/Reon_Ōhira",
+        "คามาซากิ ยาซึชิ": "https://haikyuu.fandom.com/wiki/Yasushi_Kamasaki",
+        "โซเอคาวะ จิน": "https://haikyuu.fandom.com/wiki/Jin_Soekawa"
+      },
+      "kuroko-no-basket": {
+        "อิซึกิ ชุน": "https://kurokonobasuke.fandom.com/wiki/Shun_Izuki",
+        "มิบุจิ เรโอะ": "https://kurokonobasuke.fandom.com/wiki/Reo_Mibuchi",
+        "มิโดริมะ ชินทาโร่": "https://kurokonobasuke.fandom.com/wiki/Shintarō_Midorima",
+        "โคโบริ โคจิ": "https://kurokonobasuke.fandom.com/wiki/Kōji_Kobori",
+        "ฟุคุอิ เคนสุเกะ": "https://kurokonobasuke.fandom.com/wiki/Kensuke_Fukui",
+        "คิมูระ ชินสุเกะ": "https://kurokonobasuke.fandom.com/wiki/Shinsuke_Kimura",
+        "ซูสะ โยชิโนริ": "https://kurokonobasuke.fandom.com/wiki/Yoshinori_Susa"
+      },
+      "prince-of-tennis": {
+        "โออิชิ ชูอิจิโร่": "https://princeoftennis.fandom.com/wiki/Shūichirō_Ōishi",
+        "ซานาดะ เก็นอิจิโร่": "https://princeoftennis.fandom.com/wiki/Genichirō_Sanada",
+        "ซาเอกิ โคจิโร่": "https://princeoftennis.fandom.com/wiki/Kojirō_Saeki",
+        "คามิโอะ อากิระ": "https://princeoftennis.fandom.com/wiki/Akira_Kamio",
+        "ฮิงาชิคาตะ มาซามิ": "https://princeoftennis.fandom.com/wiki/Masami_Higashikata",
+        "โคอิชิคาวะ เคนจิโร่": "https://princeoftennis.fandom.com/wiki/Kenjirō_Koishikawa",
+        "คาอิ ยูจิโร่": "https://princeoftennis.fandom.com/wiki/Yūjirō_Kai",
+        "โนมุระ ทาคุยะ": "https://princeoftennis.fandom.com/wiki/Takuya_Nomura",
+        "มินาโมโตะ ทาคุมะ": "https://princeoftennis.fandom.com/wiki/Takuma_Minamoto",
+        "โมโมชิโระ ทาเคชิ": "https://princeoftennis.fandom.com/wiki/Takeshi_Momoshiro",
+        "ดุ๊ก วาตานาเบะ": "https://princeoftennis.fandom.com/wiki/Duke_Watanabe",
+        "ฮูลิโอ โรมัน": "https://princeoftennis.fandom.com/wiki/Julio_Roman",
+        "มิชาเอล บิสมาร์ค": "https://princeoftennis.fandom.com/wiki/Michael_Bismarck"
+      }
+    },
+    "rarity1": [
+      ["มิโดริมะ ชินทาโร่", "มิโดริมะ", "Shintarō Midorima", "Midorima Shintarō", "Midorima"],
+      ["สึกะวาระ โคชิ", "สึกะวาระ", "Kōshi Sugawara", "Sugawara Kōshi", "Sugawara", "สึกะ", "Suga"],
+      ["อิซึกิ ชุน", "อิซึกิ", "Shun Izuki", "Izuki Shun", "Izuki"],
+      ["อิวาอิซุมิ ฮาจิเมะ", "อิวาอิซุมิ", "Hajime Iwaizumi", "Iwaizumi Hajime", "Iwaizumi"],
+      ["โออิชิ ชูอิจิโร่", "โออิชิ", "Shūichirō Ōishi", "Ōishi Shūichirō", "Ōishi"],
+      ["ซานาดะ เก็นอิจิโร่", "ซานาดะ", "Gen'ichirō Sanada", "Sanada Gen'ichirō", "Sanada"]
+    ],
+    "rarity2": [
+      ["โมโมชิโระ ทาเคชิ", "โมโมชิโระ", "โมโมะ", "Takeshi Momoshiro", "Momoshiro Takeshi", "Momoshiro", "Momo"],
+      ["อาคาอาชิ เคย์จิ", "อาคาอาชิ", "Keiji Akaashi", "Akaashi Keiji", "Akaashi"],
+      ["มิบุจิ เรโอะ", "มิบุจิ", "Reo Mibuchi", "Mibuchi Reo", "Mibuchi"],
+      ["ดุ๊ก วาตานาเบะ", "ดุ๊ก", "Duke Watanabe", "Watanabe Duke", "Duke"],
+      ["ฟุคุอิ เคนสุเกะ", "ฟุคุอิ", "Kensuke Fukui", "Fukui Kensuke", "Fukui"]
+    ],
+    "rarity3": [
+      ["ซูสะ โยชิโนริ", "ซูสะ", "Yoshinori Susa", "Susa Yoshinori", "Susa"],
+      ["คามิโอะ อากิระ", "คามิโอะ", "Akira Kamio", "Kamio Akira", "Kamio"],
+      ["คิมูระ ชินสุเกะ", "คิมูระ", "Shinsuke Kimura", "Kimura Shinsuke", "Kimura"],
+      ["คามาซากิ ยาซึชิ", "คามาซากิ", "Yasushi Kamasaki", "Kamasaki Yasushi", "Kamasaki"],
+      ["โคโบริ โคจิ", "โคโบริ", "Kōji Kobori", "Kobori Kōji", "Kobori"],
+      ["มิชาเอล บิสมาร์ค", "บิสมาร์ค", "Michael Bismarck", "Bismarck Michael", "Bismarck"],
+      ["ซาเอกิ โคจิโร่", "ซาเอกิ", "Kojirō Saeki", "Saeki Kojirō", "Saeki"]
+    ],
+    "rarity4": [
+      ["โอฮิระ เรอง", "โอฮิระ", "Reon Ōhira", "Ōhira Reon", "Ōhira"],
+      ["ฮิงาชิคาตะ มาซามิ", "ฮิงาชิคาตะ", "Masami Higashikata", "Higashikata Masami", "Higashikata"],
+      ["โคอิชิคาวะ เคนจิโร่", "โคอิชิคาวะ", "Kenjirō Koishikawa", "Koishikawa Kenjirō", "Koishikawa"],
+      ["มินาโมโตะ ทาคุมะ", "มินาโมโตะ", "Takuma Minamoto", "Minamoto Takuma", "Minamoto"],
+      ["ฮูลิโอ โรมัน", "ฮูลิโอ", "Julio Roman", "Roman Julio", "Julio"]
+    ],
+    "rarity5": [
+      ["ไค โนบุยูกิ", "ไค", "Nobuyuki Kai", "Kai Nobuyuki"],
+      ["โซเอคาวะ จิน", "โซเอคาวะ", "Jin Soekawa", "Soekawa Jin", "Soekawa"],
+      ["คาอิ ยูจิโร่", "คาอิ", "Yūjirō Kai", "Kai Yūjirō"],
+      ["โนมุระ ทาคุยะ", "โนมุระ", "Takuya Nomura", "Nomura Takuya", "Nomura"]
+    ]
+  },
+  {
+    "id": "coach",
+    "question": "บอกชื่อโค้ชทีมกีฬา 1 คน",
+    "sources": {
+      "haikyu": {
+        "อุไค เคย์ชิน": "https://haikyuu.fandom.com/wiki/Keishin_Ukai",
+        "อุไค อิกเคย์": "https://haikyuu.fandom.com/wiki/Ikkei_Ukai",
+        "เนโกะมาตะ ยาสุฟุมิ": "https://haikyuu.fandom.com/wiki/Yasufumi_Nekomata",
+        "วาชิโจ ทันจิ": "https://haikyuu.fandom.com/wiki/Tanji_Washijō",
+        "อิริฮาตะ โนบุเทรุ": "https://haikyuu.fandom.com/wiki/Nobuteru_Irihata",
+        "มิโซงุจิ ซาดายูกิ": "https://haikyuu.fandom.com/wiki/Sadayuki_Mizoguchi",
+        "ยามิจิ ทาเคยูกิ": "https://haikyuu.fandom.com/wiki/Takeyuki_Yamiji",
+        "โออิวาเกะ ทาคุโร่": "https://haikyuu.fandom.com/wiki/Takurō_Oiwake",
+        "อานาบาระ ทาคาอากิ": "https://haikyuu.fandom.com/wiki/Takaaki_Anabara",
+        "แอรอน เมอร์ฟี": "https://haikyuu.fandom.com/wiki/Aaron_Murphy",
+        "ไซโต้ อากิระ": "https://haikyuu.fandom.com/wiki/Akira_Saitō",
+        "ฮิบาริดะ ฟุกิ": "https://haikyuu.fandom.com/wiki/Fuki_Hibarida",
+        "ฮิทากิ โคทาโร่": "https://haikyuu.fandom.com/wiki/Kotarō_Hitaki",
+        "คุซุริ มิจิโกะ": "https://haikyuu.fandom.com/wiki/Michiko_Kuzuri",
+        "โอซาโดะ ทัตสึมิ": "https://haikyuu.fandom.com/wiki/Tatsumi_Ōsado",
+        "โฮเซ บลังโก": "https://haikyuu.fandom.com/wiki/Jose_Blanco",
+        "นาโออิ มานาบุ": "https://haikyuu.fandom.com/wiki/Manabu_Naoi",
+        "อุตสึอิ ทาคาชิ": "https://haikyuu.fandom.com/wiki/Takashi_Utsui"
+      },
+      "kuroko-no-basket": {
+        "ไอดะ ริโกะ": "https://kurokonobasuke.fandom.com/wiki/Riko_Aida",
+        "ไอดะ คาเงโทระ": "https://kurokonobasuke.fandom.com/wiki/Kagetora_Aida",
+        "อารากิ มาซาโกะ": "https://kurokonobasuke.fandom.com/wiki/Masako_Araki",
+        "ฮาราซาวะ คัตสึโนริ": "https://kurokonobasuke.fandom.com/wiki/Katsunori_Harasawa",
+        "ทาเคอุจิ เก็นตะ": "https://kurokonobasuke.fandom.com/wiki/Genta_Takeuchi",
+        "ชิโรกาเนะ เอย์จิ": "https://kurokonobasuke.fandom.com/wiki/Eiji_Shirogane",
+        "นาคาทานิ มาซาอากิ": "https://kurokonobasuke.fandom.com/wiki/Masaaki_Nakatani",
+        "ชิโรกาเนะ โคโซ": "https://kurokonobasuke.fandom.com/wiki/Kōzō_Shirogane",
+        "ซานาดะ นาโอโตะ": "https://kurokonobasuke.fandom.com/wiki/Naoto_Sanada",
+        "ฮิราอิวะ โคจิ": "https://kurokonobasuke.fandom.com/wiki/Kōji_Hiraiwa",
+        "มัตสึโมโตะ ยูกิโนริ": "https://kurokonobasuke.fandom.com/wiki/Yukinori_Matsumoto",
+        "มัตสึโอกะ ไดโกะ": "https://kurokonobasuke.fandom.com/wiki/Daigo_Matsuoka",
+        "ฮานามิยะ มาโคโตะ": "https://kurokonobasuke.fandom.com/wiki/Makoto_Hanamiya"
+      },
+      "prince-of-tennis": {
+        "ริวซากิ ซูมิเระ": "https://princeoftennis.fandom.com/wiki/Sumire_Ryūzaki",
+        "ซาคากิ ทาโร่": "https://princeoftennis.fandom.com/wiki/Tarō_Sakaki",
+        "วาตานาเบะ โอซามุ": "https://princeoftennis.fandom.com/wiki/Osamu_Watanabe",
+        "โอจี": "https://princeoftennis.fandom.com/wiki/Ojī",
+        "สึเงะ ริวจิ": "https://princeoftennis.fandom.com/wiki/Ryūji_Tsuge",
+        "คุโรเบะ ยูกิโอะ": "https://princeoftennis.fandom.com/wiki/Yukio_Kurobe",
+        "มิฟุเนะ นิวโด": "https://princeoftennis.fandom.com/wiki/Nyudō_Mifūne",
+        "เอจิเซ็น นันจิโร่": "https://princeoftennis.fandom.com/wiki/Nanjirō_Echizen",
+        "ทาจิบานะ คิปเป": "https://princeoftennis.fandom.com/wiki/Kippei_Tachibana"
+      }
+    },
+    "rarity1": [
+      ["ไอดะ ริโกะ", "ริโกะ", "Riko Aida", "Aida Riko", "Riko"],
+      ["ไอดะ คาเงโทระ", "คาเงโทระ", "Kagetora Aida", "Aida Kagetora", "Kagetora"],
+      ["เนโกะมาตะ ยาสุฟุมิ", "เนโกะมาตะ", "Yasufumi Nekomata", "Nekomata Yasufumi", "Nekomata"],
+      ["อุไค เคย์ชิน", "Keishin Ukai", "Ukai Keishin", "เคย์ชิน", "Keishin"],
+      ["ริวซากิ ซูมิเระ", "ริวซากิ", "Sumire Ryūzaki", "Ryūzaki Sumire", "Ryūzaki"]
+    ],
+    "rarity2": [
+      ["อุไค อิกเคย์", "Ikkei Ukai", "Ukai Ikkei", "อิกเคย์", "Ikkei"],
+      ["วาชิโจ ทันจิ", "วาชิโจ", "Tanji Washijō", "Washijō Tanji", "Washijō"],
+      ["ทาเคอุจิ เก็นตะ", "ทาเคอุจิ", "Genta Takeuchi", "Takeuchi Genta", "Takeuchi"],
+      ["อิริฮาตะ โนบุเทรุ", "อิริฮาตะ", "Nobuteru Irihata", "Irihata Nobuteru", "Irihata"],
+      ["วาตานาเบะ โอซามุ", "วาตานาเบะ", "Osamu Watanabe", "Watanabe Osamu", "Watanabe"],
+      ["เอจิเซ็น นันจิโร่", "นันจิโร่", "Nanjirō Echizen", "Echizen Nanjirō", "Nanjirō"],
+      ["ซานาดะ นาโอโตะ", "ซานาดะ", "Naoto Sanada", "Sanada Naoto", "Sanada"],
+      ["อานาบาระ ทาคาอากิ", "อานาบาระ", "Takaaki Anabara", "Anabara Takaaki", "Anabara"],
+      ["นาคาทานิ มาซาอากิ", "นาคาทานิ", "Masaaki Nakatani", "Nakatani Masaaki", "Nakatani"],
+      ["อารากิ มาซาโกะ", "อารากิ", "Masako Araki", "Araki Masako", "Araki"]
+    ],
+    "rarity3": [
+      ["ฮานามิยะ มาโคโตะ", "ฮานามิยะ", "Makoto Hanamiya", "Hanamiya Makoto", "Hanamiya"],
+      ["ทาจิบานะ คิปเป", "ทาจิบานะ", "Kippei Tachibana", "Tachibana Kippei", "Tachibana"],
+      ["โออิวาเกะ ทาคุโร่", "โออิวาเกะ", "Takurō Oiwake", "Oiwake Takurō", "Oiwake"],
+      ["มิโซงุจิ ซาดายูกิ", "มิโซงุจิ", "Sadayuki Mizoguchi", "Mizoguchi Sadayuki", "Mizoguchi"],
+      ["ชิโรกาเนะ โคโซ", "Kōzō Shirogane", "Shirogane Kōzō"],
+      ["ฮาราซาวะ คัตสึโนริ", "ฮาราซาวะ", "Katsunori Harasawa", "Harasawa Katsunori", "Harasawa"],
+      ["ไซโต้ อากิระ", "ไซโต้", "Akira Saitō", "Saitō Akira", "Saitō"],
+      ["โอซาโดะ ทัตสึมิ", "โอซาโดะ", "Tatsumi Ōsado", "Ōsado Tatsumi", "Ōsado"],
+      ["อุตสึอิ ทาคาชิ", "อุตสึอิ", "Takashi Utsui", "Utsui Takashi", "Utsui"],
+      ["มิฟุเนะ นิวโด", "มิฟุเนะ", "Nyudō Mifūne", "Mifūne Nyudō", "Mifūne"],
+      ["โอจี", "โอจีซัง", "Ojī", "Oji-san"]
+    ],
+    "rarity4": [
+      ["ชิโรกาเนะ เอย์จิ", "Eiji Shirogane", "Shirogane Eiji"],
+      ["มัตสึโมโตะ ยูกิโนริ", "Yukinori Matsumoto", "Matsumoto Yukinori"],
+      ["ฮิราอิวะ โคจิ", "ฮิราอิวะ", "Kōji Hiraiwa", "Hiraiwa Kōji", "Hiraiwa"],
+      ["นาโออิ มานาบุ", "นาโออิ", "Manabu Naoi", "Naoi Manabu", "Naoi"],
+      ["แอรอน เมอร์ฟี", "เมอร์ฟี", "Aaron Murphy", "Murphy Aaron", "Murphy"],
+      ["ฮิทากิ โคทาโร่", "ฮิทากิ", "Kotarō Hitaki", "Hitaki Kotarō", "Hitaki"],
+      ["คุซุริ มิจิโกะ", "คุซุริ", "Michiko Kuzuri", "Kuzuri Michiko", "Kuzuri"],
+      ["โฮเซ บลังโก", "บลังโก", "Jose Blanco", "Blanco Jose", "Blanco"]
+    ],
+    "rarity5": [
+      ["คุโรเบะ ยูกิโอะ", "คุโรเบะ", "Yukio Kurobe", "Kurobe Yukio", "Kurobe"],
+      ["สึเงะ ริวจิ", "สึเงะ", "Ryūji Tsuge", "Tsuge Ryūji", "Tsuge"],
+      ["มัตสึโอกะ ไดโกะ", "มัตสึโอกะ", "Daigo Matsuoka", "Matsuoka Daigo", "Matsuoka"],
+      ["ยามิจิ ทาเคยูกิ", "ยามิจิ", "Takeyuki Yamiji", "Yamiji Takeyuki", "Yamiji"],
+      ["ฮิบาริดะ ฟุกิ", "ฮิบาริดะ", "Fuki Hibarida", "Hibarida Fuki", "Hibarida"],
+      ["ซาคากิ ทาโร่", "ซาคากิ", "Tarō Sakaki", "Sakaki Tarō", "Sakaki"]
+    ]
+  },
+  {
+    "id": "kansai-dialect",
+    "question": "บอกชื่อตัวละครที่พูดสำเนียงคันไซ 1 คน",
+    "sources": {
+      "haikyu": {
+        "มิยะ อัตสึมุ": "https://haikyuu.fandom.com/wiki/Atsumu_Miya",
+        "เมเอียน ชูโงะ": "https://haikyuu.fandom.com/wiki/Shūgo_Meian"
+      },
+      "bleach": {
+        "ฮิราโกะ ชินจิ": "https://bleach.fandom.com/wiki/Shinji_Hirako",
+        "อิจิมารุ กิน": "https://bleach.fandom.com/wiki/Gin_Ichimaru"
+      },
+      "kuroko-no-basket": {
+        "อิมาโยชิ โชอิจิ": "https://kurokonobasuke.fandom.com/wiki/Shoichi_Imayoshi"
+      },
+      "prince-of-tennis": {
+        "โอชิทาริ ยูชิ": "https://princeoftennis.fandom.com/wiki/Yūshi_Oshitari",
+        "ทาเนกาชิมะ ชูจิ": "https://princeoftennis.fandom.com/wiki/Shūji_Tanegashima"
+      }
+    },
+    "rarity1": [
+      ["อิจิมารุ กิน", "กิน", "Gin Ichimaru", "Ichimaru Gin", "Gin", "Ichimaru"],
+      ["ฮิราโกะ ชินจิ", "ชินจิ", "Shinji Hirako", "Hirako Shinji", "Shinji"],
+      ["มิยะ อัตสึมุ", "Atsumu Miya", "Miya Atsumu", "อัตสึมุ", "Atsumu", "มิยะ", "Miya"]
+    ],
+    "rarity2": [],
+    "rarity3": [
+      ["อิมาโยชิ โชอิจิ", "อิมาโยชิ", "Shoichi Imayoshi", "Imayoshi Shoichi", "Imayoshi"],
+      ["โอชิทาริ ยูชิ", "โอชิทาริ", "Yūshi Oshitari", "Oshitari Yūshi", "Oshitari"]
+    ],
+    "rarity4": [
+      ["ทาเนกาชิมะ ชูจิ", "ทาเนกาชิมะ", "Shūji Tanegashima", "Tanegashima Shūji", "Tanegashima"]
+    ],
+    "rarity5": [
+      ["เมเอียน ชูโงะ", "เมเอียน", "Shūgo Meian", "Meian Shūgo", "Meian"]
+    ]
+  },
+  {
+    "id": "twin",
+    "question": "บอกชื่อตัวละครที่มีพี่น้องฝาแฝด 1 คน",
+    "sources": {
+      "bleach": {
+        "คุโรซากิ คาริน": "https://bleach.fandom.com/wiki/Karin_Kurosaki",
+        "คุโรซากิ ยูซุ": "https://bleach.fandom.com/wiki/Yuzu_Kurosaki",
+        "ลอยด์ ลอยด์": "https://bleach.fandom.com/wiki/Loyd_Lloyd",
+        "รอยด์ ลอยด์": "https://bleach.fandom.com/wiki/Royd_Lloyd",
+        "ซาเอลอัปโปโร กรานซ์": "https://bleach.fandom.com/wiki/Szayelaporro_Granz",
+        "อิลฟอร์ท กรานซ์": "https://bleach.fandom.com/wiki/Yylfordt_Granz"
+      },
+      "haikyu": {
+        "มิยะ อัตสึมุ": "https://haikyuu.fandom.com/wiki/Atsumu_Miya",
+        "มิยะ โอซามุ": "https://haikyuu.fandom.com/wiki/Osamu_Miya"
+      },
+      "kuroko-no-basket": {
+        "ซาซากิ โชตะ": "https://kurokonobasuke.fandom.com/wiki/Genius_Twins",
+        "ซาซากิ โซตะ": "https://kurokonobasuke.fandom.com/wiki/Genius_Twins"
+      },
+      "naruto": {
+        "โอสึสึกิ ฮาโงโรโมะ": "https://naruto.fandom.com/wiki/Hagoromo_Ōtsutsuki",
+        "โอสึสึกิ ฮามุระ": "https://naruto.fandom.com/wiki/Hamura_Ōtsutsuki",
+        "ฮิวงะ ฮิอาชิ": "https://naruto.fandom.com/wiki/Hiashi_Hyūga",
+        "ฮิวงะ ฮิซาชิ": "https://naruto.fandom.com/wiki/Hizashi_Hyūga",
+        "ซาคอน": "https://naruto.fandom.com/wiki/Sakon_and_Ukon",
+        "อุคอน": "https://naruto.fandom.com/wiki/Sakon_and_Ukon"
+      },
+      "prince-of-tennis": {
+        "คิซาราซึ อัตสึชิ": "https://princeoftennis.fandom.com/wiki/Atsushi_Kisarazu",
+        "คิซาราซึ เรียว": "https://princeoftennis.fandom.com/wiki/Ryō_Kisarazu",
+        "มุตสึ ยูโฮ": "https://princeoftennis.fandom.com/wiki/Yūho_Mutsu",
+        "มุตสึ ยูมะ": "https://princeoftennis.fandom.com/wiki/Yūma_Mutsu",
+        "อันโตกิโน ดา เมดาโนเร": "https://princeoftennis.fandom.com/wiki/Antonio_da_Medanoré"
+      },
+      "reborn": {
+        "เบลเฟกอล": "https://reborn.fandom.com/wiki/Belphegor",
+        "ราซิเอล": "https://reborn.fandom.com/wiki/Rasiel"
+      }
+    },
+    "rarity1": [
+      ["มิยะ อัตสึมุ", "อัตสึมุ", "Atsumu Miya", "Miya Atsumu", "Atsumu"],
+      ["คุโรซากิ คาริน", "Karin Kurosaki", "Kurosaki Karin", "Karin", "คาริน"],
+      ["คุโรซากิ ยูซุ", "ยูซุ", "Yuzu Kurosaki", "Kurosaki Yuzu", "Yuzu"],
+      ["มิยะ โอซามุ", "โอซามุ", "Osamu Miya", "Miya Osamu", "Osamu"]
+    ],
+    "rarity2": [
+      ["ซาคอน", "Sakon"],
+      ["รอยด์ ลอยด์", "Royd Lloyd", "Royd"],
+      ["อุคอน", "Ukon"],
+      ["ฮิวงะ ฮิอาชิ", "ฮิอาชิ", "Hiashi Hyūga", "Hyūga Hiashi", "Hiashi"]
+    ],
+    "rarity3": [
+      ["โอสึสึกิ ฮาโงโรโมะ", "ฮาโงโรโมะ", "Hagoromo Ōtsutsuki", "Ōtsutsuki Hagoromo", "Hagoromo", "เซียนหกวิถี", "Sage of Six Paths"],
+      ["ซาเอลอัปโปโร กรานซ์", "ซาเอลอัปโปโร", "Szayelaporro Granz", "Szayelaporro"],
+      ["อิลฟอร์ท กรานซ์", "อิลฟอร์ท", "Yylfordt Granz", "Yylfordt"],
+      ["เบลเฟกอล", "Belphegor", "Bel"],
+      ["โอสึสึกิ ฮามุระ", "ฮามุระ", "Hamura Ōtsutsuki", "Ōtsutsuki Hamura", "Hamura"],
+      ["ฮิวงะ ฮิซาชิ", "ฮิซาชิ", "Hizashi Hyūga", "Hyūga Hizashi", "Hizashi"],
+      ["ราซิเอล", "Rasiel", "Jill"]
+    ],
+    "rarity4": [
+      ["คิซาราซึ อัตสึชิ", "อัตสึชิ", "Atsushi Kisarazu", "Kisarazu Atsushi", "Atsushi"],
+      ["อันโตกิโน ดา เมดาโนเร", "อันโตกิโน", "เมดาโนเร", "Antoquino da Medanoré", "Antoquino", "Medanoré", "Antonio da Medanoré"],
+      ["ซาซากิ โชตะ", "โชตะ", "Shōta Sasaki", "Sasaki Shōta", "Shōta"],
+      ["ลอยด์ ลอยด์", "Loyd Lloyd", "Loyd"],
+      ["มุตสึ ยูโฮ", "ยูโฮ", "Yūho Mutsu", "Mutsu Yūho", "Yūho"],
+      ["มุตสึ ยูมะ", "ยูมะ", "Yūma Mutsu", "Mutsu Yūma", "Yūma"]
+    ],
+    "rarity5": [
+      ["ซาซากิ โซตะ", "โซตะ", "Sōta Sasaki", "Sasaki Sōta", "Sōta"],
+      ["คิซาราซึ เรียว", "Ryō Kisarazu", "Kisarazu Ryō"]
+    ]
+  },
+  {
+    "id": "healer",
+    "question": "บอกชื่อตัวละครที่เป็นหมอหรือผู้รักษา 1 คน",
+    "sources": {
+      "bleach": {
+        "อุโนฮานะ เร็ตสึ": "https://bleach.fandom.com/wiki/Retsu_Unohana",
+        "โคเท็ตสึ อิซาเนะ": "https://bleach.fandom.com/wiki/Isane_Kotetsu",
+        "โคเท็ตสึ คิโยเนะ": "https://bleach.fandom.com/wiki/Kiyone_Kotetsu",
+        "ยามาดะ ฮานาทาโร่": "https://bleach.fandom.com/wiki/Hanatarō_Yamada",
+        "คิรินจิ เท็นจิโร่": "https://bleach.fandom.com/wiki/Tenjirō_Kirinji",
+        "คุโรซากิ อิชชิน": "https://bleach.fandom.com/wiki/Isshin_Kurosaki",
+        "อิชิดะ ริวเคน": "https://bleach.fandom.com/wiki/Ryūken_Ishida",
+        "อิโนอุเอะ โอริฮิเมะ": "https://bleach.fandom.com/wiki/Orihime_Inoue",
+        "อิชิดะ อุริว": "https://bleach.fandom.com/wiki/Uryū_Ishida",
+        "คุโรซากิ คาริน": "https://bleach.fandom.com/wiki/Karin_Kurosaki",
+        "คุโรซากิ ยูซุ": "https://bleach.fandom.com/wiki/Yuzu_Kurosaki"
+      },
+      "naruto": {
+        "สึนาเดะ": "https://naruto.fandom.com/wiki/Tsunade",
+        "ฮารุโนะ ซากุระ": "https://naruto.fandom.com/wiki/Sakura_Haruno",
+        "ชิซึเนะ": "https://naruto.fandom.com/wiki/Shizune",
+        "ยาคุชิ คาบุโตะ": "https://naruto.fandom.com/wiki/Kabuto_Yakushi",
+        "ยามานากะ อิโนะ": "https://naruto.fandom.com/wiki/Ino_Yamanaka",
+        "ยายจิโยะ": "https://naruto.fandom.com/wiki/Chiyo",
+        "โนฮาระ ริน": "https://naruto.fandom.com/wiki/Rin_Nohara",
+        "ยาคุชิ โนโนะ": "https://naruto.fandom.com/wiki/Nonō_Yakushi",
+        "ยาชามารุ": "https://naruto.fandom.com/wiki/Yashamaru",
+        "อินุซึกะ ฮานะ": "https://naruto.fandom.com/wiki/Hana_Inuzuka",
+        "ซี": "https://naruto.fandom.com/wiki/C",
+        "คาริน": "https://naruto.fandom.com/wiki/Karin"
+      },
+      "reborn": {
+        "ดร.ชามาล": "https://reborn.fandom.com/wiki/Doctor_Shamal",
+        "ลุสซูเรีย": "https://reborn.fandom.com/wiki/Lussuria"
+      },
+      "prince-of-tennis": {
+        "โทโนะ อัตสึเคียว": "https://princeoftennis.fandom.com/wiki/Atsukyō_Tōno"
+      },
+      "solo-leveling": {
+        "อีจูฮี": "https://solo-leveling.fandom.com/wiki/Lee_Joohee",
+        "มินบยองกยู": "https://solo-leveling.fandom.com/wiki/Min_Byung-Gyu",
+        "ชเวยูรา": "https://solo-leveling.fandom.com/wiki/Choi_Yoora"
+      }
+    },
+    "rarity1": [
+      ["ยาคุชิ คาบุโตะ", "คาบุโตะ", "Kabuto Yakushi", "Yakushi Kabuto", "Kabuto"],
+      ["อิโนอุเอะ โอริฮิเมะ", "โอริฮิเมะ", "Orihime Inoue", "Inoue Orihime", "Orihime"],
+      ["สึนาเดะ", "Tsunade"],
+      ["ฮารุโนะ ซากุระ", "ซากุระ", "Sakura Haruno", "Haruno Sakura", "Sakura"],
+      ["อุโนฮานะ เร็ตสึ", "เร็ตสึ", "Retsu Unohana", "Unohana Retsu", "Retsu", "อุโนฮานะ", "Unohana"]
+    ],
+    "rarity2": [
+      ["คุโรซากิ อิชชิน", "อิชชิน", "Isshin Kurosaki", "Kurosaki Isshin", "Isshin", "Isshin Shiba", "Shiba Isshin"],
+      ["ยามานากะ อิโนะ", "อิโนะ", "Ino Yamanaka", "Yamanaka Ino", "Ino"],
+      ["ยามาดะ ฮานาทาโร่", "ฮานาทาโร่", "Hanatarō Yamada", "Yamada Hanatarō", "Hanatarō"],
+      ["คิรินจิ เท็นจิโร่", "เท็นจิโร่", "Tenjirō Kirinji", "Kirinji Tenjirō", "Tenjirō", "คิรินจิ", "Kirinji"],
+      ["คาริน", "Karin"],
+      ["อีจูฮี", "จูฮี", "Lee Joohee", "I Juhui", "Joohee"],
+      ["ดร.ชามาล", "ชามาล", "หมอชามาล", "Doctor Shamal", "Dr. Shamal", "Shamal"]
+    ],
+    "rarity3": [
+      ["อิชิดะ อุริว", "อุริว", "Uryū Ishida", "Ishida Uryū", "Uryū"],
+      ["โคเท็ตสึ อิซาเนะ", "อิซาเนะ", "Isane Kotetsu", "Kotetsu Isane", "Isane"],
+      ["โนฮาระ ริน", "ริน", "Rin Nohara", "Nohara Rin", "Rin"],
+      ["มินบยองกยู", "บยองกยู", "Min Byung-Gyu", "Min Byeonggyu", "Byung-Gyu"],
+      ["ชิซึเนะ", "Shizune"],
+      ["ยายจิโยะ", "จิโยะ", "Chiyo"],
+      ["คุโรซากิ ยูซุ", "ยูซุ", "Yuzu Kurosaki", "Kurosaki Yuzu", "Yuzu"],
+      ["ซี", "C"]
+    ],
+    "rarity4": [
+      ["อิชิดะ ริวเคน", "ริวเคน", "Ryūken Ishida", "Ishida Ryūken", "Ryūken"],
+      ["โทโนะ อัตสึเคียว", "โทโนะ", "Atsukyō Tōno", "Tōno Atsukyō", "Tōno", "Tohno"],
+      ["โคเท็ตสึ คิโยเนะ", "คิโยเนะ", "Kiyone Kotetsu", "Kotetsu Kiyone", "Kiyone"],
+      ["คุโรซากิ คาริน", "Karin Kurosaki", "Kurosaki Karin"],
+      ["ลุสซูเรีย", "Lussuria"]
+    ],
+    "rarity5": [
+      ["อินุซึกะ ฮานะ", "ฮานะ", "Hana Inuzuka", "Inuzuka Hana", "Hana"],
+      ["ยาคุชิ โนโนะ", "โนโนะ", "Nonō Yakushi", "Yakushi Nonō", "Nonō"],
+      ["ยาชามารุ", "Yashamaru"],
+      ["ชเวยูรา", "ยูรา", "Choi Yoora", "Yoora"]
+    ]
+  },
+  {
+    "id": "school-teacher",
+    "question": "บอกชื่อตัวละครที่เป็นครูในโรงเรียน 1 คน",
+    "sources": {
+      "naruto": {
+        "อุมิโนะ อิรุกะ": "https://naruto.fandom.com/wiki/Iruka_Umino",
+        "มิซึกิ": "https://naruto.fandom.com/wiki/Mizuki",
+        "อาบุราเมะ ชิโนะ": "https://naruto.fandom.com/wiki/Shino_Aburame",
+        "มิทาราชิ อังโกะ": "https://naruto.fandom.com/wiki/Anko_Mitarashi",
+        "ซารุโทบิ โคโนฮะมารุ": "https://naruto.fandom.com/wiki/Konohamaru_Sarutobi",
+        "ไมท์ ไก": "https://naruto.fandom.com/wiki/Might_Guy",
+        "คาซามัตสึริ โมเอกิ": "https://naruto.fandom.com/wiki/Moegi_Kazamatsuri",
+        "ไซ": "https://naruto.fandom.com/wiki/Sai"
+      },
+      "haikyu": {
+        "ทาเคดะ อิตเท็ตสึ": "https://haikyuu.fandom.com/wiki/Ittetsu_Takeda",
+        "โอโนะ มินาโฮะ": "https://haikyuu.fandom.com/wiki/Minaho_Ono",
+        "สึกะวาระ โคชิ": "https://haikyuu.fandom.com/wiki/Kōshi_Sugawara",
+        "อาคางิ มิจินาริ": "https://haikyuu.fandom.com/wiki/Michinari_Akagi",
+        "เทชิโระ ทามาฮิโกะ": "https://haikyuu.fandom.com/wiki/Tamahiko_Teshiro"
+      },
+      "kuroko-no-basket": {
+        "ทาเคดะ เคนจิ": "https://kurokonobasuke.fandom.com/wiki/Kenji_Takeda"
+      },
+      "prince-of-tennis": {
+        "ริวซากิ ซูมิเระ": "https://princeoftennis.fandom.com/wiki/Sumire_Ryūzaki",
+        "ซาคากิ ทาโร่": "https://princeoftennis.fandom.com/wiki/Tarō_Sakaki"
+      },
+      "reborn": {
+        "เนซึ โดฮาจิโร่": "https://reborn.fandom.com/wiki/Dohachiro_Nezu",
+        "ดีโน่": "https://reborn.fandom.com/wiki/Dino"
+      },
+      "bleach": {
+        "ไอเซ็น โซสึเกะ": "https://bleach.fandom.com/wiki/Sousuke_Aizen",
+        "ยามาโมโตะ เก็นริวไซ ชิเงคุนิ": "https://bleach.fandom.com/wiki/Genryūsai_Shigekuni_Yamamoto"
+      }
+    },
+    "rarity1": [
+      ["อุมิโนะ อิรุกะ", "อิรุกะ", "Iruka Umino", "Umino Iruka", "Iruka"],
+      ["ทาเคดะ อิตเท็ตสึ", "อิตเท็ตสึ", "Ittetsu Takeda", "Takeda Ittetsu", "Ittetsu"]
+    ],
+    "rarity2": [
+      ["สึกะวาระ โคชิ", "สึกะวาระ", "Kōshi Sugawara", "Sugawara Kōshi", "Sugawara", "สึกะ", "Suga"],
+      ["ไซ", "Sai"],
+      ["ดีโน่", "Dino"],
+      ["อาบุราเมะ ชิโนะ", "ชิโนะ", "Shino Aburame", "Aburame Shino", "Shino"],
+      ["ซารุโทบิ โคโนฮะมารุ", "โคโนฮะมารุ", "Konohamaru Sarutobi", "Sarutobi Konohamaru", "Konohamaru"],
+      ["ริวซากิ ซูมิเระ", "อาจารย์ริวซากิ", "ซูมิเระ", "ริวซากิ", "Sumire Ryūzaki", "Ryūzaki Sumire", "Sumire", "Ryūzaki"]
+    ],
+    "rarity3": [
+      ["ไมท์ ไก", "ไก", "Might Guy", "Might Gai", "Guy", "Gai"],
+      ["มิซึกิ", "Mizuki"],
+      ["มิทาราชิ อังโกะ", "อังโกะ", "Anko Mitarashi", "Mitarashi Anko", "Anko"],
+      ["เนซึ โดฮาจิโร่", "เนซึ", "Dohachiro Nezu", "Nezu Dohachiro", "Nezu"]
+    ],
+    "rarity4": [
+      ["ไอเซ็น โซสึเกะ", "โซสึเกะ", "Sousuke Aizen", "Aizen Sousuke", "Sousuke", "ไอเซ็น", "Aizen", "Sōsuke Aizen", "Aizen Sōsuke", "Sōsuke"],
+      ["ยามาโมโตะ เก็นริวไซ ชิเงคุนิ", "ยามาโมโตะ", "เก็นริวไซ", "Genryūsai Shigekuni Yamamoto", "Yamamoto Genryūsai Shigekuni", "Yamamoto Genryūsai", "Yamamoto", "Genryūsai"],
+      ["เทชิโระ ทามาฮิโกะ", "เทชิโระ", "Tamahiko Teshiro", "Teshiro Tamahiko", "Teshiro"],
+      ["คาซามัตสึริ โมเอกิ", "โมเอกิ", "Moegi Kazamatsuri", "Kazamatsuri Moegi", "Moegi"],
+      ["อาคางิ มิจินาริ", "อาคางิ", "Michinari Akagi", "Akagi Michinari", "Akagi"]
+    ],
+    "rarity5": [
+      ["ทาเคดะ เคนจิ", "เคนจิ", "Kenji Takeda", "Takeda Kenji", "Kenji"],
+      ["โอโนะ มินาโฮะ", "มินาโฮะ", "Minaho Ono", "Ono Minaho", "Minaho"],
+      ["ซาคากิ ทาโร่", "ซาคากิ", "Tarō Sakaki", "Sakaki Tarō", "Sakaki"]
+    ]
+  },
+  {
+    "id": "pet",
+    "question": "บอกชื่อสัตว์เลี้ยงหรือสัตว์คู่ใจ 1 ตัว",
+    "sources": {
+      "naruto": {
+        "อาคามารุ": "https://naruto.fandom.com/wiki/Akamaru",
+        "ปักคุง": "https://naruto.fandom.com/wiki/Pakkun",
+        "กามะคิจิ": "https://naruto.fandom.com/wiki/Gamakichi",
+        "คัตสึยุ": "https://naruto.fandom.com/wiki/Katsuyu",
+        "เอ็นมะ": "https://naruto.fandom.com/wiki/Monkey_King:_Enma"
+      },
+      "reborn": {
+        "เลออน": "https://reborn.fandom.com/wiki/Leon",
+        "เอนซิโอ": "https://reborn.fandom.com/wiki/Enzo",
+        "ฮิเบิร์ด": "https://reborn.fandom.com/wiki/Hibird",
+        "นัตสึ": "https://reborn.fandom.com/wiki/Leone_di_Cieli_ver._Vongola",
+        "อุริ": "https://reborn.fandom.com/wiki/Gatto_Tempesta_ver._Vongola",
+        "โรล": "https://reborn.fandom.com/wiki/Porcospino_Nuvola",
+        "กังการิว": "https://reborn.fandom.com/wiki/Canguro_del_Sereno_ver._Vongola",
+        "กิวด้ง": "https://reborn.fandom.com/wiki/Bufalo_Fulmine_ver._Vongola",
+        "มุคุโรว์": "https://reborn.fandom.com/wiki/Gufo_di_Nebbia_ver._Vongola",
+        "จิโร่": "https://reborn.fandom.com/wiki/Rain-attribute_Vongola_Box_Weapon",
+        "โคจิโร่": "https://reborn.fandom.com/wiki/Rain-attribute_Vongola_Box_Weapon",
+        "เบสเตอร์": "https://reborn.fandom.com/wiki/Ligre_Tempesta_di_Cieli",
+        "อัลฟิน": "https://reborn.fandom.com/wiki/Delfino_di_Pioggia"
+      },
+      "kuroko-no-basket": {
+        "เท็ตสึยะหมายเลข 2": "https://kurokonobasuke.fandom.com/wiki/Tetsuya_2"
+      },
+      "solo-leveling": {
+        "ไคเซล": "https://solo-leveling.fandom.com/wiki/Kaisel"
+      }
+    },
+    "rarity1": [
+      ["อาคามารุ", "Akamaru"],
+      ["เลออน", "Leon"],
+      ["เท็ตสึยะหมายเลข 2", "เท็ตสึยะ 2 โก", "นิโก", "Tetsuya #2", "Tetsuya Nigō", "Nigō"]
+    ],
+    "rarity2": [
+      ["กามะคิจิ", "Gamakichi"],
+      ["นัตสึ", "Natsu", "Nuts", "Leone di Cieli ver. Vongola", "Leone di Cieli"],
+      ["กังการิว", "Garyu", "Kangaryū", "Canguro del Sereno ver. Vongola", "Canguro del Sereno"],
+      ["ปักคุง", "Pakkun"],
+      ["ฮิเบิร์ด", "Hibird"]
+    ],
+    "rarity3": [
+      ["คัตสึยุ", "Katsuyu"],
+      ["จิโร่", "Jiro", "Ziro", "Cane di Pioggia ver. Vongola", "Cane di Pioggia"],
+      ["โรล", "Roll", "Porcospino Nuvola ver. Vongola", "Porcospino Nuvola"],
+      ["โคจิโร่", "Kojiro", "Koziro", "Rondine di Pioggia ver. Vongola", "Rondine di Pioggia"],
+      ["อุริ", "Uri", "Gatto Tempesta ver. Vongola", "Gatto Tempesta"],
+      ["เอ็นมะ", "ราชาวานรเอ็นมะ", "Enma", "Monkey King Enma"]
+    ],
+    "rarity4": [
+      ["ไคเซล", "Kaisel"],
+      ["เอนซิโอ", "Enzio", "Enzo"],
+      ["เบสเตอร์", "Bester", "Ligre Tempesta di Cieli"],
+      ["กิวด้ง", "Gyudon", "Bufalo Fulmine ver. Vongola", "Bufalo Fulmine"],
+      ["มุคุโรว์", "Mukurou", "Mukurowl", "Gufo di Nebbia ver. Vongola", "Gufo di Nebbia"]
+    ],
+    "rarity5": [
+      ["อัลฟิน", "Alfin", "Delfino di Pioggia"]
+    ]
+  },
+  {
+    "id": "lightning",
+    "question": "บอกชื่อตัวละครที่ใช้พลังสายฟ้า 1 คน",
+    "sources": {
+      "naruto": {
+        "ฮาตาเกะ คาคาชิ": "https://naruto.fandom.com/wiki/Kakashi_Hatake",
+        "อุจิวะ ซาสึเกะ": "https://naruto.fandom.com/wiki/Sasuke_Uchiha",
+        "ไรคาเงะรุ่นที่สี่": "https://naruto.fandom.com/wiki/A_(Fourth_Raikage)",
+        "ไรคาเงะรุ่นที่สาม": "https://naruto.fandom.com/wiki/A_(Third_Raikage)",
+        "คิลเลอร์บี": "https://naruto.fandom.com/wiki/Killer_B",
+        "ดารุย": "https://naruto.fandom.com/wiki/Darui",
+        "ซี": "https://naruto.fandom.com/wiki/C",
+        "โอโมอิ": "https://naruto.fandom.com/wiki/Omoi",
+        "คารุย": "https://naruto.fandom.com/wiki/Karui",
+        "ซามุย": "https://naruto.fandom.com/wiki/Samui",
+        "คาคุสึ": "https://naruto.fandom.com/wiki/Kakuzu",
+        "บลูบี": "https://naruto.fandom.com/wiki/Blue_B",
+        "โมโตอิ": "https://naruto.fandom.com/wiki/Motoi",
+        "คุโรสึกิ ไรกะ": "https://naruto.fandom.com/wiki/Raiga_Kurosuki",
+        "ริงโกะ อาเมยูริ": "https://naruto.fandom.com/wiki/Ameyuri_Ringo",
+        "โอสึสึกิ อินดรา": "https://naruto.fandom.com/wiki/Indra_Ōtsutsuki",
+        "โอสึสึกิ ฮาโงโรโมะ": "https://naruto.fandom.com/wiki/Hagoromo_Ōtsutsuki",
+        "ซารุโทบิ โคโนฮะมารุ": "https://naruto.fandom.com/wiki/Konohamaru_Sarutobi",
+        "ซารุโทบิ มิไร": "https://naruto.fandom.com/wiki/Mirai_Sarutobi"
+      },
+      "bleach": {
+        "แคนดิซ แคทนิปป์": "https://bleach.fandom.com/wiki/Candice_Catnipp",
+        "ซาซากิเบะ โชจิโร่": "https://bleach.fandom.com/wiki/Chōjirō_Sasakibe",
+        "ชิโฮวอิน โยรุอิจิ": "https://bleach.fandom.com/wiki/Yoruichi_Shihōin"
+      },
+      "reborn": {
+        "แรมโบ้": "https://reborn.fandom.com/wiki/Lambo",
+        "เลวี่ อาแทน": "https://reborn.fandom.com/wiki/Levi_A_Than",
+        "แกมม่า": "https://reborn.fandom.com/wiki/Gamma",
+        "เวลเด้": "https://reborn.fandom.com/wiki/Verde",
+        "แลมโป": "https://reborn.fandom.com/wiki/Lampow",
+        "กานาช ที่ 3": "https://reborn.fandom.com/wiki/Ganauche_III",
+        "โกสต์": "https://reborn.fandom.com/wiki/Ghost",
+        "เดนโดร ชิลัม": "https://reborn.fandom.com/wiki/Dendro_Chilum"
+      },
+      "solo-leveling": {
+        "บารัน": "https://solo-leveling.fandom.com/wiki/Baran",
+        "อีอึนซอก": "https://solo-leveling.fandom.com/wiki/Lee_Eunseok"
+      }
+    },
+    "rarity1": [
+      ["อุจิวะ ซาสึเกะ", "ซาสึเกะ", "Sasuke Uchiha", "Uchiha Sasuke", "Sasuke"],
+      ["ฮาตาเกะ คาคาชิ", "คาคาชิ", "Kakashi Hatake", "Hatake Kakashi", "Kakashi"],
+      ["แรมโบ้", "Lambo"],
+      ["ไรคาเงะรุ่นที่สี่", "Fourth Raikage", "A (Fourth Raikage)"]
+    ],
+    "rarity2": [
+      ["คิลเลอร์บี", "บี", "Killer B", "Killer Bee"],
+      ["คาคุสึ", "Kakuzu"],
+      ["ซารุโทบิ โคโนฮะมารุ", "โคโนฮะมารุ", "Konohamaru Sarutobi", "Sarutobi Konohamaru", "Konohamaru"],
+      ["เวลเด้", "Verde"],
+      ["แคนดิซ แคทนิปป์", "แคนดิซ", "Candice Catnipp", "Candice"],
+      ["บารัน", "Baran", "ราชาแห่งเปลวเพลิงขาว", "ราชาปีศาจ", "Monarch of White Flames", "King of Demons"],
+      ["ดารุย", "Darui"],
+      ["เลวี่ อาแทน", "เลวี่", "Levi A Than", "Levi"]
+    ],
+    "rarity3": [
+      ["ชิโฮวอิน โยรุอิจิ", "โยรุอิจิ", "Yoruichi Shihōin", "Shihōin Yoruichi", "Yoruichi"],
+      ["โอสึสึกิ ฮาโงโรโมะ", "ฮาโงโรโมะ", "Hagoromo Ōtsutsuki", "Ōtsutsuki Hagoromo", "Hagoromo", "เซียนหกวิถี", "Sage of Six Paths"],
+      ["โอโมอิ", "Omoi"],
+      ["โอสึสึกิ อินดรา", "อินดรา", "Indra Ōtsutsuki", "Ōtsutsuki Indra", "Indra"],
+      ["ซี", "C"],
+      ["ซาซากิเบะ โชจิโร่", "โชจิโร่", "ซาซากิเบะ", "Chōjirō Sasakibe", "Sasakibe Chōjirō", "Chōjirō", "Sasakibe"],
+      ["ไรคาเงะรุ่นที่สาม", "Third Raikage", "A (Third Raikage)"],
+      ["ซารุโทบิ มิไร", "มิไร", "Mirai Sarutobi", "Sarutobi Mirai", "Mirai"],
+      ["แกมม่า", "Gamma"]
+    ],
+    "rarity4": [
+      ["โกสต์", "Ghost"],
+      ["แลมโป", "Lampow", "Lampo"],
+      ["คารุย", "Karui"],
+      ["ซามุย", "Samui"],
+      ["บลูบี", "Blue B"],
+      ["โมโตอิ", "Motoi"],
+      ["อีอึนซอก", "อึนซอก", "Lee Eunseok", "I Eunseok", "Eunseok"]
+    ],
+    "rarity5": [
+      ["คุโรสึกิ ไรกะ", "ไรกะ", "Raiga Kurosuki", "Kurosuki Raiga", "Raiga"],
+      ["กานาช ที่ 3", "กานาช", "Ganauche III", "Ganauche"],
+      ["ริงโกะ อาเมยูริ", "อาเมยูริ", "Ameyuri Ringo", "Ringo Ameyuri", "Ameyuri"],
+      ["เดนโดร ชิลัม", "Dendro Chilum", "Dendro"]
+    ]
+  },
+  {
+    "id": "hat",
+    "question": "บอกชื่อตัวละครที่สวมหมวก 1 คน",
+    "sources": {
+      "bleach": {
+        "อุราฮาระ คิสุเกะ": "https://bleach.fandom.com/wiki/Kisuke_Urahara",
+        "เคียวราคุ ชุนซุย": "https://bleach.fandom.com/wiki/Shunsui_Kyōraku",
+        "คุโรซึจิ มายูริ": "https://bleach.fandom.com/wiki/Mayuri_Kurotsuchi",
+        "โดคุกามิเนะ ริรุกะ": "https://bleach.fandom.com/wiki/Riruka_Dokugamine",
+        "ฮิราโกะ ชินจิ": "https://bleach.fandom.com/wiki/Shinji_Hirako",
+        "ดอน คันอนจิ": "https://bleach.fandom.com/wiki/Don_Kanonji",
+        "แบมบีเอตต้า บาสเตอร์ไบน์": "https://bleach.fandom.com/wiki/Bambietta_Basterbine",
+        "แคนดิซ แคทนิปป์": "https://bleach.fandom.com/wiki/Candice_Catnipp",
+        "จีเซลล์ เกเวลล์": "https://bleach.fandom.com/wiki/Giselle_Gewelle",
+        "ลิลทอตโต้ แลมเพิร์ด": "https://bleach.fandom.com/wiki/Liltotto_Lamperd",
+        "ควิลเก โอพี": "https://bleach.fandom.com/wiki/Quilge_Opie",
+        "ยูแกรม ฮัชวัลธ์": "https://bleach.fandom.com/wiki/Jugram_Haschwalth"
+      },
+      "reborn": {
+        "รีบอร์น": "https://reborn.fandom.com/wiki/Reborn",
+        "ยูนิ": "https://reborn.fandom.com/wiki/Uni",
+        "ฟราน": "https://reborn.fandom.com/wiki/Fran",
+        "เบอร์มิวด้า ฟอน วิคเค่นสไตน์": "https://reborn.fandom.com/wiki/Bermuda_von_Veckenschtein",
+        "คาคิโมโตะ จิกุสะ": "https://reborn.fandom.com/wiki/Chikusa_Kakimoto",
+        "ลูเช่": "https://reborn.fandom.com/wiki/Luce",
+        "คาโต้ จูลี่": "https://reborn.fandom.com/wiki/Julie_Kato",
+        "คาวาฮิระ": "https://reborn.fandom.com/wiki/Kawahira",
+        "เบิร์ด": "https://reborn.fandom.com/wiki/Birds",
+        "จินเจอร์ เบรด": "https://reborn.fandom.com/wiki/Ginger_Bread",
+        "อาซาริ อุเกทสึ": "https://reborn.fandom.com/wiki/Ugetsu_Asari"
+      },
+      "naruto": {
+        "ซารุโทบิ ฮิรุเซ็น": "https://naruto.fandom.com/wiki/Hiruzen_Sarutobi",
+        "เซนจู ฮาชิรามะ": "https://naruto.fandom.com/wiki/Hashirama_Senju",
+        "ราสะ": "https://naruto.fandom.com/wiki/Rasa",
+        "อินาริ": "https://naruto.fandom.com/wiki/Inari",
+        "ทายูยะ": "https://naruto.fandom.com/wiki/Tayuya",
+        "ฮัน": "https://naruto.fandom.com/wiki/Han",
+        "ฮันโซ": "https://naruto.fandom.com/wiki/Hanzō",
+        "กามะมารุ": "https://naruto.fandom.com/wiki/Gamamaru"
+      },
+      "prince-of-tennis": {
+        "เอจิเซ็น เรียวมะ": "https://princeoftennis.fandom.com/wiki/Ryoma_Echizen",
+        "ซานาดะ เก็นอิจิโร่": "https://princeoftennis.fandom.com/wiki/Genichirō_Sanada",
+        "ชิชิโดะ เรียว": "https://princeoftennis.fandom.com/wiki/Ryō_Shishido",
+        "คาอิ ยูจิโร่": "https://princeoftennis.fandom.com/wiki/Yūjirō_Kai",
+        "อากิบะ โคโย": "https://princeoftennis.fandom.com/wiki/Kōyō_Akiba",
+        "ไทระ โยชิยูกิ": "https://princeoftennis.fandom.com/wiki/Yoshiyuki_Taira",
+        "อุจิมูระ เคียวสุเกะ": "https://princeoftennis.fandom.com/wiki/Kyōsuke_Uchimura",
+        "มัตสึไดระ ชิกาโอะ": "https://princeoftennis.fandom.com/wiki/Chikao_Matsudaira"
+      },
+      "solo-leveling": {
+        "ผู้สัมบูรณ์": "https://solo-leveling.fandom.com/wiki/Absolute_Being",
+        "ฮันซองอี": "https://solo-leveling.fandom.com/wiki/Han_Song-Yi",
+        "คังจองโฮ": "https://solo-leveling.fandom.com/wiki/Kang_Jeongho"
+      },
+      "haikyu": {
+        "โค้ชทาคาฮาชิ": "https://haikyuu.fandom.com/wiki/Coach_Takahashi"
+      }
+    },
+    "rarity1": [
+      ["รีบอร์น", "Reborn"],
+      ["อุราฮาระ คิสุเกะ", "คิสุเกะ", "Kisuke Urahara", "Urahara Kisuke", "Kisuke", "อุราฮาระ", "Urahara"],
+      ["เอจิเซ็น เรียวมะ", "เรียวมะ", "Ryōma Echizen", "Echizen Ryōma", "Ryōma"],
+      ["เคียวราคุ ชุนซุย", "ชุนซุย", "Shunsui Kyōraku", "Kyōraku Shunsui", "Shunsui", "เคียวราคุ", "Kyōraku"],
+      ["ฮิราโกะ ชินจิ", "ชินจิ", "Shinji Hirako", "Hirako Shinji", "Shinji"],
+      ["ซารุโทบิ ฮิรุเซ็น", "ฮิรุเซ็น", "Hiruzen Sarutobi", "Sarutobi Hiruzen", "Hiruzen", "โฮคาเงะรุ่นที่สาม", "Third Hokage"],
+      ["ซานาดะ เก็นอิจิโร่", "ซานาดะ", "Gen'ichirō Sanada", "Sanada Gen'ichirō", "Sanada"]
+    ],
+    "rarity2": [
+      ["คุโรซึจิ มายูริ", "มายูริ", "Mayuri Kurotsuchi", "Kurotsuchi Mayuri", "Mayuri"],
+      ["เซนจู ฮาชิรามะ", "ฮาชิรามะ", "Hashirama Senju", "Senju Hashirama", "Hashirama", "โฮคาเงะรุ่นที่หนึ่ง", "First Hokage"],
+      ["ยูนิ", "Uni", "Yuni"],
+      ["จีเซลล์ เกเวลล์", "จีเซลล์", "Giselle Gewelle", "Giselle"],
+      ["ฮันโซ", "Hanzō"],
+      ["ฟราน", "Fran"],
+      ["แบมบีเอตต้า บาสเตอร์ไบน์", "แบมบีเอตต้า", "Bambietta Basterbine", "Bambietta"],
+      ["ลิลทอตโต้ แลมเพิร์ด", "ลิลทอตโต้", "Liltotto Lamperd", "Liltotto"],
+      ["แคนดิซ แคทนิปป์", "แคนดิซ", "Candice Catnipp", "Candice"]
+    ],
+    "rarity3": [
+      ["ควิลเก โอพี", "ควิลเก", "Quilge Opie", "Quilge"],
+      ["เบอร์มิวด้า ฟอน วิคเค่นสไตน์", "เบอร์มิวด้า", "Bermuda von Veckenschtein", "Bermuda"],
+      ["ดอน คันอนจิ", "คันอนจิ", "Don Kanonji", "Kanonji"],
+      ["คาคิโมโตะ จิกุสะ", "จิกุสะ", "Chikusa Kakimoto", "Kakimoto Chikusa", "Chikusa"],
+      ["โดคุกามิเนะ ริรุกะ", "ริรุกะ", "Riruka Dokugamine", "Dokugamine Riruka", "Riruka"],
+      ["ราสะ", "คาเซคาเงะรุ่นที่สี่", "Rasa", "Fourth Kazekage"],
+      ["คาวาฮิระ", "เช็กเกอร์เฟซ", "Kawahira", "Checker Face"],
+      ["ฮันซองอี", "ซองอี", "Han Song-Yi", "Song-Yi"],
+      ["ทายูยะ", "Tayuya"],
+      ["ฮัน", "Han"],
+      ["ชิชิโดะ เรียว", "ชิชิโดะ", "Ryō Shishido", "Shishido Ryō", "Shishido"]
+    ],
+    "rarity4": [
+      ["ยูแกรม ฮัชวัลธ์", "ฮัชวัลธ์", "Jugram Haschwalth", "Haschwalth", "ยูแกรม", "Jugram"],
+      ["กามะมารุ", "เซียนกบผู้ยิ่งใหญ่", "Gamamaru", "Great Toad Sage"],
+      ["เบิร์ด", "Birds", "Bird"],
+      ["อาซาริ อุเกทสึ", "อุเกทสึ", "อาซาริ", "Ugetsu Asari", "Asari Ugetsu", "Ugetsu", "Asari"],
+      ["ผู้สัมบูรณ์", "Absolute Being"],
+      ["มัตสึไดระ ชิกาโอะ", "มัตสึไดระ", "ชิกาโอะ", "Chikao Matsudaira", "Matsudaira Chikao", "Matsudaira", "Chikao"],
+      ["คังจองโฮ", "จองโฮ", "Kang Jeongho", "Gang Jeongho", "Jeongho"],
+      ["ลูเช่", "Luce"],
+      ["คาโต้ จูลี่", "จูลี่", "Julie Kato", "Kato Julie", "Julie"],
+      ["ไทระ โยชิยูกิ", "ไทระ", "Yoshiyuki Taira", "Taira Yoshiyuki", "Taira"]
+    ],
+    "rarity5": [
+      ["คาอิ ยูจิโร่", "คาอิ", "Yūjirō Kai", "Kai Yūjirō", "Kai"],
+      ["จินเจอร์ เบรด", "Ginger Bread"],
+      ["โค้ชทาคาฮาชิ", "ทาคาฮาชิ", "Coach Takahashi", "Takahashi"],
+      ["อากิบะ โคโย", "อากิบะ", "Kōyō Akiba", "Akiba Kōyō", "Akiba"],
+      ["อุจิมูระ เคียวสุเกะ", "อุจิมูระ", "Kyōsuke Uchimura", "Uchimura Kyōsuke", "Uchimura"],
+      ["อินาริ", "Inari"]
+    ]
+  }
+]

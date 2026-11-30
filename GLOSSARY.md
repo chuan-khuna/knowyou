@@ -45,7 +45,7 @@ How uncommon a right answer to an open question is, from most to least common: N
 _Avoid_: Tier (a quiz question's difficulty), level
 
 **Mixed question**:
-An open question whose right answers come from several titles, such as a character with yellow hair.
+An open question whose right answers come from several titles, such as a character with yellow hair. Each answer names its title and its own page. Every all-anime daily asks exactly one; a daily of picked titles asks none.
 _Avoid_: Crossover question, general question
 
 **Question bank**:

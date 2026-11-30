@@ -19,7 +19,7 @@
  *     For every open question, counts the saved pages of each answer's title that mention
  *     it and prints the rarity `proposeRarity` gives beside the bank's. Never edits the bank.
  *     `rarity mixed` ranks answers from different titles by the share of their own title's
- *     pages that mention them, as folders differ in size.
+ *     pages that name them at least 3 times, as folders and their navigation boxes differ.
  */
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -125,13 +125,27 @@ export function pageText(text: string): PageText {
  * "Shunshun Rikka" finds "Shun Shun Rikka"), but "Nel" never finds "channel".
  */
 export function mentions(page: PageText, name: string): boolean {
-  const key = normalizeName(name);
-  if (key === "") return false;
-  for (let i = page.letters.indexOf(key); i !== -1; i = page.letters.indexOf(key, i + 1)) {
-    if (page.bounds[i] && page.bounds[i + key.length]) return true;
-  }
-  return false;
+  return timesNamed(page, name, 1) > 0;
 }
+
+/** How many times the page names `name`, as `mentions` finds it, counting no further than `upTo`. */
+function timesNamed(page: PageText, name: string, upTo: number): number {
+  const key = normalizeName(name);
+  if (key === "") return 0;
+  let times = 0;
+  for (let i = page.letters.indexOf(key); i !== -1 && times < upTo; i = page.letters.indexOf(key, i + 1)) {
+    if (page.bounds[i] && page.bounds[i + key.length]) times++;
+  }
+  return times;
+}
+
+/**
+ * How often a page must name a mixed question's answer to count toward its rarity. A
+ * navigation box names a whole cast once on each of its pages, and the boxes differ between
+ * wikis (Reborn's puts a minor character on half its pages), so a page counts only when it
+ * names the answer often enough to be about it.
+ */
+const MIXED_TIMES = 3;
 
 /**
  * Where R, SR, SSR and UR start, as the share of a question's answers mentioned on more pages.
@@ -261,7 +275,9 @@ function rarity(tmp: string, slug: string): void {
     return pages;
   };
   const mixed = slug === MIXED;
-  const head = mixed ? "per answer: the share of its title's saved pages that mention it" : `${pagesOf(slug).length} saved pages; per answer: pages that mention it`;
+  const head = mixed
+    ? `per answer: the share of its title's saved pages that name it ${MIXED_TIMES} times or more`
+    : `${pagesOf(slug).length} saved pages; per answer: pages that mention it`;
   console.log(`${slug}: ${head}, bank rarity, proposed rarity\n`);
   let answers = 0;
   let same = 0;
@@ -269,7 +285,8 @@ function rarity(tmp: string, slug: string): void {
   for (const q of questions) {
     const rows = q.answers.map((answer) => {
       const pages = pagesOf(answer.title);
-      const count = pages.filter((page) => answer.names.some((name) => mentions(page, name))).length;
+      const times = mixed ? MIXED_TIMES : 1;
+      const count = pages.filter((page) => answer.names.some((name) => timesNamed(page, name, times) >= times)).length;
       return { answer, count, share: count / pages.length };
     });
     const shares = rows.map((row) => row.share);

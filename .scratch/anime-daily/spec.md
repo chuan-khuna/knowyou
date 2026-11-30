@@ -71,7 +71,7 @@ A **Daily**: seven **Open questions** a day, such as "บอกชื่อส�
   ```
 
 - **Where questions live.** Each title module holds its own open questions, 20 per title, beside its quiz bank, so a title stays one folder of data. The mixed questions, 20, live in the daily module.
-- **Mixed questions.** Answers come from several titles, so one page can't confirm them all. A mixed question carries a `sources` map from each answer's canonical name to its page instead of one `source`.
+- **Mixed questions.** Answers come from several titles, so one page can't confirm them all. A mixed question carries a `sources` map from each answer's canonical name to its page instead of one `source`, grouped by the answer's title id (`"sources": { "naruto": { "อุซึมากิ นารูโตะ": "https://…" } }`), so each answer also records its title and the reveal can tag it.
 - **Rarity and points.** N, R, SR, SSR, UR for `rarity1` to `rarity5`, worth 1, 3, 7, 15 and 31 points (Walrus's curve, extended to five). A miss, skip or timeout is 0. The maximum is 217.
 - **Result title.** Five result bands over the total, each with a Thai title and a line, in the voice of the quiz score bands.
 - **Marking.** An answer matches when its normalized form equals the normalized form of any name of any answer in the question. Normalizing is NFKC, lowercase, Latin diacritics removed (ō to o), and everything except letters, digits and Thai marks dropped, so spaces, dots and hyphens never matter. Thai vowels and tone marks are kept. Two names in one question that normalize alike are a bank error.
