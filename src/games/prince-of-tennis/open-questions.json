@@ -1,0 +1,488 @@
+[
+  {
+    "id": "seigaku-member",
+    "question": "ตั้งชื่อสมาชิกชมรมเทนนิสชายเซชุน 1 คน",
+    "source": "https://princeoftennis.fandom.com/wiki/Seishun_Academy",
+    "rarity1": [
+      ["เอจิเซ็น เรียวมะ", "เรียวมะ", "Ryōma Echizen", "Echizen Ryōma", "Ryōma"],
+      ["เทะสึกะ คุนิมิสึ", "เทะสึกะ", "Kunimitsu Tezuka", "Tezuka Kunimitsu", "Tezuka"],
+      ["ฟูจิ ชูสึเกะ", "ฟูจิ", "Shūsuke Fuji", "Fuji Shūsuke", "Fuji"]
+    ],
+    "rarity2": [
+      ["โมโมชิโระ ทาเคชิ", "โมโมชิโระ", "โมโมะ", "Takeshi Momoshiro", "Momoshiro Takeshi", "Momoshiro", "Momo"],
+      ["ไคโด คาโอรุ", "ไคโด", "Kaoru Kaidō", "Kaidō Kaoru", "Kaidō", "Kaidoh"],
+      ["คิคุมารุ เอจิ", "คิคุมารุ", "เอจิ", "Eiji Kikumaru", "Kikumaru Eiji", "Kikumaru", "Eiji"],
+      ["โออิชิ ชูอิจิโร่", "โออิชิ", "Shūichirō Ōishi", "Ōishi Shūichirō", "Ōishi"],
+      ["อินูอิ ซาดาฮารุ", "อินูอิ", "Sadaharu Inui", "Inui Sadaharu", "Inui"],
+      ["คาวามูระ ทาคาชิ", "คาวามูระ", "Takashi Kawamura", "Kawamura Takashi", "Kawamura"]
+    ],
+    "rarity3": [
+      ["ฮอริโอะ ซาโตชิ", "ฮอริโอะ", "Satoshi Horio", "Horio Satoshi", "Horio"],
+      ["คาโต้ คาจิโร่", "คาจิโร่", "Kachirō Katō", "Katō Kachirō", "Kachirō"],
+      ["มิซุโนะ คัตสึโอะ", "คัตสึโอะ", "Katsuo Mizuno", "Mizuno Katsuo", "Katsuo"],
+      ["อาราอิ มาซาชิ", "อาราอิ", "Masashi Arai", "Arai Masashi", "Arai"]
+    ],
+    "rarity4": [
+      ["อิเคดะ มาซายะ", "อิเคดะ", "Masaya Ikeda", "Ikeda Masaya", "Ikeda"],
+      ["ฮายาชิ ไดสุเกะ", "ฮายาชิ", "Daisuke Hayashi", "Hayashi Daisuke", "Hayashi"]
+    ],
+    "rarity5": [
+      ["คุวาฮาระ นาโอยะ", "Naoya Kuwahara", "Kuwahara Naoya"],
+      ["นิชิ ฮิเดโตะ", "Hideto Nishi", "Nishi Hideto"],
+      ["มิคามิ โคจิ", "Kōji Mikami", "Mikami Kōji"]
+    ]
+  },
+  {
+    "id": "hyotei-member",
+    "question": "ตั้งชื่อสมาชิกชมรมเทนนิสเฮียวเท 1 คน",
+    "source": "https://princeoftennis.fandom.com/wiki/Hyotei_Academy",
+    "rarity1": [
+      ["อาโตเบะ เคย์โกะ", "อาโตเบะ", "Keigo Atobe", "Atobe Keigo", "Atobe"],
+      ["โอชิทาริ ยูชิ", "โอชิทาริ", "Yūshi Oshitari", "Oshitari Yūshi", "Oshitari"]
+    ],
+    "rarity2": [
+      ["คาบาจิ มุเนฮิโระ", "คาบาจิ", "Munehiro Kabaji", "Kabaji Munehiro", "Kabaji"],
+      ["ชิชิโดะ เรียว", "ชิชิโดะ", "Ryō Shishido", "Shishido Ryō", "Shishido"],
+      ["มุคาฮิ งาคุโตะ", "มุคาฮิ", "Gakuto Mukahi", "Mukahi Gakuto", "Mukahi"],
+      ["อาคุตางาวะ จิโร่", "อาคุตางาวะ", "จิโร่", "Jirō Akutagawa", "Akutagawa Jirō", "Akutagawa", "Jirō"]
+    ],
+    "rarity3": [
+      ["โอโทริ โชทาโร่", "โอโทริ", "Chōtarō Ōtori", "Ōtori Chōtarō", "Ōtori"],
+      ["ฮิโยชิ วาคาชิ", "ฮิโยชิ", "Wakashi Hiyoshi", "Hiyoshi Wakashi", "Hiyoshi"]
+    ],
+    "rarity4": [
+      ["ทากิ ฮางิโนะสุเกะ", "ทากิ", "Haginosuke Taki", "Taki Haginosuke", "Taki"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "rikkai-member",
+    "question": "ตั้งชื่อสมาชิกชมรมเทนนิสริคไค 1 คน",
+    "source": "https://princeoftennis.fandom.com/wiki/Rikkai_Dai_Fuzoku_Chuu",
+    "rarity1": [
+      ["ยูคิมูระ เซอิจิ", "ยูคิมูระ", "Seiichi Yukimura", "Yukimura Seiichi", "Yukimura"],
+      ["ซานาดะ เก็นอิจิโร่", "ซานาดะ", "Gen'ichirō Sanada", "Sanada Gen'ichirō", "Sanada"],
+      ["คิริฮาระ อาคายะ", "คิริฮาระ", "Akaya Kirihara", "Kirihara Akaya", "Kirihara"]
+    ],
+    "rarity2": [
+      ["ยานางิ เร็นจิ", "ยานางิ", "Renji Yanagi", "Yanagi Renji", "Yanagi"],
+      ["นิโอ มาซาฮารุ", "นิโอ", "Masaharu Niō", "Niō Masaharu", "Niō"],
+      ["มารุอิ บุนตะ", "มารุอิ", "Bunta Marui", "Marui Bunta", "Marui"]
+    ],
+    "rarity3": [
+      ["ยางิว ฮิโรชิ", "ยางิว", "Hiroshi Yagyū", "Yagyū Hiroshi", "Yagyū"],
+      ["แจ็คคัล คุวาฮาระ", "แจ็คคัล", "Jackal Kuwahara", "Jackal"]
+    ],
+    "rarity4": [],
+    "rarity5": [
+      ["อุรายามะ ชีตะ", "อุรายามะ", "Shīta Urayama", "Urayama Shīta", "Urayama Shiita", "Urayama"]
+    ]
+  },
+  {
+    "id": "fudomine-member",
+    "question": "ตั้งชื่อสมาชิกชมรมเทนนิสฟุโดมิเนะ 1 คน",
+    "source": "https://princeoftennis.fandom.com/wiki/Fudomine_Junior_High",
+    "rarity1": [
+      ["ทาจิบานะ คิปเป", "ทาจิบานะ", "Kippei Tachibana", "Tachibana Kippei", "Tachibana"]
+    ],
+    "rarity2": [
+      ["คามิโอะ อากิระ", "คามิโอะ", "Akira Kamio", "Kamio Akira", "Kamio"],
+      ["อิบุ ชินจิ", "อิบุ", "Shinji Ibu", "Ibu Shinji", "Ibu"]
+    ],
+    "rarity3": [
+      ["อิชิดะ เท็ตสึ", "อิชิดะ", "Tetsu Ishida", "Ishida Tetsu", "Ishida"]
+    ],
+    "rarity4": [
+      ["ซากุไร มาซายะ", "ซากุไร", "Masaya Sakurai", "Sakurai Masaya", "Sakurai"],
+      ["อุจิมูระ เคียวสุเกะ", "อุจิมูระ", "Kyōsuke Uchimura", "Uchimura Kyōsuke", "Uchimura"],
+      ["โมริ ทัตสึโนริ", "โมริ", "Tatsunori Mori", "Mori Tatsunori", "Mori"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "yamabuki-member",
+    "question": "ตั้งชื่อสมาชิกชมรมเทนนิสยามาบุกิ 1 คน",
+    "source": "https://princeoftennis.fandom.com/wiki/Yamabuki_Junior_High",
+    "rarity1": [
+      ["เซนโงคุ คิโยสุมิ", "เซนโงคุ", "Kiyosumi Sengoku", "Sengoku Kiyosumi", "Sengoku"],
+      ["อาคุสึ จิน", "อาคุสึ", "Jin Akutsu", "Akutsu Jin", "Akutsu"]
+    ],
+    "rarity2": [
+      ["ดัน ไทจิ", "ดัน", "Taiichi Dan", "Dan Taiichi", "Taichi Dan", "Dan"],
+      ["มินามิ เคนทาโร่", "มินามิ", "Kentarō Minami", "Minami Kentarō", "Minami"],
+      ["ฮิงาชิคาตะ มาซามิ", "ฮิงาชิคาตะ", "Masami Higashikata", "Higashikata Masami", "Higashikata"]
+    ],
+    "rarity3": [
+      ["มุโรมาจิ โทจิ", "มุโรมาจิ", "Tōji Muromachi", "Muromachi Tōji", "Muromachi"],
+      ["นิโตเบะ อินาคิจิ", "นิโตเบะ", "Inakichi Nitobe", "Nitobe Inakichi", "Nitobe"],
+      ["คิตะ อิจิอุมะ", "คิตะ", "Ichiuma Kita", "Kita Ichiuma", "Kita"],
+      ["นิชิคิโอริ สึบาสะ", "นิชิคิโอริ", "Tsubasa Nishikiori", "Nishikiori Tsubasa", "Nishikiori"]
+    ],
+    "rarity4": [],
+    "rarity5": [
+      ["คิตาโนะ โซสุเกะ", "คิตาโนะ", "Sōsuke Kitano", "Kitano Sōsuke", "Kitano"]
+    ]
+  },
+  {
+    "id": "st-rudolph-member",
+    "question": "ตั้งชื่อสมาชิกชมรมเทนนิสเซนต์รูดอล์ฟ 1 คน",
+    "source": "https://princeoftennis.fandom.com/wiki/St._Rudolph_Academy",
+    "rarity1": [
+      ["ฟูจิ ยูตะ", "ยูตะ", "Yūta Fuji", "Fuji Yūta", "Yūta"],
+      ["มิสึกิ ฮาจิเมะ", "มิสึกิ", "Hajime Mizuki", "Mizuki Hajime", "Mizuki"]
+    ],
+    "rarity2": [
+      ["อาคาซาว่า โยชิโร่", "อาคาซาว่า", "Yoshirō Akazawa", "Akazawa Yoshirō", "Akazawa"],
+      ["คิซาราซึ อัตสึชิ", "คิซาราซึ", "Atsushi Kisarazu", "Kisarazu Atsushi", "Kisarazu"],
+      ["ยานางิซาวะ ชินยะ", "ยานางิซาวะ", "Shinya Yanagisawa", "Yanagisawa Shinya", "Yanagisawa"]
+    ],
+    "rarity3": [
+      ["โนมุระ ทาคุยะ", "โนมุระ", "Takuya Nomura", "Nomura Takuya", "Nomura"],
+      ["คาเนดะ อิจิโร่", "คาเนดะ", "Ichirō Kaneda", "Kaneda Ichirō", "Kaneda"]
+    ],
+    "rarity4": [],
+    "rarity5": []
+  },
+  {
+    "id": "rokkaku-member",
+    "question": "ตั้งชื่อสมาชิกชมรมเทนนิสรคคาคุ 1 คน",
+    "source": "https://princeoftennis.fandom.com/wiki/Rokkaku_Junior_High",
+    "rarity1": [
+      ["ซาเอกิ โคจิโร่", "ซาเอกิ", "Kojirō Saeki", "Saeki Kojirō", "Saeki"],
+      ["อามาเนะ ฮิคารุ", "อามาเนะ", "ดาวิเดะ", "Hikaru Amane", "Amane Hikaru", "Amane", "Davide"]
+    ],
+    "rarity2": [
+      ["อาโออิ เคนทาโร่", "อาโออิ", "Kentarō Aoi", "Aoi Kentarō", "Aoi"],
+      ["คุโรบาเนะ ฮารุคาเซะ", "คุโรบาเนะ", "Harukaze Kurobane", "Kurobane Harukaze", "Kurobane"],
+      ["คิซาราซึ เรียว", "คิซาราซึ", "Ryō Kisarazu", "Kisarazu Ryō", "Kisarazu"]
+    ],
+    "rarity3": [
+      ["อิตสึกิ มาเรฮิโกะ", "อิตสึกิ", "Marehiko Itsuki", "Itsuki Marehiko", "Itsuki"]
+    ],
+    "rarity4": [
+      ["ชูโด ซาโตชิ", "ชูโด", "Satoshi Shudō", "Shudō Satoshi", "Shudō"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "shitenhoji-member",
+    "question": "ตั้งชื่อสมาชิกชมรมเทนนิสชิเทนโฮจิ 1 คน",
+    "source": "https://princeoftennis.fandom.com/wiki/Shitenh%C5%8Dji_Junior_High",
+    "rarity1": [
+      ["ชิราอิชิ คุราโนะสุเกะ", "ชิราอิชิ", "Kuranosuke Shiraishi", "Shiraishi Kuranosuke", "Shiraishi"],
+      ["โทยามะ คินทาโร่", "คินทาโร่", "Kintarō Tōyama", "Tōyama Kintarō", "Kintarō"]
+    ],
+    "rarity2": [
+      ["โอชิทาริ เคนยะ", "เคนยะ", "Kenya Oshitari", "Oshitari Kenya", "Kenya"],
+      ["จิโทเสะ เซ็นริ", "จิโทเสะ", "Senri Chitose", "Chitose Senri", "Chitose"],
+      ["อิชิดะ งิน", "งิน", "Gin Ishida", "Ishida Gin", "Gin"]
+    ],
+    "rarity3": [
+      ["ไซเซ็น ฮิคารุ", "ไซเซ็น", "Hikaru Zaizen", "Zaizen Hikaru", "Zaizen"],
+      ["คอนจิกิ โคฮารุ", "โคฮารุ", "Koharu Konjiki", "Konjiki Koharu", "Koharu"],
+      ["ฮิโตอุจิ ยูจิ", "ฮิโตอุจิ", "Yūji Hitouji", "Hitouji Yūji", "Hitouji"]
+    ],
+    "rarity4": [
+      ["โคอิชิคาวะ เคนจิโร่", "โคอิชิคาวะ", "Kenjirō Koishikawa", "Koishikawa Kenjirō", "Koishikawa"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "higa-member",
+    "question": "ตั้งชื่อสมาชิกชมรมเทนนิสฮิงะ 1 คน",
+    "source": "https://princeoftennis.fandom.com/wiki/Higa_Junior_High",
+    "rarity1": [
+      ["คิเทะ เอชิโร่", "คิเทะ", "Eishirō Kite", "Kite Eishirō", "Kite"],
+      ["คาอิ ยูจิโร่", "คาอิ", "Yūjirō Kai", "Kai Yūjirō", "Kai"]
+    ],
+    "rarity2": [
+      ["ฮิราโคบะ ริน", "ฮิราโคบะ", "Rin Hirakoba", "Hirakoba Rin", "Hirakoba"],
+      ["ทานิชิ เคย์", "ทานิชิ", "Kei Tanishi", "Tanishi Kei", "Tanishi"]
+    ],
+    "rarity3": [
+      ["จิเนน ฮิโรชิ", "จิเนน", "Hiroshi Chinen", "Chinen Hiroshi", "Chinen"]
+    ],
+    "rarity4": [
+      ["ชิรานุย โทโมยะ", "ชิรานุย", "Tomoya Shiranui", "Shiranui Tomoya", "Shiranui"],
+      ["อารางากิ โคอิจิ", "อารางากิ", "Kōichi Aragaki", "Aragaki Kōichi", "Aragaki"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "josei-shonan-member",
+    "question": "ตั้งชื่อสมาชิกชมรมเทนนิสโจเซโชนัน 1 คน",
+    "source": "https://princeoftennis.fandom.com/wiki/Josei_Shonan_Junior_High",
+    "rarity1": [
+      ["คาจิโมโตะ ทาคาฮิสะ", "คาจิโมโตะ", "Takahisa Kajimoto", "Kajimoto Takahisa", "Kajimoto"]
+    ],
+    "rarity2": [
+      ["วาคาโตะ ฮิโรชิ", "วาคาโตะ", "Hiroshi Wakato", "Wakato Hiroshi", "Wakato"]
+    ],
+    "rarity3": [
+      ["ชินโจ เรย์จิ", "ชินโจ", "Reiji Shinjō", "Shinjō Reiji", "Shinjō"],
+      ["คิริยามะ ไดจิ", "คิริยามะ", "Daichi Kiriyama", "Kiriyama Daichi", "Kiriyama"]
+    ],
+    "rarity4": [
+      ["โอตะ โช", "Shō Ōta", "Ōta Shō"],
+      ["ทานากะ โยเฮ", "Yōhei Tanaka", "Tanaka Yōhei"],
+      ["ทานากะ โคเฮ", "Kōhei Tanaka", "Tanaka Kōhei"]
+    ],
+    "rarity5": [
+      ["โทดะ นาโอโตะ", "Naoto Toda", "Toda Naoto"],
+      ["ฮิราโอ", "Hiraō", "Hiraou"],
+      ["นาคาดะ", "Nakada"]
+    ]
+  },
+  {
+    "id": "midoriyama-member",
+    "question": "ตั้งชื่อสมาชิกชมรมเทนนิสมิโดริยามะ 1 คน",
+    "source": "https://princeoftennis.fandom.com/wiki/Midoriyama_Junior_High",
+    "rarity1": [
+      ["คิราคุ ยาสึยูกิ", "Yasuyuki Kiraku", "Kiraku Yasuyuki"]
+    ],
+    "rarity2": [
+      ["มินาโมโตะ ทาคุมะ", "มินาโมโตะ", "Takuma Minamoto", "Minamoto Takuma", "Minamoto"]
+    ],
+    "rarity3": [
+      ["คิตามูระ วาตารุ", "คิตามูระ", "Wataru Kitamura", "Kitamura Wataru", "Kitamura"],
+      ["ทาคาเสะ มาซาโตะ", "ทาคาเสะ", "Masato Takase", "Takase Masato", "Takase"],
+      ["ฮาบุ อิตโตะ", "Ittō Habu", "Habu Ittō"],
+      ["คงงาวะ จุนเปย์", "คงงาวะ", "Junpei Kongawa", "Kongawa Junpei", "Kongawa"],
+      ["สึตะ อากาเนะ", "สึตะ", "Akane Tsuta", "Tsuta Akane", "Tsuta"]
+    ],
+    "rarity4": [],
+    "rarity5": [
+      ["โมริโนมิยะ มาซากิ", "โมริโนมิยะ", "Masaki Morinomiya", "Morinomiya Masaki", "Morinomiya"]
+    ]
+  },
+  {
+    "id": "nagoya-seitoku-member",
+    "question": "ตั้งชื่อสมาชิกชมรมเทนนิสนาโงยะเซโทคุ 1 คน",
+    "source": "https://princeoftennis.fandom.com/wiki/Nagoya_Seitoku",
+    "rarity1": [
+      ["ลิลิอาเดนท์ เคราเซอร์", "เคราเซอร์", "Liliadent Krauser", "Krauser"]
+    ],
+    "rarity2": [],
+    "rarity3": [
+      ["ฮายาชิ ชินยะ", "Shinya Hayashi", "Hayashi Shinya"],
+      ["นานาฮาระ โช", "Shō Nanahara", "Nanahara Shō", "Nanahara Shou"]
+    ],
+    "rarity4": [
+      ["เดวิด ริเวร่า", "David Rivera"],
+      ["ลูคัส ซีโบลด์", "Lucas Siebold"],
+      ["เซอร์เก มิคาอิลอฟ", "Sergei Mihajlovic Mikhailov", "Sergei Mikhailov"],
+      ["ไมเคิล แคโรเธอร์ส", "Michael Carothers"]
+    ],
+    "rarity5": [
+      ["มูแลง", "Moulin"],
+      ["กัลลาเกอร์", "Gallagher"],
+      ["ชิโอโนยะ นาโอกิ", "Naoki Shionoya", "Shionoya Naoki"],
+      ["มิเนซากิ แจน", "Jan Minesaki", "Minesaki Jan"]
+    ]
+  },
+  {
+    "id": "national-tournament-school",
+    "question": "ตั้งชื่อโรงเรียนที่ได้ไปแข่งระดับประเทศ 1 โรงเรียน",
+    "source": "https://princeoftennis.fandom.com/wiki/National_Tournament",
+    "rarity1": [
+      ["เซชุน", "เซงาคุ", "Seishun Academy", "Seishun Gakuen", "Seigaku"],
+      ["ริคไค", "Rikkai Dai Fuzoku Chuu", "Rikkaidai", "Rikkai"],
+      ["เฮียวเท", "Hyotei Academy", "Hyōtei Gakuen", "Hyotei"],
+      ["ชิเทนโฮจิ", "Shitenhōji Junior High", "Shitenhōji"]
+    ],
+    "rarity2": [
+      ["ฟุโดมิเนะ", "Fudomine Junior High", "Fudomine"],
+      ["ฮิงะ", "Higa Junior High", "Higa"],
+      ["รคคาคุ", "Rokkaku Junior High", "Rokkaku"],
+      ["ยามาบุกิ", "Yamabuki Junior High", "Yamabuki"],
+      ["นาโงยะเซโทคุ", "Nagoya Seitoku"],
+      ["ชิชิงาคุ", "Shishigaku"]
+    ],
+    "rarity3": [
+      ["มากิโนะฟุจิ", "Makinofuji Gakuin", "Makinofuji"],
+      ["มิโดริยามะ", "Midoriyama"],
+      ["เซนต์อิคารัส", "St. Icarus", "Saint Icarus"],
+      ["คาบุโตะ", "Kabuto"],
+      ["คุโรชิโอะ", "Kuroshio"],
+      ["สึบากิกาวะ", "Tsubakigawa Gakuen", "Tsubakigawa"]
+    ],
+    "rarity4": [
+      ["โจชูอิน ไดฟุโซกุ ชิมิซึ", "โจชูอิน", "Jōshūin Dai Fuzoku Shimizu", "Joushuuin Dai Fuzoku Shimizu", "Joushuuin"],
+      ["โอคาคุระ", "Okakura"],
+      ["มุริงาโอกะ", "Murigaoka"]
+    ],
+    "rarity5": [
+      ["ไมโคซากะ", "Maikozaka"],
+      ["ฮิโคงาชิมะ", "Hikogashima"],
+      ["ทาคาชิโระ กาคุเอ็น", "ทาคาชิโระ", "Takashiro Gakuen", "Takashiro Gakuin", "Takashiro"],
+      ["เอจิโกะ ไดระ ไดนิ", "Echigo Daira Daini"],
+      ["คุชิมากิ ฮิงาชิ", "Kushimaki Higashi"]
+    ]
+  },
+  {
+    "id": "tokyo-district-school",
+    "question": "ตั้งชื่อโรงเรียนที่ลงแข่งระดับเขตของโตเกียว 1 โรงเรียน",
+    "source": "https://princeoftennis.fandom.com/wiki/Tokyo_District_Preliminary_Tournament",
+    "rarity1": [
+      ["เซชุน", "เซงาคุ", "Seishun Academy", "Seishun Gakuen", "Seigaku"],
+      ["ฟุโดมิเนะ", "Fudomine Junior High", "Fudomine"]
+    ],
+    "rarity2": [
+      ["คาคิโนกิ", "Kakinoki Middle School", "Kakinoki"],
+      ["เกียวคุริน", "Gyokurin"]
+    ],
+    "rarity3": [
+      ["มิซุโนะฟุจิ", "Mizunofuchi"],
+      ["ซาโตะไดนิ", "Sato Daini"]
+    ],
+    "rarity4": [
+      ["คาคิโนกิซากะ ฮิงาชิ", "Kakinokizaka Higashi"],
+      ["ซูซุนายามะ", "Suzunayama"]
+    ],
+    "rarity5": [
+      ["โอฟุจิทาเกะ", "Oofujitake"],
+      ["จิคามัตสึกาวะ", "Chikamatsukawa"],
+      ["โอโกโช", "Oogosho"],
+      ["คาเซได นิชิ", "Kazedai Nishi"]
+    ]
+  },
+  {
+    "id": "fuji-counter",
+    "question": "ตั้งชื่อเคาน์เตอร์ของฟูจิ ชูสึเกะ 1 ท่า",
+    "source": "https://princeoftennis.fandom.com/wiki/Triple_Counters",
+    "rarity1": [
+      ["นางแอ่นหวนกลับ", "สึบาเมะ กาเอชิ", "Tsubame Gaeshi", "Swallow Return"]
+    ],
+    "rarity2": [
+      ["พิฆาตหมีสีน้ำตาล", "ฮิกุมะ โอโตชิ", "Higuma Otoshi", "Brown Bear Drop", "Bear Drop"],
+      ["ปลาวาฬเผือก", "ฮาคุเก", "Hakugei", "White Whale"]
+    ],
+    "rarity3": [
+      ["ทวารบาลเฮคาตอนไคร์", "เฮคาตอนไคร์", "Hecatoncheires no Monban", "Hekatonkeiru no Monban", "Gatekeeper of Hecatoncheires", "Hecatoncheires"],
+      ["ตบแมลงเม่า", "คาเงโร สึซึมิ", "Kagerō Zutsumi", "Kagerō Tsutsumi", "Mayfly Envelopment"],
+      ["พลุดวงดาว", "โฮชิ ฮานาบิ", "Hoshi Hanabi", "Star Fireworks"]
+    ],
+    "rarity4": [
+      ["นกฟีนิกซ์หวนกลับ", "โฮโอ กาเอชิ", "Hōō Gaeshi", "Houou Gaeshi", "Phoenix Return"],
+      ["พิฆาตกิเลน", "คิริน โอโตชิ", "Kirin Otoshi", "Qirin Otoshi", "Qilin Drop", "Kirin Drop"],
+      ["มังกรขาว", "ฮาคุริว", "Hakuryū", "White Dragon"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "muga-no-kyochi-user",
+    "question": "ตั้งชื่อผู้เล่นที่เคยใช้สภาวะไร้ตัวตน (มุกะโนะเคียวจิ) 1 คน",
+    "source": "https://princeoftennis.fandom.com/wiki/Muga_no_Ky%C5%8Dchi",
+    "rarity1": [
+      ["เอจิเซ็น เรียวมะ", "เรียวมะ", "Ryōma Echizen", "Echizen Ryōma", "Ryōma"],
+      ["เทะสึกะ คุนิมิสึ", "เทะสึกะ", "Kunimitsu Tezuka", "Tezuka Kunimitsu", "Tezuka"]
+    ],
+    "rarity2": [
+      ["ซานาดะ เก็นอิจิโร่", "ซานาดะ", "Gen'ichirō Sanada", "Sanada Gen'ichirō", "Sanada"],
+      ["คิริฮาระ อาคายะ", "คิริฮาระ", "Akaya Kirihara", "Kirihara Akaya", "Kirihara"],
+      ["โทยามะ คินทาโร่", "คินทาโร่", "Kintarō Tōyama", "Tōyama Kintarō", "Kintarou Tooyama", "Kintarō"]
+    ],
+    "rarity3": [
+      ["ยูคิมูระ เซอิจิ", "ยูคิมูระ", "Seiichi Yukimura", "Yukimura Seiichi", "Yukimura"],
+      ["จิโทเสะ เซ็นริ", "จิโทเสะ", "Senri Chitose", "Chitose Senri", "Chitose"],
+      ["เอจิเซ็น นันจิโร่", "นันจิโร่", "Nanjirō Echizen", "Echizen Nanjirō", "Nanjirō"]
+    ],
+    "rarity4": [
+      ["คาบาจิ มุเนฮิโระ", "คาบาจิ", "Munehiro Kabaji", "Kabaji Munehiro", "Kabaji"],
+      ["นิโอ มาซาฮารุ", "นิโอ", "Masaharu Niō", "Niō Masaharu", "Niō"]
+    ],
+    "rarity5": [
+      ["เควิน สมิธ", "เควิน", "Kevin Smith", "Kevin"]
+    ]
+  },
+  {
+    "id": "snake-shot",
+    "question": "ตั้งชื่อสเน็คหรือท่าที่แตกแขนงมาจากสเน็ค 1 ท่า",
+    "source": "https://princeoftennis.fandom.com/wiki/Snake",
+    "rarity1": [
+      ["สเน็ค", "Snake", "Buggy Whip Shot", "Buggy Whip"]
+    ],
+    "rarity2": [
+      ["บูมเมอแรงสเน็ค", "Boomerang Snake"]
+    ],
+    "rarity3": [
+      ["ทอร์นาโดสเน็ค", "Tornado Snake"],
+      ["รีเวิร์สสเน็ค", "Reverse Snake"]
+    ],
+    "rarity4": [
+      ["ช็อตสเน็ค", "ชอร์ตสเน็ค", "Short Snake"],
+      ["ไจโรเลเซอร์", "Gyro Laser"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "hadokyu-shot",
+    "question": "ตั้งชื่อลูกถล่มปฐพีหรือท่าที่แตกแขนงมาจากลูกถล่มปฐพี 1 ท่า",
+    "source": "https://princeoftennis.fandom.com/wiki/Had%C5%8Dky%C5%AB",
+    "rarity1": [
+      ["ลูกถล่มปฐพี", "ฮาโดคิว", "Hadōkyū", "Hadoukyū", "Wave-Motion Ball"]
+    ],
+    "rarity2": [
+      ["ลูกถล่มปฐพีสองมือ", "Ryōte Hadōkyū", "Two-Handed Hadōkyū", "Two-Handed Hadoukyū"],
+      ["แดชถล่มปฐพี", "Dasshu Hadōkyū", "Dash Hadōkyū", "Dash Hadoukyū"]
+    ],
+    "rarity3": [
+      ["ลูกถล่มปฐพีแบบกระโดด", "Janpu Hadōkyū", "Jump Hadōkyū", "Jump Hadoukyū"]
+    ],
+    "rarity4": [
+      ["ลูกถล่มปฐพีลูกสุดท้าย", "Saigo no Hadōkyū", "Final Hadōkyū", "Final Hadoukyū"],
+      ["บูมเมอแรงถล่มปฐพี", "Hadōkyū Boomerang", "Hadoukyū Boomerang"]
+    ],
+    "rarity5": [
+      ["ลูกถล่มปฐพีแบ็กแฮนด์", "Backhand Hadōkyū", "Backhand Hadoukyū"]
+    ]
+  },
+  {
+    "id": "kabaji-copied-player",
+    "question": "ตั้งชื่อผู้เล่นที่คาบาจิเคยลอกท่ามาใช้ 1 คน",
+    "source": "https://princeoftennis.fandom.com/wiki/Super_Copy",
+    "rarity1": [
+      ["เทะสึกะ คุนิมิสึ", "เทะสึกะ", "Kunimitsu Tezuka", "Tezuka Kunimitsu", "Tezuka"]
+    ],
+    "rarity2": [
+      ["คาวามูระ ทาคาชิ", "คาวามูระ", "Takashi Kawamura", "Kawamura Takashi", "Kawamura"],
+      ["คิคุมารุ เอจิ", "คิคุมารุ", "เอจิ", "Eiji Kikumaru", "Kikumaru Eiji", "Kikumaru", "Eiji"]
+    ],
+    "rarity3": [
+      ["อาคุตางาวะ จิโร่", "อาคุตางาวะ", "จิโร่", "Jirō Akutagawa", "Akutagawa Jirō", "Akutagawa", "Jirō"],
+      ["คิซาราซึ อัตสึชิ", "อัตสึชิ", "Atsushi Kisarazu", "Kisarazu Atsushi", "Atsushi"]
+    ],
+    "rarity4": [
+      ["ทานิชิ เคย์", "ทานิชิ", "Kei Tanishi", "Tanishi Kei", "Tanishi"]
+    ],
+    "rarity5": [
+      ["วาคาโตะ ฮิโรชิ", "วาคาโตะ", "Hiroshi Wakato", "Wakato Hiroshi", "Wakato"]
+    ]
+  },
+  {
+    "id": "street-tennis-player",
+    "question": "ตั้งชื่อคนที่เคยเล่นเทนนิสที่สนามสตรีทเทนนิส 1 คน",
+    "source": "https://princeoftennis.fandom.com/wiki/Street_Tennis_Courts",
+    "rarity1": [
+      ["เอจิเซ็น เรียวมะ", "เรียวมะ", "Ryōma Echizen", "Echizen Ryōma", "Ryōma"],
+      ["โมโมชิโระ ทาเคชิ", "โมโมชิโระ", "โมโมะ", "Takeshi Momoshiro", "Momoshiro Takeshi", "Momoshiro", "Momo"]
+    ],
+    "rarity2": [
+      ["อาโตเบะ เคย์โกะ", "อาโตเบะ", "Keigo Atobe", "Atobe Keigo", "Atobe"],
+      ["ทาจิบานะ อัน", "An Tachibana", "Tachibana An"],
+      ["ไคโด คาโอรุ", "ไคโด", "Kaoru Kaidō", "Kaidō Kaoru", "Kaidō", "Kaidoh"]
+    ],
+    "rarity3": [
+      ["คาบาจิ มุเนฮิโระ", "คาบาจิ", "Munehiro Kabaji", "Kabaji Munehiro", "Kabaji"],
+      ["มิสึกิ ฮาจิเมะ", "มิสึกิ", "Hajime Mizuki", "Mizuki Hajime", "Mizuki"]
+    ],
+    "rarity4": [
+      ["อิซุมิ โทโมยะ", "อิซุมิ", "Tomoya Izumi", "Izumi Tomoya", "Izumi"],
+      ["ฟุคาวะ คิมิโยชิ", "ฟุคาวะ", "Kimiyoshi Fukawa", "Fukawa Kimiyoshi", "Fukawa"]
+    ],
+    "rarity5": [
+      ["คาจิโมโตะ ทาคาฮิสะ", "คาจิโมโตะ", "Takahisa Kajimoto", "Kajimoto Takahisa", "Kajimoto"],
+      ["ฮานามูระ อาโออิ", "ฮานามูระ", "Aoi Hanamura", "Hanamura Aoi", "Hanamura"]
+    ]
+  }
+]
