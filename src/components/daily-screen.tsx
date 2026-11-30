@@ -2,13 +2,21 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
+  DAILY_RECORD_KEY,
   MAX_POINTS,
   QUESTION_MS,
   QUESTIONS_PER_DAILY,
   RARITIES,
   RARITY,
+  bangkokDate,
+  countPlay,
   dailySeed,
+  encodeDailyRecord,
+  isPractice,
+  parseDailyRecord,
+  streak,
   type AskedQuestion,
+  type CountedDays,
   type Daily,
   type DailyLog,
   type DailyPlay,
@@ -29,7 +37,8 @@ interface DailyScreenProps {
 
 type Screen =
   | { readonly kind: "checking" }
-  | { readonly kind: "intro"; readonly seed: number; readonly date: string }
+  /** `at` is when the intro opened: its date, today's seed and the streak are read from it. */
+  | { readonly kind: "intro"; readonly at: number }
   | { readonly kind: "playing"; readonly log: DailyLog };
 
 /** How often the clock re-reads the time while a question is open, in ms. */
@@ -44,26 +53,57 @@ const HIT_LINES: Record<Rarity, string> = {
 };
 
 /** A date as Thai fans write it, by Bangkok time: 30 พ.ย. 69. */
-function bangkokDate(at: number): string {
+function thaiDate(at: number): string {
   return new Intl.DateTimeFormat("th-TH", { timeZone: "Asia/Bangkok", day: "numeric", month: "short", year: "2-digit" }).format(at);
 }
 
+function readStored(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function writeStored(key: string, value: string): void {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Storage can be full or blocked; the play still works, it just won't survive a refresh.
+  }
+}
+
 /**
- * The daily's screens: the intro with today's daily, one open question at a
- * time with its 30-second timer, then the total and the result band. The
- * play is its log; the screen keeps the log and a clock, and reads
- * everything else from `daily.play(log, now)`.
+ * The daily's screens: the intro with today's daily and the streak, one open
+ * question at a time with its 30-second timer, then the total and the result
+ * band. The play is its log; the screen keeps the log, the counted days and
+ * a clock, and reads everything else from `daily.play(log, now)`. The log
+ * and the counted days are saved on every change, so a refresh replays the
+ * play with the time already spent and shows a result again.
  */
 export function DailyScreen({ daily, selection }: DailyScreenProps) {
   const [screen, setScreen] = useState<Screen>({ kind: "checking" });
+  const [days, setDays] = useState<CountedDays>({});
   const [now, setNow] = useState(0);
 
-  // The date and seed come from the player's clock, so they wait for the browser.
+  // The clock and the saved daily are the browser's, so they wait for it. A
+  // finished play shows again until the Bangkok date it finished on ends.
   useEffect(() => {
     const at = Date.now();
-    setScreen({ kind: "intro", seed: dailySeed(at), date: bangkokDate(at) });
-  }, []);
+    const saved = parseDailyRecord(daily, readStored(DAILY_RECORD_KEY));
+    const log = saved?.play ?? null;
+    const finishedToday = (done: DailyLog) => bangkokDate(done.events.at(-1)?.at ?? done.startedAt) === bangkokDate(at);
+    const showing = log !== null && (daily.play(log, at).phase === "asking" || finishedToday(log));
+    setDays(saved?.days ?? {});
+    setNow(at);
+    setScreen(showing ? { kind: "playing", log } : { kind: "intro", at });
+  }, [daily]);
   useEffect(warmEffects, []);
+
+  useEffect(() => {
+    if (screen.kind === "checking") return;
+    writeStored(DAILY_RECORD_KEY, encodeDailyRecord({ play: screen.kind === "playing" ? screen.log : null, days }));
+  }, [screen, days]);
 
   const play: DailyPlay | null = screen.kind === "playing" ? daily.play(screen.log, now) : null;
   const ticking = play?.phase === "asking" && play.question.status === "open";
@@ -84,7 +124,7 @@ export function DailyScreen({ daily, selection }: DailyScreenProps) {
     if (screen.kind !== "intro") return;
     sound.start();
     const at = Date.now();
-    record(daily.start(selection, screen.seed, at), at);
+    record(daily.start(selection, dailySeed(at), at), at);
   };
 
   const answer = (text: string, el: Element | null, point?: PagePoint) => {
@@ -105,14 +145,15 @@ export function DailyScreen({ daily, selection }: DailyScreenProps) {
     if (screen.kind !== "playing") return;
     const at = Date.now();
     const after = record(daily.next(skip ? daily.skip(screen.log, at) : screen.log, at), at);
-    if (after.phase === "finished") sound.guess();
-    else sound.answer();
+    if (after.phase === "finished") {
+      sound.guess();
+      setDays(countPlay(days, after));
+    } else {
+      sound.answer();
+    }
   };
 
-  const reset = () => {
-    const at = Date.now();
-    setScreen({ kind: "intro", seed: dailySeed(at), date: bangkokDate(at) });
-  };
+  const reset = () => setScreen({ kind: "intro", at: Date.now() });
 
   const startButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -131,12 +172,24 @@ export function DailyScreen({ daily, selection }: DailyScreenProps) {
   if (screen.kind === "checking") return <Shell>{null}</Shell>;
 
   if (screen.kind === "intro") {
+    const practice = isPractice(days, { seed: dailySeed(screen.at), startedAt: screen.at });
+    const run = streak(days, screen.at);
     return (
       <Shell>
         <h1 className="mt-10 text-3xl sm:text-[2.75rem]">ตอบให้แรร์</h1>
         <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-muted">
           <span className="title-tag">Bleach</span>
-          <span>ประจำวันที่ {screen.date}</span>
+          <span>ประจำวันที่ {thaiDate(screen.at)}</span>
+        </p>
+        <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+          {run > 0 ? <StreakChip run={run} /> : null}
+          <span className="text-sm text-ink-2">
+            {practice
+              ? "วันนี้เล่นไปแล้ว รอบนี้เป็นรอบซ้อม ไม่นับสตรีค"
+              : run > 0
+                ? `เล่นให้จบวันนี้ สตรีคจะเป็น ${run + 1} วัน`
+                : "เล่นให้จบวันนี้ เริ่มนับสตรีควันแรก"}
+          </span>
         </p>
         <div className="mt-5 space-y-3 text-lg">
           <p>
@@ -163,7 +216,7 @@ export function DailyScreen({ daily, selection }: DailyScreenProps) {
   if (play.phase === "finished") {
     return (
       <Shell>
-        <Result play={play} onAgain={reset} />
+        <Result play={play} practice={isPractice(days, play.log)} run={streak(days, now)} onAgain={reset} />
       </Shell>
     );
   }
@@ -389,17 +442,25 @@ function Cross() {
   );
 }
 
-function Result({ play, onAgain }: { play: FinishedDailyPlay; onAgain: () => void }) {
+function StreakChip({ run }: { run: number }) {
+  return <span className="score-chip num inline-flex">สตรีค {run} วัน</span>;
+}
+
+function Result({ play, practice, run, onAgain }: { play: FinishedDailyPlay; practice: boolean; run: number; onAgain: () => void }) {
   return (
     <div>
       <section className="sheet--gold mt-8 rounded-card p-6 sm:p-8">
-        <p className="font-semibold">ตอบให้แรร์ · {bangkokDate(play.log.startedAt)}</p>
+        <p className="font-semibold">ตอบให้แรร์ · {thaiDate(play.log.startedAt)}</p>
         <p className="guess">
           {play.total}
           <span className="text-2xl">/{MAX_POINTS}</span>
         </p>
         <ResultHeading className="mt-4 max-w-none text-3xl">{play.band.title}</ResultHeading>
         <p className="mt-2 text-lg">{play.band.line}</p>
+        <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
+          {run > 0 ? <StreakChip run={run} /> : null}
+          <span className="text-sm">{practice ? "รอบซ้อม ไม่นับสตรีค" : "รอบนี้นับสตรีคแล้ว"}</span>
+        </p>
       </section>
       <PlayAgainBar onClick={onAgain} />
     </div>
