@@ -14,7 +14,9 @@ import {
   encodeDailyRecord,
   isPractice,
   parseDailyRecord,
+  selectionName,
   streak,
+  thaiDate,
   type AskedQuestion,
   type CountedDays,
   type Daily,
@@ -22,6 +24,7 @@ import {
   type DailyPlay,
   type FinishedDailyPlay,
   type HitTry,
+  type OpenAnswer,
   type Rarity,
 } from "@/games/daily";
 import { answerEffect, finishEffect, nextEffect, pressPoint, startEffect, warmEffects, type PagePoint } from "@/lib/anime-fx";
@@ -52,10 +55,8 @@ const HIT_LINES: Record<Rarity, string> = {
   5: "ชื่อนี้น้อยคนจะนึกออก",
 };
 
-/** A date as Thai fans write it, by Bangkok time: 30 พ.ย. 69. */
-function thaiDate(at: number): string {
-  return new Intl.DateTimeFormat("th-TH", { timeZone: "Asia/Bangkok", day: "numeric", month: "short", year: "2-digit" }).format(at);
-}
+/** An SR, SSR or UR hit flips a card; N and R show the quiet badge. */
+const isPull = (hit: HitTry) => hit.answer.rarity >= 3;
 
 function readStored(key: string): string | null {
   try {
@@ -133,7 +134,8 @@ export function DailyScreen({ daily, selection }: DailyScreenProps) {
     const after = record(daily.answer(screen.log, text, at), at);
     const question = after.phase === "asking" ? after.question : null;
     if (question?.status === "hit") {
-      sound.right();
+      if (isPull(question.hit)) sound.rare();
+      else sound.right();
       answerEffect(el, point);
     } else if (question?.status === "open") {
       sound.wrong();
@@ -178,7 +180,7 @@ export function DailyScreen({ daily, selection }: DailyScreenProps) {
       <Shell>
         <h1 className="mt-10 text-3xl sm:text-[2.75rem]">ตอบให้แรร์</h1>
         <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-muted">
-          <span className="title-tag">Bleach</span>
+          <span className="title-tag">{selectionName(daily.titles, selection)}</span>
           <span>ประจำวันที่ {thaiDate(screen.at)}</span>
         </p>
         <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -237,8 +239,11 @@ export function DailyScreen({ daily, selection }: DailyScreenProps) {
     </span>
   );
 
+  // The day's first play of its daily seed is the one that counts, so it has no reset: a player
+  // can't look at all seven questions, start over and count a second try. Practice keeps it.
+  const ranked = !isPractice(days, play.log);
   return (
-    <Shell status={status} onReset={reset} crowded>
+    <Shell status={status} onReset={ranked ? undefined : reset} crowded>
       <QuestionView key={question.number} question={question} now={now} onAnswer={answer} onMoveOn={moveOn} />
     </Shell>
   );
@@ -281,6 +286,7 @@ function QuestionView({
   };
 
   const left = question.status === "open" ? question.deadline - now : question.status === "hit" ? question.deadline - question.hit.at : 0;
+  const pull = question.status === "hit" && isPull(question.hit) ? question.hit : null;
 
   return (
     <>
@@ -293,7 +299,8 @@ function QuestionView({
       <h2 className="mt-3 max-w-none text-2xl text-pretty">{question.question}</h2>
       <Timer left={left} />
 
-      <form onSubmit={submit} className="mt-6">
+      {/* A rare hit's card takes the field's place, as the gacha pull it is. */}
+      <form onSubmit={submit} className="mt-6" hidden={pull !== null}>
         <div
           ref={field}
           className="answer-field"
@@ -323,7 +330,8 @@ function QuestionView({
       </form>
 
       <div role="status" className="mt-4 space-y-3">
-        {question.status === "hit" ? <HitPanel hit={question.hit} /> : null}
+        {pull ? <PullCard hit={pull} title={question.title.name} /> : null}
+        {question.status === "hit" && !pull ? <HitPanel hit={question.hit} /> : null}
         {question.status === "timeout" ? <p className="miss-note text-lg">หมดเวลา ข้อนี้ได้ 0 แต้ม</p> : null}
         {open && lastTry?.kind === "miss" ? (
           <>
@@ -415,10 +423,15 @@ function RarityBadge({ rarity, big = false }: { rarity: Rarity; big?: boolean })
   );
 }
 
-/** The quiet hit: the rarity, its points, the canonical name and one Latin name under it. */
+/** An answer's first Latin name, romaji or English, to show under its Thai name. */
+function latinName(answer: OpenAnswer): string | undefined {
+  return answer.names.find((name) => /[a-z]/i.test(name));
+}
+
+/** The quiet hit, for N and R: the rarity, its points, the canonical name and one Latin name under it. */
 function HitPanel({ hit }: { hit: HitTry }) {
   const { names, rarity } = hit.answer;
-  const latin = names.find((name) => /[a-z]/i.test(name));
+  const latin = latinName(hit.answer);
   return (
     <section className="hit-panel" data-rarity={rarity}>
       <div className="flex items-center justify-between gap-4">
@@ -431,6 +444,38 @@ function HitPanel({ hit }: { hit: HitTry }) {
       </p>
       <p className="mt-2 text-sm text-ink-2">{HIT_LINES[rarity]}</p>
     </section>
+  );
+}
+
+/**
+ * The rare hit, for SR, SSR and UR: a gacha card flips over, framed in the
+ * rarity's colour (purple, gold, rainbow), with the title, the name, its Latin
+ * name and the points. With reduced motion it is simply there.
+ */
+function PullCard({ hit, title }: { hit: HitTry; title: string }) {
+  const { names, rarity } = hit.answer;
+  const latin = latinName(hit.answer);
+  return (
+    <div className="pull">
+      <div className="pull-card" data-rarity={rarity}>
+        <div className="pull-back" aria-hidden="true" />
+        <section className="pull-face" aria-label={`${RARITY[rarity].label} ${names[0]} +${hit.points} แต้ม`}>
+          <div>
+            <p className="pull-rarity">{RARITY[rarity].label}</p>
+            <p className="pull-stars" aria-hidden="true">
+              {"★".repeat(rarity)}
+            </p>
+          </div>
+          <p className="pull-name">
+            <span className="pull-from">{title}</span>
+            {names[0]}
+            {latin ? <span className="pull-latin">{latin}</span> : null}
+          </p>
+          <p className="pull-line">{HIT_LINES[rarity]}</p>
+          <span className="pull-points num">+{hit.points} แต้ม</span>
+        </section>
+      </div>
+    </div>
   );
 }
 

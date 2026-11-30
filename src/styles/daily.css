@@ -1,5 +1,5 @@
 /* The daily's question screen: the title tag, the timer, the answer field, the miss and its suggestions,
-   the tries so far, the rarity badge and the hit panel. */
+   the tries so far, the rarity badge, the hit panel and the card pull. */
 @layer components {
   .title-tag {
     display: inline-flex;
@@ -259,6 +259,160 @@
     from {
       scale: 0.9;
       opacity: 0;
+    }
+  }
+
+  /* The rare hit, SR to UR: a gacha card framed in its rarity's colour, flipping over onto its face. */
+  .pull {
+    display: grid;
+    justify-items: center;
+    margin-top: var(--space-lg);
+    perspective: 900px;
+  }
+
+  .pull-card {
+    --rarity: var(--color-rarity-3);
+    --frame: var(--rarity);
+    position: relative;
+    isolation: isolate;
+    width: 220px;
+    aspect-ratio: 5 / 7;
+    border-radius: 20px;
+    transform-style: preserve-3d;
+  }
+
+  .pull-card[data-rarity="4"] { --rarity: var(--color-rarity-4); }
+
+  .pull-card[data-rarity="5"] {
+    --rarity: var(--color-rarity-5);
+    --frame: conic-gradient(
+      from 200deg,
+      var(--color-rarity-5),
+      var(--color-rarity-4),
+      var(--color-mint),
+      var(--color-rarity-2),
+      var(--color-rarity-3),
+      var(--color-rarity-5)
+    );
+  }
+
+  /* Rays behind the card, in the rarity's tone, fading out from its middle. */
+  .pull-card::before {
+    content: "";
+    position: absolute;
+    inset: -44px;
+    z-index: -1;
+    border-radius: 50%;
+    background: repeating-conic-gradient(color-mix(in oklch, var(--rarity) 24%, transparent) 0 6deg, transparent 6deg 18deg);
+    mask: radial-gradient(closest-side, black 40%, transparent);
+  }
+
+  /* Both sides: the line, then a frame band in the rarity's colour (a rainbow for UR), then the line again. */
+  .pull-back,
+  .pull-face {
+    position: absolute;
+    inset: 0;
+    border: 8px solid transparent;
+    border-radius: 20px;
+    box-shadow:
+      0 0 0 2px var(--color-line),
+      inset 0 0 0 2px var(--color-line),
+      0 18px 40px -12px color-mix(in oklch, var(--rarity) 70%, transparent),
+      0 0 36px 4px color-mix(in oklch, var(--rarity) 40%, transparent);
+    backface-visibility: hidden;
+  }
+
+  .pull-back {
+    background:
+      repeating-linear-gradient(45deg, color-mix(in oklch, var(--rarity) 30%, var(--color-card)) 0 10px, color-mix(in oklch, var(--rarity) 18%, var(--color-card)) 10px 20px) padding-box,
+      var(--frame) border-box;
+    transform: rotateY(180deg);
+  }
+
+  .pull-face {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 10px 8px;
+    background:
+      linear-gradient(170deg, color-mix(in oklch, var(--rarity) 22%, var(--color-card)), var(--color-card) 55%) padding-box,
+      var(--frame) border-box;
+    text-align: center;
+  }
+
+  .pull-rarity {
+    font-family: var(--font-display);
+    font-size: 44px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: 0.04em;
+    color: color-mix(in oklch, var(--rarity) 85%, var(--color-ink));
+  }
+
+  .pull-card[data-rarity="5"] .pull-rarity {
+    background: var(--frame);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 1px 0 var(--color-line));
+  }
+
+  .pull-stars {
+    color: color-mix(in oklch, var(--rarity) 80%, var(--color-ink));
+    font-size: 14px;
+    letter-spacing: 2px;
+  }
+
+  .pull-name {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .pull-from,
+  .pull-latin {
+    display: block;
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+    font-weight: 400;
+  }
+
+  .pull-from {
+    margin-bottom: var(--space-2xs);
+  }
+
+  .pull-line {
+    color: var(--color-ink-2);
+    font-size: var(--text-xs);
+  }
+
+  .pull-points {
+    display: inline-flex;
+    padding: 2px 14px;
+    border: 2px solid var(--color-line);
+    border-radius: var(--radius-pill);
+    background: var(--color-card);
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pull-card {
+      animation: pull-flip 900ms var(--ease-out) backwards;
+    }
+  }
+
+  /* From its back to its face, overshooting a little, as a drawn card is turned over. */
+  @keyframes pull-flip {
+    0% {
+      transform: rotateY(180deg) scale(0.8);
+    }
+    60% {
+      transform: rotateY(-12deg) scale(1.04);
+    }
+    100% {
+      transform: none;
     }
   }
 }

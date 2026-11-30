@@ -16,6 +16,7 @@ const MOMENT_CUES = {
   answer: "select",
   guess: "complete",
   right: "success",
+  rare: "achievement",
   wrong: "info",
   step: "progress-step",
   openGame: "open",
