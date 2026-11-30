@@ -15,6 +15,7 @@ import {
   isPractice,
   parseDailyRecord,
   selectionName,
+  shareText,
   streak,
   thaiDate,
   type AskedQuestion,
@@ -27,7 +28,8 @@ import {
   type OpenAnswer,
   type Rarity,
 } from "@/games/daily";
-import { answerEffect, finishEffect, nextEffect, pressPoint, startEffect, warmEffects, type PagePoint } from "@/lib/anime-fx";
+import { seedCode } from "@/games/quiz";
+import { answerEffect, copyEffect, finishEffect, nextEffect, pressPoint, startEffect, warmEffects, type PagePoint } from "@/lib/anime-fx";
 import { sound } from "@/lib/sound";
 import { BigButton, PlayAgainBar, Shell } from "@/components/play-screen";
 import { ResultHeading } from "@/components/result-heading";
@@ -46,6 +48,8 @@ type Screen =
 
 /** How often the clock re-reads the time while a question is open, in ms. */
 const TICK_MS = 200;
+/** How many of a rarity's right answers the result shows before ดูทั้งหมด. */
+const NAMES_SHOWN = 8;
 
 const HIT_LINES: Record<Rarity, string> = {
   1: "ชื่อที่ใครก็นึกออก ลองชื่อแรร์กว่านี้ดูพรุ่งนี้",
@@ -76,11 +80,12 @@ function writeStored(key: string, value: string): void {
 
 /**
  * The daily's screens: the intro with today's daily and the streak, one open
- * question at a time with its 30-second timer, then the total and the result
- * band. The play is its log; the screen keeps the log, the counted days and
- * a clock, and reads everything else from `daily.play(log, now)`. The log
- * and the counted days are saved on every change, so a refresh replays the
- * play with the time already spent and shows a result again.
+ * question at a time with its 30-second timer, then the result: the total,
+ * the result band, the share line and every question's right answers. The
+ * play is its log; the screen keeps the log, the counted days and a clock,
+ * and reads everything else from `daily.play(log, now)`. The log and the
+ * counted days are saved on every change, so a refresh replays the play with
+ * the time already spent and shows a result again.
  */
 export function DailyScreen({ daily, selection }: DailyScreenProps) {
   const [screen, setScreen] = useState<Screen>({ kind: "checking" });
@@ -218,7 +223,7 @@ export function DailyScreen({ daily, selection }: DailyScreenProps) {
   if (play.phase === "finished") {
     return (
       <Shell>
-        <Result play={play} practice={isPractice(days, play.log)} run={streak(days, now)} onAgain={reset} />
+        <Result play={play} selection={selectionName(daily.titles, play.log.selection)} practice={isPractice(days, play.log)} run={streak(days, now)} onAgain={reset} />
       </Shell>
     );
   }
@@ -491,7 +496,30 @@ function StreakChip({ run }: { run: number }) {
   return <span className="score-chip num inline-flex">สตรีค {run} วัน</span>;
 }
 
-function Result({ play, practice, run, onAgain }: { play: FinishedDailyPlay; practice: boolean; run: number; onAgain: () => void }) {
+/** The page's own address, for the share line. */
+function shareLink(): string {
+  return `${window.location.origin}${window.location.pathname}`;
+}
+
+/**
+ * The result: a summary card (the total, the result band, a rarity mark per
+ * question, the streak, the seed code, the title selection and Share), then
+ * every question with the player's tries and all its right answers.
+ */
+function Result({
+  play,
+  selection,
+  practice,
+  run,
+  onAgain,
+}: {
+  play: FinishedDailyPlay;
+  /** The title selection's name, such as "Bleach". */
+  selection: string;
+  practice: boolean;
+  run: number;
+  onAgain: () => void;
+}) {
   return (
     <div>
       <section className="sheet--gold mt-8 rounded-card p-6 sm:p-8">
@@ -502,12 +530,160 @@ function Result({ play, practice, run, onAgain }: { play: FinishedDailyPlay; pra
         </p>
         <ResultHeading className="mt-4 max-w-none text-3xl">{play.band.title}</ResultHeading>
         <p className="mt-2 text-lg">{play.band.line}</p>
-        <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
+        <ol className="result-marks mt-5" aria-label="ความแรร์ที่ได้ในแต่ละข้อ">
+          {play.asked.map((q) => (
+            <li key={q.number}>
+              <span className="sr-only">ข้อ {q.number}</span>
+              {q.status === "hit" ? (
+                <RarityBadge rarity={q.hit.answer.rarity} />
+              ) : (
+                <span className="rarity rarity--none">
+                  <span aria-hidden="true">–</span>
+                  <span className="sr-only">ไม่ได้แต้ม</span>
+                </span>
+              )}
+            </li>
+          ))}
+        </ol>
+        <p className="mt-5 flex flex-wrap items-center gap-2">
           {run > 0 ? <StreakChip run={run} /> : null}
-          <span className="text-sm">{practice ? "รอบซ้อม ไม่นับสตรีค" : "รอบนี้นับสตรีคแล้ว"}</span>
+          <span className="count-chip gap-2">
+            <span className="seed-chip-label">รหัส</span>
+            <span className="seed-code">{seedCode(play.log.seed)}</span>
+          </span>
+          <span className="count-chip">{selection}</span>
         </p>
+        <p className="mt-3 text-sm">{practice ? "รอบซ้อม ไม่นับสตรีค" : "รอบนี้นับสตรีคแล้ว"}</p>
+        <ShareButton play={play} selection={selection} />
       </section>
-      <PlayAgainBar onClick={onAgain} />
+
+      <PlayAgainBar onClick={onAgain} pin="top" />
+
+      <section className="mt-12">
+        <h2 className="text-2xl">เฉลย</h2>
+        {play.asked.map((question) => (
+          <RevealBlock key={question.number} question={question} />
+        ))}
+      </section>
+    </div>
+  );
+}
+
+/** Copies the spoiler-free share line, then says so for a moment with a small drawn flourish (`copyEffect`). */
+function ShareButton({ play, selection }: { play: FinishedDailyPlay; selection: string }) {
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    if (!copied) return;
+    const timer = setTimeout(() => setCopied(false), 2000);
+    return () => clearTimeout(timer);
+  }, [copied]);
+  return (
+    <>
+      <button
+        type="button"
+        className="stock stock--primary mt-6"
+        title="คัดลอกผลไปวางในแชท ไม่บอกชื่อคำตอบ"
+        onClick={(event) => {
+          const button = event.currentTarget;
+          navigator.clipboard?.writeText(shareText(play, selection, shareLink())).then(
+            () => {
+              setCopied(true);
+              sound.copy();
+              copyEffect(button);
+            },
+            () => {}, // Clipboard can be blocked; the result is still on screen.
+          );
+        }}
+      >
+        {copied ? "คัดลอกแล้ว ไปวางในแชทได้เลย" : "แชร์ผล"}
+      </button>
+      <span className="sr-only" aria-live="polite">
+        {copied ? "คัดลอกผลแล้ว" : ""}
+      </span>
+    </>
+  );
+}
+
+/** One question of the result: its number, title and text, what the player did, and every right answer by rarity. */
+function RevealBlock({ question }: { question: AskedQuestion }) {
+  const hit = question.status === "hit" ? question.hit : null;
+  const misses = question.tries.filter((t) => t.kind === "miss");
+  return (
+    <section className="sheet reveal-block mt-4">
+      <div className="reveal-head">
+        <span className="reveal-num num" aria-hidden="true">
+          {question.number}
+        </span>
+        <div>
+          <span className="title-tag">{question.title.name}</span>
+          <h3 className="mt-2 text-lg font-semibold">
+            <span className="sr-only">ข้อ {question.number} </span>
+            {question.question}
+          </h3>
+        </div>
+      </div>
+      <div className="reveal-you" data-hit={hit ? "" : undefined}>
+        {hit ? (
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span>
+              คุณตอบ <b>{hit.answer.names[0]}</b>
+            </span>
+            <RarityBadge rarity={hit.answer.rarity} />
+            <b className="num">+{hit.points}</b>
+            {hit.text !== hit.answer.names[0] ? <span className="text-xs text-muted">พิมพ์ว่า “{hit.text}”</span> : null}
+          </p>
+        ) : (
+          <p>
+            <b>{question.status === "skipped" ? "ข้าม" : "หมดเวลา"}</b> · 0 แต้ม
+          </p>
+        )}
+        {misses.length > 0 ? (
+          <div className="mt-2">
+            <p className="text-xs text-muted">{hit ? `ตอบผิดก่อน ${misses.length} ครั้ง` : `ลอง ${misses.length} ครั้ง`}</p>
+            <ul className="mt-1 flex flex-wrap gap-2">
+              {misses.map((miss, i) => (
+                <li key={i} className="try-chip">
+                  <Cross />
+                  <s>{miss.text}</s>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+      </div>
+      {RARITIES.map((rarity) => (
+        <RarityNames key={rarity} rarity={rarity} answers={question.answers.filter((a) => a.rarity === rarity)} mine={hit?.answer} />
+      ))}
+    </section>
+  );
+}
+
+/** A rarity's right answers: the first 8 and the player's own, wherever it sits, with ดูทั้งหมด while any are left out. */
+function RarityNames({ rarity, answers, mine }: { rarity: Rarity; answers: readonly OpenAnswer[]; mine: OpenAnswer | undefined }) {
+  const [all, setAll] = useState(false);
+  const shown = all ? answers : answers.filter((answer, i) => i < NAMES_SHOWN || answer === mine);
+  return (
+    <div className="reveal-tier">
+      <RarityBadge rarity={rarity} />
+      {answers.length === 0 ? (
+        <p className="pt-1 text-xs text-muted">ไม่มีคำตอบระดับนี้</p>
+      ) : (
+        <ul className="reveal-names">
+          {shown.map((answer) => (
+            <li key={answer.names[0]} className="reveal-name" data-mine={answer === mine || undefined} title={latinName(answer)}>
+              {answer.names[0]}
+              {answer === mine ? <span className="sr-only"> (คำตอบของคุณ)</span> : null}
+            </li>
+          ))}
+          {all || shown.length < answers.length ? (
+            <li>
+              <button type="button" className="reveal-more" aria-expanded={all} onClick={() => setAll(!all)}>
+                {all ? "ย่อ" : `ดูทั้งหมด ${answers.length}`}
+              </button>
+            </li>
+          ) : null}
+        </ul>
+      )}
     </div>
   );
 }

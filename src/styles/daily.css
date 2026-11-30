@@ -1,5 +1,6 @@
 /* The daily's question screen: the title tag, the timer, the answer field, the miss and its suggestions,
-   the tries so far, the rarity badge, the hit panel and the card pull. */
+   the tries so far, the rarity badge, the hit panel and the card pull; then the result's rarity marks
+   and its reveal list. */
 @layer components {
   .title-tag {
     display: inline-flex;
@@ -414,5 +415,101 @@
     100% {
       transform: none;
     }
+  }
+
+  /* The result's rarity marks: a badge per question, and a hollow one for no score. */
+  .result-marks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+  }
+
+  .rarity--none {
+    background: transparent;
+    color: var(--color-muted);
+    box-shadow: inset 0 0 0 1.5px color-mix(in oklch, var(--color-muted) 60%, transparent);
+  }
+
+  /* One question of the reveal list. */
+  .reveal-block {
+    padding: var(--space-md) var(--space-md) var(--space-lg);
+  }
+
+  .reveal-head {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+  }
+
+  .reveal-num {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--color-paper-2);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  .reveal-you {
+    margin-block: var(--space-sm) var(--space-xs);
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: 12px;
+    background: var(--color-paper-2);
+    font-size: var(--text-sm);
+  }
+
+  .reveal-you[data-hit] {
+    background: color-mix(in oklch, var(--color-mint) 16%, var(--color-card));
+    box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--color-mint-deep) 35%, transparent);
+  }
+
+  .reveal-tier {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    align-items: start;
+    gap: var(--space-sm);
+    margin-top: var(--space-xs);
+  }
+
+  .reveal-tier > .rarity {
+    margin-top: 2px;
+  }
+
+  .reveal-names {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs) 6px;
+  }
+
+  .reveal-name {
+    padding: 2px 9px;
+    border-radius: 8px;
+    background: var(--color-paper-2);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
+
+  /* The player's own answer: butter with the drawn line around it, so it never rests on colour alone. */
+  .reveal-name[data-mine] {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+    font-weight: 600;
+    box-shadow: 0 0 0 2px var(--color-line);
+  }
+
+  .reveal-more {
+    padding: 2px 6px;
+    border: 0;
+    background: none;
+    color: var(--color-accent-2);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: 1.5;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
   }
 }
