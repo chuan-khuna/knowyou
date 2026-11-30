@@ -24,6 +24,7 @@ import {
   type AskedQuestion,
   type CountedDays,
   type Daily,
+  type DailyAnswer,
   type DailyLog,
   type DailyPlay,
   type FinishedDailyPlay,
@@ -519,10 +520,12 @@ function HitPanel({ hit }: { hit: HitTry }) {
 /**
  * The rare hit, for SR, SSR and UR: a gacha card flips over, framed in the
  * rarity's colour (purple, gold, rainbow), with the title, the name, its Latin
- * name and the points. With reduced motion it is simply there.
+ * name and the points. A mixed question's card names the answer's own title.
+ * With reduced motion it is simply there.
  */
 function PullCard({ hit, title }: { hit: HitTry; title: string }) {
   const { names, rarity } = hit.answer;
+  const from = "title" in hit.answer ? hit.answer.title.name : title;
   const latin = latinName(hit.answer);
   return (
     <div className="pull">
@@ -536,7 +539,7 @@ function PullCard({ hit, title }: { hit: HitTry; title: string }) {
             </p>
           </div>
           <p className="pull-name">
-            <span className="pull-from">{title}</span>
+            <span className="pull-from">{from}</span>
             {names[0]}
             {latin ? <span className="pull-latin">{latin}</span> : null}
           </p>
@@ -765,8 +768,12 @@ function RevealBlock({ question }: { question: AskedQuestion }) {
   );
 }
 
-/** A rarity's right answers: the first 8 and the player's own, wherever it sits, with ดูทั้งหมด while any are left out. */
-function RarityNames({ rarity, answers, mine }: { rarity: Rarity; answers: readonly OpenAnswer[]; mine: OpenAnswer | undefined }) {
+/**
+ * A rarity's right answers: the first 8 and the player's own, wherever it
+ * sits, with ดูทั้งหมด while any are left out. A mixed question's answers each
+ * say their title.
+ */
+function RarityNames({ rarity, answers, mine }: { rarity: Rarity; answers: readonly DailyAnswer[]; mine: DailyAnswer | undefined }) {
   const [all, setAll] = useState(false);
   const shown = all ? answers : answers.filter((answer, i) => i < NAMES_SHOWN || answer === mine);
   return (
@@ -779,6 +786,7 @@ function RarityNames({ rarity, answers, mine }: { rarity: Rarity; answers: reado
           {shown.map((answer) => (
             <li key={answer.names[0]} className="reveal-name" data-mine={answer === mine || undefined} title={latinName(answer)}>
               {answer.names[0]}
+              {"title" in answer ? <span className="reveal-name-title"> · {answer.title.name}</span> : null}
               {answer === mine ? <span className="sr-only"> (คำตอบของคุณ)</span> : null}
             </li>
           ))}

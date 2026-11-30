@@ -5,6 +5,7 @@ import {
   RESULT_BANDS,
   createDaily,
   dailySeed,
+  parseMixedQuestions,
   parseOpenQuestions,
   type AskedQuestion,
   type Daily,
@@ -167,10 +168,36 @@ describe("a whole play", () => {
   });
 });
 
+/** `count` mixed questions, each with the same six answers from Bleach, Naruto and Haikyu!!. */
+function fixtureMixed(count: number) {
+  const raw = Array.from({ length: count }, (_, i) => ({
+    id: `m${String(i).padStart(2, "0")}`,
+    question: `บอกชื่อตัวละครผมสีทอง 1 คน (${i})`,
+    sources: {
+      bleach: { "ฮิราโกะ ชินจิ": "https://bleach.fandom.com/wiki/Shinji_Hirako", "คิระ อิซุรุ": "https://bleach.fandom.com/wiki/Izuru_Kira" },
+      naruto: { "อุซึมากิ นารูโตะ": "https://naruto.fandom.com/wiki/Naruto_Uzumaki", "ยามานากะ อิโนะ": "https://naruto.fandom.com/wiki/Ino_Yamanaka" },
+      haikyu: { "สึกิชิมะ เค": "https://haikyuu.fandom.com/wiki/Kei_Tsukishima", "โคซึเมะ เคนมะ": "https://haikyuu.fandom.com/wiki/Kenma_Kozume" },
+    },
+    rarity1: [["อุซึมากิ นารูโตะ", "Naruto Uzumaki", "Naruto"]],
+    rarity2: [["สึกิชิมะ เค", "Kei Tsukishima", "Tsukishima"], ["ยามานากะ อิโนะ", "Ino Yamanaka", "Ino"]],
+    rarity3: [["โคซึเมะ เคนมะ", "Kenma Kozume", "Kenma"], ["ฮิราโกะ ชินจิ", "Shinji Hirako", "Shinji"]],
+    rarity4: [],
+    rarity5: [["คิระ อิซุรุ", "Izuru Kira", "Kira"]],
+  }));
+  return parseMixedQuestions(raw, [
+    { id: "bleach", name: "BLEACH" },
+    { id: "naruto", name: "NARUTO" },
+    { id: "haikyu", name: "HAIKYU" },
+  ]);
+}
+
 describe("the draw", () => {
-  /** Eight titles of 20 questions, as the home page's anime will be once Dragon Ball's are in. */
+  /** Eight titles of 20 questions, as the home page's anime will be once Dragon Ball's are in, and 20 mixed questions. */
   const ANIME = ["bleach", "dragon-ball", "haikyu", "kuroko-no-basket", "naruto", "prince-of-tennis", "reborn", "solo-leveling"];
-  const anime = createDaily(ANIME.map((id) => fixtureTitle(id, 20)));
+  const anime = createDaily(
+    ANIME.map((id) => fixtureTitle(id, 20)),
+    fixtureMixed(20),
+  );
   /** 1 December 2026 in Bangkok, the day after launch. */
   const DEC_1 = dailySeed(Date.parse("2026-12-01T09:00:00+07:00"));
 
@@ -184,15 +211,15 @@ describe("the draw", () => {
   const shares = (selection: readonly string[], seed: number) =>
     Object.fromEntries(selection.map((id) => [id, drawn(selection, seed).filter((q) => q.startsWith(`${id}:`)).length]));
 
-  test("all anime on 1 Dec 2026 asks one question from each of seven of the eight titles (golden)", () => {
+  test("all anime on 1 Dec 2026 asks one question from each of six of the eight titles and one mixed question (golden)", () => {
     expect(drawn(ANIME, DEC_1)).toEqual([
       "kuroko-no-basket:q16",
       "bleach:q03",
       "reborn:q14",
+      "dragon-ball:q04",
+      "mixed:m02",
       "haikyu:q12",
       "naruto:q15",
-      "prince-of-tennis:q18",
-      "solo-leveling:q18",
     ]);
   });
 
@@ -206,10 +233,11 @@ describe("the draw", () => {
 
   test("a selection is a set: the same titles in any order give the same play, kept sorted in the log", () => {
     expect(drawn(["naruto", "bleach", "reborn"], DEC_1)).toEqual(drawn(["reborn", "bleach", "naruto"], DEC_1));
+    expect(drawn([...ANIME].reverse(), DEC_1)).toEqual(drawn(ANIME, DEC_1));
     expect(anime.start(["reborn", "bleach", "naruto"], DEC_1, T0).selection).toEqual(["bleach", "naruto", "reborn"]);
   });
 
-  test.each([1, 2, 3, 4, 5, 6, 7, 8])("%i titles share the seven as evenly as they go", (count) => {
+  test.each([1, 2, 3, 4, 5, 6, 7])("%i of the eight titles share the seven as evenly as they go", (count) => {
     const selection = ANIME.slice(0, count);
     for (let seed = 0; seed < 10; seed++) {
       const counts = Object.values(shares(selection, seed));
@@ -224,9 +252,55 @@ describe("the draw", () => {
     expect(new Set(picks)).toEqual(new Set(["bleach", "naruto"]));
   });
 
-  test("with eight titles, each sits out exactly one of any eight days in a row", () => {
-    const out = [3, 4, 5, 6, 7, 8, 9, 10].map((seed) => ANIME.find((id) => shares(ANIME, seed)[id] === 0));
-    expect(new Set(out)).toEqual(new Set(ANIME));
+  test("all anime asks exactly one mixed question and one question each of six titles, every day", () => {
+    for (let seed = 0; seed < 40; seed++) {
+      const asked = drawn(ANIME, seed);
+      expect(asked.filter((q) => q.startsWith("mixed:"))).toHaveLength(1);
+      expect(Object.values(shares(ANIME, seed)).sort()).toEqual([0, 0, 1, 1, 1, 1, 1, 1]);
+    }
+  });
+
+  test("with eight titles in all anime, each sits out exactly two of any eight days in a row", () => {
+    const out = [3, 4, 5, 6, 7, 8, 9, 10].flatMap((seed) => ANIME.filter((id) => shares(ANIME, seed)[id] === 0));
+    for (const id of ANIME) expect(out.filter((x) => x === id)).toHaveLength(2);
+  });
+
+  test.each([
+    ["seven of the eight titles", ANIME.slice(1)],
+    ["two titles", ["bleach", "naruto"]],
+    ["one title", ["naruto"]],
+  ])("%s never ask a mixed question", (_, selection) => {
+    for (let seed = 0; seed < 20; seed++) expect(drawn(selection, seed).some((q) => q.startsWith("mixed:"))).toBe(false);
+  });
+
+  test("day after day, all anime asks no mixed question again until the other 19 have been asked", () => {
+    const mixedOf = (seed: number) => drawn(ANIME, seed).find((q) => q.startsWith("mixed:"));
+    const days = Array.from({ length: 40 }, (_, seed) => mixedOf(seed));
+    expect(new Set(days.slice(0, 20)).size).toBe(20);
+    expect(days.slice(20)).toEqual(days.slice(0, 20));
+  });
+
+  test("a mixed question's answers carry their titles, and a hit scores and says its title", () => {
+    const seed = DEC_1;
+    let log = anime.start(ANIME, seed, T0);
+    for (let n = 1; ; n++) {
+      const question = asking(anime.play(log, T0 + n * 1000));
+      if (question.title.id === "mixed") break;
+      log = anime.next(anime.skip(log, T0 + n * 1000), T0 + n * 1000);
+    }
+    const at = T0 + 20_000;
+    const question = asking(anime.play(anime.answer(log, "Shinji", at), at));
+    expect(question.title).toEqual({ id: "mixed", name: "หลายเรื่อง" });
+    expect(question.answers.map((a) => ("title" in a ? `${a.names[0]} · ${a.title.name}` : a.names[0]))).toEqual([
+      "อุซึมากิ นารูโตะ · NARUTO",
+      "สึกิชิมะ เค · HAIKYU",
+      "ยามานากะ อิโนะ · NARUTO",
+      "โคซึเมะ เคนมะ · HAIKYU",
+      "ฮิราโกะ ชินจิ · BLEACH",
+      "คิระ อิซุรุ · BLEACH",
+    ]);
+    expect(question).toMatchObject({ status: "hit", points: 7 });
+    expect(question.status === "hit" && "title" in question.hit.answer && question.hit.answer.title.name).toBe("BLEACH");
   });
 
   test.each([
@@ -260,11 +334,13 @@ describe("the draw", () => {
     expect(daily.play(daily.start(["beta"], 3, T0), T0).asked[0]!.title).toEqual({ id: "beta", name: "BETA" });
   });
 
-  test("an unknown, empty or repeated selection, or a title too small for a play, is refused", () => {
+  test("an unknown, empty or repeated selection, a title too small for a play, or a mixed answer from no title of the daily, is refused", () => {
     expect(() => daily.start(["gamma"], 0, T0)).toThrow("no title gamma");
     expect(() => daily.start([], 0, T0)).toThrow("at least one title");
     expect(() => daily.start(["alpha", "alpha"], 0, T0)).toThrow("selected twice");
     expect(() => createDaily([fixtureTitle("tiny", 6)])).toThrow("tiny has 6 open questions");
+    const titles = ["bleach", "naruto"].map((id) => fixtureTitle(id, 7));
+    expect(() => createDaily(titles, fixtureMixed(1))).toThrow("mixed question m00 has an answer from haikyu, which the daily lacks");
   });
 });
 

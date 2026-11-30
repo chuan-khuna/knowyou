@@ -1,12 +1,14 @@
 import { normalizeName } from "@/games/daily/names";
-import { RARITIES, type OpenAnswer, type OpenQuestion } from "@/games/daily/question";
+import { RARITIES, type MixedAnswer, type MixedQuestion, type OpenAnswer, type OpenQuestion, type TitleTag } from "@/games/daily/question";
 
 /** The fewest answers an open question may have. */
 export const MIN_ANSWERS = 6;
 /** The fewest rarities an open question's answers must span, `rarity1` among them. */
 const MIN_RARITIES = 3;
+/** The fewest titles a mixed question's answers must come from. */
+const MIN_TITLES = 2;
 
-const FIELDS = ["id", "question", "source", ...RARITIES.map((r) => `rarity${r}`)];
+const RARITY_FIELDS = RARITIES.map((r) => `rarity${r}`);
 /** "Coin a name": the wrong verb for a prompt that asks the player to tell one, บอกชื่อ. */
 const WRONG_VERB = "ตั้งชื่อ";
 
@@ -18,7 +20,7 @@ const WRONG_VERB = "ตั้งชื่อ";
  * an https URL.
  */
 export function dailyIssues(raw: unknown): string[] {
-  return read(raw).issues;
+  return read(raw, titleQuestion).issues;
 }
 
 /**
@@ -27,28 +29,107 @@ export function dailyIssues(raw: unknown): string[] {
  * a play.
  */
 export function parseOpenQuestions(raw: unknown): readonly OpenQuestion[] {
-  const { questions, issues } = read(raw);
-  if (issues.length > 0) throw new Error(`open-questions.json:\n  ${issues.join("\n  ")}`);
+  return parsed(read(raw, titleQuestion), "open-questions.json");
+}
+
+/**
+ * Every problem with the daily's mixed-questions.json, read against the titles
+ * its answers may come from: each of `dailyIssues`' rules but the one source,
+ * and in its place a `sources` map from each title's id to a map from each of
+ * its answers' canonical (first) name to an https page. Every answer must be
+ * in it exactly once, under a title in `titles`, with no other names, and the
+ * answers must come from at least two titles.
+ */
+export function mixedIssues(raw: unknown, titles: readonly TitleTag[]): string[] {
+  return read(raw, mixedQuestion(titles)).issues;
+}
+
+/**
+ * Reads the daily's mixed-questions.json, tagging each answer with its title.
+ * Throws listing every `mixedIssues`.
+ */
+export function parseMixedQuestions(raw: unknown, titles: readonly TitleTag[]): readonly MixedQuestion[] {
+  return parsed(read(raw, mixedQuestion(titles)), "mixed-questions.json");
+}
+
+function parsed<Q>({ questions, issues }: { questions: Q[]; issues: string[] }, file: string): readonly Q[] {
+  if (issues.length > 0) throw new Error(`${file}:\n  ${issues.join("\n  ")}`);
   return questions;
 }
 
-function read(raw: unknown): { questions: OpenQuestion[]; issues: string[] } {
+type Issue = (text: string) => void;
+
+/** One kind of bank entry: the fields it has beside the answers, and how to read them into a question. */
+interface Kind<Q> {
+  readonly fields: readonly string[];
+  readonly finish: (entry: Record<string, unknown>, base: { id: string; question: string; answers: OpenAnswer[] }, issue: Issue) => Q;
+}
+
+/** A title's open question: one `source` that names every answer. */
+const titleQuestion: Kind<OpenQuestion> = {
+  fields: ["source"],
+  finish: (entry, base, issue) => {
+    if (typeof entry.source !== "string" || !isHttpsUrl(entry.source)) issue("source must be an https URL");
+    return { ...base, source: String(entry.source) };
+  },
+};
+
+/** A mixed question: a `sources` map that gives each answer its title and its own page. */
+function mixedQuestion(titles: readonly TitleTag[]): Kind<MixedQuestion> {
+  const known = new Map(titles.map((title) => [title.id, title]));
+  return {
+    fields: ["sources"],
+    finish: (entry, base, issue) => {
+      const pages = new Map<string, { title: TitleTag; source: string }>();
+      const sources = isRecord(entry.sources) ? entry.sources : null;
+      if (!sources) issue("sources must map each title's id to its answers' pages");
+      for (const [id, byName] of Object.entries(sources ?? {})) {
+        const title = known.get(id);
+        if (!title) issue(`sources names ${id}, which is not a daily title`);
+        if (!isRecord(byName)) {
+          issue(`sources.${id} must map each answer's first name to its page`);
+          continue;
+        }
+        for (const [name, source] of Object.entries(byName)) {
+          if (typeof source !== "string" || !isHttpsUrl(source)) issue(`sources.${id} "${name}" must be an https URL`);
+          if (pages.has(name)) issue(`"${name}" is in sources twice`);
+          // An unknown title is already an issue; keeping its answers' pages spares an issue per answer.
+          else pages.set(name, { title: title ?? { id, name: id }, source: String(source) });
+        }
+      }
+      const firsts = new Set(base.answers.map((answer) => answer.names[0]));
+      for (const name of pages.keys()) if (!firsts.has(name)) issue(`sources has "${name}", which no answer names first`);
+
+      const answers: MixedAnswer[] = [];
+      for (const answer of base.answers) {
+        const page = pages.get(answer.names[0]);
+        if (page) answers.push({ ...answer, ...page });
+        else if (sources) issue(`"${answer.names[0]}" has no page in sources`);
+      }
+      const from = new Set(answers.map((answer) => answer.title.id));
+      if (from.size < MIN_TITLES) issue(`answers from ${from.size} title${from.size === 1 ? "" : "s"}, needs ${MIN_TITLES}`);
+      return { id: base.id, question: base.question, answers };
+    },
+  };
+}
+
+function read<Q>(raw: unknown, kind: Kind<Q>): { questions: Q[]; issues: string[] } {
   if (!Array.isArray(raw)) return { questions: [], issues: ["expected an array of open questions"] };
-  const questions: OpenQuestion[] = [];
+  const fields = ["id", "question", ...kind.fields, ...RARITY_FIELDS];
+  const questions: Q[] = [];
   const issues: string[] = [];
   const ids = new Set<string>();
   raw.forEach((entry: unknown, i) => {
-    const q: Record<string, unknown> = typeof entry === "object" && entry !== null && !Array.isArray(entry) ? (entry as Record<string, unknown>) : {};
+    const q: Record<string, unknown> = isRecord(entry) ? entry : {};
     const at = typeof q.id === "string" ? q.id : `question ${i}`;
     const issue = (text: string) => issues.push(`${at}: ${text}`);
 
-    for (const field of Object.keys(q)) if (!FIELDS.includes(field)) issue(`unknown field ${field}`);
+    for (const field of Object.keys(q)) if (!fields.includes(field)) issue(`unknown field ${field}`);
     if (typeof q.id !== "string" || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(q.id)) issue("id must be lowercase kebab-case");
     else if (ids.has(q.id)) issue("duplicate id");
     else ids.add(q.id);
     if (typeof q.question !== "string" || q.question.trim() === "") issue("question must be text");
     else if (q.question.includes(WRONG_VERB)) issue(`question says ${WRONG_VERB}, ask with บอกชื่อ`);
-    if (typeof q.source !== "string" || !isHttpsUrl(q.source)) issue("source must be an https URL");
 
     const answers: OpenAnswer[] = [];
     for (const rarity of RARITIES) {
@@ -73,9 +154,13 @@ function read(raw: unknown): { questions: OpenQuestion[]; issues: string[] } {
       else spelled.set(key, name);
     }
 
-    questions.push({ id: at, question: String(q.question), source: String(q.source), answers });
+    questions.push(kind.finish(q, { id: at, question: String(q.question), answers }, issue));
   });
   return { questions, issues };
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 function isNameList(value: unknown): value is [string, ...string[]] {

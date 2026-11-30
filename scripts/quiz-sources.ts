@@ -11,16 +11,21 @@
  *     For every question in src/games/<slug>/questions.json, finds the saved page for its
  *     source and requires its evidence quote in that page's text. For every open question in
  *     src/games/<slug>/open-questions.json, requires some name of each answer in the text of
- *     that answer's source page. Exits 1 on any miss.
+ *     that answer's source page. The slug `mixed` checks the daily's mixed questions,
+ *     src/games/daily/mixed-questions.json: each answer's page must be saved in its own
+ *     title's folder, tmp/<title>/. Exits 1 on any miss.
  *
  *   bun scripts/quiz-sources.ts rarity <slug>
- *     For every open question, counts the title's saved pages that mention each answer and
- *     prints the rarity `proposeRarity` gives beside the bank's. Never edits the bank.
+ *     For every open question, counts the saved pages of each answer's title that mention
+ *     it and prints the rarity `proposeRarity` gives beside the bank's. Never edits the bank.
+ *     `rarity mixed` ranks answers from different titles by the share of their own title's
+ *     pages that mention them, as folders differ in size.
  */
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { RARITY, normalizeName, parseOpenQuestions, type OpenAnswer, type OpenQuestion, type Rarity } from "@/games/daily";
+import { ANIME_DAILY_TITLES } from "@/games/anime-daily";
+import { RARITY, normalizeName, parseMixedQuestions, parseOpenQuestions, type OpenAnswer, type Rarity } from "@/games/daily";
 
 const USER_AGENT = "byou-quiz-sources/1.0";
 
@@ -138,7 +143,8 @@ const RARITY_CUTS = [0.15, 0.4, 0.65, 0.85];
  * The rarity an answer's page count suggests among `counts`, its question's counts: by the
  * share of answers mentioned on more pages, so the most-mentioned answer is N and tied
  * answers share a rarity. An answer no page mentions is UR. Navigation boxes put a group's
- * every name on each of its pages, so a rank says more than a ratio of counts.
+ * every name on each of its pages, so a rank says more than a ratio of counts. A count may
+ * be a share of a folder's pages, so answers from folders of different sizes compare.
  */
 export function proposeRarity(count: number, counts: readonly number[]): Rarity {
   if (count <= 0) return 5;
@@ -146,9 +152,27 @@ export function proposeRarity(count: number, counts: readonly number[]): Rarity 
   return (1 + RARITY_CUTS.filter((cut) => share >= cut).length) as Rarity;
 }
 
-/** The page an answer must appear on. Ticket 14's mixed questions read it from their `sources` map. */
-function sourceOf(question: OpenQuestion, _answer: OpenAnswer): string {
-  return question.source;
+/** The slug that names the daily's mixed questions to `check` and `rarity`. */
+const MIXED = "mixed";
+
+/** An open question as the checks read it: each answer with its title's folder and the page it must appear on. */
+interface SourcedQuestion {
+  readonly id: string;
+  readonly answers: readonly (OpenAnswer & { readonly title: string; readonly source: string })[];
+}
+
+/** A title's open questions, or with `mixed` the daily's mixed questions, each answer with its title and page. */
+function sourcedQuestions(slug: string): readonly SourcedQuestion[] {
+  if (slug === MIXED) {
+    return parseMixedQuestions(readBank("daily", "mixed-questions.json"), ANIME_DAILY_TITLES).map((q) => ({
+      id: q.id,
+      answers: q.answers.map((answer) => ({ ...answer, title: answer.title.id })),
+    }));
+  }
+  return parseOpenQuestions(readBank(slug, "open-questions.json")).map((q) => ({
+    id: q.id,
+    answers: q.answers.map((answer) => ({ ...answer, title: slug, source: q.source })),
+  }));
 }
 
 function readBank(slug: string, file: string): unknown {
@@ -169,13 +193,24 @@ function checkQuotes(slug: string, pages: Map<string, string>): number {
   return misses.length;
 }
 
-function checkAnswers(slug: string, pages: Map<string, string>): number {
-  const questions = parseOpenQuestions(readBank(slug, "open-questions.json"));
+/** Each title's saved pages, read once. */
+function pageFolders(tmp: string): (title: string) => Map<string, string> {
+  const folders = new Map<string, Map<string, string>>();
+  return (title) => {
+    let pages = folders.get(title);
+    if (!pages) folders.set(title, (pages = savedPages(tmp, title)));
+    return pages;
+  };
+}
+
+function checkAnswers(tmp: string, slug: string): number {
+  const questions = sourcedQuestions(slug);
+  const folder = pageFolders(tmp);
   const texts = new Map<string, PageText | undefined>();
-  const text = (source: string) => {
-    const key = pageKey(source);
+  const text = (title: string, source: string) => {
+    const key = `${title}:${pageKey(source)}`;
     if (!texts.has(key)) {
-      const raw = pages.get(key);
+      const raw = folder(title).get(pageKey(source));
       texts.set(key, raw === undefined ? undefined : pageText(raw));
     }
     return texts.get(key);
@@ -186,28 +221,28 @@ function checkAnswers(slug: string, pages: Map<string, string>): number {
   for (const q of questions) {
     const before = misses.size;
     for (const answer of q.answers) {
-      const source = sourceOf(q, answer);
-      const page = text(source);
-      if (!page) misses.add(`${q.id}: no saved page for ${source}`);
-      else if (!answer.names.some((name) => mentions(page, name))) misses.add(`${q.id}: no name on ${source}: ${answer.names.join(" / ")}`);
+      const page = text(answer.title, answer.source);
+      if (!page) misses.add(`${q.id}: no saved page in tmp/${answer.title} for ${answer.source}`);
+      else if (!answer.names.some((name) => mentions(page, name))) misses.add(`${q.id}: no name on ${answer.source}: ${answer.names.join(" / ")}`);
     }
     if (misses.size === before) passed++;
   }
   for (const miss of misses) console.log(miss);
-  console.log(`${slug}: ${passed}/${questions.length} open questions have every answer on their source page`);
+  const where = slug === MIXED ? "its own page in its title's folder" : "their source page";
+  console.log(`${slug}: ${passed}/${questions.length} open questions have every answer on ${where}`);
   return misses.size;
 }
 
 function check(tmp: string, slug: string): number {
+  if (slug === MIXED) return checkAnswers(tmp, slug);
   const banks = ["questions.json", "open-questions.json"].filter((file) => existsSync(join("src", "games", slug, file)));
   if (banks.length === 0) {
     console.log(`${slug}: no questions.json or open-questions.json in src/games/${slug}`);
     return 1;
   }
-  const pages = savedPages(tmp, slug);
   let misses = 0;
-  if (banks.includes("questions.json")) misses += checkQuotes(slug, pages);
-  if (banks.includes("open-questions.json")) misses += checkAnswers(slug, pages);
+  if (banks.includes("questions.json")) misses += checkQuotes(slug, savedPages(tmp, slug));
+  if (banks.includes("open-questions.json")) misses += checkAnswers(tmp, slug);
   return misses;
 }
 
@@ -217,21 +252,35 @@ function latinName(answer: OpenAnswer): string {
 }
 
 function rarity(tmp: string, slug: string): void {
-  const questions = parseOpenQuestions(readBank(slug, "open-questions.json"));
-  const pages = [...savedPages(tmp, slug).values()].map(pageText);
-  console.log(`${slug}: ${pages.length} saved pages; per answer: pages that mention it, bank rarity, proposed rarity\n`);
+  const questions = sourcedQuestions(slug);
+  const folder = pageFolders(tmp);
+  const texts = new Map<string, PageText[]>();
+  const pagesOf = (title: string) => {
+    let pages = texts.get(title);
+    if (!pages) texts.set(title, (pages = [...folder(title).values()].map(pageText)));
+    return pages;
+  };
+  const mixed = slug === MIXED;
+  const head = mixed ? "per answer: the share of its title's saved pages that mention it" : `${pagesOf(slug).length} saved pages; per answer: pages that mention it`;
+  console.log(`${slug}: ${head}, bank rarity, proposed rarity\n`);
   let answers = 0;
   let same = 0;
   let near = 0;
   for (const q of questions) {
-    const rows = q.answers.map((answer) => ({ answer, count: pages.filter((page) => answer.names.some((name) => mentions(page, name))).length }));
-    const counts = rows.map((row) => row.count);
+    const rows = q.answers.map((answer) => {
+      const pages = pagesOf(answer.title);
+      const count = pages.filter((page) => answer.names.some((name) => mentions(page, name))).length;
+      return { answer, count, share: count / pages.length };
+    });
+    const shares = rows.map((row) => row.share);
     console.log(q.id);
-    for (const { answer, count } of rows.sort((a, b) => b.count - a.count)) {
-      const proposed = proposeRarity(count, counts);
+    for (const { answer, count, share } of rows.sort((a, b) => b.share - a.share)) {
+      const proposed = proposeRarity(share, shares);
       const off = Math.abs(proposed - answer.rarity);
       const mark = off === 0 ? " " : off === 1 ? "~" : "!";
-      console.log(`  ${String(count).padStart(4)}  ${RARITY[answer.rarity].label.padEnd(3)}  ${RARITY[proposed].label.padEnd(3)} ${mark} ${answer.names[0]}  ${latinName(answer)}`);
+      const measure = mixed ? `${(share * 100).toFixed(1).padStart(5)}%` : String(count).padStart(4);
+      const title = mixed ? `${answer.title.padEnd(17)}` : "";
+      console.log(`  ${measure}  ${RARITY[answer.rarity].label.padEnd(3)}  ${RARITY[proposed].label.padEnd(3)} ${mark} ${title}${answer.names[0]}  ${latinName(answer)}`);
       answers++;
       if (off === 0) same++;
       if (off <= 1) near++;

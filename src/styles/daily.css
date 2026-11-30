@@ -492,6 +492,14 @@
     line-height: 1.5;
   }
 
+  /* A mixed question's answer says its title, small and quieter than the name, on either chip colour. */
+  .reveal-name-title {
+    color: color-mix(in oklch, currentColor 68%, transparent);
+    font-size: var(--text-xs);
+    font-weight: 400;
+    white-space: nowrap;
+  }
+
   /* The player's own answer: butter with the drawn line around it, so it never rests on colour alone. */
   .reveal-name[data-mine] {
     background: var(--color-accent);

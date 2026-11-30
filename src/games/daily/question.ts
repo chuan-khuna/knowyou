@@ -36,3 +36,29 @@ export interface DailyTitle {
   readonly name: string;
   readonly questions: readonly OpenQuestion[];
 }
+
+/** What a question, or a mixed question's answer, is tagged with: a title's id and name. */
+export type TitleTag = Pick<DailyTitle, "id" | "name">;
+
+/** A mixed question's tag, where a title's question shows its title: หลายเรื่อง, several titles. */
+export const MIXED: TitleTag = { id: "mixed", name: "หลายเรื่อง" };
+
+/** A mixed question's right answer: one title's, confirmed by a page on that title's wiki. */
+export interface MixedAnswer extends OpenAnswer {
+  /** The title the answer comes from, which the reveal tags it with. */
+  readonly title: TitleTag;
+  /** An https page that names the answer and says it fits the question. */
+  readonly source: string;
+}
+
+/**
+ * An open question whose right answers come from several titles, such as
+ * "บอกชื่อตัวละครผมสีทอง 1 คน". No one page names them all, so each answer
+ * carries its own. The daily's mixed-questions.json holds them.
+ */
+export interface MixedQuestion {
+  readonly id: string;
+  readonly question: string;
+  /** Most common first, in the bank's order within a rarity. */
+  readonly answers: readonly MixedAnswer[];
+}

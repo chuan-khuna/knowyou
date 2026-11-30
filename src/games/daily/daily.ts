@@ -9,7 +9,7 @@
 import { bandFor, type ScoreBand } from "@/games/quiz";
 import { RESULT_BANDS } from "@/games/daily/bands";
 import { nearest, normalizeName, type Spelling } from "@/games/daily/names";
-import { RARITY, type DailyTitle, type OpenAnswer, type OpenQuestion } from "@/games/daily/question";
+import { MIXED, RARITY, type DailyTitle, type MixedAnswer, type MixedQuestion, type OpenAnswer, type OpenQuestion, type TitleTag } from "@/games/daily/question";
 
 export const QUESTIONS_PER_DAILY = 7;
 /** How long each question stays open, in ms. */
@@ -40,16 +40,24 @@ export interface Suggestion {
   readonly name: string;
 }
 
+/** A right answer as a play holds it: a title question's, or a mixed question's with its title. */
+export type DailyAnswer = OpenAnswer | MixedAnswer;
+
 export type DailyTry =
   | { readonly kind: "miss"; readonly text: string; readonly at: number; readonly suggestions: readonly Suggestion[] }
-  | { readonly kind: "hit"; readonly text: string; readonly at: number; readonly answer: OpenAnswer; readonly points: number };
+  | { readonly kind: "hit"; readonly text: string; readonly at: number; readonly answer: DailyAnswer; readonly points: number };
 
 export type HitTry = Extract<DailyTry, { kind: "hit" }>;
 
-interface AskedBase extends OpenQuestion {
+interface AskedBase {
+  readonly id: string;
+  readonly question: string;
+  /** Most common first. A mixed question's answers each carry their title. */
+  readonly answers: readonly DailyAnswer[];
   /** 1-based. */
   readonly number: number;
-  readonly title: { readonly id: string; readonly name: string };
+  /** The question's title, or `MIXED` for a mixed question. */
+  readonly title: TitleTag;
   /** When the question opened: the play's start, or the `next` that moved past the one before. */
   readonly openedAt: number;
   /** `openedAt` plus QUESTION_MS. A try at or after it is ignored. */
@@ -107,23 +115,35 @@ export interface Daily {
 }
 
 interface Marking {
-  readonly byKey: ReadonlyMap<string, OpenAnswer>;
+  readonly byKey: ReadonlyMap<string, DailyAnswer>;
   readonly spellings: readonly Spelling[];
 }
 
-/** Throws when a title is listed twice or has fewer open questions than a play asks. */
-export function createDaily(titles: readonly DailyTitle[]): Daily {
+type DailyQuestion = OpenQuestion | MixedQuestion;
+
+/**
+ * A daily over `titles`. With `mixed` questions, every all-anime play asks
+ * one of them in place of a title's question. Throws when a title is listed
+ * twice or has fewer open questions than a play asks, or when a mixed answer
+ * comes from a title the daily lacks.
+ */
+export function createDaily(titles: readonly DailyTitle[], mixed: readonly MixedQuestion[] = []): Daily {
   const cycles = new Map<string, Cycle>();
   for (const title of titles) {
     if (cycles.has(title.id)) throw new Error(`title ${title.id} is listed twice`);
     if (title.questions.length < QUESTIONS_PER_DAILY) {
       throw new Error(`title ${title.id} has ${title.questions.length} open questions, a daily asks ${QUESTIONS_PER_DAILY}`);
     }
-    cycles.set(title.id, { title, questions: cycleOf(title), turn: hash(title.id) });
+    cycles.set(title.id, { title, questions: cycleOf(title.id, title.questions), turn: hash(title.id) });
   }
+  for (const question of mixed) {
+    const stray = question.answers.find((answer) => !cycles.has(answer.title.id));
+    if (stray) throw new Error(`mixed question ${question.id} has an answer from ${stray.title.id}, which the daily lacks`);
+  }
+  const mixedCycle = cycleOf(MIXED.id, mixed);
 
-  const markings = new Map<OpenQuestion, Marking>();
-  const markingOf = (question: OpenQuestion): Marking => {
+  const markings = new Map<DailyQuestion, Marking>();
+  const markingOf = (question: DailyQuestion): Marking => {
     let marking = markings.get(question);
     if (!marking) {
       const spellings = question.answers.flatMap((answer) => answer.names.map((text) => ({ key: normalizeName(text), text, answer })));
@@ -132,7 +152,7 @@ export function createDaily(titles: readonly DailyTitle[]): Daily {
     return marking;
   };
 
-  const mark = (question: OpenQuestion, text: string, at: number): DailyTry => {
+  const mark = (question: DailyQuestion, text: string, at: number): DailyTry => {
     const { byKey, spellings } = markingOf(question);
     const answer = byKey.get(normalizeName(text));
     if (answer) return { kind: "hit", text, at, answer, points: RARITY[answer.rarity].points };
@@ -146,10 +166,12 @@ export function createDaily(titles: readonly DailyTitle[]): Daily {
    * matters, and share the seven as `spread` says. Each title's questions
    * continue its cycle from where the seeds before this one left off, so one
    * selection's seeds in a row walk every cycle with no gap and no repeat: a
-   * title's question comes back only after its others. The seven are then put
-   * in a seeded order, so the first question isn't always the same title's.
+   * title's question comes back only after its others. All anime, every
+   * title, keeps one of the seven for a mixed question: the seed's place in
+   * the mixed cycle, which walks the same way, one a seed. The seven are then
+   * put in a seeded order, so the first question isn't always the same title's.
    */
-  const draw = (selection: readonly string[], seed: number) => {
+  const draw = (selection: readonly string[], seed: number): readonly { title: TitleTag; question: DailyQuestion }[] => {
     if (selection.length === 0) throw new Error("a daily needs at least one title");
     if (new Set(selection).size !== selection.length) throw new Error("a title is selected twice");
     const chosen = selection.map((id) => {
@@ -158,13 +180,14 @@ export function createDaily(titles: readonly DailyTitle[]): Daily {
       return cycle;
     });
     chosen.sort((a, b) => a.turn - b.turn || (a.title.id < b.title.id ? -1 : 1));
-    // Ticket 14's seam: all anime will keep one of the seven for a mixed question.
-    const shares = spread(chosen.length, QUESTIONS_PER_DAILY, seed);
-    return chosen
-      .flatMap(({ title, questions }, i) => {
-        const { take, given } = shares[i]!;
-        return Array.from({ length: take }, (_, j) => ({ title, question: questions[(given + j) % questions.length]! }));
-      })
+    const mixes = mixedCycle.length > 0 && chosen.length === cycles.size;
+    const shares = spread(chosen.length, QUESTIONS_PER_DAILY - (mixes ? 1 : 0), seed);
+    const picks: { title: TitleTag; question: DailyQuestion }[] = chosen.flatMap(({ title, questions }, i) => {
+      const { take, given } = shares[i]!;
+      return Array.from({ length: take }, (_, j) => ({ title, question: questions[(given + j) % questions.length]! }));
+    });
+    if (mixes) picks.push({ title: MIXED, question: mixedCycle[seed % mixedCycle.length]! });
+    return picks
       .map((drawn) => ({ drawn, key: hash(`${seed}:${drawn.title.id}:${drawn.question.id}`) }))
       .sort((a, b) => a.key - b.key)
       .map(({ drawn }) => drawn);
@@ -180,7 +203,16 @@ export function createDaily(titles: readonly DailyTitle[]): Daily {
     const settle = (at: number): AskedQuestion => {
       const { title, question } = drawn[asked.length]!;
       const deadline = openedAt + QUESTION_MS;
-      const base = { ...question, number: asked.length + 1, title: { id: title.id, name: title.name }, openedAt, deadline, tries };
+      const base = {
+        id: question.id,
+        question: question.question,
+        answers: question.answers,
+        number: asked.length + 1,
+        title: { id: title.id, name: title.name },
+        openedAt,
+        deadline,
+        tries,
+      };
       if (lock === "skipped") return { ...base, status: "skipped", points: 0 };
       if (lock) return { ...base, status: "hit", hit: lock, points: lock.points };
       return { ...base, status: at >= deadline ? "timeout" : "open", points: 0 };
@@ -249,13 +281,14 @@ function spread(count: number, slots: number, seed: number): { take: number; giv
 }
 
 /**
- * The title's questions in one fixed order, its cycle: sorted by a hash of
- * the title and question ids, so the bank file's order doesn't matter and a
- * new question slots in without reordering the rest.
+ * A title's questions, or the mixed questions, in one fixed order, its cycle:
+ * sorted by a hash of the title (or `MIXED`) and question ids, so the bank
+ * file's order doesn't matter and a new question slots in without reordering
+ * the rest.
  */
-function cycleOf(title: DailyTitle): readonly OpenQuestion[] {
-  return title.questions
-    .map((question) => ({ question, key: hash(`${title.id}:${question.id}`) }))
+function cycleOf<Q extends DailyQuestion>(id: string, questions: readonly Q[]): readonly Q[] {
+  return questions
+    .map((question) => ({ question, key: hash(`${id}:${question.id}`) }))
     .sort((a, b) => a.key - b.key || (a.question.id < b.question.id ? -1 : 1))
     .map(({ question }) => question);
 }
