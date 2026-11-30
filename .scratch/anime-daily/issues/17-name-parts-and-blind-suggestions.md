@@ -11,9 +11,9 @@
 
 Example: in "บอกชื่อสมาชิกแสงอุษา 1 คน", typing อุจิวะ offers อุจิวะ อิทาจิ and อุจิวะ โอบิโตะ; typing Kurosaki in a Bleach question offers every Kurosaki that answers it.
 
-- [ ] Name parts are the space-separated words of each listed name, normalized the same way as whole names; a part shorter than 2 letters is ignored.
-- [ ] A reversed name never shadows another answer's listed name; `dailyIssues` reports a reversed form that collides with another answer.
-- [ ] Chips are ordered by closeness, then by a fixed order unrelated to rarity (Thai collation of the canonical name); at most `MAX_SUGGESTIONS`, which may rise for a family name shared by many answers if the screen has room. Say what you chose.
-- [ ] Tests through the public interface: swapped order in Thai and romaji scores; a family name shared by two answers offers both and scores neither; a given name listed as an alias still scores; the chip order is the same when the rarities are shuffled.
-- [ ] The spec's Marking and Suggestions decisions are updated.
-- [ ] Verified in the browser at 390 px: a swapped-order hit, a family-name suggestion picked and scored, and no rarity shown on any chip.
+- [x] Name parts are the space-separated words of each listed name, normalized the same way as whole names; a part shorter than 2 letters is ignored. A one-word name has no parts (it is already a listed name), so the I of I Bora offers nothing.
+- [x] A reversed name never shadows another answer's listed name; `dailyIssues` reports a reversed form that collides with another answer. Every shipped bank passes the new rule.
+- [x] Chips are ordered by closeness, then by a fixed order unrelated to rarity (Thai collation of the canonical name); at most `MAX_SUGGESTIONS`, which may rise for a family name shared by many answers if the screen has room. Say what you chose. `MAX_SUGGESTIONS` stays 3, and a part that more than 3 answers carry offers none of them. Such a part names the group the prompt asks for: 16 Uchihas in the Uchiha clan question, 13 "High" schools. A fixed 3 of them would be free answers, the first an SSR, for typing the group back, and all of them would be the type-ahead list the spec rejects. Measured over the shipped banks: 6,061 parts are carried by 1 to 3 answers, 50 by more.
+- [x] Tests through the public interface: swapped order in Thai and romaji scores; a family name shared by two answers offers both and scores neither; a given name listed as an alias still scores; the chip order is the same when the rarities are shuffled. `daily.test.ts` "name parts and order" (13 tests) and `bank.test.ts` (2 tests).
+- [x] The spec's Marking and Suggestions decisions are updated, with the screen line, the suggestions assumption and the marking tests.
+- [x] Verified in the browser at 390 px: a swapped-order hit, a family-name suggestion picked and scored, and no rarity shown on any chip. Naruto, seed 00000A, แสงอุษา: อิทาจิ อุจิวะ scored อุจิวะ อิทาจิ (N +1); อุจิวะ offered อุจิวะ อิทาจิ and อุจิวะ โอบิโตะ with no badge, and the โอบิโตะ chip scored. Seed 000001, the Uchiha clan question: Uchiha offered nothing, and the typo Shisui Uchia offered Shisui Uchiha.
