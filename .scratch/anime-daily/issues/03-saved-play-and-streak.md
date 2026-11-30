@@ -6,6 +6,6 @@
 
 **Status:** ready-for-agent
 
-- [ ] One versioned browser record holds the play in progress and the counted days; parsing drops a bad record without throwing.
-- [ ] Tests: round trip, a bad record dropped, a refresh after 40 s timing out the open question, a streak across today and yesterday, a streak broken by a missed day, a second play the same day not counted.
-- [ ] Verified in the browser: refresh mid-question and after the result, with screenshots.
+- [x] One versioned browser record holds the play in progress and the counted days; parsing drops a bad record without throwing.
+- [x] Tests: round trip, a bad record dropped, a refresh after 40 s timing out the open question, a streak across today and yesterday, a streak broken by a missed day, a second play the same day not counted.
+- [x] Verified in the browser: refresh mid-question and after the result, with screenshots.
