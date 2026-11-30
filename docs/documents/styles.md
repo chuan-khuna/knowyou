@@ -13,7 +13,7 @@ All CSS lives in `src/styles/`. `src/app/layout.tsx` imports one file, `src/styl
 | `controls.css` | The drawn controls: card-stock buttons and their variants (`.stock`, `.option`, `.num` presets, `.game-card`), the settings row and its switch (`.toggle-row`, `.switch`), the number and seed fields (`.stepper`), and the province select (`.select`); also the icon button, the theme switch (`.theme-switch`) and the seed chip. `.icon-button`, `.theme-switch`, `.switch` and `.seed-chip` set `--fx-tone` for the drawn effects (`drawn-effects.md`) |
 | `surfaces.css` | The confidence meter, paper sheets, the cue, the guess figure, the quiz's right and wrong colours, links, the mock ads (`.mock-ad`, its tones, its `--fx-tone` for the drawn effects, and its motion, which sits inside `prefers-reduced-motion: no-preference`) |
 | `map.css` | The province map, live and on the result |
-| `daily.css` | The daily's question screen: the title tag, the timer, the answer field, the miss and its "did you mean" chips, the tries so far, the rarity badge (`.rarity`, tinted by `--color-rarity-1` to `--color-rarity-5` from `tokens.css`) and the hit panel; then the result's reveal list, where a mixed question's answer says its title (`.reveal-name-title`) |
+| `daily.css` | The daily's question screen: the title tag, the timer, the answer field, the miss and its "did you mean" chips, the tries so far, the rarity badge (`.rarity`, tinted by `--color-rarity-1` to `--color-rarity-5` from `tokens.css`) and the hit panel; ขั้นสูง's title cards (`.title-card`); then the result's reveal list, where a mixed question's answer says its title (`.reveal-name-title`) |
 
 ## The drawn look
 
@@ -26,6 +26,17 @@ The controls share one look with the mock ads and the theme switch:
 - Right and wrong options colour their border and shadow in mint or coral.
 - Fields (`.stepper`, `.select`) get the line and shadow but no press.
 - `--color-knob` is a drawn switch's knob: white by day, lifted off the track by night.
+
+## The daily's title cards
+
+ขั้นสูง on `/rarest` picks titles with `.title-card` buttons (`src/components/title-card.tsx`), not `.stock`, so the quiz's presets keep their look. Each card is an inline SVG at a fixed 160 by 70 aspect ratio, so its paths never stretch:
+
+- **Whole.** Card stock with the drawn look: the 2px line, the flat drop (a `drop-shadow` filter on the SVG, so it follows the pieces), a screentone that fades from the top-right corner, and a thin inner frame. The name is Mali, centred.
+- **Picked (`aria-pressed`).** The card cracks, like a manga impact frame. It swaps at once for two ink pieces. The piece on one side breaks off and tilts 2° about its outer bottom corner, so a wedge opens at the fracture. Tapered hairlines run out of an impact near the top or bottom edge, away from the name. Two chips fly off the fracture and leave notches. The card sits half sunk, as a picked preset does.
+- **Seeded.** `crackOf(id)` in `src/lib/crack.ts` draws the fracture, the side, the impact, the hairlines and the chips from the title's id, so a title always cracks the same way and no two titles match.
+- **The name stays whole.** It sits above the SVG and never splits. A halo in the card's own colour clears any crack under its letters.
+- **Motion.** All CSS transitions, so a mend is the crack run back. The crack is about 400 ms: the hairlines grow from the impact, the piece springs off, the chips fly and fade. The mend is about 360 ms: the piece and the chips come back, the hairlines shrink, then the whole card fades in over the pieces. With reduced motion the transitions are left out, and the card shows cracked or whole at once. The pick keeps its ticks (`pickEffect`) and plays no sound.
+- **Colours.** The whole card uses `--color-card` and `--color-line`. The pieces use `--color-ink` with `--color-paper` marks, so by night they are light with dark cracks.
 
 ## Rules
 
