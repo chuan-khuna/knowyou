@@ -1,25 +1,31 @@
 /**
- * The crack a picked title card shows on /rarest: a fracture from the top edge to
- * the bottom edge that breaks one side off, hairline cracks from an impact on the
- * fracture, and chips knocked out of the fracture. Seeded by the title's id, so a
- * title always cracks the same way and two titles crack differently.
+ * The crack an unpicked title card shows on /rarest: a fracture from the top edge to
+ * the bottom edge that breaks a narrow stub off one end, hairline cracks from an
+ * impact on the fracture, and chips knocked out of the fracture. Seeded by the
+ * title's id, so a title always cracks the same way and two titles crack differently.
  *
  * Every path is in the card's viewBox, CARD_W by CARD_H. The card keeps that aspect
- * ratio on the page, so the paths never stretch.
+ * ratio on the page, so the paths never stretch. The name sits in NAME, centred on
+ * the card, and the whole crack stays in the band between NAME and the stub's end
+ * of the card, so it never reaches the name at any width.
  */
 
 export const CARD_W = 160;
 export const CARD_H = 70;
 const R = 14;
+/** Where the name sits, centred on the card: as wide as the side bands allow, tall enough for two lines. */
+export const NAME = { left: 33, top: 10, right: CARD_W - 33, bottom: CARD_H - 10 } as const;
+/** The room every crack leaves before the name's band. */
+const CLEAR = 2;
 
 type Point = readonly [number, number];
 
 export interface Crack {
-  /** The side that breaks off. */
+  /** The side the stub breaks off. */
   readonly side: "left" | "right";
   /** The whole card's outline, closed. */
   readonly card: string;
-  /** Each piece closed, for its fill, its outline and its clip: [the piece that stays, the piece that breaks off]. */
+  /** Each piece closed, for its fill, its outline and its clip: [the piece that stays, the stub that breaks off]. */
   readonly pieces: readonly [string, string];
   /** Hairline cracks from the impact, each a filled wedge that tapers to a point. */
   readonly rays: readonly string[];
@@ -62,33 +68,53 @@ function taper(points: readonly Point[], width: number): string {
   return `${line([...left, ...right.slice(0, -1).reverse()])}Z`;
 }
 
+/** Drawn as if the stub is on the left: how far right a crack may reach, at any height. */
+const BAND = NAME.left - CLEAR;
+
+/** `points` up to where they would leave the left band, cut at its edge. */
+function clear(points: readonly Point[]): Point[] {
+  const kept: Point[] = [points[0]!];
+  for (const [bx, by] of points.slice(1)) {
+    const [ax, ay] = kept.at(-1)!;
+    if (bx <= BAND) {
+      kept.push([bx, by]);
+      continue;
+    }
+    const t = (BAND - ax) / (bx - ax);
+    kept.push([BAND, ay + (by - ay) * t]);
+    break;
+  }
+  return kept;
+}
+
 export function crackOf(id: string): Crack {
   const rand = random(id);
   const between = (lo: number, hi: number) => lo + rand() * (hi - lo);
   const side = rand() < 0.5 ? "left" : "right";
-  // Drawn as if the left side breaks off, then mirrored for the right.
+  // Drawn as if the stub on the left breaks off, then mirrored for the right.
   const flip = ([x, y]: Point): Point => (side === "left" ? [x, y] : [CARD_W - x, y]);
 
-  const top = between(30, 50);
-  const bottom = Math.min(58, Math.max(R + 6, top + between(-16, 12)));
+  // The fracture keeps to the left band: its turns and the chips' notches stay short of NAME.left.
+  const top = between(R + 4, 23);
+  const bottom = Math.min(23, Math.max(R + 4, top + between(-5, 5)));
   // A zigzag: each turn kicks the other way from the last.
   const fracture: Point[] = [[top, 0]];
   const steps = 4;
   let kick = rand() < 0.5 ? -1 : 1;
   for (let i = 1; i < steps; i++) {
     const t = i / steps + between(-0.05, 0.05);
-    fracture.push([top + (bottom - top) * t + kick * between(2.5, 6), CARD_H * t]);
+    fracture.push([top + (bottom - top) * t + kick * between(1.5, 3), CARD_H * t]);
     kick = -kick;
   }
   fracture.push([bottom, CARD_H]);
-  // The impact sits near the top or the bottom edge, so its cracks keep clear of the name in the middle.
+  // The impact sits near the top or the bottom edge.
   const low = rand() < 0.5;
   const impactAt = low ? steps - 1 : 1;
   const impact = fracture[impactAt]!;
 
   // Chips come out of the piece that stays, on the two fracture segments either side
-  // of the impact, so the piece that breaks off keeps a straight edge and the gap
-  // shows notches. They fly toward the edge the impact is near, away from the name.
+  // of the impact, so the stub keeps a straight edge and the gap shows notches. They
+  // fly out past the stub, toward the edge the impact is near.
   const chipAt = [impactAt - 1, impactAt];
   const staying: Point[] = [fracture[0]!];
   const chips: { d: string; dx: number; dy: number; turn: number }[] = [];
@@ -100,7 +126,7 @@ export function crackOf(id: string): Crack {
       const v: Point = [ax + (bx - ax) * 0.68, ay + (by - ay) * 0.68];
       const len = Math.hypot(bx - ax, by - ay);
       // Into the piece that stays: to the right of a fracture that runs down.
-      const depth = between(3.5, 5.5);
+      const depth = between(2, 3);
       const w: Point = [(u[0] + v[0]) / 2 + ((by - ay) / len) * depth, (u[1] + v[1]) / 2 - ((bx - ax) / len) * depth];
       staying.push(u, w, v);
       chips.push({ d: `${line([u, w, v].map(flip))}Z`, dx: (side === "left" ? -1 : 1) * between(6, 10), dy: (low ? 1 : -1) * between(8, 13), turn: (side === "left" ? -1 : 1) * between(40, 110) });
@@ -119,23 +145,21 @@ export function crackOf(id: string): Crack {
   const stayEdge = line([...staying].reverse().map(flip));
   const breakEdge = line(fracture.map(flip));
 
-  // Hairlines: tapered cracks out of the impact, fanned away from the name (up from a
-  // high impact, down from a low one) and off the fracture's own line. The longest forks.
+  // Hairlines: tapered cracks out of the impact, fanned across the band toward the
+  // stub's end and the edge the impact is near (up from a high impact, down from a low
+  // one). Each stops where it would leave the band. The longest forks.
   const fan = (angle: number) => (low ? -angle : angle);
-  const count = 4 + Math.floor(rand() * 2);
+  const count = 5;
   const rays: { points: Point[]; width: number }[] = [];
   for (let i = 0; i < count; i++) {
-    let a = -Math.PI - 0.3 + ((i + 0.5) / count) * (Math.PI + 0.6) + between(-0.18, 0.18);
-    if (Math.abs(a + Math.PI / 2) < 0.4) a += a < -Math.PI / 2 ? -0.4 : 0.4;
-    const sideways = Math.abs(Math.cos(a));
-    const length = between(10, 16) + sideways * between(8, 16);
-    rays.push({ points: walk(impact, fan(a), length), width: 1.9 });
+    const a = -Math.PI - 0.5 + ((i + 0.5) / count) * (Math.PI / 2 + 0.75) + between(-0.15, 0.15);
+    rays.push({ points: clear(walk(impact, fan(a), between(12, 20))), width: 1.9 });
   }
   const longest = rays.reduce((best, ray) => (reach(ray.points) > reach(best.points) ? ray : best));
   const fork = longest.points[1]!;
-  const [fx, fy] = longest.points[2]!;
+  const [fx, fy] = longest.points.at(-1)!;
   const heading = Math.atan2(fy - fork[1], fx - fork[0]) + (rand() < 0.5 ? -1 : 1) * between(0.45, 0.75);
-  rays.push({ points: walk(fork, heading, reach(longest.points) * between(0.35, 0.5)), width: 1.1 });
+  rays.push({ points: clear(walk(fork, heading, reach(longest.points) * between(0.35, 0.5))), width: 1.1 });
 
   function walk(from: Point, angle: number, length: number): Point[] {
     const points: Point[] = [from];
@@ -155,7 +179,7 @@ export function crackOf(id: string): Crack {
     side,
     card,
     pieces: [`${stayRim}${stayEdge.replace(/^M/, "L")}Z`, `${breakRim}${breakEdge.replace(/^M/, "L")}Z`],
-    rays: rays.map((ray) => taper(ray.points.map(flip), ray.width)),
+    rays: rays.filter((ray) => reach(ray.points) > 3).map((ray) => taper(ray.points.map(flip), ray.width)),
     chips,
     impact: flip(impact),
   };
