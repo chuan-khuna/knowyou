@@ -40,6 +40,7 @@ import { SeedCodeField, SettingPicker } from "@/components/play-settings";
 import { ResultHeading } from "@/components/result-heading";
 import { TermNotes } from "@/components/glosses";
 import { TitleCard, cardMotion } from "@/components/title-card";
+import { SeedChip } from "@/components/seed-chip";
 
 interface DailyScreenProps {
   readonly daily: Daily;
@@ -669,10 +670,7 @@ function Result({
         </ol>
         <p className="mt-5 flex flex-wrap items-center gap-2">
           {run > 0 ? <StreakChip run={run} /> : null}
-          <span className="count-chip gap-2">
-            <span className="seed-chip-label">รหัส</span>
-            <span className="seed-code">{seedCode(play.log.seed)}</span>
-          </span>
+          <SeedChip code={seedCode(play.log.seed)} tap className="inline-flex" />
           <span className="count-chip">{selection}</span>
         </p>
         <p className="mt-3 text-sm">{practice ? "รอบซ้อม ไม่นับสตรีค" : "รอบนี้นับสตรีคแล้ว"}</p>

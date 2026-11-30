@@ -22,7 +22,7 @@ import {
   type Tier,
 } from "@/games/quiz";
 import { setRevealOn, useRevealOn } from "@/lib/quiz-reveal";
-import { answerEffect, copyEffect, expectLanding, finishEffect, nextEffect, pressPoint, startEffect, stepEffect, warmEffects } from "@/lib/anime-fx";
+import { answerEffect, expectLanding, finishEffect, nextEffect, pressPoint, startEffect, stepEffect, warmEffects } from "@/lib/anime-fx";
 import { sound } from "@/lib/sound";
 import { AdsCafe, AdsFigure, AdsManga, AdsRamen, AdsSketchbook } from "@/components/ads";
 import { BigButton, optionButton, PlayAgainBar, Shell, type Press } from "@/components/play-screen";
@@ -30,6 +30,7 @@ import { ResultHeading } from "@/components/result-heading";
 import { GlossLines, NameWithAka, TermNotes } from "@/components/glosses";
 import { AnimeSwitch } from "@/components/anime-switch";
 import { SeedCodeField, SettingPicker, fieldOf } from "@/components/play-settings";
+import { SeedChip } from "@/components/seed-chip";
 
 interface QuizScreenProps {
   readonly quiz: Quiz;
@@ -386,61 +387,6 @@ function RevealToggle({ on }: { on: boolean }) {
         <circle cx="12" cy="12" r="3" />
         {on ? null : <line x1="3" x2="21" y1="3" y2="21" />}
       </svg>
-    </button>
-  );
-}
-
-/**
- * The play's seed code as a chip. Double-click, or Enter when focused, copies
- * it, and the chip says คัดลอกแล้ว for a moment and throws a small drawn
- * flourish (`copyEffect`).
- */
-function SeedChip({
-  code,
-  link,
-  className = "",
-}: {
-  code: string;
-  /** A share link to copy in place of the bare code, as on the result. */
-  link?: string;
-  className?: string;
-}) {
-  const [copied, setCopied] = useState(false);
-  useEffect(() => {
-    if (!copied) return;
-    const timer = setTimeout(() => setCopied(false), 1500);
-    return () => clearTimeout(timer);
-  }, [copied]);
-  const copy = (chip: HTMLElement) => {
-    navigator.clipboard?.writeText(link ?? code).then(
-      () => {
-        setCopied(true);
-        sound.copy();
-        copyEffect(chip);
-      },
-      () => {}, // Clipboard can be blocked; the code is still on screen to copy by hand.
-    );
-  };
-  return (
-    <button
-      type="button"
-      className={`seed-chip ${className}`}
-      title={link ? "ดับเบิลคลิกเพื่อคัดลอกลิงก์ ส่งให้เพื่อนเล่นชุดเดียวกัน" : "ดับเบิลคลิกเพื่อคัดลอกรหัส ใส่รหัสนี้และจำนวนข้อเท่ากันเพื่อเล่นชุดเดียวกัน"}
-      aria-label={`รหัสชุดคำถาม ${code} กด Enter เพื่อคัดลอก${link ? "ลิงก์" : ""}`}
-      data-copied={copied || undefined}
-      onDoubleClick={(event) => copy(event.currentTarget)}
-      onKeyDown={(event) => {
-        if (event.key === "Enter") {
-          event.preventDefault();
-          copy(event.currentTarget);
-        }
-      }}
-    >
-      <span className="seed-chip-label">{copied ? (link ? "คัดลอกลิงก์แล้ว" : "คัดลอกแล้ว") : "รหัส"}</span>
-      <span className="seed-code">{code}</span>
-      <span className="sr-only" aria-live="polite">
-        {copied ? (link ? "คัดลอกลิงก์แล้ว" : "คัดลอกแล้ว") : ""}
-      </span>
     </button>
   );
 }
