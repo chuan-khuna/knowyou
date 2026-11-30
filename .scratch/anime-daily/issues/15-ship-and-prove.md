@@ -8,3 +8,4 @@
 
 - [ ] A real play of today's all-anime daily in the browser: a Thai answer and a romaji answer both accepted, a refresh mid-question and after the result, the streak shown. Screenshots, not a build log.
 - [ ] The spec gets a `## Comments` line with the PR and `Status: done`.
+- [ ] `dailySeed` counts days from a placeholder launch date (2026-11-30); set it to the real ship date.

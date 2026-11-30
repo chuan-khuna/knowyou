@@ -11,3 +11,4 @@ Prototype: `scratchpad/daily-proto/` (throwaway; input A with C's card for SR+, 
 - [ ] Card pull respects `prefers-reduced-motion` and the sound switch.
 - [ ] The share line has no answer names.
 - [ ] Verified in the browser in light and dark themes, with screenshots.
+- [ ] The drawn sound-word effect on the result (ticket 01's ตึ้ง!!) overlaps the band title at 390 px; keep it clear of text.

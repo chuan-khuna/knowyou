@@ -9,3 +9,5 @@
 - [ ] The 7 questions spread as evenly as possible over the chosen titles, which titles get the extra one decided by the seed.
 - [ ] The daily seed is the day number since launch in Asia/Bangkok; each title's questions walk a fixed seeded cycle, so in the all-anime daily a question returns only after the title's other questions.
 - [ ] Golden tests pin a fixed date for all anime, for one title and for two titles.
+- [ ] Today the extra questions go to the first titles in the selection, and with 8 titles the 8th gets none; replace that with the seed deciding, and all anime as 6 titles + 1 mixed (spec).
+- [ ] The daily page no longer ships the quiz banks: ticket 01 measured a 188 KB chunk holding the whole Bleach quiz bank because the route imports the Bleach index (about 1.2 MB with 8 titles). Give each title's open questions an entry that doesn't pull in its quiz, keeping the boundaries tests meaningful, and report the before and after chunk sizes.
