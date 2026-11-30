@@ -1,7 +1,8 @@
 import { expect, test } from "bun:test";
 import { createDaily, dailyIssues } from "@/games/daily";
 import { quizIssues } from "@/games/quiz";
-import { bleachDaily, bleachQuiz } from "@/games/bleach";
+import { bleachQuiz } from "@/games/bleach";
+import { bleachDaily } from "@/games/bleach/daily";
 import openQuestions from "@/games/bleach/open-questions.json";
 
 test("the shipped questions, glosses and bands pass every rule", () => {

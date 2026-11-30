@@ -4,8 +4,10 @@ import { join, relative } from "node:path";
 
 const root = join(import.meta.dir, "../../..");
 const moduleDir = "src/games/haikyu/";
+/** The module's entry points: the quiz from index.ts and the daily title from daily.ts. */
+const ENTRIES = ["@/games/haikyu", "@/games/haikyu/daily"];
 
-test("nothing outside the haikyu module imports its internals", async () => {
+test("nothing outside the haikyu module imports past its entry points", async () => {
   const offenders: string[] = [];
   for (const pattern of ["src/**/*.{ts,tsx}", "scripts/**/*.ts"]) {
     for await (const file of new Glob(pattern).scan({ cwd: root })) {
@@ -13,9 +15,16 @@ test("nothing outside the haikyu module imports its internals", async () => {
       if (path.startsWith(moduleDir)) continue;
       const source = await Bun.file(join(root, file)).text();
       for (const [, spec] of source.matchAll(/from\s+["']([^"']+)["']/g)) {
+        if (ENTRIES.includes(spec!)) continue;
         if (/games\/haikyu\/./.test(spec!) || /^\.\.?\/.*haikyu\/./.test(spec!)) offenders.push(`${path} -> ${spec}`);
       }
     }
   }
   expect(offenders).toEqual([]);
+});
+
+test("daily.ts imports only the daily module and the open questions, so the daily's page ships no quiz bank", async () => {
+  const source = await Bun.file(join(root, moduleDir, "daily.ts")).text();
+  const imports = [...source.matchAll(/from\s+["']([^"']+)["']/g)].map(([, spec]) => spec);
+  expect(imports.filter((spec) => spec !== "@/games/daily" && spec !== "@/games/haikyu/open-questions.json")).toEqual([]);
 });

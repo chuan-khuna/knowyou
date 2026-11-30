@@ -1,7 +1,7 @@
 "use client";
 
 import { DailyScreen } from "@/components/daily-screen";
-import { bleachDaily } from "@/games/bleach";
+import { bleachDaily } from "@/games/bleach/daily";
 import { createDaily } from "@/games/daily";
 
 const daily = createDaily([bleachDaily]);
