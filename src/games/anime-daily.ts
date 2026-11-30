@@ -6,6 +6,7 @@
 
 import { bleachDaily } from "@/games/bleach/daily";
 import { createDaily, mixedQuestions, type DailyTitle } from "@/games/daily";
+import { dragonBallDaily } from "@/games/dragon-ball/daily";
 import { haikyuDaily } from "@/games/haikyu/daily";
 import { kurokoNoBasketDaily } from "@/games/kuroko-no-basket/daily";
 import { narutoDaily } from "@/games/naruto/daily";
@@ -16,6 +17,7 @@ import { soloLevelingDaily } from "@/games/solo-leveling/daily";
 /** All anime: the titles a mixed question's answers may come from. */
 export const ANIME_DAILY_TITLES: readonly DailyTitle[] = [
   bleachDaily,
+  dragonBallDaily,
   haikyuDaily,
   kurokoNoBasketDaily,
   narutoDaily,

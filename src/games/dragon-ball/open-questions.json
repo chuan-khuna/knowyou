@@ -1,0 +1,566 @@
+[
+  {
+    "id": "saiyan",
+    "question": "บอกชื่อชาวไซย่าหรือลูกครึ่งไซย่า 1 คน",
+    "source": "https://dragonball.fandom.com/wiki/Saiyan",
+    "rarity1": [
+      ["โกคู", "โงกุน", "Son Gokū", "Goku", "Kakarot"],
+      ["เบจิต้า", "Bejīta", "Vegeta"]
+    ],
+    "rarity2": [
+      ["โกฮัง", "โงฮัง", "Son Gohan", "Gohan"],
+      ["ทรังคซ์", "Torankusu", "Trunks"],
+      ["โกเท็น", "Son Goten", "Goten"],
+      ["ราดิช", "Radittsu", "Raditz"],
+      ["นัปปะ", "Nappa"],
+      ["โบรลี่", "Burorī", "Broly"]
+    ],
+    "rarity3": [
+      ["บาร์ด็อก", "Bādakku", "Bardock"],
+      ["ปาน", "Pan"],
+      ["ราชาเบจิต้า", "King Vegeta"]
+    ],
+    "rarity4": [
+      ["บูร่า", "Bura", "Bulla"],
+      ["คาเบ", "Kyabe", "Cabba"],
+      ["เคล", "Kēru", "Kale"],
+      ["คาริฟล่า", "Kyaulifura", "Caulifla"]
+    ],
+    "rarity5": [
+      ["กิเนะ", "Gine"]
+    ]
+  },
+  {
+    "id": "namekian",
+    "question": "บอกชื่อชาวนาเม็ก 1 คน",
+    "source": "https://dragonball.fandom.com/wiki/Namekian",
+    "rarity1": [
+      ["พิคโกโร่", "พิคโคโล่", "Pikkoro", "Piccolo"],
+      ["เดนเด้", "Dende"]
+    ],
+    "rarity2": [
+      ["พระเจ้า", "Kami-sama", "Kami"],
+      ["เนล", "Neiru", "Nail"],
+      ["ผู้เฒ่าสูงสุด", "Saichōrō", "Grand Elder Guru", "Guru"],
+      ["ราชาปีศาจพิคโกโร่", "Pikkoro Daimaō", "King Piccolo"]
+    ],
+    "rarity3": [
+      ["มูริ", "Mūri", "Moori"],
+      ["ทัมบูรีน", "Tanbarin", "Tambourine"],
+      ["ซิมบัล", "Shinbaru", "Cymbal"],
+      ["ดรัม", "Doramu", "Drum"],
+      ["เปียโน", "Piano"]
+    ],
+    "rarity4": [
+      ["คาร์โก้", "Karugo", "Cargo"],
+      ["ซาโอเนล", "Saonel"]
+    ],
+    "rarity5": [
+      ["สึโนะ", "Tsūno"],
+      ["พิลิน่า", "Pilina"],
+      ["โมไนโตะ", "Monaito"]
+    ]
+  },
+  {
+    "id": "frieza-force-member",
+    "question": "บอกชื่อลูกน้องในกองทัพฟรีเซอร์ 1 คน",
+    "source": "https://dragonball.fandom.com/wiki/Frieza_Force",
+    "rarity1": [
+      ["ซาร์บอน", "Zābon", "Zarbon"],
+      ["โดโดเรีย", "Dodoria"],
+      ["กัปตันกินิว", "กินิว", "Ginyū", "Captain Ginyu"],
+      ["เบจิต้า", "Bejīta", "Vegeta"]
+    ],
+    "rarity2": [
+      ["รีคูม", "Rikūmu", "Recoome"],
+      ["เบอร์เตอร์", "Bāta", "Burter"],
+      ["จีซ", "Jīsu", "Jeice"],
+      ["กุลโด้", "Gurudo", "Guldo"],
+      ["นัปปะ", "Nappa"],
+      ["ราดิช", "Radittsu", "Raditz"],
+      ["บาร์ด็อก", "Bādakku", "Bardock"]
+    ],
+    "rarity3": [
+      ["คิวอี้", "Kyui", "Cui"],
+      ["ซอร์เบ", "Sorube", "Sorbet"],
+      ["ทาโกม่า", "Tagoma"],
+      ["ราชาโคลด์", "Korudo Daiō", "King Cold"],
+      ["ชิไล", "Chirai", "Cheelai"],
+      ["เลโม่", "Remo", "Lemo"]
+    ],
+    "rarity4": [
+      ["แอปปูล", "Appūru", "Appule"],
+      ["ชิซามิ", "Shisami"],
+      ["กิเนะ", "Gine"]
+    ],
+    "rarity5": [
+      ["เบอร์รี่บลู", "Berīburu", "Berryblue"],
+      ["คิโคโนะ", "Kikono"]
+    ]
+  },
+  {
+    "id": "red-ribbon-army-member",
+    "question": "บอกชื่อสมาชิกกองทัพโบว์แดง 1 คน",
+    "source": "https://dragonball.fandom.com/wiki/Red_Ribbon_Army",
+    "rarity1": [
+      ["ด็อกเตอร์เกโร่", "หมายเลข 20", "Dokutā Gero", "Dr. Gero", "Android 20"],
+      ["หมายเลข 17", "Jinzōningen Jūnana-gō", "Android 17", "Lapis"],
+      ["หมายเลข 18", "Jinzōningen Jūhachi-gō", "Android 18", "Lazuli"]
+    ],
+    "rarity2": [
+      ["ผู้บัญชาการเรด", "Reddo Sōsui", "Commander Red"],
+      ["นายพลบลู", "Burū Shōgun", "General Blue"],
+      ["เถาไปไป", "Tao Paipai", "Mercenary Tao", "Cyborg Tao"],
+      ["หมายเลข 16", "Jinzōningen Jūroku-gō", "Android 16"],
+      ["เซลล์", "Seru", "Cell"]
+    ],
+    "rarity3": [
+      ["หมายเลข 19", "Jinzōningen Jūkyū-gō", "Android 19"],
+      ["หมายเลข 8", "Hacchan", "Android 8"],
+      ["เสนาธิการแบล็ค", "Burakku Sanbō", "Staff Officer Black"],
+      ["นายพลไวท์", "Howaito Shōgun", "General White"],
+      ["พันเอกซิลเวอร์", "Shirubā Taisa", "Colonel Silver"],
+      ["นินจามุราซากิ", "Murasaki Sōchō", "Ninja Murasaki"],
+      ["แกมม่า 1", "Ganma Ichi-gō", "Gamma 1"],
+      ["แกมม่า 2", "Ganma Ni-gō", "Gamma 2"]
+    ],
+    "rarity4": [
+      ["จ่าเมทัลลิก", "Metarikku Gunsō", "Major Metallitron", "Sergeant Metallic"],
+      ["ด็อกเตอร์เฮโดะ", "Dokutā Hedo", "Dr. Hedo"],
+      ["มาเจนต้า", "Magenta"],
+      ["เซลล์แม็กซ์", "Seru Makkusu", "Cell Max"]
+    ],
+    "rarity5": [
+      ["คาร์ไมน์", "Kāmin", "Carmine"]
+    ]
+  },
+  {
+    "id": "babidi-follower",
+    "question": "บอกชื่อลูกน้องของบาบิดี้ 1 คน",
+    "source": "https://dragonball.fandom.com/wiki/Babidi",
+    "rarity1": [
+      ["ดาบูร่า", "Dabura"],
+      ["จอมมารบู", "Majin Bū", "Majin Buu"],
+      ["จอมมารเบจิต้า", "เบจิต้า", "Majin Bejīta", "Majin Vegeta", "Vegeta"]
+    ],
+    "rarity2": [
+      ["สป็อปโปวิช", "Supopobicchi", "Spopovich"],
+      ["ยามู", "Yamu"]
+    ],
+    "rarity3": [
+      ["ปุยปุย", "Pui Pui"],
+      ["ยาค่อน", "Yakon"]
+    ],
+    "rarity4": [],
+    "rarity5": []
+  },
+  {
+    "id": "world-tournament-fighter",
+    "question": "บอกชื่อนักสู้ที่ลงแข่งศึกชิงเจ้ายุทธภพ 1 คน",
+    "source": "https://dragonball.fandom.com/wiki/World_Martial_Arts_Tournament",
+    "rarity1": [
+      ["โกคู", "โงกุน", "Son Gokū", "Goku", "Kakarot"],
+      ["คุริริน", "Kuririn", "Krillin"],
+      ["มิสเตอร์ซาตาน", "Misutā Satan", "Mr. Satan", "Hercule"]
+    ],
+    "rarity2": [
+      ["แจ็คกี้ ชุน", "Jakkī Chun", "Jackie Chun"],
+      ["หยำฉา", "ยามุชา", "Yamucha", "Yamcha"],
+      ["เท็นชินฮัง", "Tenshinhan", "Tien Shinhan", "Tien"],
+      ["พิคโกโร่", "พิคโคโล่", "Pikkoro", "Piccolo", "มาร์จูเนียร์", "Ma Junior", "Ma Jr."],
+      ["เบจิต้า", "Bejīta", "Vegeta"],
+      ["บีเดล", "Bīderu", "Videl"],
+      ["หมายเลข 18", "Jinzōningen Jūhachi-gō", "Android 18", "Lazuli"],
+      ["จีจี้", "Chi-Chi"],
+      ["เกรท ไซย่า แมน", "โกฮัง", "Gurēto Saiyaman", "Great Saiyaman", "Gohan"],
+      ["โกเท็น", "Son Goten", "Goten"],
+      ["ทรังคซ์", "Torankusu", "Trunks"],
+      ["เกี๊ยวซ่า", "เจาสึ", "Chaozu", "Chiaotzu"]
+    ],
+    "rarity3": [
+      ["นัม", "Namu", "Nam"],
+      ["ไคโอชิน", "Kaiōshin", "Supreme Kai", "Shin"],
+      ["คิบิโตะ", "Kibito"],
+      ["ไมตี้มาสค์", "Mighty Mask"],
+      ["เถาไปไป", "Tao Paipai", "Mercenary Tao", "Cyborg Tao"],
+      ["สป็อปโปวิช", "Supopobicchi", "Spopovich"],
+      ["ยามู", "Yamu"]
+    ],
+    "rarity4": [
+      ["ปัมพุต", "Panputto", "Pamput"],
+      ["มนุษย์หมาป่า", "Ōkami Otoko", "Man-Wolf"],
+      ["กิรัน", "Giran"],
+      ["แบคทีเรียน", "Bakuterian", "Bacterian"],
+      ["รันฟาน", "Ranfan"],
+      ["คิงจัปปะ", "Chappa-ō", "King Chappa"],
+      ["ยาจิโรเบ", "Yajirobē"],
+      ["พระเจ้า", "Kami-sama", "Kami", "Hero"]
+    ],
+    "rarity5": [
+      ["พินทาร์", "Pintar"],
+      ["คิลล่า", "Killa"],
+      ["จูเวล", "Jewel"]
+    ]
+  },
+  {
+    "id": "goku-mentor",
+    "question": "บอกชื่ออาจารย์ของโกคู 1 คน",
+    "source": "https://dragonball.fandom.com/wiki/Goku",
+    "rarity1": [
+      ["ผู้เฒ่าเต่า", "Kame-sennin", "Muten Rōshi", "Master Roshi"],
+      ["ท่านไคโอ", "ท่านจ้าวพิภพ", "Kaiō-sama", "King Kai", "North Kai"]
+    ],
+    "rarity2": [
+      ["ปู่โกฮัง", "ปู่โงฮัง", "Grandpa Gohan"],
+      ["พระเจ้า", "Kami-sama", "Kami"],
+      ["ท่านคาริน", "Karin-sama", "Korin"],
+      ["วิส", "Wisu", "Whis"]
+    ],
+    "rarity3": [
+      ["มิสเตอร์โปโป้", "Misutā Popo", "Mr. Popo"]
+    ],
+    "rarity4": [
+      ["เมรุส", "Merusu", "Merus"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "ki-attack",
+    "question": "บอกชื่อท่ายิงพลังคิ 1 ท่า",
+    "source": "https://dragonball.fandom.com/wiki/Ki_Blast",
+    "rarity1": [
+      ["พลังคลื่นเต่า", "คาเมฮาเมฮะ", "Kamehameha"],
+      ["บอลเก็งกิ", "Genki-dama", "Spirit Bomb"],
+      ["การ์ลิคกัน", "Gyarikku-hō", "Galick Gun"],
+      ["ไฟนอลแฟลช", "Fainaru Furasshu", "Final Flash"],
+      ["ลำแสงปีศาจ", "Makankōsappō", "Special Beam Cannon"]
+    ],
+    "rarity2": [
+      ["บิ๊กแบงค์แอ็ทแท็ก", "Biggu Ban Atakku", "Big Bang Attack"],
+      ["มาเซนโก", "Masenkō"],
+      ["กงจักรสังหาร", "Kienzan", "Destructo Disc"],
+      ["เดธบีม", "Desu Bīmu", "Death Beam"],
+      ["ปืนใหญ่พลังจิต", "Kikōhō", "Tri-Beam"]
+    ],
+    "rarity3": [
+      ["พลังคลื่นบรึ้มพิฆาต", "Dodonpa", "Dodon Ray"],
+      ["เดธบอล", "Desu Bōru", "Death Ball"],
+      ["ซูเปอร์โนวา", "Sūpā Nova", "Supernova"],
+      ["เบิร์นนิ่งแอ็คแทค", "Bāningu Atakku", "Burning Attack"],
+      ["เดธซอสเซอร์", "Tsuiseki Kienzan", "Death Saucer"],
+      ["เฮลโซนเกรเนด", "Makūhōidan", "Hellzone Grenade"]
+    ],
+    "rarity4": [
+      ["ซูเปอร์โกสต์คามิกาเซ่แอ็ทแท็ก", "Sūpā Gōsuto Kamikaze Atakku", "Super Ghost Kamikaze Attack"],
+      ["ไฟนอลชายน์", "Fainaru Shain", "Final Shine Attack"],
+      ["คลื่นระเบิดปีศาจ", "Bakuriki Makōha", "Explosive Demon Wave"],
+      ["ลำแสงจากปาก", "Mouth Energy Wave"]
+    ],
+    "rarity5": [
+      ["ไฟนอลอิมแพ็ค", "Fainaru Inpakuto", "Final Impact"],
+      ["ลำแสงจากตา", "Eye Laser"]
+    ]
+  },
+  {
+    "id": "saiyan-transformation",
+    "question": "บอกชื่อร่างแปลงของชาวไซย่า 1 ร่าง",
+    "source": "https://dragonball.fandom.com/wiki/Super_Saiyan",
+    "rarity1": [
+      ["ซูเปอร์ไซย่า", "Sūpā Saiya-jin", "Super Saiyan"],
+      ["ซูเปอร์ไซย่าขั้นที่ 2", "ซูเปอร์ไซย่า 2", "Sūpā Saiya-jin Tsū", "Super Saiyan 2"],
+      ["ซูเปอร์ไซย่าขั้นที่ 3", "ซูเปอร์ไซย่า 3", "Sūpā Saiya-jin Surī", "Super Saiyan 3"],
+      ["ลิงยักษ์", "Ōzaru", "Great Ape"]
+    ],
+    "rarity2": [
+      ["ซูเปอร์ไซย่าก็อด", "Sūpā Saiya-jin Goddo", "Super Saiyan God"],
+      ["ซูเปอร์ไซย่าบลู", "ซูเปอร์ไซย่าก็อดซูเปอร์ไซย่า", "Super Saiyan Blue", "Super Saiyan God Super Saiyan"]
+    ],
+    "rarity3": [
+      ["ซูเปอร์ไซย่าโรเซ่", "Super Saiyan Rosé"],
+      ["ซูเปอร์ไซย่าในตำนาน", "Densetsu no Sūpā Saiya-jin", "Legendary Super Saiyan"],
+      ["ซูเปอร์ไซย่าฟูลพาวเวอร์", "Super Saiyan Full Power"]
+    ],
+    "rarity4": [
+      ["ซูเปอร์ไซย่าเกรด 2", "Super Saiyan Second Grade", "Super Vegeta"],
+      ["ซูเปอร์ไซย่าเกรด 3", "Super Saiyan Third Grade"],
+      ["ซูเปอร์ไซย่าเรจ", "Super Saiyan Rage"],
+      ["ซูเปอร์ไซย่าบลูอีโวลฟ์", "Super Saiyan God SS Evolved", "Super Saiyan Blue Evolved"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "earth-town",
+    "question": "บอกชื่อเมืองหรือหมู่บ้านบนโลก 1 แห่ง",
+    "source": "https://dragonball.fandom.com/wiki/Earth",
+    "rarity1": [
+      ["เวสต์ซิตี้", "Nishi no Miyako", "West City"],
+      ["ซาตานซิตี้", "Satan Shitī", "Satan City"]
+    ],
+    "rarity2": [
+      ["อีสต์ซิตี้", "Higashi no Miyako", "East City"],
+      ["นอร์ทซิตี้", "Kita no Miyako", "North City"],
+      ["เซาท์ซิตี้", "Minami no Miyako", "South City"],
+      ["หมู่บ้านเพนกวิน", "Pengin-mura", "Penguin Village"]
+    ],
+    "rarity3": [
+      ["เซ็นทรัลซิตี้", "Chū no Miyako", "Central City"],
+      ["จินเจอร์ทาวน์", "Jinjā Taun", "Gingertown"],
+      ["หมู่บ้านจิงเกิ้ล", "Jinguru-mura", "Jingle Village"]
+    ],
+    "rarity4": [
+      ["หมู่บ้านอารุ", "Aru-mura", "Aru Village"],
+      ["พาร์สลีย์ซิตี้", "Pasere Shitī", "Parsley City"]
+    ],
+    "rarity5": [
+      ["ยาฮอย", "Yahhoi", "Yahhoy"]
+    ]
+  },
+  {
+    "id": "other-world-place",
+    "question": "บอกชื่อสถานที่ในโลกหลังความตาย 1 แห่ง",
+    "source": "https://dragonball.fandom.com/wiki/Other_World",
+    "rarity1": [
+      ["ทางงู", "Hebi no Michi", "Snake Way"],
+      ["ดาวของท่านไคโอ", "ดาวท่านไคโอ", "Kaiō-sama no Hoshi", "King Kai's Planet"]
+    ],
+    "rarity2": [
+      ["สวรรค์", "Tengoku", "Heaven"],
+      ["นรก", "Jigoku", "Hell"]
+    ],
+    "rarity3": [
+      ["ดาวของท่านไดไคโอ", "Dai Kaiō-sama no Hoshi", "Grand Kai's Planet"],
+      ["วังท่านยมบาล", "Check-In Station", "King Yemma's Palace"],
+      ["ดินแดนของไคโอชิน", "Kaiōshin-kai", "Sacred World of the Kai"]
+    ],
+    "rarity4": [
+      ["วังเจ้าหญิงงู", "Hebi-hime no Yakata", "Princess Snake's Palace"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "kai",
+    "question": "บอกชื่อไคโอหรือไคโอชิน 1 องค์",
+    "source": "https://dragonball.fandom.com/wiki/Shin",
+    "rarity1": [
+      ["ท่านไคโอ", "ท่านจ้าวพิภพ", "Kaiō-sama", "King Kai", "North Kai"],
+      ["ไคโอชิน", "Kaiōshin", "Supreme Kai", "Shin"]
+    ],
+    "rarity2": [
+      ["มหาเทพรุ่นที่ 15", "Rō Kaiōshin", "Old Kai", "Elder Kai"],
+      ["คิบิโต้ะชิน", "Kibitoshin", "Kibito Kai"],
+      ["ซามัส", "Zamasu"]
+    ],
+    "rarity3": [
+      ["ท่านไดไคโอ", "Dai Kaiō", "Grand Kai"],
+      ["โกวาสุ", "Gowasu"],
+      ["ไดไคโอชิน", "Dai Kaiōshin", "Grand Supreme Kai"]
+    ],
+    "rarity4": [
+      ["ไคโอทิศตะวันออก", "Higashi no Kaiō", "East Kai"],
+      ["ไคโอทิศตะวันตก", "Nishi no Kaiō", "West Kai"],
+      ["ไคโอทิศใต้", "Minami no Kaiō", "South Kai"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "god-of-destruction",
+    "question": "บอกชื่อเทพแห่งการทำลายล้าง 1 องค์",
+    "source": "https://dragonball.fandom.com/wiki/Beerus",
+    "rarity1": [
+      ["บิรุส", "Bīrusu", "Beerus"],
+      ["แชมป้า", "Shanpa", "Champa"]
+    ],
+    "rarity2": [
+      ["คิเทล่า", "Kiteira", "Quitela"],
+      ["เบลม็อด", "Berumoddo", "Belmod"]
+    ],
+    "rarity3": [
+      ["ซิดร้า", "Shidora", "Sidra"],
+      ["รัมชี", "Ramushi", "Rumsshi"],
+      ["เฮเลส", "Heresu", "Heles"],
+      ["มอสโก", "Mosco", "Mule"]
+    ],
+    "rarity4": [
+      ["ลิคูเออร์", "Rikūru", "Liquiir"],
+      ["อารัค", "Arakku", "Arak"],
+      ["กีอิน", "Giin"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "angel",
+    "question": "บอกชื่อเทวดา 1 องค์",
+    "source": "https://dragonball.fandom.com/wiki/Angel",
+    "rarity1": [
+      ["วิส", "Wisu", "Whis"],
+      ["วาโดส", "Vadosu", "Vados"]
+    ],
+    "rarity2": [
+      ["ไดชินคัง", "Daishinkan", "Grand Minister"],
+      ["เมรุส", "Merusu", "Merus"]
+    ],
+    "rarity3": [
+      ["มาร์คาริต้า", "Marukarita", "Marcarita"],
+      ["คุส", "Kusu"],
+      ["คอนยัค", "Konyakku", "Cognac"]
+    ],
+    "rarity4": [
+      ["คอร์น", "Korun", "Korn"],
+      ["ซาวร์", "Sawā", "Sour"],
+      ["อาวาโมะ", "Awamo"],
+      ["คุคาเทล", "Kukkuteru", "Cukatail"],
+      ["คัมปารี", "Kanpari", "Camparri"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "universe-7-tournament-of-power",
+    "question": "บอกชื่อนักสู้ทีมจักรวาลที่ 7 ในศึกประลองพลัง 1 คน",
+    "source": "https://dragonball.fandom.com/wiki/Tournament_of_Power",
+    "rarity1": [
+      ["โกคู", "โงกุน", "Son Gokū", "Goku", "Kakarot"],
+      ["เบจิต้า", "Bejīta", "Vegeta"]
+    ],
+    "rarity2": [
+      ["โกฮัง", "โงฮัง", "Son Gohan", "Gohan"],
+      ["พิคโกโร่", "พิคโคโล่", "Pikkoro", "Piccolo"],
+      ["ฟรีเซอร์", "ฟรีซ่า", "Furīza", "Frieza"],
+      ["หมายเลข 17", "Jinzōningen Jūnana-gō", "Android 17", "Lapis"]
+    ],
+    "rarity3": [
+      ["หมายเลข 18", "Jinzōningen Jūhachi-gō", "Android 18", "Lazuli"],
+      ["คุริริน", "Kuririn", "Krillin"]
+    ],
+    "rarity4": [
+      ["ผู้เฒ่าเต่า", "Kame-sennin", "Muten Rōshi", "Master Roshi"],
+      ["เท็นชินฮัง", "Tenshinhan", "Tien Shinhan", "Tien"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "pride-trooper",
+    "question": "บอกชื่อนักสู้ทีมจักรวาลที่ 11 ในศึกประลองพลัง 1 คน",
+    "source": "https://dragonball.fandom.com/wiki/Pride_Troopers",
+    "rarity1": [
+      ["จิเร็น", "Jiren"]
+    ],
+    "rarity2": [
+      ["ท็อปโป", "Toppo", "Top"],
+      ["ดิสโป", "Dyspo"]
+    ],
+    "rarity3": [
+      ["คาเซรัล", "Kāseraru", "Kahseral"],
+      ["โคค็อต", "Kokotto", "Cocotte"]
+    ],
+    "rarity4": [
+      ["ทัปเปอร์", "Tappā", "Tupper"],
+      ["โซเรย์", "Zoire", "Zoiray"]
+    ],
+    "rarity5": [
+      ["เคนซี", "K'nsi"],
+      ["เคทเทิล", "Kettle"],
+      ["เววอน", "Vewon"]
+    ]
+  },
+  {
+    "id": "kamehameha-user",
+    "question": "บอกชื่อตัวละครที่เคยยิงพลังคลื่นเต่า 1 คน",
+    "source": "https://dragonball.fandom.com/wiki/Kamehameha",
+    "rarity1": [
+      ["โกคู", "โงกุน", "Son Gokū", "Goku", "Kakarot"],
+      ["ผู้เฒ่าเต่า", "Kame-sennin", "Muten Rōshi", "Master Roshi"]
+    ],
+    "rarity2": [
+      ["คุริริน", "Kuririn", "Krillin"],
+      ["โกฮัง", "โงฮัง", "Son Gohan", "Gohan"],
+      ["หยำฉา", "ยามุชา", "Yamucha", "Yamcha"],
+      ["โกเท็น", "Son Goten", "Goten"],
+      ["เซลล์", "Seru", "Cell"]
+    ],
+    "rarity3": [
+      ["ทรังคซ์", "Torankusu", "Trunks"],
+      ["เท็นชินฮัง", "Tenshinhan", "Tien Shinhan", "Tien"],
+      ["จอมมารบู", "Majin Bū", "Majin Buu", "Innocent Buu"]
+    ],
+    "rarity4": [
+      ["เบจิโต้", "Bejitto", "Vegito"],
+      ["โกคูแบล็ค", "Gokū Burakku", "Goku Black"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "fusion",
+    "question": "บอกชื่อตัวละครที่เกิดจากการรวมร่าง 1 คน",
+    "source": "https://dragonball.fandom.com/wiki/Fusion",
+    "rarity1": [
+      ["โกเท็นคูส", "Gotenkusu", "Gotenks"],
+      ["เบจิโต้", "Bejitto", "Vegito"]
+    ],
+    "rarity2": [
+      ["โกจิต้า", "Gojīta", "Gogeta"]
+    ],
+    "rarity3": [
+      ["คิบิโต้ะชิน", "Kibitoshin", "Kibito Kai"],
+      ["เคฟล่า", "Kefura", "Kefla"]
+    ],
+    "rarity4": [
+      ["ซามัสร่างรวม", "Gattai Zamasu", "Fused Zamasu", "Merged Zamasu"]
+    ],
+    "rarity5": [
+      ["คามิคโกโร่", "Kamiccolo"]
+    ]
+  },
+  {
+    "id": "penguin-village-resident",
+    "question": "บอกชื่อชาวหมู่บ้านเพนกวิน 1 คน",
+    "source": "https://dragonball.fandom.com/wiki/Arale_Norimaki",
+    "rarity1": [
+      ["อาราเล่", "Norimaki Arare", "Arale Norimaki", "Arale"]
+    ],
+    "rarity2": [
+      ["เซมเบ้", "Norimaki Senbei", "Senbei Norimaki", "Senbei"],
+      ["กัตจัง", "Gatchan"]
+    ],
+    "rarity3": [
+      ["อาคาเนะ", "Kimidori Akane", "Akane"],
+      ["ทาโร่", "Soramame Taro", "Taro"],
+      ["พีสุเกะ", "Peasuke"],
+      ["โอบ็อตจัง", "Obotchaman"]
+    ],
+    "rarity4": [
+      ["มิโดริ", "Yamabuki Midori", "Midori"],
+      ["คิโนโกะ", "Sarada Kinoko", "Kinoko"],
+      ["เทอร์โบ", "Norimaki Tābo", "Turbo"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "moro-prisoner",
+    "question": "บอกชื่อโมโรหรือนักโทษที่แหกคุกไปร่วมกับเขา 1 คน",
+    "source": "https://dragonball.fandom.com/wiki/Moro",
+    "rarity1": [
+      ["โมโร", "Moro"]
+    ],
+    "rarity2": [
+      ["เซเว่นทรี", "Sebun-Surī", "Seven-Three"],
+      ["ซากันโบ", "Saganbo"]
+    ],
+    "rarity3": [
+      ["แครนเบอร์รี่", "Kuranberī", "Cranberry"],
+      ["ชิโมเรคก้า", "Shimorekka"]
+    ],
+    "rarity4": [
+      ["พาสต้า มาคาเรนี", "Pasta Macareni"],
+      ["เพนเน่ มาคาเรนี", "Penne Macareni"],
+      ["เก็ตตี้ มาคาเรนี", "Ghetti Macareni"],
+      ["ยูซุน", "Yuzun"]
+    ],
+    "rarity5": [
+      ["ยุนบะ", "Yunba"],
+      ["ซาโยกิ", "Zauyogi"],
+      ["มิซะ", "Miza"],
+      ["อิวาซะ", "Iwaza"],
+      ["คิคาซะ", "Kikaza"]
+    ]
+  }
+]

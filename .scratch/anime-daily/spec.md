@@ -106,6 +106,8 @@ The user vetoes these here. Each is the recommended answer from the grill or a c
 - The five result-band titles are written during the build and reviewed by the user.
 - The daily gets its own document, `docs/documents/daily.md`, listed in `INDEX.md`.
 
+- Dragon Ball's open questions include Dragon Ball Super (the user's call, 2026-11-30); its quiz still covers Dragon Ball and Z only.
+
 ## Testing Decisions
 
 - Tests assert what a player or a maintainer can observe through the daily module's public interface: start a play for a selection and seed, submit text at a given time, skip, time out, finish; read the score, rarities, result band and reveal. No test reaches into the draw's internals.
