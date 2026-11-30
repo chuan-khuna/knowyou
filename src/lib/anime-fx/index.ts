@@ -13,9 +13,14 @@
  * Colours are the page's tokens plus one tone, the `--fx-tone` of the element
  * an effect belongs to (`controls.css`, `surfaces.css`), read at every effect,
  * so an effect always draws in the theme showing at that moment.
+ *
+ * A sound word, and the impact it sits on, never covers text or a control:
+ * it lands at the free spot nearest where its moment wants it, judged a frame
+ * later against the page as it then is (`placeClear`).
  */
 
 import type { Palette } from "@/lib/anime-fx/core";
+import { clearSpot, union, type Box } from "@/lib/anime-fx/place";
 import type { WordId } from "@/lib/anime-fx/words";
 
 export type { WordId } from "@/lib/anime-fx/words";
@@ -36,6 +41,16 @@ const SPARKLE_DELAY_MS = 320;
 const LANDING_WINDOW_MS = 1500;
 /** The result lands just after the press's burst has peaked. */
 const LANDING_DELAY_MS = 180;
+/** What a sound word and its impact keep clear of, besides text. */
+const CONTROLS = "button, a[href], input, select, textarea, [role='button'], [role='switch']";
+/** The room they leave around the text and controls they keep clear of, in px. */
+const CLEAR_GAP = 4;
+/** How far a start or a result landing may move from where it was wanted to find room, in px. */
+const LANDING_REACH = 200;
+/** เริ่มเลย's impact around its point: the burst's star (1.35 × its radius of 40) and the two puffs as they drift out. */
+const START_IMPACT: Box = { left: -80, top: -54, right: 80, bottom: 54 };
+
+type WordOptions = { size: number } & NonNullable<Parameters<Core["word"]>[4]>;
 
 let core: Promise<Core | null> | null = null;
 
@@ -98,6 +113,73 @@ function squash(el: Element): void {
   );
 }
 
+/** Every control and line of text showing in the viewport, in page coordinates, except those inside `own`. */
+function takenBoxes(own?: Element): Box[] {
+  const boxes: Box[] = [];
+  const keep = (r: Box) => {
+    if (r.right - r.left < 2 || r.bottom - r.top < 2 || r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth) return;
+    boxes.push({ left: r.left + scrollX, top: r.top + scrollY, right: r.right + scrollX, bottom: r.bottom + scrollY });
+  };
+  for (const control of document.body.querySelectorAll(CONTROLS)) {
+    if (!own?.contains(control)) keep(control.getBoundingClientRect());
+  }
+  const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const range = document.createRange();
+  for (let node = texts.nextNode(); node; node = texts.nextNode()) {
+    const parent = node.parentElement;
+    if (!parent || !node.nodeValue?.trim() || own?.contains(parent)) continue;
+    // Each line is cut to its element's box, so screen-reader-only text, in a 1px box, takes no room.
+    const clip = parent.getBoundingClientRect();
+    range.selectNodeContents(node);
+    for (const line of range.getClientRects()) {
+      keep({ left: Math.max(line.left, clip.left), top: Math.max(line.top, clip.top), right: Math.min(line.right, clip.right), bottom: Math.min(line.bottom, clip.bottom) });
+    }
+  }
+  return boxes;
+}
+
+/** One part of an effect: the box it takes around the effect's point, and how it draws there. */
+interface Part {
+  readonly extent: Box;
+  readonly draw: (x: number, y: number) => void;
+}
+
+/** Sound word `id`, `dy` below the effect's point, as a part: it takes its box at its biggest, as it lands. */
+function wordPart(fx: Core, P: Palette, id: WordId, dy: number, opts: WordOptions): Part {
+  const { w, h } = fx.wordReach(id, opts);
+  return { extent: { left: -w, top: dy - h, right: w, bottom: dy + h }, draw: (x, y) => fx.word(P, id, x, y + dy, opts) };
+}
+
+/**
+ * Draws a sound word, and the impact it sits on, at the free spot nearest
+ * `want`: where neither covers text or a control and both stay inside the
+ * viewport. It waits a frame, so a press that swaps the screen (เริ่มเลย,
+ * เล่นอีกครั้ง) is judged against the screen that replaced it. When the pair
+ * has no room within `reach`, the impact stays at `want`, brief as it is,
+ * and the word lands alone at its own free spot, or not at all. Text and
+ * controls inside `own` don't count, so a mock ad's word lands on the ad.
+ */
+function placeClear(want: PagePoint, word: Part, reach: number, { impact, own }: { impact?: Part; own?: Element } = {}): void {
+  requestAnimationFrame(() => {
+    const taken = takenBoxes(own);
+    const view = { left: scrollX, top: scrollY, right: scrollX + innerWidth, bottom: scrollY + innerHeight };
+    const spotFor = (parts: readonly Part[]) => {
+      const { left, top, right, bottom } = union(parts.map((part) => part.extent));
+      return clearSpot(want, { left: left - CLEAR_GAP, top: top - CLEAR_GAP, right: right + CLEAR_GAP, bottom: bottom + CLEAR_GAP }, taken, view, reach);
+    };
+    // The word draws last, on top of its impact.
+    const pair = impact ? spotFor([impact, word]) : null;
+    impact?.draw(pair?.x ?? want.x, pair?.y ?? want.y);
+    const spot = pair ?? spotFor([word]);
+    if (spot) word.draw(spot.x, spot.y);
+  });
+}
+
+/** A sound word on its own, at the free spot nearest (x, y) within twice its size. */
+function soundWord(fx: Core, P: Palette, id: WordId, x: number, y: number, opts: WordOptions, own?: Element): void {
+  placeClear({ x, y }, wordPart(fx, P, id, 0, opts), opts.size * 2, { own });
+}
+
 /** A point in page coordinates. */
 export interface PagePoint {
   x: number;
@@ -135,16 +217,21 @@ export function finishEffect(el: Element | null | undefined, at?: PagePoint): vo
   expectLanding();
 }
 
-/** เริ่มเลย or เล่นอีกครั้ง: the button squashes, a burst goes off where it was pressed, and ปัง! lands above it. */
+/**
+ * เริ่มเลย or เล่นอีกครั้ง: the button squashes, a burst goes off where it was
+ * pressed, and ปัง! lands above it. The press swaps the screen, so the burst
+ * and the word land on the next screen, at the free spot nearest the press.
+ */
 export function startEffect(el: Element | null | undefined, at?: PagePoint): void {
   if (el) squash(el);
   draw(el, (fx, P, box) => {
-    const x = at?.x ?? box.cx;
-    const y = at?.y ?? box.cy;
-    fx.burst(P, x, y, { r: 40, spikes: 12 });
-    fx.puff(P, x - 46, y + 4, { n: 4, size: 9, vx: -22, vy: -10, life: 0.65 });
-    fx.puff(P, x + 46, y + 4, { n: 4, size: 9, vx: 22, vy: -10, life: 0.65 });
-    fx.word(P, "pang", x, y - 58, { size: 80, life: 0.8 });
+    const impact = (x: number, y: number) => {
+      fx.burst(P, x, y, { r: 40, spikes: 12 });
+      fx.puff(P, x - 46, y + 4, { n: 4, size: 9, vx: -22, vy: -10, life: 0.65 });
+      fx.puff(P, x + 46, y + 4, { n: 4, size: 9, vx: 22, vy: -10, life: 0.65 });
+    };
+    const want = { x: at?.x ?? box.cx, y: at?.y ?? box.cy };
+    placeClear(want, wordPart(fx, P, "pang", -58, { size: 80, life: 0.8 }), LANDING_REACH, { impact: { extent: START_IMPACT, draw: impact } });
   });
 }
 
@@ -180,14 +267,16 @@ export function resultLanding(el: Element | null): void {
     const end = lines[lines.length - 1];
     draw(el, (fx, P, box) => {
       const r = 38;
-      const word = 96;
+      const impact = (x: number, y: number) => {
+        fx.burst(P, x, y, { r, spikes: 13, life: 0.4 });
+        fx.ticks(P, x, y, { n: 5, r: r + 4, len: 12, dir: -Math.PI / 2, fan: 0.55, life: 0.45 });
+      };
       const x = end ? Math.min(end.right + scrollX + r * 1.2, scrollX + innerWidth - r - 6) : box.cx;
-      const y = end ? end.top + scrollY + end.height / 2 : box.cy;
-      fx.burst(P, x, y, { r, spikes: 13, life: 0.4 });
-      fx.ticks(P, x, y, { n: 5, r: r + 4, len: 12, dir: -Math.PI / 2, fan: 0.55, life: 0.45 });
-      // The word sits on the impact, as manga letters a hit, so it stays in the space the burst already takes.
-      const wx = Math.min(x, scrollX + innerWidth - word / 2 - 8);
-      fx.word(P, "tueng", wx, y - r * 0.7, { size: word, rot: -0.12, life: 1, hollow: true });
+      const want = { x, y: end ? end.top + scrollY + end.height / 2 : box.cy };
+      // The word sits on the impact, as manga letters a hit. When the heading fills its line, the pair moves to the nearest free spot.
+      const word = wordPart(fx, P, "tueng", -r * 0.7, { size: 96, rot: -0.12, life: 1, hollow: true });
+      const star = r * 1.35;
+      placeClear(want, word, LANDING_REACH, { impact: { extent: { left: -star, top: -star, right: star, bottom: star }, draw: impact } });
     });
   }, LANDING_DELAY_MS);
 }
@@ -199,7 +288,7 @@ export function pressEffect(el: Element, x: number, y: number, word: WordId): vo
   draw(el, (fx, P) => {
     fx.burst(P, x, y, { r: 30, spikes: 11 });
     fx.puff(P, x + 16, y - 4, { n: 4, size: 9, vy: -14, life: 0.7 });
-    fx.word(P, word, x - 4, y - 36, { size: 52, life: 0.8 });
+    soundWord(fx, P, word, x - 4, y - 36, { size: 52, life: 0.8 }, el);
   });
 }
 
@@ -212,7 +301,7 @@ export function entranceSparkle(el: Element): void {
 export function copyEffect(el: Element): void {
   squash(el);
   draw(el, (fx, P, box) => {
-    fx.word(P, "ting", box.cx, box.top - 18, { size: 44, life: 0.8 });
+    soundWord(fx, P, "ting", box.cx, box.top - 18, { size: 44, life: 0.8 });
     fx.kira(P, box.right - 4, box.cy, { r: 7 });
     fx.ticks(P, box.right, box.top, { dir: -1, n: 3, r: 5, len: 12, fan: 0.36, life: 0.5 });
   });
@@ -252,7 +341,7 @@ export function switchEffect(knob: Element, on: boolean): void {
     if (on) {
       fx.burst(P, box.right, box.cy, { r: 11, spikes: 9, life: 0.26 });
       fx.ticks(P, box.right, box.cy, { n: 3, r: 10, len: 9, dir: 0, fan: 0.55, life: 0.4 });
-      fx.word(P, "ting", box.cx - 4, box.top - 20, { size: 46, life: 0.7 });
+      soundWord(fx, P, "ting", box.cx - 4, box.top - 20, { size: 46, life: 0.7 });
     } else {
       fx.puff(P, box.left - 2, box.cy - 2, { n: 3, size: 7, vx: -10, vy: -10, life: 0.5 });
     }
@@ -303,7 +392,7 @@ export function soundEffect(el: Element, on: boolean): void {
   draw(el, (fx, P, box) => {
     if (on) {
       fx.ticks(P, box.right - 10, box.cy, { dir: 0, n: 3, r: 8, len: 9, fan: 0.5, life: 0.45 });
-      fx.word(P, "pok", box.cx, box.bottom + 10, { size: 36, life: 0.6 });
+      soundWord(fx, P, "pok", box.cx, box.bottom + 10, { size: 36, life: 0.6 });
     } else {
       fx.puff(P, box.cx + 8, box.cy - 4, { n: 3, size: 7, vy: -12, life: 0.5 });
     }

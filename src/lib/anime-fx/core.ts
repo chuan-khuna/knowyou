@@ -368,12 +368,32 @@ function bake(id: WordId, fill: string, edge: string): HTMLCanvasElement {
   return c;
 }
 
+/** How a word lands: a spring from 0.2 of its size to its size, which peaks at WORD_PEAK. */
+const WORD_SPRING = [0.2, 520, 17] as const;
+const WORD_PEAK = 1.23;
+/** How far a word's wobble turns it past its `rot`, in radians. */
+const WORD_WOBBLE = 0.03;
+
+/**
+ * How far a sound word reaches from its centre at its biggest, as it lands:
+ * its letters and their edge, grown by the spring's overshoot and turned by
+ * its `rot` and wobble. Takes the same `size` and `rot` as `word`.
+ */
+export function wordReach(id: WordId, { size = 64, rot = -0.14 } = {}): { w: number; h: number } {
+  const [w, h] = WORDS[id];
+  const edge = w * 0.035 * 2;
+  const k = (size / w) * WORD_PEAK;
+  const [bw, bh] = [(w + edge) * k, (h + edge) * k];
+  const a = Math.abs(rot) + WORD_WOBBLE;
+  return { w: (bw * Math.cos(a) + bh * Math.sin(a)) / 2, h: (bw * Math.sin(a) + bh * Math.cos(a)) / 2 };
+}
+
 /**
  * A sound word, `size` pixels wide: it lands a size too big, wobbles while it stays, and leaves by shrinking.
  * Solid letters are the line colour edged in the fill colour; hollow letters are the reverse.
  */
 export function word(P: Palette, id: WordId, x: number, y: number, { size = 64, rot = -0.14, life = 0.95, hollow = false } = {}): void {
-  const spring = new Spring(0.2, 520, 17);
+  const spring = new Spring(...WORD_SPRING);
   spring.to = 1;
   let lastT = 0;
   const c = hollow ? bake(id, P.fill, P.line) : bake(id, P.line, P.fill);
@@ -382,7 +402,7 @@ export function word(P: Palette, id: WordId, x: number, y: number, { size = 64, 
     const sc = spring.step(t - lastT) * (1 - inn(clamp((k - 0.86) / 0.14))) * k0;
     lastT = t;
     g.translate(x + Math.sin(t * 31) * 0.8, y + Math.cos(t * 27) * 0.8);
-    g.rotate(rot + Math.sin(t * 6) * 0.03);
+    g.rotate(rot + Math.sin(t * 6) * WORD_WOBBLE);
     g.drawImage(c, (-c.width / 2) * sc, (-c.height / 2) * sc, c.width * sc, c.height * sc);
   });
 }
