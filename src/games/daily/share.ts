@@ -1,16 +1,11 @@
 /**
- * The words a finished daily is shown and shared with: its date as Thai fans
- * write it, its title selection, the spoiler-free share line and the link
- * that opens the same play. The line names no answer, so a group chat sees
- * how rare a play was without learning the names.
+ * The words a daily is shown with: its date as Thai fans write it and its
+ * title selection; and the link that opens a given play, which the result
+ * once shared and which still opens the same play.
  */
 
-import { seedCode, seedFromCode } from "@/games/quiz";
-import { MAX_POINTS, type DailyLog, type FinishedDailyPlay } from "@/games/daily/daily";
-import { RARITY, type DailyTitle } from "@/games/daily/question";
-
-/** A question that scored nothing: a miss, a skip or a timeout. */
-export const NO_SCORE_MARK = "⬛";
+import { seedFromCode } from "@/games/quiz";
+import type { DailyTitle } from "@/games/daily/question";
 
 const THAI_DATE = new Intl.DateTimeFormat("th-TH", { timeZone: "Asia/Bangkok", day: "numeric", month: "short", year: "2-digit" });
 
@@ -36,16 +31,6 @@ export function selectionName(titles: Titles, selection: readonly string[]): str
 }
 
 /**
- * The query a share link carries: the seed code, then the titles unless the
- * selection is all anime, `?seed=00000A&t=bleach,naruto`. The commas stay
- * bare, so the link reads in a chat.
- */
-export function dailyShareQuery(titles: Titles, log: Pick<DailyLog, "seed" | "selection">): string {
-  const named = isAll(titles, log.selection) ? "" : `&t=${[...log.selection].sort().join(",")}`;
-  return `?seed=${seedCode(log.seed)}${named}`;
-}
-
-/**
  * The seed and title selection a share link names, or null when its seed
  * code is missing or malformed. Titles the daily lacks are dropped; a link
  * with no `t`, or none the daily has, means all anime.
@@ -57,20 +42,4 @@ export function readDailyShareQuery(titles: Titles, search: string): { seed: num
   const named = new Set((params.get("t") ?? "").split(","));
   const selection = titles.map((title) => title.id).filter((id) => named.has(id));
   return { seed, selection: selection.length > 0 ? selection : titles.map((title) => title.id) };
-}
-
-/**
- * The share line: the daily and its date, one mark per question for the
- * rarity it scored (⬛ for none), the points and result title, the title
- * selection and seed code, and `link`.
- */
-export function shareText(play: FinishedDailyPlay, selection: string, link: string): string {
-  const marks = play.asked.map((q) => (q.status === "hit" ? RARITY[q.hit.answer.rarity].mark : NO_SCORE_MARK)).join("");
-  return [
-    `ตอบให้แรร์ · ${thaiDate(play.log.startedAt)}`,
-    marks,
-    `${play.total}/${MAX_POINTS} แต้ม · ${play.band.title}`,
-    `${selection} · รหัส ${seedCode(play.log.seed)}`,
-    link,
-  ].join("\n");
 }

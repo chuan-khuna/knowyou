@@ -12,13 +12,11 @@ import {
   bangkokDate,
   countPlay,
   dailySeed,
-  dailyShareQuery,
   encodeDailyRecord,
   isPractice,
   parseDailyRecord,
   readDailyShareQuery,
   selectionName,
-  shareText,
   streak,
   thaiDate,
   type AskedQuestion,
@@ -33,7 +31,7 @@ import {
   type Rarity,
 } from "@/games/daily";
 import { SEED_CODE_LENGTH, seedCode, seedFromCode } from "@/games/quiz";
-import { answerEffect, copyEffect, finishEffect, nextEffect, pressPoint, startEffect, warmEffects, type PagePoint } from "@/lib/anime-fx";
+import { answerEffect, finishEffect, nextEffect, pressPoint, startEffect, warmEffects, type PagePoint } from "@/lib/anime-fx";
 import { sound } from "@/lib/sound";
 import { BigButton, Shell } from "@/components/play-screen";
 import { SeedCodeField, SettingPicker } from "@/components/play-settings";
@@ -289,7 +287,6 @@ export function DailyScreen({ daily }: DailyScreenProps) {
         <Result
           play={play}
           selection={selectionName(daily.titles, play.log.selection)}
-          link={`${window.location.origin}${window.location.pathname}${dailyShareQuery(daily.titles, play.log)}`}
           practice={isPractice(days, play.log)}
           run={streak(days, now)}
           onAgain={reset}
@@ -623,13 +620,12 @@ function TitlePicker({ titles, picks, onChange }: { titles: Daily["titles"]; pic
 
 /**
  * The result: a summary card (the total, the result band, a rarity mark per
- * question, the streak, the seed code, the title selection and Share), then
+ * question, the streak, the seed code that a tap copies, and the title selection), then
  * every question with the player's tries and all its right answers.
  */
 function Result({
   play,
   selection,
-  link,
   practice,
   run,
   onAgain,
@@ -637,8 +633,6 @@ function Result({
   play: FinishedDailyPlay;
   /** The title selection's name, such as "Bleach". */
   selection: string;
-  /** The page's address with the play's seed code and titles, so a friend opens the same play. */
-  link: string;
   practice: boolean;
   run: number;
   onAgain: () => void;
@@ -674,7 +668,6 @@ function Result({
           <span className="count-chip">{selection}</span>
         </p>
         <p className="mt-3 text-sm">{practice ? "รอบซ้อม ไม่นับสตรีค" : "รอบนี้นับสตรีคแล้ว"}</p>
-        <ShareButton play={play} selection={selection} link={link} />
       </section>
 
       {/* Not pinned: the reveal list is the result's reading, and a band stuck over it would cover the names. */}
@@ -689,41 +682,6 @@ function Result({
         ))}
       </section>
     </div>
-  );
-}
-
-/** Copies the spoiler-free share line, then says so for a moment with a small drawn flourish (`copyEffect`). */
-function ShareButton({ play, selection, link }: { play: FinishedDailyPlay; selection: string; link: string }) {
-  const [copied, setCopied] = useState(false);
-  useEffect(() => {
-    if (!copied) return;
-    const timer = setTimeout(() => setCopied(false), 2000);
-    return () => clearTimeout(timer);
-  }, [copied]);
-  return (
-    <>
-      <button
-        type="button"
-        className="stock stock--primary mt-6"
-        title="คัดลอกผลไปวางในแชท ไม่บอกชื่อคำตอบ"
-        onClick={(event) => {
-          const button = event.currentTarget;
-          navigator.clipboard?.writeText(shareText(play, selection, link)).then(
-            () => {
-              setCopied(true);
-              sound.copy();
-              copyEffect(button);
-            },
-            () => {}, // Clipboard can be blocked; the result is still on screen.
-          );
-        }}
-      >
-        {copied ? "คัดลอกแล้ว ไปวางในแชทได้เลย" : "แชร์ผล"}
-      </button>
-      <span className="sr-only" aria-live="polite">
-        {copied ? "คัดลอกผลแล้ว" : ""}
-      </span>
-    </>
   );
 }
 

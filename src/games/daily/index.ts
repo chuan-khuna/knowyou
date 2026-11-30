@@ -42,5 +42,5 @@ export {
 } from "@/games/daily/question";
 export { DAILY_RECORD_KEY, encodeDailyRecord, parseDailyRecord, type DailyRecord } from "@/games/daily/record";
 export { bangkokDate, dailySeed } from "@/games/daily/seed";
-export { ALL_ANIME, NO_SCORE_MARK, dailyShareQuery, readDailyShareQuery, selectionName, shareText, thaiDate } from "@/games/daily/share";
+export { ALL_ANIME, readDailyShareQuery, selectionName, thaiDate } from "@/games/daily/share";
 export { countPlay, isPractice, streak, type CountedDay, type CountedDays } from "@/games/daily/streak";
