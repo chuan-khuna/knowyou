@@ -6,6 +6,10 @@
 
 **Status:** ready-for-agent
 
-- [ ] The source check prints N/N per title and lists each failing answer with its question id.
-- [ ] The rarity proposal prints, per question, each answer's mention count and proposed rarity, without editing the bank.
-- [ ] `docs/documents/how-to-create-quiz.md` (or the new daily doc) says how to run both.
+- [x] The source check prints N/N per title and lists each failing answer with its question id.
+- [x] The rarity proposal prints, per question, each answer's mention count and proposed rarity, without editing the bank.
+- [x] `docs/documents/how-to-create-quiz.md` (or the new daily doc) says how to run both.
+
+## Comments
+
+- Built on `anime-daily-02`: `check` covers single-`source` questions; the `sources` map check for mixed questions is left to ticket 14, behind `sourceOf` in `scripts/quiz-sources.ts`.
