@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
+  ALL_ANIME,
   DAILY_RECORD_KEY,
   MAX_POINTS,
   QUESTION_MS,
@@ -11,9 +12,11 @@ import {
   bangkokDate,
   countPlay,
   dailySeed,
+  dailyShareQuery,
   encodeDailyRecord,
   isPractice,
   parseDailyRecord,
+  readDailyShareQuery,
   selectionName,
   shareText,
   streak,
@@ -28,17 +31,19 @@ import {
   type OpenAnswer,
   type Rarity,
 } from "@/games/daily";
-import { seedCode } from "@/games/quiz";
-import { answerEffect, copyEffect, finishEffect, nextEffect, pressPoint, startEffect, warmEffects, type PagePoint } from "@/lib/anime-fx";
+import { SEED_CODE_LENGTH, seedCode, seedFromCode } from "@/games/quiz";
+import { answerEffect, copyEffect, finishEffect, nextEffect, pickEffect, pressPoint, startEffect, warmEffects, type PagePoint } from "@/lib/anime-fx";
 import { sound } from "@/lib/sound";
-import { BigButton, PlayAgainBar, Shell } from "@/components/play-screen";
+import { BigButton, Shell } from "@/components/play-screen";
+import { SeedCodeField, SettingPicker } from "@/components/play-settings";
 import { ResultHeading } from "@/components/result-heading";
 
 interface DailyScreenProps {
   readonly daily: Daily;
-  /** The title ids every play asks about. */
-  readonly selection: readonly string[];
 }
+
+/** The intro's choice: today's daily of all anime, or ขั้นสูง with the player's titles and a seed code. */
+type Setting = "all" | "advanced";
 
 type Screen =
   | { readonly kind: "checking" }
@@ -79,28 +84,48 @@ function writeStored(key: string, value: string): void {
 }
 
 /**
- * The daily's screens: the intro with today's daily and the streak, one open
- * question at a time with its 30-second timer, then the result: the total,
- * the result band, the share line and every question's right answers. The
- * play is its log; the screen keeps the log, the counted days and a clock,
- * and reads everything else from `daily.play(log, now)`. The log and the
- * counted days are saved on every change, so a refresh replays the play with
- * the time already spent and shows a result again.
+ * The daily's screens: the intro with today's daily, the streak and ตั้งค่า,
+ * one open question at a time with its 30-second timer, then the result: the
+ * total, the result band, the share line and every question's right answers.
+ * The play is its log; the screen keeps the log, the counted days and a
+ * clock, and reads everything else from `daily.play(log, now)`. The log and
+ * the counted days are saved on every change, so a refresh replays the play
+ * with the time already spent and shows a result again.
  */
-export function DailyScreen({ daily, selection }: DailyScreenProps) {
+export function DailyScreen({ daily }: DailyScreenProps) {
   const [screen, setScreen] = useState<Screen>({ kind: "checking" });
   const [days, setDays] = useState<CountedDays>({});
   const [now, setNow] = useState(0);
+  const allTitles = daily.titles.map((title) => title.id);
+  const [setting, setSetting] = useState<Setting>("all");
+  const [picks, setPicks] = useState<readonly string[]>(allTitles);
+  const [codeText, setCodeText] = useState("");
 
-  // The clock and the saved daily are the browser's, so they wait for it. A
-  // finished play shows again until the Bangkok date it finished on ends.
+  // ขั้นสูง takes the titles and the seed from its fields; an empty seed code means today's daily.
+  const advanced = setting === "advanced";
+  const selection = advanced ? picks : allTitles;
+  const seedAt = (at: number) => (advanced ? seedFromCode(codeText) : null) ?? dailySeed(at);
+
+  // The clock, the saved daily and a share link are the browser's, so they wait for it. A share link
+  // fills ขั้นสูง and opens the intro, unless the day's counted play is still in progress: that resumes,
+  // so a link can't restart it. A finished play shows again until the Bangkok date it finished on ends.
   useEffect(() => {
     const at = Date.now();
+    const shared = readDailyShareQuery(daily.titles, window.location.search);
+    if (shared !== null) {
+      // Drop the query, so a refresh mid-play restores the play instead of reopening the link.
+      window.history.replaceState(null, "", window.location.pathname);
+      setSetting("advanced");
+      setPicks(shared.selection);
+      setCodeText(seedCode(shared.seed));
+    }
     const saved = parseDailyRecord(daily, readStored(DAILY_RECORD_KEY));
+    const savedDays = saved?.days ?? {};
     const log = saved?.play ?? null;
     const finishedToday = (done: DailyLog) => bangkokDate(done.events.at(-1)?.at ?? done.startedAt) === bangkokDate(at);
-    const showing = log !== null && (daily.play(log, at).phase === "asking" || finishedToday(log));
-    setDays(saved?.days ?? {});
+    const asking = log !== null && daily.play(log, at).phase === "asking";
+    const showing = log !== null && (shared === null ? asking || finishedToday(log) : asking && !isPractice(savedDays, log));
+    setDays(savedDays);
     setNow(at);
     setScreen(showing ? { kind: "playing", log } : { kind: "intro", at });
   }, [daily]);
@@ -127,10 +152,10 @@ export function DailyScreen({ daily, selection }: DailyScreenProps) {
   };
 
   const start = () => {
-    if (screen.kind !== "intro") return;
+    if (screen.kind !== "intro" || selection.length === 0) return;
     sound.start();
     const at = Date.now();
-    record(daily.start(selection, dailySeed(at), at), at);
+    record(daily.start(selection, seedAt(at), at), at);
   };
 
   const answer = (text: string, el: Element | null, point?: PagePoint) => {
@@ -169,30 +194,41 @@ export function DailyScreen({ daily, selection }: DailyScreenProps) {
       if (event.key !== "Enter" || event.altKey || event.ctrlKey || event.metaKey) return;
       if (event.target instanceof HTMLButtonElement) return;
       event.preventDefault();
+      if (selection.length === 0) return;
       startEffect(startButton.current);
       start();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [screen]);
+  }, [screen, setting, picks, codeText]);
 
   if (screen.kind === "checking") return <Shell>{null}</Shell>;
 
   if (screen.kind === "intro") {
-    const practice = isPractice(days, { seed: dailySeed(screen.at), startedAt: screen.at });
+    const seed = seedAt(screen.at);
+    const today = seed === dailySeed(screen.at);
+    const practice = isPractice(days, { seed, startedAt: screen.at });
     const run = streak(days, screen.at);
     return (
       <Shell>
         <h1 className="mt-10 text-3xl sm:text-[2.75rem]">ตอบให้แรร์</h1>
         <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-muted">
-          <span className="title-tag">{selectionName(daily.titles, selection)}</span>
-          <span>ประจำวันที่ {thaiDate(screen.at)}</span>
+          {selection.length > 0 ? <span className="title-tag">{selectionName(daily.titles, selection)}</span> : null}
+          {today ? (
+            <span>ประจำวันที่ {thaiDate(screen.at)}</span>
+          ) : (
+            <span>
+              รหัส <span className="seed-code">{seedCode(seed)}</span>
+            </span>
+          )}
         </p>
         <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
           {run > 0 ? <StreakChip run={run} /> : null}
           <span className="text-sm text-ink-2">
             {practice
-              ? "วันนี้เล่นไปแล้ว รอบนี้เป็นรอบซ้อม ไม่นับสตรีค"
+              ? today
+                ? "วันนี้เล่นไปแล้ว รอบนี้เป็นรอบซ้อม ไม่นับสตรีค"
+                : "รหัสนี้ไม่ใช่ชุดของวันนี้ รอบนี้เป็นรอบซ้อม ไม่นับสตรีค"
               : run > 0
                 ? `เล่นให้จบวันนี้ สตรีคจะเป็น ${run + 1} วัน`
                 : "เล่นให้จบวันนี้ เริ่มนับสตรีควันแรก"}
@@ -212,7 +248,28 @@ export function DailyScreen({ daily, selection }: DailyScreenProps) {
             </li>
           ))}
         </ul>
-        <BigButton ref={startButton} onClick={start} fx={startEffect}>
+        <SettingPicker
+          choices={[
+            { value: "all", label: ALL_ANIME },
+            { value: "advanced", label: "ขั้นสูง" },
+          ]}
+          value={setting}
+          onChange={setSetting}
+        />
+        {advanced ? (
+          <>
+            <TitlePicker titles={daily.titles} picks={picks} onChange={setPicks} />
+            <div className="mt-8 grid gap-8 sm:grid-cols-2">
+              <SeedCodeField
+                text={codeText}
+                onChange={setCodeText}
+                placeholder="วันนี้"
+                hint={`A ถึง Z หรือ 0 ถึง 9 ไม่เกิน ${SEED_CODE_LENGTH} ตัว เว้นว่างเพื่อเล่นชุดของวันนี้ (${seedCode(dailySeed(screen.at))}) ใส่รหัสและเรื่องเดียวกับเพื่อนเพื่อเล่นชุดเดียวกัน`}
+              />
+            </div>
+          </>
+        ) : null}
+        <BigButton ref={startButton} onClick={start} fx={startEffect} disabled={selection.length === 0}>
           เริ่มเลย
         </BigButton>
       </Shell>
@@ -223,7 +280,14 @@ export function DailyScreen({ daily, selection }: DailyScreenProps) {
   if (play.phase === "finished") {
     return (
       <Shell>
-        <Result play={play} selection={selectionName(daily.titles, play.log.selection)} practice={isPractice(days, play.log)} run={streak(days, now)} onAgain={reset} />
+        <Result
+          play={play}
+          selection={selectionName(daily.titles, play.log.selection)}
+          link={`${window.location.origin}${window.location.pathname}${dailyShareQuery(daily.titles, play.log)}`}
+          practice={isPractice(days, play.log)}
+          run={streak(days, now)}
+          onAgain={reset}
+        />
       </Shell>
     );
   }
@@ -496,9 +560,46 @@ function StreakChip({ run }: { run: number }) {
   return <span className="score-chip num inline-flex">สตรีค {run} วัน</span>;
 }
 
-/** The page's own address, for the share line. */
-function shareLink(): string {
-  return `${window.location.origin}${window.location.pathname}`;
+/**
+ * ขั้นสูง's titles: one card-stock toggle per title, pressed while picked.
+ * At least one must be on; with none, the hint turns red and เริ่มเลย is
+ * disabled. เลือกทั้งหมด turns every title on, and ไม่เลือกเลย clears them,
+ * so a fan of one title taps twice.
+ */
+function TitlePicker({ titles, picks, onChange }: { titles: Daily["titles"]; picks: readonly string[]; onChange: (picks: readonly string[]) => void }) {
+  const all = titles.every((title) => picks.includes(title.id));
+  return (
+    <fieldset className="mt-6">
+      <legend className="font-semibold">เรื่องที่ถาม</legend>
+      <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+        {titles.map((title) => {
+          const on = picks.includes(title.id);
+          return (
+            <button
+              key={title.id}
+              type="button"
+              className="stock px-3"
+              aria-pressed={on}
+              onClick={(event) => {
+                pickEffect(event.currentTarget);
+                onChange(on ? picks.filter((id) => id !== title.id) : [...picks, title.id]);
+              }}
+            >
+              {title.name}
+            </button>
+          );
+        })}
+      </div>
+      <p className="mt-2 flex items-baseline justify-between gap-4 text-sm">
+        <span className={picks.length > 0 ? "text-muted" : "verdict--wrong"}>
+          {picks.length > 0 ? `เลือกได้หลายเรื่อง ${QUESTIONS_PER_DAILY} ข้อจะแบ่งไปตามเรื่องที่เลือกให้เท่า ๆ กัน` : "เลือกอย่างน้อย 1 เรื่อง"}
+        </span>
+        <button type="button" className="text-button shrink-0" onClick={() => onChange(all ? [] : titles.map((title) => title.id))}>
+          {all ? "ไม่เลือกเลย" : "เลือกทั้งหมด"}
+        </button>
+      </p>
+    </fieldset>
+  );
 }
 
 /**
@@ -509,6 +610,7 @@ function shareLink(): string {
 function Result({
   play,
   selection,
+  link,
   practice,
   run,
   onAgain,
@@ -516,6 +618,8 @@ function Result({
   play: FinishedDailyPlay;
   /** The title selection's name, such as "Bleach". */
   selection: string;
+  /** The page's address with the play's seed code and titles, so a friend opens the same play. */
+  link: string;
   practice: boolean;
   run: number;
   onAgain: () => void;
@@ -554,10 +658,13 @@ function Result({
           <span className="count-chip">{selection}</span>
         </p>
         <p className="mt-3 text-sm">{practice ? "รอบซ้อม ไม่นับสตรีค" : "รอบนี้นับสตรีคแล้ว"}</p>
-        <ShareButton play={play} selection={selection} />
+        <ShareButton play={play} selection={selection} link={link} />
       </section>
 
-      <PlayAgainBar onClick={onAgain} pin="top" />
+      {/* Not pinned: the reveal list is the result's reading, and a band stuck over it would cover the names. */}
+      <BigButton onClick={onAgain} fx={startEffect}>
+        เล่นอีกครั้ง
+      </BigButton>
 
       <section className="mt-12">
         <h2 className="text-2xl">เฉลย</h2>
@@ -570,7 +677,7 @@ function Result({
 }
 
 /** Copies the spoiler-free share line, then says so for a moment with a small drawn flourish (`copyEffect`). */
-function ShareButton({ play, selection }: { play: FinishedDailyPlay; selection: string }) {
+function ShareButton({ play, selection, link }: { play: FinishedDailyPlay; selection: string; link: string }) {
   const [copied, setCopied] = useState(false);
   useEffect(() => {
     if (!copied) return;
@@ -585,7 +692,7 @@ function ShareButton({ play, selection }: { play: FinishedDailyPlay; selection: 
         title="คัดลอกผลไปวางในแชท ไม่บอกชื่อคำตอบ"
         onClick={(event) => {
           const button = event.currentTarget;
-          navigator.clipboard?.writeText(shareText(play, selection, shareLink())).then(
+          navigator.clipboard?.writeText(shareText(play, selection, link)).then(
             () => {
               setCopied(true);
               sound.copy();

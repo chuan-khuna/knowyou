@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { AnimeDaily } from "@/app/daily/anime-daily";
+import { AnimeDaily } from "@/app/rarest/anime-daily";
 
 export const metadata: Metadata = {
   title: "ตอบให้แรร์ · byou",
