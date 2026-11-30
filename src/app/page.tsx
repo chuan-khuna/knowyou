@@ -12,6 +12,11 @@ interface Card {
   readonly ready: boolean;
 }
 
+/** The daily: seven open questions a day, the same for everyone with the same titles. */
+const DAILIES: readonly Card[] = [
+  { href: "/rarest", title: "ตอบให้แรร์", blurb: "เจ็ดคำถามทุกวันจากทุกเรื่อง ชื่อไหนถูกก็ได้แต้ม แต่ยิ่งเจ้าขุดชื่อแรร์ได้ลึกเท่าไร แต้มยิ่งสูง", ready: true },
+];
+
 /** Games guess a hidden value about the player. In href order. */
 const GAMES: readonly Card[] = [
   { href: "/anime-age", title: "ทายอายุจากการ์ตูน", blurb: "การ์ตูนที่เจ้าเคยดูคือรอยจารึกแห่งกาลเวลา ข้าจะอ่านมันแล้วทายอายุของเจ้า", ready: true },
@@ -47,6 +52,7 @@ export default function Home() {
       {/* The page still needs a top heading for screen readers; it just isn't shown. */}
       <h1 className="sr-only">byou</h1>
 
+      <CardSection heading="รายวัน" line="ทุกเที่ยงคืนคำถามชุดใหม่จะปรากฏ จงตอบให้แรร์กว่าใคร แล้วรักษาสตรีคของเจ้าไว้" cards={DAILIES} />
       <CardSection heading="ทายตัวคุณ" line="ข้าจะถามจนกว่าม่านแห่งความลับจะเปิดออก แล้วเผยตัวตนของเจ้าเพียงครั้งเดียว" cards={GAMES} />
       <AdsRamen />
       <CardSection heading="ควิซ" line="พิสูจน์ความภักดีต่อเรื่องที่เจ้ารัก แล้วรับฉายาที่สมควรแก่เจ้า" cards={QUIZZES} />
