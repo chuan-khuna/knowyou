@@ -2,13 +2,13 @@ export const RARITIES = [1, 2, 3, 4, 5] as const;
 /** How uncommon a right answer is, from 1 (N, the most common) to 5 (UR, the rarest). */
 export type Rarity = (typeof RARITIES)[number];
 
-/** Each rarity's label and points: the one table both come from. */
-export const RARITY: { readonly [R in Rarity]: { readonly label: string; readonly points: number } } = {
-  1: { label: "N", points: 1 },
-  2: { label: "R", points: 3 },
-  3: { label: "SR", points: 7 },
-  4: { label: "SSR", points: 15 },
-  5: { label: "UR", points: 31 },
+/** Each rarity's label, points and share-line mark: the one table they all come from. */
+export const RARITY: { readonly [R in Rarity]: { readonly label: string; readonly points: number; readonly mark: string } } = {
+  1: { label: "N", points: 1, mark: "⬜" },
+  2: { label: "R", points: 3, mark: "🟦" },
+  3: { label: "SR", points: 7, mark: "🟪" },
+  4: { label: "SSR", points: 15, mark: "🟨" },
+  5: { label: "UR", points: 31, mark: "🟥" },
 };
 
 export interface OpenAnswer {
