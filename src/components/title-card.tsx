@@ -11,18 +11,20 @@ const NAME_INSET: CSSProperties = {
 };
 
 /**
- * The motion for one title card's toggle, started `delay` ms in so that a bulk
- * pick or clear ripples across the cards: the card's CSS transitions wait
- * `--stagger`, and the drawn effects wait as long. Breaking sets off a blast at
- * the crack's impact; mending snaps with a glint where it had cracked.
+ * The motion for one title card's toggle. Breaking sets off a blast at the
+ * crack's impact; mending snaps with a glint where it had cracked. In a bulk
+ * pick or clear, `stagger` starts it that many ms in, so the change ripples
+ * across the cards (the CSS transitions wait `--stagger`, the drawn effects as
+ * long), and the blast is a quiet one.
  */
-export function cardMotion(el: HTMLElement, id: string, breaking: boolean, delay = 0): void {
+export function cardMotion(el: HTMLElement, id: string, breaking: boolean, stagger?: number): void {
+  const delay = stagger ?? 0;
   el.style.setProperty("--stagger", `${delay}ms`);
   // Once the motion is over, a hover's colour change no longer waits.
   if (delay > 0) setTimeout(() => el.style.removeProperty("--stagger"), delay + 500);
   const [x, y] = crackOf(id).impact;
   const impact = { x: x / CARD_W, y: y / CARD_H };
-  if (breaking) breakEffect(el, impact, delay);
+  if (breaking) breakEffect(el, impact, { delay, quiet: stagger !== undefined });
   else mendEffect(el, impact, delay);
 }
 

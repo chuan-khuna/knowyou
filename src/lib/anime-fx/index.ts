@@ -400,8 +400,10 @@ const MEND_SNAP_MS = 240;
  * crack's impact `at` causes it. A jagged star, wedges flying off away from
  * the name, a wisp of smoke, and a quick shake of the card. The card's own
  * chips fly in CSS (daily.css). Starts `delay` ms in; gone about 0.35 s later.
+ * A `quiet` blast, for one card of many breaking at once, is the star alone,
+ * smaller, so a row of them reads as a chain and not a mess.
  */
-export function breakEffect(el: Element, at: BoxPoint, delay = 0): void {
+export function breakEffect(el: Element, at: BoxPoint, { delay = 0, quiet = false } = {}): void {
   if (calm()) return;
   el.animate([{ rotate: "0deg" }, { rotate: "-2.4deg", offset: 0.2 }, { rotate: "1.8deg", offset: 0.45 }, { rotate: "-0.8deg", offset: 0.7 }, { rotate: "0deg" }], {
     duration: 260,
@@ -414,6 +416,7 @@ export function breakEffect(el: Element, at: BoxPoint, delay = 0): void {
     // Up from an impact near the top edge, down from one near the bottom, tilted toward the card's nearer end, away from its name.
     const outward = at.x < 0.5 ? -1 : 1;
     const dir = (at.y < 0.5 ? -Math.PI / 2 : Math.PI / 2) + outward * (at.y < 0.5 ? -0.5 : 0.5);
+    if (quiet) return fx.burst(P, x, y, { r: 10, spikes: 9, life: 0.24 });
     fx.burst(P, x, y, { r: 13, spikes: 10, life: 0.28 });
     fx.ticks(P, x, y, { n: 5, r: 15, len: 9, dir, fan: 0.75, life: 0.34 });
     fx.puff(P, x + outward * 8, y, { n: 3, size: 6, vx: outward * 16, vy: at.y < 0.5 ? -12 : 12, life: 0.4 });
