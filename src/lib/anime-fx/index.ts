@@ -386,6 +386,66 @@ export function pickEffect(el: Element): void {
   });
 }
 
+/** A point on an element as fractions of its box: (0, 0) its top-left corner, (1, 1) its bottom-right. */
+export interface BoxPoint {
+  x: number;
+  y: number;
+}
+
+/** How long a mending title card takes to close before it snaps whole, in ms. Matches the mend in daily.css. */
+const MEND_SNAP_MS = 240;
+
+/**
+ * A picked title card on the daily breaking again: a small blast at the
+ * crack's impact `at` causes it. A jagged star, wedges flying off away from
+ * the name, a wisp of smoke, and a quick shake of the card. The card's own
+ * chips fly in CSS (daily.css). Starts `delay` ms in; gone about 0.35 s later.
+ */
+export function breakEffect(el: Element, at: BoxPoint, delay = 0): void {
+  if (calm()) return;
+  el.animate([{ rotate: "0deg" }, { rotate: "-2.4deg", offset: 0.2 }, { rotate: "1.8deg", offset: 0.45 }, { rotate: "-0.8deg", offset: 0.7 }, { rotate: "0deg" }], {
+    duration: 260,
+    delay,
+    easing: "ease-out",
+  });
+  later(delay, () => draw(el, (fx, P, box) => {
+    const x = box.left + at.x * box.width;
+    const y = box.top + at.y * (box.bottom - box.top);
+    // Up from an impact near the top edge, down from one near the bottom, tilted toward the card's nearer end, away from its name.
+    const outward = at.x < 0.5 ? -1 : 1;
+    const dir = (at.y < 0.5 ? -Math.PI / 2 : Math.PI / 2) + outward * (at.y < 0.5 ? -0.5 : 0.5);
+    fx.burst(P, x, y, { r: 13, spikes: 10, life: 0.28 });
+    fx.ticks(P, x, y, { n: 5, r: 15, len: 9, dir, fan: 0.75, life: 0.34 });
+    fx.puff(P, x + outward * 8, y, { n: 3, size: 6, vx: outward * 16, vy: at.y < 0.5 ? -12 : 12, life: 0.4 });
+  }));
+}
+
+/** Runs `run` after `ms`, or now when `ms` is 0, so a lone toggle's effect reads the card as it was pressed. */
+function later(ms: number, run: () => void): void {
+  if (ms > 0) setTimeout(run, ms);
+  else run();
+}
+
+/**
+ * An unpicked title card mending whole: as its pieces close (daily.css), it
+ * snaps, a size up and back, and a glint goes off where it had cracked, with
+ * the pick's ticks off its top-right corner. Starts `delay` ms in.
+ */
+export function mendEffect(el: Element, at: BoxPoint, delay = 0): void {
+  if (calm()) return;
+  el.animate([{ scale: "1" }, { scale: "1.06 1.08", offset: 0.35 }, { scale: "0.98", offset: 0.7 }, { scale: "1" }], {
+    duration: 200,
+    delay: delay + MEND_SNAP_MS,
+    easing: "ease-out",
+  });
+  setTimeout(() => {
+    draw(el, (fx, P, box) => {
+      fx.kira(P, box.left + at.x * box.width, box.top + at.y * (box.bottom - box.top), { r: 8, life: 0.45 });
+      fx.ticks(P, box.right - 6, box.top + 6, { n: 3, r: 6, len: 10, dir: -0.8, fan: 0.45, life: 0.4 });
+    });
+  }, delay + MEND_SNAP_MS);
+}
+
 /** The sound switch: it squashes; turning on throws sound waves and a small ป๊อก, turning off one small puff. */
 export function soundEffect(el: Element, on: boolean): void {
   squash(el);

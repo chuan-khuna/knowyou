@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import {
   ALL_ANIME,
   DAILY_RECORD_KEY,
@@ -33,13 +33,13 @@ import {
   type Rarity,
 } from "@/games/daily";
 import { SEED_CODE_LENGTH, seedCode, seedFromCode } from "@/games/quiz";
-import { answerEffect, copyEffect, finishEffect, nextEffect, pickEffect, pressPoint, startEffect, warmEffects, type PagePoint } from "@/lib/anime-fx";
+import { answerEffect, copyEffect, finishEffect, nextEffect, pressPoint, startEffect, warmEffects, type PagePoint } from "@/lib/anime-fx";
 import { sound } from "@/lib/sound";
 import { BigButton, Shell } from "@/components/play-screen";
 import { SeedCodeField, SettingPicker } from "@/components/play-settings";
 import { ResultHeading } from "@/components/result-heading";
 import { TermNotes } from "@/components/glosses";
-import { TitleCard } from "@/components/title-card";
+import { TitleCard, cardMotion } from "@/components/title-card";
 
 interface DailyScreenProps {
   readonly daily: Daily;
@@ -58,6 +58,8 @@ type Screen =
 const TICK_MS = 200;
 /** How many of a rarity's right answers the result shows before ดูทั้งหมด. */
 const NAMES_SHOWN = 8;
+/** How far apart เลือกทั้งหมด and ไม่เลือกเลย mend or break the title cards, in ms. */
+const BULK_STAGGER_MS = 30;
 
 const HIT_LINES: Record<Rarity, string> = {
   1: "ชื่อที่ใครก็นึกออก ลองชื่อแรร์กว่านี้ดูพรุ่งนี้",
@@ -567,17 +569,37 @@ function StreakChip({ run }: { run: number }) {
 }
 
 /**
- * ขั้นสูง's titles: one card-stock toggle per title, pressed while picked.
- * At least one must be on; with none, the hint turns red and เริ่มเลย is
- * disabled. เลือกทั้งหมด turns every title on, and ไม่เลือกเลย clears them,
- * so a fan of one title taps twice.
+ * ขั้นสูง's titles: one card toggle per title, pressed while picked, cracked
+ * while not. At least one must be on; with none, the hint turns red and
+ * เริ่มเลย is disabled. เลือกทั้งหมด and ไม่เลือกเลย sit beside the heading;
+ * each is aria-disabled while it would change nothing. They mend or break the
+ * cards that change one after another, 30 ms apart.
  */
 function TitlePicker({ titles, picks, onChange }: { titles: Daily["titles"]; picks: readonly string[]; onChange: (picks: readonly string[]) => void }) {
   const all = titles.every((title) => picks.includes(title.id));
+  const none = picks.length === 0;
+  const setAll = (next: readonly string[]) => (event: MouseEvent<HTMLButtonElement>) => {
+    const changing = titles.filter((title) => picks.includes(title.id) !== next.includes(title.id));
+    if (changing.length === 0) return;
+    const picker = event.currentTarget.closest("fieldset");
+    changing.forEach((title, k) => {
+      const card = picker?.querySelector<HTMLElement>(`[data-title="${title.id}"]`);
+      if (card) cardMotion(card, title.id, picks.includes(title.id), k * BULK_STAGGER_MS);
+    });
+    onChange(next);
+  };
   return (
     <fieldset className="mt-6">
-      <legend className="font-semibold">เรื่องที่ถาม</legend>
-      <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+      <legend className="float-left font-semibold">เรื่องที่ถาม</legend>
+      <div className="-mt-1 flex flex-wrap justify-end">
+        <button type="button" className="text-button" aria-disabled={all} onClick={setAll(titles.map((title) => title.id))}>
+          เลือกทั้งหมด
+        </button>
+        <button type="button" className="text-button" aria-disabled={none} onClick={setAll([])}>
+          ไม่เลือกเลย
+        </button>
+      </div>
+      <div className="clear-both mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
         {titles.map((title) => {
           const on = picks.includes(title.id);
           return (
@@ -586,21 +608,13 @@ function TitlePicker({ titles, picks, onChange }: { titles: Daily["titles"]; pic
               id={title.id}
               name={title.name}
               on={on}
-              onClick={(el) => {
-                pickEffect(el);
-                onChange(on ? picks.filter((id) => id !== title.id) : [...picks, title.id]);
-              }}
+              onToggle={() => onChange(on ? picks.filter((id) => id !== title.id) : [...picks, title.id])}
             />
           );
         })}
       </div>
-      <p className="mt-2 flex items-baseline justify-between gap-4 text-sm">
-        <span className={picks.length > 0 ? "text-muted" : "verdict--wrong"}>
-          {picks.length > 0 ? `เลือกได้หลายเรื่อง ${QUESTIONS_PER_DAILY} ข้อจะแบ่งไปตามเรื่องที่เลือกให้เท่า ๆ กัน` : "เลือกอย่างน้อย 1 เรื่อง"}
-        </span>
-        <button type="button" className="text-button shrink-0" onClick={() => onChange(all ? [] : titles.map((title) => title.id))}>
-          {all ? "ไม่เลือกเลย" : "เลือกทั้งหมด"}
-        </button>
+      <p className={`mt-2 text-sm ${none ? "verdict--wrong" : "text-muted"}`}>
+        {none ? "เลือกอย่างน้อย 1 เรื่อง" : `เลือกได้หลายเรื่อง ${QUESTIONS_PER_DAILY} ข้อจะแบ่งไปตามเรื่องที่เลือกให้เท่า ๆ กัน`}
       </p>
     </fieldset>
   );

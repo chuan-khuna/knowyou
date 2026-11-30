@@ -12,4 +12,4 @@ One bullet per document: `- Title — one-line summary`.
 - [Theme switch](theme.md) — light and dark through `light-dark()` tokens, the stored choice, the no-flash head script, and where the switch shows
 - [UI sound](sound.md) — the uisfx sounds, the pack, which moment plays which cue, the mute switch, and the licence
 - [University engine design](university-engine.md) — the University game's facts, lean question schema, engine, pick questions, and measured results
-- [Styles](styles.md) — where the CSS lives in src/styles, the load order, why an override sits after its base rule, and how the daily's title cards crack when picked
+- [Styles](styles.md) — where the CSS lives in src/styles, the load order, why an override sits after its base rule, and how the daily's title cards sit cracked and muted until a pick mends them

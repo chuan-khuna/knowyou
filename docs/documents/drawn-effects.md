@@ -88,6 +88,8 @@ The play moments fire from the play logic, beside the sound cue of the same mome
 | A mock ad's entrance | `entranceSparkle` | One sparkle on the art tile's top-right corner, 320 ms after the entrance starts |
 | A seed code or share link copied | `copyEffect` | The chip squashes and springs back (320 ms); ติ๊ง! just above it, a glint on its right end, three ticks off its top-right corner |
 | A preset picked (20 ข้อ, 30 ข้อ, ขั้นสูง) | `pickEffect` | Three ticks off its top-right corner |
+| A daily title card picked, as it mends (`TitleCard`, `styles.md`) | `mendEffect` | 240 ms in, as the pieces snap shut: the card pops a size up and back, a glint where it had cracked, and the pick's three ticks off its top-right corner |
+| A daily title card unpicked, as it breaks | `breakEffect` | A small blast at the crack's impact: a jagged star (radius 13), five wedges flying off away from the name, a wisp of smoke, and a 260 ms shake of the card. No word: a grid of buttons has no free spot for one |
 | − or + beside the count field | `stepEffect` | The button squashes, three wedges fly off its outer side, and the number pops 122% and springs back |
 | The dice beside the seed code | `rollEffect` | The die tumbles a full turn, the new code pops, a glint at the die's corner and a small puff |
 | The เฉลยทุกข้อ switch's knob reaching its end (`AnimeSwitch`) | `switchEffect` | Turning on: a small impact at the right end, three wedges and ติ๊ง! above the knob. Turning off: one small puff at the left end |

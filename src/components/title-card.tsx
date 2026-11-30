@@ -1,13 +1,40 @@
 import type { CSSProperties } from "react";
-import { CARD_H, CARD_W, TONE, crackOf } from "@/lib/crack";
+import { breakEffect, mendEffect } from "@/lib/anime-fx";
+import { CARD_H, CARD_W, NAME, TONE, crackOf } from "@/lib/crack";
+
+/** NAME as insets in percent of the card, which keeps the viewBox's aspect ratio. */
+const NAME_INSET: CSSProperties = {
+  top: `${(NAME.top / CARD_H) * 100}%`,
+  right: `${((CARD_W - NAME.right) / CARD_W) * 100}%`,
+  bottom: `${((CARD_H - NAME.bottom) / CARD_H) * 100}%`,
+  left: `${(NAME.left / CARD_W) * 100}%`,
+};
 
 /**
- * A title on the daily's ขั้นสูง picker, drawn as an anime card. Picked, it cracks:
- * the whole card swaps for its two pieces in ink, one piece breaks off, hairlines
- * run out of the impact and chips fly. Unpicked, it mends the same way back.
- * The motion is all CSS transitions in daily.css; the shapes come from crackOf.
+ * The motion for one title card's toggle, started `delay` ms in so that a bulk
+ * pick or clear ripples across the cards: the card's CSS transitions wait
+ * `--stagger`, and the drawn effects wait as long. Breaking sets off a blast at
+ * the crack's impact; mending snaps with a glint where it had cracked.
  */
-export function TitleCard({ id, name, on, onClick }: { id: string; name: string; on: boolean; onClick: (el: HTMLButtonElement) => void }) {
+export function cardMotion(el: HTMLElement, id: string, breaking: boolean, delay = 0): void {
+  el.style.setProperty("--stagger", `${delay}ms`);
+  // Once the motion is over, a hover's colour change no longer waits.
+  if (delay > 0) setTimeout(() => el.style.removeProperty("--stagger"), delay + 500);
+  const [x, y] = crackOf(id).impact;
+  const impact = { x: x / CARD_W, y: y / CARD_H };
+  if (breaking) breakEffect(el, impact, delay);
+  else mendEffect(el, impact, delay);
+}
+
+/**
+ * A title on the daily's ขั้นสูง picker, drawn as an anime card. Unpicked, it is
+ * cracked: a stub has broken off one end, hairlines run out of the impact and
+ * the fracture shows notches. Picking it mends it into one whole ink card with
+ * a snap; unpicking sets off a small blast at the impact and breaks it again.
+ * The motion is CSS transitions in daily.css plus the drawn effects; the shapes
+ * come from crackOf. The name sits centred in NAME, which no crack enters, so it never moves.
+ */
+export function TitleCard({ id, name, on, onToggle }: { id: string; name: string; on: boolean; onToggle: () => void }) {
   const crack = crackOf(id);
   const clip = (part: string) => `title-card-${id}-${part}`;
   const face = (part: string) => (
@@ -17,7 +44,17 @@ export function TitleCard({ id, name, on, onClick }: { id: string; name: string;
     </g>
   );
   return (
-    <button type="button" className="title-card" aria-pressed={on} data-side={crack.side} onClick={(event) => onClick(event.currentTarget)}>
+    <button
+      type="button"
+      className="title-card"
+      aria-pressed={on}
+      data-side={crack.side}
+      data-title={id}
+      onClick={(event) => {
+        cardMotion(event.currentTarget, id, on);
+        onToggle();
+      }}
+    >
       <svg className="title-card-art" viewBox={`0 0 ${CARD_W} ${CARD_H}`} aria-hidden="true">
         <defs>
           <clipPath id={clip("card")}>
@@ -55,7 +92,9 @@ export function TitleCard({ id, name, on, onClick }: { id: string; name: string;
           <path className="title-card-rim" d={crack.card} />
         </g>
       </svg>
-      <span className="title-card-name">{name}</span>
+      <span className="title-card-name" style={NAME_INSET}>
+        {name}
+      </span>
     </button>
   );
 }
