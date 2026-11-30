@@ -91,11 +91,11 @@ A play kept in the browser so a refresh doesn't lose it: its seed, its answer ke
 _Avoid_: Session, save game
 
 **Seed code**:
-A quiz or daily play's seed written as up to 6 letters or digits, shown on the result as รหัสชุดคำถาม. The same seed code and count give the same quiz play; the same seed code and title selection give the same daily play.
+A quiz or daily play's seed written as up to 6 letters or digits, shown on the result as รหัสชุดคำถาม. The same seed code and count give the same quiz play; the same seed code and title selection give the same daily play. A daily's seed is its day number since launch, so a typed code such as 00000A replays the daily of launch day + 10 for that title selection.
 _Avoid_: Room code, game ID, PIN
 
 **Title selection**:
-The titles a daily asks about: all anime, or the one or several the player picked.
+The titles a daily asks about: all anime, or the one or several the player picked. It is a set, so the order of the picks doesn't matter, and picking every title is all anime.
 _Avoid_: Pool, filter, category
 
 **Streak**:
