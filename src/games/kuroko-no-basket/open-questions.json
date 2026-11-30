@@ -1,0 +1,483 @@
+[
+  {
+    "id": "seirin-member",
+    "question": "ตั้งชื่อผู้เล่นหรือทีมงานของชมรมบาสเซย์ริน 1 คน",
+    "source": "https://kurokonobasuke.fandom.com/wiki/Seirin_High",
+    "rarity1": [
+      ["คุโรโกะ เท็ตสึยะ", "คุโรโกะ", "Tetsuya Kuroko", "Kuroko Tetsuya", "Kuroko"],
+      ["คางามิ ไทกะ", "คางามิ", "Taiga Kagami", "Kagami Taiga", "Kagami"]
+    ],
+    "rarity2": [
+      ["ฮิวงะ จุนเปย์", "ฮิวงะ", "Junpei Hyūga", "Hyūga Junpei", "Hyūga"],
+      ["คิโยชิ เท็ปเป", "คิโยชิ", "Teppei Kiyoshi", "Kiyoshi Teppei", "Kiyoshi"],
+      ["ไอดะ ริโกะ", "ริโกะ", "Riko Aida", "Aida Riko", "Riko"],
+      ["อิซึกิ ชุน", "อิซึกิ", "Shun Izuki", "Izuki Shun", "Izuki"]
+    ],
+    "rarity3": [
+      ["โคกาเนอิ ชินจิ", "โคกาเนอิ", "Shinji Koganei", "Koganei Shinji", "Koganei"],
+      ["มิโตเบะ รินโนะสุเกะ", "มิโตเบะ", "Rinnosuke Mitobe", "Mitobe Rinnosuke", "Mitobe"],
+      ["ฟุริฮาตะ โคคิ", "ฟุริฮาตะ", "Kōki Furihata", "Furihata Kōki", "Furihata"],
+      ["ไอดะ คาเงโทระ", "คาเงโทระ", "Kagetora Aida", "Aida Kagetora", "Kagetora"],
+      ["อเล็กซ์", "อเล็กซานดร้า การ์เซีย", "Alexandra Garcia", "Alex"]
+    ],
+    "rarity4": [
+      ["สึจิดะ ซาโตชิ", "สึจิดะ", "Satoshi Tsuchida", "Tsuchida Satoshi", "Tsuchida"],
+      ["ฟุคุดะ ฮิโรชิ", "ฟุคุดะ", "Hiroshi Fukuda", "Fukuda Hiroshi", "Fukuda"]
+    ],
+    "rarity5": [
+      ["คาวาฮาระ โคอิจิ", "คาวาฮาระ", "Kōichi Kawahara", "Kawahara Kōichi", "Kawahara"],
+      ["ทาเคดะ เคนจิ", "ทาเคดะ", "Kenji Takeda", "Takeda Kenji", "Takeda"]
+    ]
+  },
+  {
+    "id": "kaijo-member",
+    "question": "ตั้งชื่อผู้เล่นหรือโค้ชของไคโจ 1 คน",
+    "source": "https://kurokonobasuke.fandom.com/wiki/Kaijō_High",
+    "rarity1": [
+      ["คิเสะ เรียวตะ", "คิเสะ", "Ryōta Kise", "Kise Ryōta", "Kise"]
+    ],
+    "rarity2": [
+      ["คาซามัตสึ ยูคิโอะ", "คาซามัตสึ", "Yukio Kasamatsu", "Kasamatsu Yukio", "Kasamatsu"]
+    ],
+    "rarity3": [
+      ["ฮายาคาวะ มิตสึฮิโระ", "ฮายาคาวะ", "Mitsuhiro Hayakawa", "Hayakawa Mitsuhiro", "Hayakawa"],
+      ["โมริยามะ โยชิทากะ", "โมริยามะ", "Yoshitaka Moriyama", "Moriyama Yoshitaka", "Moriyama"]
+    ],
+    "rarity4": [
+      ["โคโบริ โคจิ", "โคโบริ", "Kōji Kobori", "Kobori Kōji", "Kobori"],
+      ["ทาเคอุจิ เก็นตะ", "ทาเคอุจิ", "Genta Takeuchi", "Takeuchi Genta", "Takeuchi"]
+    ],
+    "rarity5": [
+      ["นาคามุระ ชินยะ", "นาคามุระ", "Shinya Nakamura", "Nakamura Shinya", "Nakamura"]
+    ]
+  },
+  {
+    "id": "shutoku-member",
+    "question": "ตั้งชื่อผู้เล่นหรือโค้ชของชูโตคุ 1 คน",
+    "source": "https://kurokonobasuke.fandom.com/wiki/Shūtoku_High",
+    "rarity1": [
+      ["มิโดริมะ ชินทาโร่", "มิโดริมะ", "Shintarō Midorima", "Midorima Shintarō", "Midorima"]
+    ],
+    "rarity2": [
+      ["ทาคาโอะ คาซึนาริ", "ทาคาโอะ", "Kazunari Takao", "Takao Kazunari", "Takao"]
+    ],
+    "rarity3": [
+      ["โอทสึโบะ ไทสุเกะ", "โอทสึโบะ", "Taisuke Ōtsubo", "Ōtsubo Taisuke", "Ōtsubo"],
+      ["มิยาจิ คิโยชิ", "Kiyoshi Miyaji", "Miyaji Kiyoshi"]
+    ],
+    "rarity4": [
+      ["คิมูระ ชินสุเกะ", "คิมูระ", "Shinsuke Kimura", "Kimura Shinsuke", "Kimura"],
+      ["นาคาทานิ มาซาอากิ", "นาคาทานิ", "Masaaki Nakatani", "Nakatani Masaaki", "Nakatani"]
+    ],
+    "rarity5": [
+      ["มิยาจิ ยูยะ", "Yūya Miyaji", "Miyaji Yūya"]
+    ]
+  },
+  {
+    "id": "too-member",
+    "question": "ตั้งชื่อผู้เล่นหรือทีมงานของโทโอ 1 คน",
+    "source": "https://kurokonobasuke.fandom.com/wiki/Tōō_Academy",
+    "rarity1": [
+      ["อาโอมิเนะ ไดกิ", "อาโอมิเนะ", "Daiki Aomine", "Aomine Daiki", "Aomine"]
+    ],
+    "rarity2": [
+      ["โมโมอิ ซัทสึกิ", "โมโมอิ", "Satsuki Momoi", "Momoi Satsuki", "Momoi"],
+      ["ซากุไร เรียว", "ซากุไร", "Ryō Sakurai", "Sakurai Ryō", "Sakurai"]
+    ],
+    "rarity3": [
+      ["อิมาโยชิ โชอิจิ", "อิมาโยชิ", "Shoichi Imayoshi", "Imayoshi Shoichi", "Imayoshi"],
+      ["วาคามัตสึ โคสุเกะ", "วาคามัตสึ", "Kōsuke Wakamatsu", "Wakamatsu Kōsuke", "Wakamatsu"]
+    ],
+    "rarity4": [
+      ["ฮาราซาวะ คัตสึโนริ", "ฮาราซาวะ", "Katsunori Harasawa", "Harasawa Katsunori", "Harasawa"]
+    ],
+    "rarity5": [
+      ["ซูสะ โยชิโนริ", "ซูสะ", "Yoshinori Susa", "Susa Yoshinori", "Susa"]
+    ]
+  },
+  {
+    "id": "yosen-member",
+    "question": "ตั้งชื่อผู้เล่นหรือโค้ชของโยเซ็น 1 คน",
+    "source": "https://kurokonobasuke.fandom.com/wiki/Yōsen_High",
+    "rarity1": [
+      ["มุราซากิบาระ อัตสึชิ", "มุราซากิบาระ", "Atsushi Murasakibara", "Murasakibara Atsushi", "Murasakibara"]
+    ],
+    "rarity2": [
+      ["ฮิมุโระ ทัตสึยะ", "ฮิมุโระ", "Tatsuya Himuro", "Himuro Tatsuya", "Himuro"]
+    ],
+    "rarity3": [
+      ["หลิว เหว่ย", "หลิว", "Wei Liu", "Liu Wei", "Liu"],
+      ["โอคามูระ เคนอิจิ", "โอคามูระ", "Kenichi Okamura", "Okamura Kenichi", "Okamura"]
+    ],
+    "rarity4": [
+      ["อารากิ มาซาโกะ", "อารากิ", "Masako Araki", "Araki Masako", "Araki"]
+    ],
+    "rarity5": [
+      ["ฟุคุอิ เคนสุเกะ", "ฟุคุอิ", "Kensuke Fukui", "Fukui Kensuke", "Fukui"]
+    ]
+  },
+  {
+    "id": "rakuzan-member",
+    "question": "ตั้งชื่อผู้เล่นหรือทีมงานของราคุซัน 1 คน",
+    "source": "https://kurokonobasuke.fandom.com/wiki/Rakuzan_High",
+    "rarity1": [
+      ["อาคาชิ เซย์จูโร่", "อาคาชิ", "Seijūrō Akashi", "Akashi Seijūrō", "Akashi"]
+    ],
+    "rarity2": [
+      ["มิบุจิ เรโอะ", "มิบุจิ", "Reo Mibuchi", "Mibuchi Reo", "Mibuchi"],
+      ["ฮายามะ โคทาโร่", "ฮายามะ", "Kotarō Hayama", "Hayama Kotarō", "Hayama"],
+      ["เนบุยะ เอย์กิจิ", "เนบุยะ", "Eikichi Nebuya", "Nebuya Eikichi", "Nebuya"],
+      ["มายุซุมิ จิฮิโระ", "มายุซุมิ", "Chihiro Mayuzumi", "Mayuzumi Chihiro", "Mayuzumi"]
+    ],
+    "rarity3": [
+      ["ชิโรกาเนะ เอย์จิ", "ชิโรกาเนะ", "Eiji Shirogane", "Shirogane Eiji", "Shirogane"]
+    ],
+    "rarity4": [
+      ["ฮิงุจิ โชตะ", "ฮิงุจิ", "Shōta Higuchi", "Higuchi Shōta", "Higuchi"]
+    ],
+    "rarity5": [
+      ["ซาโต้ ทาคุโอะ", "ซาโต้", "Takuo Satō", "Satō Takuo", "Satō"]
+    ]
+  },
+  {
+    "id": "kirisaki-daiichi-player",
+    "question": "ตั้งชื่อผู้เล่นของคิริซากิ ไดอิจิ 1 คน",
+    "source": "https://kurokonobasuke.fandom.com/wiki/Kirisaki_Daiichi_High",
+    "rarity1": [
+      ["ฮานามิยะ มาโคโตะ", "ฮานามิยะ", "Makoto Hanamiya", "Hanamiya Makoto", "Hanamiya"]
+    ],
+    "rarity2": [
+      ["ฮาระ คาซึยะ", "ฮาระ", "Kazuya Hara", "Hara Kazuya", "Hara"]
+    ],
+    "rarity3": [
+      ["ฟุรุฮาชิ โคจิโร่", "ฟุรุฮาชิ", "Kōjirō Furuhashi", "Furuhashi Kōjirō", "Furuhashi"],
+      ["เซโตะ เคนทาโร่", "เซโตะ", "Kentarō Seto", "Seto Kentarō", "Seto"]
+    ],
+    "rarity4": [
+      ["ยามาซากิ ฮิโรชิ", "ยามาซากิ", "Hiroshi Yamazaki", "Yamazaki Hiroshi", "Yamazaki"]
+    ],
+    "rarity5": [
+      ["มัตสึโมโตะ อิตสึกิ", "มัตสึโมโตะ", "Itsuki Matsumoto", "Matsumoto Itsuki", "Matsumoto"]
+    ]
+  },
+  {
+    "id": "seiho-member",
+    "question": "ตั้งชื่อผู้เล่นหรือโค้ชของเซย์โฮ 1 คน",
+    "source": "https://kurokonobasuke.fandom.com/wiki/Seihō_High",
+    "rarity1": [
+      ["อิวามูระ สึโตมุ", "อิวามูระ", "Tsutomu Iwamura", "Iwamura Tsutomu", "Iwamura"],
+      ["สึกาวะ โทโมกิ", "สึกาวะ", "Tomoki Tsugawa", "Tsugawa Tomoki", "Tsugawa"]
+    ],
+    "rarity2": [
+      ["คาสุกะ ริวเฮย์", "คาสุกะ", "Ryūhei Kasuga", "Kasuga Ryūhei", "Kasuga"]
+    ],
+    "rarity3": [
+      ["โอมุโระ โยชิคาสึ", "โอมุโระ", "Yoshikasu Ōmurō", "Ōmurō Yoshikasu", "Ōmurō"]
+    ],
+    "rarity4": [
+      ["มัตสึโมโตะ ยูกิโนริ", "มัตสึโมโตะ", "Yukinori Matsumoto", "Matsumoto Yukinori", "Matsumoto"]
+    ],
+    "rarity5": [
+      ["ซากาโมโตะ เคนจิโร่", "ซากาโมโตะ", "Kenjirō Sakamoto", "Sakamoto Kenjirō", "Sakamoto"]
+    ]
+  },
+  {
+    "id": "josei-member",
+    "question": "ตั้งชื่อผู้เล่นหรือโค้ชของโจเซย์ 1 คน",
+    "source": "https://kurokonobasuke.fandom.com/wiki/Josei_High",
+    "rarity1": [
+      ["นารุมิ ไดสุเกะ", "นารุมิ", "Daisuke Narumi", "Narumi Daisuke", "Narumi"]
+    ],
+    "rarity2": [
+      ["คาวาเสะ โยเฮย์", "คาวาเสะ", "Yōhei Kawase", "Kawase Yōhei", "Kawase"]
+    ],
+    "rarity3": [
+      ["สึบุคุ มาซาฮิโระ", "สึบุคุ", "Masahiro Tsubuku", "Tsubuku Masahiro", "Tsubuku"],
+      ["ซาคุมะ ฮิโรชิ", "ซาคุมะ", "Hiroshi Sakuma", "Sakuma Hiroshi", "Sakuma"]
+    ],
+    "rarity4": [
+      ["โทยามะ คาซึกิ", "โทยามะ", "Kazuki Tōyama", "Tōyama Kazuki", "Tōyama"]
+    ],
+    "rarity5": [
+      ["อิเคดะ โคอิจิ", "อิเคดะ", "Kōichi Ikeda", "Ikeda Kōichi", "Ikeda"]
+    ]
+  },
+  {
+    "id": "teiko-member",
+    "question": "ตั้งชื่อคนในชมรมบาสเทย์โคที่ไม่ใช่ 5 คนของรุ่นปาฏิหาริย์ 1 คน",
+    "source": "https://kurokonobasuke.fandom.com/wiki/Teikō_Junior_High",
+    "rarity1": [
+      ["คุโรโกะ เท็ตสึยะ", "คุโรโกะ", "Tetsuya Kuroko", "Kuroko Tetsuya", "Kuroko"]
+    ],
+    "rarity2": [
+      ["โมโมอิ ซัทสึกิ", "โมโมอิ", "Satsuki Momoi", "Momoi Satsuki", "Momoi"],
+      ["ไฮซากิ โชโงะ", "ไฮซากิ", "Shōgo Haizaki", "Haizaki Shōgo", "Haizaki"],
+      ["นิจิมูระ ชูโซ", "นิจิมูระ", "Shūzō Nijimura", "Nijimura Shūzō", "Nijimura"]
+    ],
+    "rarity3": [
+      ["ซานาดะ นาโอโตะ", "ซานาดะ", "Naoto Sanada", "Sanada Naoto", "Sanada"],
+      ["ชิโรกาเนะ โคโซ", "ชิโรกาเนะ", "Kōzō Shirogane", "Shirogane Kōzō", "Shirogane"]
+    ],
+    "rarity4": [
+      ["มัตสึโอกะ ไดโกะ", "มัตสึโอกะ", "Daigo Matsuoka", "Matsuoka Daigo", "Matsuoka"]
+    ],
+    "rarity5": [
+      ["คุโบตะ มาซายะ", "คุโบตะ", "Masaya Kubota", "Kubota Masaya", "Kubota"],
+      ["เซกิงุจิ โทรุ", "เซกิงุจิ", "Tōru Sekiguchi", "Sekiguchi Tōru", "Sekiguchi"]
+    ]
+  },
+  {
+    "id": "vorpal-swords-member",
+    "question": "ตั้งชื่อผู้เล่นหรือทีมงานของทีมวอร์พัล ซอร์ดส์ 1 คน",
+    "source": "https://kurokonobasuke.fandom.com/wiki/Team_Vorpal_Swords",
+    "rarity1": [
+      ["คุโรโกะ เท็ตสึยะ", "คุโรโกะ", "Tetsuya Kuroko", "Kuroko Tetsuya", "Kuroko"],
+      ["คางามิ ไทกะ", "คางามิ", "Taiga Kagami", "Kagami Taiga", "Kagami"],
+      ["อาคาชิ เซย์จูโร่", "อาคาชิ", "Seijūrō Akashi", "Akashi Seijūrō", "Akashi"]
+    ],
+    "rarity2": [
+      ["คิเสะ เรียวตะ", "คิเสะ", "Ryōta Kise", "Kise Ryōta", "Kise"],
+      ["อาโอมิเนะ ไดกิ", "อาโอมิเนะ", "Daiki Aomine", "Aomine Daiki", "Aomine"],
+      ["มิโดริมะ ชินทาโร่", "มิโดริมะ", "Shintarō Midorima", "Midorima Shintarō", "Midorima"],
+      ["มุราซากิบาระ อัตสึชิ", "มุราซากิบาระ", "Atsushi Murasakibara", "Murasakibara Atsushi", "Murasakibara"]
+    ],
+    "rarity3": [
+      ["ไอดะ คาเงโทระ", "คาเงโทระ", "Kagetora Aida", "Aida Kagetora", "Kagetora"],
+      ["ไอดะ ริโกะ", "ริโกะ", "Riko Aida", "Aida Riko", "Riko"],
+      ["โมโมอิ ซัทสึกิ", "โมโมอิ", "Satsuki Momoi", "Momoi Satsuki", "Momoi"]
+    ],
+    "rarity4": [
+      ["ฮิวงะ จุนเปย์", "ฮิวงะ", "Junpei Hyūga", "Hyūga Junpei", "Hyūga"],
+      ["ทาคาโอะ คาซึนาริ", "ทาคาโอะ", "Kazunari Takao", "Takao Kazunari", "Takao"]
+    ],
+    "rarity5": [
+      ["วาคามัตสึ โคสุเกะ", "วาคามัตสึ", "Kōsuke Wakamatsu", "Wakamatsu Kōsuke", "Wakamatsu"]
+    ]
+  },
+  {
+    "id": "jabberwock-vs-strky-player",
+    "question": "ตั้งชื่อผู้เล่นที่ลงสนามในนัดทีมแจ็บเบอร์วอคพบทีมสตรีคกี้ 1 คน",
+    "source": "https://kurokonobasuke.fandom.com/wiki/Team_Jabberwock_vs_Team_Strky",
+    "rarity1": [
+      ["แนช โกลด์ จูเนียร์", "แนช", "Nash Gold Jr.", "Nash Gold", "Nash"],
+      ["เจสัน ซิลเวอร์", "ซิลเวอร์", "Jason Silver", "Silver"]
+    ],
+    "rarity2": [
+      ["คาซามัตสึ ยูคิโอะ", "คาซามัตสึ", "Yukio Kasamatsu", "Kasamatsu Yukio", "Kasamatsu"],
+      ["อิมาโยชิ โชอิจิ", "อิมาโยชิ", "Shoichi Imayoshi", "Imayoshi Shoichi", "Imayoshi"]
+    ],
+    "rarity3": [
+      ["อัลเลน", "Allen"],
+      ["มิยาจิ คิโยชิ", "มิยาจิ", "Kiyoshi Miyaji", "Miyaji Kiyoshi", "Miyaji"],
+      ["โอคามูระ เคนอิจิ", "โอคามูระ", "Kenichi Okamura", "Okamura Kenichi", "Okamura"]
+    ],
+    "rarity4": [
+      ["นิค", "Nick"],
+      ["แซ็ค", "Zack"]
+    ],
+    "rarity5": [
+      ["ฮิงุจิ โชตะ", "ฮิงุจิ", "Shōta Higuchi", "Higuchi Shōta", "Higuchi"]
+    ]
+  },
+  {
+    "id": "high-school-coach",
+    "question": "ตั้งชื่อโค้ชทีมบาสโรงเรียนมัธยมปลาย 1 คน",
+    "source": "https://kurokonobasuke.fandom.com/wiki/List_of_Characters",
+    "rarity1": [
+      ["ไอดะ ริโกะ", "ริโกะ", "Riko Aida", "Aida Riko", "Riko"]
+    ],
+    "rarity2": [
+      ["นาคาทานิ มาซาอากิ", "นาคาทานิ", "Masaaki Nakatani", "Nakatani Masaaki", "Nakatani"],
+      ["อารากิ มาซาโกะ", "อารากิ", "Masako Araki", "Araki Masako", "Araki"]
+    ],
+    "rarity3": [
+      ["ทาเคอุจิ เก็นตะ", "ทาเคอุจิ", "Genta Takeuchi", "Takeuchi Genta", "Takeuchi"],
+      ["ฮาราซาวะ คัตสึโนริ", "ฮาราซาวะ", "Katsunori Harasawa", "Harasawa Katsunori", "Harasawa"],
+      ["ชิโรกาเนะ เอย์จิ", "ชิโรกาเนะ", "Eiji Shirogane", "Shirogane Eiji", "Shirogane"]
+    ],
+    "rarity4": [
+      ["มัตสึโมโตะ ยูกิโนริ", "มัตสึโมโตะ", "Yukinori Matsumoto", "Matsumoto Yukinori", "Matsumoto"]
+    ],
+    "rarity5": [
+      ["ฮิราอิวะ โคจิ", "ฮิราอิวะ", "Kōji Hiraiwa", "Hiraiwa Kōji", "Hiraiwa"]
+    ]
+  },
+  {
+    "id": "tokyo-high-school",
+    "question": "ตั้งชื่อโรงเรียนมัธยมปลายในโตเกียวที่มีทีมบาสในเรื่อง 1 แห่ง",
+    "source": "https://kurokonobasuke.fandom.com/wiki/Tokyo",
+    "rarity1": [
+      ["เซย์ริน", "Seirin High", "Seirin"],
+      ["ชูโตคุ", "Shūtoku High", "Shūtoku"],
+      ["โทโอ", "Tōō Academy", "Tōō"]
+    ],
+    "rarity2": [
+      ["คิริซากิ ไดอิจิ", "Kirisaki Daiichi High", "Kirisaki Daiichi"],
+      ["เซย์โฮ", "Seihō High", "Seihō"],
+      ["เซ็นชินคัง", "Senshinkan High", "Senshinkan"]
+    ],
+    "rarity3": [
+      ["โจเซย์", "Josei High", "Josei"],
+      ["ชินเคียว", "Shinkyō Academy", "Shinkyō"],
+      ["เมย์เซย์", "Meisei High", "Meisei"]
+    ],
+    "rarity4": [
+      ["ฮาคุเรียว", "Hakuryō High", "Hakuryō"],
+      ["เมย์โจ", "Meijō Academy", "Meijō"],
+      ["คินกะ", "Kinga High", "Kinga"],
+      ["จิตสึเซ็น", "Jitsuzen High", "Jitsuzen"]
+    ],
+    "rarity5": [
+      ["เคียวริตสึ", "Kyoritsu High", "Kyoritsu"],
+      ["โนโซมิ", "Nozomi High", "Nozomi"],
+      ["โทริมูระ", "Torimura High", "Torimura"]
+    ]
+  },
+  {
+    "id": "winter-cup-school",
+    "question": "ตั้งชื่อโรงเรียนนอกโตเกียวที่ได้ลงแข่งวินเทอร์คัพ 1 แห่ง",
+    "source": "https://kurokonobasuke.fandom.com/wiki/Winter_Cup/Tournament",
+    "rarity1": [
+      ["ราคุซัน", "Rakuzan High", "Rakuzan"],
+      ["ไคโจ", "Kaijō High", "Kaijō"],
+      ["โยเซ็น", "Yōsen High", "Yōsen"]
+    ],
+    "rarity2": [
+      ["ฟุคุดะ โซโก", "Fukuda Sōgō Academy", "Fukuda Sōgō"]
+    ],
+    "rarity3": [
+      ["นาคามิยะ เซาท์", "Nakamiya South High", "Nakamiya South"],
+      ["โอนิตะ", "Ōnita High", "Ōnita"]
+    ],
+    "rarity4": [
+      ["โคโกโมะ นอร์ท", "Kogōmo North High", "Kogōmo North"]
+    ],
+    "rarity5": [
+      ["ยามาโนะเอะ", "Yamanoe High", "Yamanoe"],
+      ["คามาคุระ", "Kamakura High", "Kamakura"]
+    ]
+  },
+  {
+    "id": "junior-high-school",
+    "question": "ตั้งชื่อโรงเรียนมัธยมต้นที่มีทีมบาสในเรื่อง 1 แห่ง",
+    "source": "https://kurokonobasuke.fandom.com/wiki/Teams",
+    "rarity1": [
+      ["เทย์โค", "Teikō Junior High", "Teikō"]
+    ],
+    "rarity2": [
+      ["เมย์โค", "Meikō Junior High", "Meikō"],
+      ["คามาตะ เวสต์", "Kamata West Junior High", "Kamata West"]
+    ],
+    "rarity3": [
+      ["โชเอย์", "Shōei Junior High", "Shōei"],
+      ["คามิซากิ", "Kamizaki Junior High", "Kamizaki"],
+      ["ฮารานิชิ", "Haranishi Junior High", "Haranishi"]
+    ],
+    "rarity4": [
+      ["โคเอ็น", "Kōen Junior High", "Kōen"],
+      ["คาซามิ", "Kazami Junior High", "Kazami"],
+      ["ยาโนะ โคเงียว", "Yano Kōgyō Junior High", "Yano Kōgyō"],
+      ["นัมบาระ", "Nambara Junior High", "Nambara"]
+    ],
+    "rarity5": [
+      ["โคมางิ", "Komagi Junior High", "Komagi"],
+      ["โยเนยะ", "Yoneya Junior High", "Yoneya"],
+      ["ฮิรามิเนะ", "Hiramine Junior High", "Hiramine"],
+      ["คาโดโอกะ", "Kadooka Junior High", "Kadooka"],
+      ["เคียวเซ็น", "Kyōsen Junior High", "Kyōsen"],
+      ["โยมิ", "Yōmi Junior High", "Yōmi"],
+      ["โดจิมาซากิ", "Dōjimazaki Junior High", "Dōjimazaki"]
+    ]
+  },
+  {
+    "id": "kuroko-technique",
+    "question": "ตั้งชื่อท่าหรือความสามารถของคุโรโกะ 1 อย่าง",
+    "source": "https://kurokonobasuke.fandom.com/wiki/Tetsuya_Kuroko",
+    "rarity1": [
+      ["มิสไดเร็คชั่น", "Misdirection"],
+      ["อิกไนต์พาส", "Ignite Pass"]
+    ],
+    "rarity2": [
+      ["แวนิชชิ่งไดรฟ์", "Vanishing Drive"],
+      ["แฟนท่อมช็อต", "Phantom Shot"]
+    ],
+    "rarity3": [
+      ["อิกไนต์พาสไค", "Ignite Pass Kai"],
+      ["มิสไดเร็คชั่นโอเวอร์โฟลว์", "Misdirection Overflow"],
+      ["อัลลีย์อูปคุโรโกะ-คางามิ", "Kuroko-Kagami Alley-Oop", "อัลลีย์อูป", "Alley-Oop"]
+    ],
+    "rarity4": [
+      ["อินวิซิเบิลพาส", "Invisible Pass"],
+      ["จักษุจักรพรรดิเทียม", "Gijiteki Enperā Ai", "Quasi-Emperor Eye"]
+    ],
+    "rarity5": [
+      ["ไซโคลนพาส", "Cyclone Pass"]
+    ]
+  },
+  {
+    "id": "kagami-technique",
+    "question": "ตั้งชื่อท่าหรือความสามารถของคางามิ 1 อย่าง",
+    "source": "https://kurokonobasuke.fandom.com/wiki/Taiga_Kagami",
+    "rarity1": [
+      ["เมเทียร์แจม", "Meteo Jamu", "Meteor Jam"],
+      ["โซน", "Zone"]
+    ],
+    "rarity2": [
+      ["ไดเร็คไดรฟ์โซน", "Chokketsu Rendō-gata Zōn", "Direct Drive Zone"]
+    ],
+    "rarity3": [
+      ["เลนอัพ", "Lane Up"],
+      ["อัลลีย์อูปคุโรโกะ-คางามิ", "Kuroko-Kagami Alley-Oop", "อัลลีย์อูป", "Alley-Oop"]
+    ],
+    "rarity4": [
+      ["เซลฟ์อัลลีย์อูป", "Self Alley-Oop"],
+      ["สัญชาตญาณสัตว์ป่า", "Animal Instincts", "Animal Instinct"]
+    ],
+    "rarity5": [
+      ["เพรสเชอร์ดีเฟนส์", "Pressure Defense"]
+    ]
+  },
+  {
+    "id": "akashi-ability",
+    "question": "ตั้งชื่อท่าหรือความสามารถของอาคาชิ 1 อย่าง",
+    "source": "https://kurokonobasuke.fandom.com/wiki/Seijūrō_Akashi",
+    "rarity1": [
+      ["จักษุจักรพรรดิ", "Enperā Ai", "Emperor Eye"]
+    ],
+    "rarity2": [
+      ["แองเคิลเบรก", "Ankle Break"],
+      ["โซน", "Zone"]
+    ],
+    "rarity3": [
+      ["เพอร์เฟ็กต์ริธึมเพลย์", "Perfect-Rhythmed Plays"]
+    ],
+    "rarity4": [
+      ["จักษุจักรพรรดิสมบูรณ์", "Complete Emperor Eye"]
+    ],
+    "rarity5": [
+      ["สตรีทบอลแฮนเดิล", "Streetball Handles"]
+    ]
+  },
+  {
+    "id": "seirin-play",
+    "question": "ตั้งชื่อแผนการเล่นของเซย์ริน 1 อย่าง",
+    "source": "https://kurokonobasuke.fandom.com/wiki/Seirin_High",
+    "rarity1": [
+      ["รันแอนด์กัน", "Run & Gun", "Run and Gun"],
+      ["ไดเร็คไดรฟ์โซน", "Chokketsu Rendō-gata Zōn", "Direct Drive Zone"]
+    ],
+    "rarity2": [
+      ["อินแอนด์เอาต์", "In-and-out"]
+    ],
+    "rarity3": [
+      ["แซมดีเฟนส์", "S.A.M. Defense", "Stealth All-court Man-to-man Defense"],
+      ["ฟูลคอร์ตพาส", "Full Court Pass"]
+    ],
+    "rarity4": [
+      ["คางามิไอโซเลชั่น", "Kagami Isolation"]
+    ],
+    "rarity5": [
+      ["รุกกี้ดูโอคอมบิเนชั่น", "Rookie Duo Combination"]
+    ]
+  }
+]
