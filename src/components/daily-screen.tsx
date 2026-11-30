@@ -1,0 +1,407 @@
+"use client";
+
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import {
+  MAX_POINTS,
+  QUESTION_MS,
+  QUESTIONS_PER_DAILY,
+  RARITIES,
+  RARITY,
+  dailySeed,
+  type AskedQuestion,
+  type Daily,
+  type DailyLog,
+  type DailyPlay,
+  type FinishedDailyPlay,
+  type HitTry,
+  type Rarity,
+} from "@/games/daily";
+import { answerEffect, finishEffect, nextEffect, pressPoint, startEffect, warmEffects, type PagePoint } from "@/lib/anime-fx";
+import { sound } from "@/lib/sound";
+import { BigButton, PlayAgainBar, Shell } from "@/components/play-screen";
+import { ResultHeading } from "@/components/result-heading";
+
+interface DailyScreenProps {
+  readonly daily: Daily;
+  /** The title ids every play asks about. */
+  readonly selection: readonly string[];
+}
+
+type Screen =
+  | { readonly kind: "checking" }
+  | { readonly kind: "intro"; readonly seed: number; readonly date: string }
+  | { readonly kind: "playing"; readonly log: DailyLog };
+
+/** How often the clock re-reads the time while a question is open, in ms. */
+const TICK_MS = 200;
+
+const HIT_LINES: Record<Rarity, string> = {
+  1: "ชื่อที่ใครก็นึกออก ลองชื่อแรร์กว่านี้ดูพรุ่งนี้",
+  2: "ไม่ใช่ชื่อแรกที่คนนึกถึง",
+  3: "ไม่ใช่ชื่อแรกที่คนนึกถึง",
+  4: "ชื่อนี้น้อยคนจะนึกออก",
+  5: "ชื่อนี้น้อยคนจะนึกออก",
+};
+
+/** A date as Thai fans write it, by Bangkok time: 30 พ.ย. 69. */
+function bangkokDate(at: number): string {
+  return new Intl.DateTimeFormat("th-TH", { timeZone: "Asia/Bangkok", day: "numeric", month: "short", year: "2-digit" }).format(at);
+}
+
+/**
+ * The daily's screens: the intro with today's daily, one open question at a
+ * time with its 30-second timer, then the total and the result band. The
+ * play is its log; the screen keeps the log and a clock, and reads
+ * everything else from `daily.play(log, now)`.
+ */
+export function DailyScreen({ daily, selection }: DailyScreenProps) {
+  const [screen, setScreen] = useState<Screen>({ kind: "checking" });
+  const [now, setNow] = useState(0);
+
+  // The date and seed come from the player's clock, so they wait for the browser.
+  useEffect(() => {
+    const at = Date.now();
+    setScreen({ kind: "intro", seed: dailySeed(at), date: bangkokDate(at) });
+  }, []);
+  useEffect(warmEffects, []);
+
+  const play: DailyPlay | null = screen.kind === "playing" ? daily.play(screen.log, now) : null;
+  const ticking = play?.phase === "asking" && play.question.status === "open";
+
+  useEffect(() => {
+    if (!ticking) return;
+    const timer = setInterval(() => setNow(Date.now()), TICK_MS);
+    return () => clearInterval(timer);
+  }, [ticking]);
+
+  const record = (log: DailyLog, at: number) => {
+    setNow(at);
+    setScreen({ kind: "playing", log });
+    return daily.play(log, at);
+  };
+
+  const start = () => {
+    if (screen.kind !== "intro") return;
+    sound.start();
+    const at = Date.now();
+    record(daily.start(selection, screen.seed, at), at);
+  };
+
+  const answer = (text: string, el: Element | null, point?: PagePoint) => {
+    if (screen.kind !== "playing") return;
+    const at = Date.now();
+    const after = record(daily.answer(screen.log, text, at), at);
+    const question = after.phase === "asking" ? after.question : null;
+    if (question?.status === "hit") {
+      sound.right();
+      answerEffect(el, point);
+    } else if (question?.status === "open") {
+      sound.wrong();
+    }
+  };
+
+  /** Moves past the question on screen: `skip` first locks an open one with 0 points. */
+  const moveOn = (skip: boolean) => {
+    if (screen.kind !== "playing") return;
+    const at = Date.now();
+    const after = record(daily.next(skip ? daily.skip(screen.log, at) : screen.log, at), at);
+    if (after.phase === "finished") sound.guess();
+    else sound.answer();
+  };
+
+  const reset = () => {
+    const at = Date.now();
+    setScreen({ kind: "intro", seed: dailySeed(at), date: bangkokDate(at) });
+  };
+
+  const startButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (screen.kind !== "intro") return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Enter" || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.target instanceof HTMLButtonElement) return;
+      event.preventDefault();
+      startEffect(startButton.current);
+      start();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [screen]);
+
+  if (screen.kind === "checking") return <Shell>{null}</Shell>;
+
+  if (screen.kind === "intro") {
+    return (
+      <Shell>
+        <h1 className="mt-10 text-3xl sm:text-[2.75rem]">ตอบให้แรร์</h1>
+        <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-muted">
+          <span className="title-tag">Bleach</span>
+          <span>ประจำวันที่ {screen.date}</span>
+        </p>
+        <div className="mt-5 space-y-3 text-lg">
+          <p>
+            {QUESTIONS_PER_DAILY} คำถาม ข้อละ {QUESTION_MS / 1000} วินาที พิมพ์ชื่อที่นึกออกเป็นภาษาไทย โรมาจิ หรืออังกฤษก็ได้
+          </p>
+          <p>ตอบชื่อไหนที่ถูกก็ได้แต้ม แต่ชื่อยิ่งแรร์ยิ่งได้มาก ตอบผิดไม่เสียแต้ม ลองใหม่ได้จนกว่าจะหมดเวลา</p>
+        </div>
+        <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-2" aria-label="แต้มของแต่ละระดับความแรร์">
+          {RARITIES.map((rarity) => (
+            <li key={rarity} className="flex items-center gap-2 text-sm">
+              <RarityBadge rarity={rarity} />
+              <span className="num text-muted">{RARITY[rarity].points} แต้ม</span>
+            </li>
+          ))}
+        </ul>
+        <BigButton ref={startButton} onClick={start} fx={startEffect}>
+          เริ่มเลย
+        </BigButton>
+      </Shell>
+    );
+  }
+
+  if (!play) return null;
+  if (play.phase === "finished") {
+    return (
+      <Shell>
+        <Result play={play} onAgain={reset} />
+      </Shell>
+    );
+  }
+
+  const { question } = play;
+  const status = (
+    <span className="flex items-center gap-2 whitespace-nowrap">
+      <span className="progress-chip" role="progressbar" aria-valuemin={1} aria-valuemax={QUESTIONS_PER_DAILY} aria-valuenow={question.number} aria-label={`ข้อ ${question.number} จาก ${QUESTIONS_PER_DAILY}`}>
+        <span className="num" aria-hidden="true">
+          <span className="progress-now">{question.number}</span>
+          <span className="progress-total">/{QUESTIONS_PER_DAILY}</span>
+        </span>
+        <span className="progress-track" aria-hidden="true">
+          <span className="progress-fill" style={{ transform: `scaleX(${question.number / QUESTIONS_PER_DAILY})` }} />
+        </span>
+      </span>
+      <span className="score-chip num inline-flex">{play.total} แต้ม</span>
+    </span>
+  );
+
+  return (
+    <Shell status={status} onReset={reset} crowded>
+      <QuestionView key={question.number} question={question} now={now} onAnswer={answer} onMoveOn={moveOn} />
+    </Shell>
+  );
+}
+
+function QuestionView({
+  question,
+  now,
+  onAnswer,
+  onMoveOn,
+}: {
+  question: AskedQuestion;
+  now: number;
+  onAnswer: (text: string, el: Element | null, point?: PagePoint) => void;
+  onMoveOn: (skip: boolean) => void;
+}) {
+  const [text, setText] = useState("");
+  const field = useRef<HTMLDivElement>(null);
+  const input = useRef<HTMLInputElement>(null);
+  const misses = question.tries.filter((t) => t.kind === "miss");
+  const lastTry = question.tries.at(-1);
+  const open = question.status === "open";
+  const last = question.number === QUESTIONS_PER_DAILY;
+
+  // Each miss shakes the field and leaves the name selected, so the next guess types over it.
+  useEffect(() => {
+    if (misses.length === 0) return;
+    input.current?.select();
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      field.current?.animate(
+        [{ translate: "0" }, { translate: "-6px 0" }, { translate: "5px 0" }, { translate: "-3px 0" }, { translate: "2px 0" }, { translate: "0" }],
+        { duration: 380, easing: "cubic-bezier(0.16, 1, 0.3, 1)" },
+      );
+    }
+  }, [misses.length]);
+
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (text.trim() !== "") onAnswer(text, field.current);
+  };
+
+  const left = question.status === "open" ? question.deadline - now : question.status === "hit" ? question.deadline - question.hit.at : 0;
+
+  return (
+    <>
+      <p className="mt-6 flex items-center gap-2">
+        <span className="title-tag">{question.title.name}</span>
+        <span className="text-xs text-muted">
+          ข้อ {question.number} จาก {QUESTIONS_PER_DAILY}
+        </span>
+      </p>
+      <h2 className="mt-3 max-w-none text-2xl text-pretty">{question.question}</h2>
+      <Timer left={left} />
+
+      <form onSubmit={submit} className="mt-6">
+        <div
+          ref={field}
+          className="answer-field"
+          data-state={!open ? "locked" : lastTry?.kind === "miss" && lastTry.text === text ? "miss" : undefined}
+        >
+          <input
+            ref={input}
+            type="text"
+            value={question.status === "hit" ? question.hit.text : text}
+            onChange={(event) => setText(event.target.value)}
+            disabled={!open}
+            placeholder="พิมพ์ชื่อ ภาษาไทยหรือโรมาจิ"
+            aria-label="คำตอบ"
+            autoComplete="off"
+            autoCorrect="off"
+            autoCapitalize="off"
+            spellCheck={false}
+            enterKeyHint="send"
+            autoFocus
+          />
+          {open ? (
+            <button type="submit" className="stock stock--primary">
+              ส่ง
+            </button>
+          ) : null}
+        </div>
+      </form>
+
+      <div role="status" className="mt-4 space-y-3">
+        {question.status === "hit" ? <HitPanel hit={question.hit} /> : null}
+        {question.status === "timeout" ? <p className="miss-note text-lg">หมดเวลา ข้อนี้ได้ 0 แต้ม</p> : null}
+        {open && lastTry?.kind === "miss" ? (
+          <>
+            <p className="miss-note">ไม่มี “{lastTry.text}” ในคำตอบข้อนี้</p>
+            {lastTry.suggestions.length > 0 ? (
+              <div>
+                <p className="text-sm">หรือหมายถึง</p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {lastTry.suggestions.map((s) => (
+                    <button
+                      key={s.text}
+                      type="button"
+                      className="suggest-chip"
+                      onClick={(event) => {
+                        setText(s.text);
+                        onAnswer(s.text, event.currentTarget, pressPoint(event));
+                      }}
+                    >
+                      {s.text}
+                      {s.name !== s.text ? <span className="suggest-chip-sub">{s.name}</span> : null}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+          </>
+        ) : null}
+        {open && !lastTry ? <p className="text-xs text-muted">กด Enter เพื่อส่ง ตอบผิดไม่เสียแต้ม</p> : null}
+      </div>
+
+      {misses.length > 0 ? (
+        <div className="mt-6">
+          <p className="text-xs text-muted">ลองแล้ว {misses.length} ครั้ง ไม่เสียแต้ม</p>
+          <ul className="mt-2 flex flex-wrap gap-2">
+            {misses.map((miss, i) => (
+              <li key={i} className="try-chip">
+                <Cross />
+                <s>{miss.text}</s>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
+      {open ? (
+        <div className="mt-10 flex items-center justify-between border-t border-rule pt-4">
+          <span className="text-xs text-muted">ตอบผิดได้ไม่จำกัดจนกว่าจะหมดเวลา</span>
+          <button
+            type="button"
+            className="text-button"
+            onClick={(event) => {
+              if (last) finishEffect(event.currentTarget, pressPoint(event));
+              else nextEffect(event.currentTarget);
+              onMoveOn(true);
+            }}
+          >
+            ข้ามข้อนี้
+          </button>
+        </div>
+      ) : (
+        <BigButton onClick={() => onMoveOn(false)} fx={last ? finishEffect : nextEffect} autoFocus>
+          {last ? "ดูผล" : "ข้อต่อไป"}
+        </BigButton>
+      )}
+    </>
+  );
+}
+
+function Timer({ left }: { left: number }) {
+  const clamped = Math.min(QUESTION_MS, Math.max(0, left));
+  const seconds = Math.ceil(clamped / 1000);
+  return (
+    <div className="timer mt-4" data-low={seconds <= 10 || undefined} role="timer" aria-label={`เหลือ ${seconds} วินาที`}>
+      <div className="timer-track">
+        <div className="timer-fill" style={{ transform: `scaleX(${clamped / QUESTION_MS})` }} />
+      </div>
+      <span className="timer-num" aria-hidden="true">
+        {seconds} วิ
+      </span>
+    </div>
+  );
+}
+
+function RarityBadge({ rarity, big = false }: { rarity: Rarity; big?: boolean }) {
+  return (
+    <span className={big ? "rarity rarity--big" : "rarity"} data-rarity={rarity}>
+      {RARITY[rarity].label}
+    </span>
+  );
+}
+
+/** The quiet hit: the rarity, its points, the canonical name and one Latin name under it. */
+function HitPanel({ hit }: { hit: HitTry }) {
+  const { names, rarity } = hit.answer;
+  const latin = names.find((name) => /[a-z]/i.test(name));
+  return (
+    <section className="hit-panel" data-rarity={rarity}>
+      <div className="flex items-center justify-between gap-4">
+        <RarityBadge rarity={rarity} big />
+        <span className="hit-points num">+{hit.points}</span>
+      </div>
+      <p className="mt-4 text-xl font-semibold">
+        {names[0]}
+        {latin ? <span className="block text-sm font-normal text-muted">{latin}</span> : null}
+      </p>
+      <p className="mt-2 text-sm text-ink-2">{HIT_LINES[rarity]}</p>
+    </section>
+  );
+}
+
+function Cross() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 20 20" className="mark" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round">
+      <path d="M5 5l10 10M15 5L5 15" />
+    </svg>
+  );
+}
+
+function Result({ play, onAgain }: { play: FinishedDailyPlay; onAgain: () => void }) {
+  return (
+    <div>
+      <section className="sheet--gold mt-8 rounded-card p-6 sm:p-8">
+        <p className="font-semibold">ตอบให้แรร์ · {bangkokDate(play.log.startedAt)}</p>
+        <p className="guess">
+          {play.total}
+          <span className="text-2xl">/{MAX_POINTS}</span>
+        </p>
+        <ResultHeading className="mt-4 max-w-none text-3xl">{play.band.title}</ResultHeading>
+        <p className="mt-2 text-lg">{play.band.line}</p>
+      </section>
+      <PlayAgainBar onClick={onAgain} />
+    </div>
+  );
+}

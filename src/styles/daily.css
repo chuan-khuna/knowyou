@@ -1,0 +1,264 @@
+/* The daily's question screen: the title tag, the timer, the answer field, the miss and its suggestions,
+   the tries so far, the rarity badge and the hit panel. */
+@layer components {
+  .title-tag {
+    display: inline-flex;
+    align-items: center;
+    height: 26px;
+    padding: 0 var(--space-sm);
+    border-radius: var(--radius-pill);
+    background: color-mix(in oklch, var(--color-accent-2) 12%, var(--color-card));
+    color: color-mix(in oklch, var(--color-accent-2) 72%, var(--color-ink));
+    font-size: var(--text-xs);
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--color-accent-2) 35%, transparent);
+  }
+
+  /* The time left as a mint bar that empties, coral in its last 10 seconds. */
+  .timer {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  .timer-track {
+    flex: 1;
+    height: 10px;
+    overflow: hidden;
+    border-radius: var(--radius-pill);
+    background: var(--color-paper-3);
+  }
+
+  .timer-fill {
+    height: 100%;
+    border-radius: var(--radius-pill);
+    background: var(--color-mint);
+    transform-origin: left;
+    transition: transform 250ms linear;
+  }
+
+  .timer-num {
+    min-width: 3.2em;
+    text-align: right;
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .timer[data-low] .timer-fill {
+    background: var(--color-accent-3);
+  }
+
+  .timer[data-low] .timer-num {
+    color: color-mix(in oklch, var(--color-accent-3) 70%, var(--color-ink));
+  }
+
+  /* The answer field: the .stepper's card stock with the send button inside. */
+  .answer-field {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    min-height: 60px;
+    padding: var(--space-2xs) var(--space-2xs) var(--space-2xs) var(--space-md);
+    border: 2px solid var(--color-line);
+    border-radius: var(--radius-input);
+    background: var(--color-card);
+    box-shadow: 3px 4px 0 0 var(--color-drop);
+  }
+
+  .answer-field:has(input:focus-visible) {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  .answer-field input {
+    flex: 1;
+    min-width: 0;
+    padding: var(--space-xs) 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-ink);
+    font-size: var(--text-lg);
+    outline: none;
+  }
+
+  .answer-field input::placeholder {
+    color: color-mix(in oklch, var(--color-muted) 70%, var(--color-card));
+  }
+
+  .answer-field .stock {
+    --drop-x: 2px;
+    --drop-y: 2px;
+    flex: none;
+    width: auto;
+    min-height: 46px;
+    padding: 0 var(--space-md);
+    border-radius: 10px;
+  }
+
+  .answer-field[data-state="miss"] {
+    border-color: var(--color-error);
+    box-shadow: 3px 4px 0 0 color-mix(in oklch, var(--color-accent-3) 45%, var(--color-drop));
+  }
+
+  .answer-field[data-state="locked"] {
+    background: var(--color-paper-2);
+    box-shadow: none;
+    translate: 3px 4px;
+  }
+
+  .miss-note {
+    color: color-mix(in oklch, var(--color-accent-3) 70%, var(--color-ink));
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  /* A "did you mean" name: small card stock, the bank's spelling over the canonical Thai name. */
+  .suggest-chip {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 6px 14px;
+    border: 2px solid var(--color-line);
+    border-radius: 12px;
+    background: var(--color-card);
+    color: var(--color-ink);
+    font-weight: 600;
+    line-height: 1.35;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 2px 3px 0 0 var(--color-drop);
+    transition:
+      translate var(--dur-micro) var(--ease-spring),
+      box-shadow var(--dur-micro) var(--ease-spring);
+  }
+
+  .suggest-chip:hover {
+    translate: -1px -1px;
+    box-shadow: 3px 4px 0 0 var(--color-drop);
+  }
+
+  .suggest-chip:active {
+    translate: 2px 3px;
+    box-shadow: none;
+  }
+
+  .suggest-chip-sub {
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+    font-weight: 400;
+  }
+
+  /* A miss so far: a struck-through name on a muted pill. */
+  .try-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    height: 28px;
+    padding: 0 10px;
+    border-radius: var(--radius-pill);
+    background: var(--color-paper-2);
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+    box-shadow: inset 0 0 0 1px var(--color-rule);
+  }
+
+  .try-chip s {
+    text-decoration-color: color-mix(in oklch, var(--color-accent-3) 70%, transparent);
+    text-decoration-thickness: 2px;
+  }
+
+  .try-chip .mark {
+    width: 12px;
+    height: 12px;
+    color: var(--color-accent-3);
+  }
+
+  .text-button {
+    padding: var(--space-xs);
+    border: 0;
+    background: none;
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--color-rule);
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+
+  .text-button:hover {
+    color: var(--color-ink);
+    text-decoration-color: currentColor;
+  }
+
+  /* A rarity, N to UR, as a solid label in its tone. */
+  .rarity {
+    --rarity: var(--color-rarity-1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 24px;
+    padding: 0 var(--space-xs);
+    border-radius: 8px;
+    background: var(--rarity);
+    color: var(--color-rarity-ink);
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .rarity[data-rarity="2"] { --rarity: var(--color-rarity-2); }
+  .rarity[data-rarity="3"] { --rarity: var(--color-rarity-3); }
+  .rarity[data-rarity="4"] { --rarity: var(--color-rarity-4); color: var(--color-accent-ink); }
+  .rarity[data-rarity="5"] { --rarity: var(--color-rarity-5); }
+
+  .rarity--big {
+    min-width: 72px;
+    height: 44px;
+    padding: 0 14px;
+    border-radius: 12px;
+    font-size: 24px;
+  }
+
+  /* The hit: the rarity and its points on a card tinted by the rarity. */
+  .hit-panel {
+    --rarity: var(--color-rarity-1);
+    padding: var(--space-lg);
+    border: 2px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background: color-mix(in oklch, var(--rarity) 10%, var(--color-card));
+    box-shadow: 3px 4px 0 0 color-mix(in oklch, var(--rarity) 45%, var(--color-drop));
+  }
+
+  .hit-panel[data-rarity="2"] { --rarity: var(--color-rarity-2); }
+  .hit-panel[data-rarity="3"] { --rarity: var(--color-rarity-3); }
+  .hit-panel[data-rarity="4"] { --rarity: var(--color-rarity-4); }
+  .hit-panel[data-rarity="5"] { --rarity: var(--color-rarity-5); }
+
+  .hit-points {
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    font-weight: 600;
+    color: color-mix(in oklch, var(--rarity) 75%, var(--color-ink));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hit-panel {
+      animation: hit-pop var(--dur-long) var(--ease-spring) backwards;
+    }
+  }
+
+  @keyframes hit-pop {
+    from {
+      scale: 0.9;
+      opacity: 0;
+    }
+  }
+}

@@ -13,6 +13,7 @@ All CSS lives in `src/styles/`. `src/app/layout.tsx` imports one file, `src/styl
 | `controls.css` | The drawn controls: card-stock buttons and their variants (`.stock`, `.option`, `.num` presets, `.game-card`), the settings row and its switch (`.toggle-row`, `.switch`), the number and seed fields (`.stepper`), and the province select (`.select`); also the icon button, the theme switch (`.theme-switch`) and the seed chip. `.icon-button`, `.theme-switch`, `.switch` and `.seed-chip` set `--fx-tone` for the drawn effects (`drawn-effects.md`) |
 | `surfaces.css` | The confidence meter, paper sheets, the cue, the guess figure, the quiz's right and wrong colours, links, the mock ads (`.mock-ad`, its tones, its `--fx-tone` for the drawn effects, and its motion, which sits inside `prefers-reduced-motion: no-preference`) |
 | `map.css` | The province map, live and on the result |
+| `daily.css` | The daily's question screen: the title tag, the timer, the answer field, the miss and its "did you mean" chips, the tries so far, the rarity badge (`.rarity`, tinted by `--color-rarity-1` to `--color-rarity-5` from `tokens.css`) and the hit panel |
 
 ## The drawn look
 
