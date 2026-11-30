@@ -55,6 +55,18 @@ describe("reading open-questions.json", () => {
     expect(dailyIssues(raw)).toEqual(['espada-member: "Tōshirō" and "Toshiro" read the same']);
   });
 
+  test("reports a name that, read in the other order, is another answer's name", () => {
+    const raw = [{ ...question, rarity4: [["ชิฟเฟอร์ อุลคิ", "Cifer Ulquiorra"]] }];
+    expect(dailyIssues(raw)).toEqual([
+      'espada-member: "Ulquiorra Cifer" read in the other order is "Cifer Ulquiorra"',
+      'espada-member: "Cifer Ulquiorra" read in the other order is "Ulquiorra Cifer"',
+    ]);
+  });
+
+  test("accepts one answer listing its name in both orders", () => {
+    expect(dailyIssues([{ ...question, rarity4: [["ฮิตสึกายะ โทชิโร่", "โทชิโร่ ฮิตสึกายะ", "Tōshirō Hitsugaya", "Hitsugaya Tōshirō"]] }])).toEqual([]);
+  });
+
   test("reports a name with no letters or digits", () => {
     expect(dailyIssues([{ ...question, rarity4: [["ยามี่", "!!"]] }])).toEqual(['espada-member: "!!" has no letters or digits']);
   });

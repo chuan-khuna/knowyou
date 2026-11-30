@@ -25,12 +25,12 @@ const ANSWERS = {
   rarity5: [["อาโรนิเอโร่ อาร์รูรูเอรี", "Aaroniero Arruruerie", "Aaroniero"]],
 };
 
-function fixtureTitle(id: string, count: number) {
+function fixtureTitle(id: string, count: number, answers: Record<string, string[][]> = ANSWERS) {
   const raw = Array.from({ length: count }, (_, i) => ({
     id: `q${String(i).padStart(2, "0")}`,
     question: `บอกชื่อตัวละคร 1 คน (${i})`,
     source: `https://example.org/${i}`,
-    ...ANSWERS,
+    ...answers,
   }));
   return { id, name: id.toUpperCase(), questions: parseOpenQuestions(raw) };
 }
@@ -92,6 +92,138 @@ describe("marking", () => {
   test("a wrong name far from every answer suggests nothing", () => {
     const question = afterTry("Kenpachi Zaraki");
     expect(question.tries).toEqual([{ kind: "miss", text: "Kenpachi Zaraki", at: T0 + 1000, suggestions: [] }]);
+  });
+});
+
+/** Akatsuki, with two Uchihas: each lists its full name in one order only, and Itachi lists his given name too. */
+const AKATSUKI = {
+  rarity1: [["อุจิวะ อิทาจิ", "อิทาจิ", "Itachi Uchiha", "Itachi"], ["โฮชิงากิ คิซาเมะ", "Kisame Hoshigaki"]],
+  rarity2: [["เดดาระ", "Deidara"], ["ซาโซริ", "Sasori"]],
+  rarity3: [["อุจิวะ โอบิโตะ", "Obito Uchiha"]],
+  rarity4: [],
+  rarity5: [["คาคุสึ", "Kakuzu"]],
+};
+
+/** The play's first question after one try at `text`, from a daily whose every question has `answers`. */
+function firstTry(answers: Record<string, string[][]>, text: string): AskedQuestion {
+  const one = createDaily([fixtureTitle("one", 7, answers)]);
+  return asking(one.play(one.answer(one.start(["one"], 0, T0), text, T0 + 1000), T0 + 1000));
+}
+
+/** The canonical names a miss at `text` offers, in order; throws on a hit. */
+function offered(answers: Record<string, string[][]>, text: string): string[] {
+  const question = firstTry(answers, text);
+  const miss = question.tries.at(-1);
+  if (question.status !== "open" || miss?.kind !== "miss") throw new Error(`"${text}" scored`);
+  return miss.suggestions.map((s) => s.name);
+}
+
+describe("name parts and order", () => {
+  test.each([
+    ["Thai, given name first", "อิทาจิ อุจิวะ", "อุจิวะ อิทาจิ"],
+    ["romaji, family name first", "Uchiha Itachi", "อุจิวะ อิทาจิ"],
+    ["romaji, family name first, in any case and spacing", " uchiha  OBITO ", "อุจิวะ โอบิโตะ"],
+    ["Thai, family name last", "คิซาเมะ โฮชิงากิ", "โฮชิงากิ คิซาเมะ"],
+  ])("a full name in the other order scores: %s", (_, text, canonical) => {
+    const question = firstTry(AKATSUKI, text);
+    expect(question.status).toBe("hit");
+    expect(question.status === "hit" && question.hit.answer.names[0]).toBe(canonical);
+  });
+
+  test.each([
+    ["in Thai", "อุจิวะ", ["อุจิวะ อิทาจิ", "อุจิวะ โอบิโตะ"]],
+    ["in romaji", "Uchiha", ["Itachi Uchiha", "Obito Uchiha"]],
+  ])("a family name two answers share offers both and scores neither, %s", (_, text, chips) => {
+    const question = firstTry(AKATSUKI, text);
+    expect(question.status).toBe("open");
+    // Each chip carries the name the bank lists with that part, so picking it scores.
+    expect(question.tries).toEqual([
+      {
+        kind: "miss",
+        text,
+        at: T0 + 1000,
+        suggestions: [
+          { text: chips[0]!, name: "อุจิวะ อิทาจิ" },
+          { text: chips[1]!, name: "อุจิวะ โอบิโตะ" },
+        ],
+      },
+    ]);
+  });
+
+  test("picking a family name's chip scores its answer", () => {
+    const one = createDaily([fixtureTitle("one", 7, AKATSUKI)]);
+    const missed = one.answer(one.start(["one"], 0, T0), "Uchiha", T0 + 1000);
+    const miss = asking(one.play(missed, T0 + 1000)).tries[0]!;
+    const obito = miss.kind === "miss" ? miss.suggestions.find((s) => s.name === "อุจิวะ โอบิโตะ")! : null;
+    expect(asking(one.play(one.answer(missed, obito!.text, T0 + 2000), T0 + 2000))).toMatchObject({ status: "hit", points: 7 });
+  });
+
+  test("a given name only one answer carries is offered, not scored, unless the bank lists it", () => {
+    expect(offered(AKATSUKI, "Obito")).toEqual(["อุจิวะ โอบิโตะ"]);
+    expect(offered(AKATSUKI, "โอบิโตะ")).toEqual(["อุจิวะ โอบิโตะ"]);
+    expect(offered(AKATSUKI, "Kisame")).toEqual(["โฮชิงากิ คิซาเมะ"]);
+    for (const listed of ["อิทาจิ", "Itachi"]) expect(firstTry(AKATSUKI, listed)).toMatchObject({ status: "hit", points: 1 });
+  });
+
+  test("a part shorter than 2 letters is ignored", () => {
+    const hunters = {
+      rarity1: [["ซองจินอู", "Sung Jinwoo", "Jinwoo"], ["ชาแฮอิน", "Cha Hae-In"]],
+      rarity2: [["อีจูฮี", "Lee Joohee", "I Juhui"]],
+      rarity3: [["อีโบรา", "Lee Bora", "I Bora"]],
+      rarity4: [["ยูจินโฮ", "Yoo Jinho"]],
+      rarity5: [["โกกุนฮี", "Go Gunhee"]],
+    };
+    expect(offered(hunters, "I")).toEqual([]);
+    expect(offered(hunters, "Lee")).toEqual(["อีจูฮี", "อีโบรา"]);
+    expect(offered(hunters, "Go")).toEqual(["โกกุนฮี"]);
+  });
+
+  test("a family name more answers share than the chips hold offers none of them, so no chip is a free pick from the group", () => {
+    const clan = {
+      rarity1: [["อุจิวะ ซาสึเกะ", "Sasuke Uchiha"], ["อุจิวะ อิทาจิ", "Itachi Uchiha"]],
+      rarity2: [["อุจิวะ ชิซุย", "Shisui Uchiha"]],
+      rarity3: [],
+      rarity4: [["อุจิวะ คางามิ", "Kagami Uchiha"]],
+      rarity5: [["อุจิวะ ฮิคาคุ", "Hikaku Uchiha"], ["อุจิวะ เท็กกะ", "Tekka Uchiha"]],
+    };
+    expect(offered(clan, "Uchiha")).toEqual([]);
+    expect(offered(clan, "อุจิวะ")).toEqual([]);
+    expect(offered(clan, "Shisui")).toEqual(["อุจิวะ ชิซุย"]);
+    expect(offered(clan, "Uchiha Shisu")).toEqual(["อุจิวะ ชิซุย"]);
+  });
+
+  test("the chips' order is the same whichever rarity each answer has", () => {
+    const shuffled = { rarity1: AKATSUKI.rarity5, rarity2: AKATSUKI.rarity3, rarity3: AKATSUKI.rarity1, rarity4: [], rarity5: AKATSUKI.rarity2 };
+    for (const text of ["Uchiha", "อุจิวะ", "Uchiha Itachii", "Itachi Uchia"]) expect(offered(shuffled, text)).toEqual(offered(AKATSUKI, text));
+    expect(offered(AKATSUKI, "Uchiha")).toEqual(["อุจิวะ อิทาจิ", "อุจิวะ โอบิโตะ"]);
+  });
+
+  test("close names come before farther ones, then in Thai order of the canonical name, never by rarity", () => {
+    const near = {
+      rarity1: [["ซาโซริ", "Sasori"]],
+      rarity2: [["ซาโซระ", "Sasoru"]],
+      rarity3: [["ชาโซริ", "Shasori"]],
+      rarity4: [["คาคุสึ", "Kakuzu"]],
+      rarity5: [["อาซาโซริ", "Asasori"], ["เดดาระ", "Deidara"]],
+    };
+    // Sasori and Sasoru are each one edit from "Sasor": Thai order puts ซาโซระ (R) before ซาโซริ (N).
+    expect(offered(near, "Sasor")).toEqual(["ซาโซระ", "ซาโซริ"]);
+    // Sasori is one edit from "Sasorii", the other three two: Thai order puts ชาโซริ (SR) before ซาโซระ (R), and อาซาโซริ misses the cut.
+    expect(offered(near, "Sasorii")).toEqual(["ซาโซริ", "ชาโซริ", "ซาโซระ"]);
+  });
+
+  test("a name read in the other order never shadows another answer's listed name", () => {
+    // Two answers whose names are each other's reverse: the bank refuses this, so the questions are built by hand.
+    const answers = [
+      { names: ["ไคโตะ โซระ", "Kaito Sora"], rarity: 1 },
+      { names: ["โซระ ไคโตะ", "Sora Kaito"], rarity: 5 },
+    ] as const;
+    const questions = Array.from({ length: 7 }, (_, i) => ({ id: `q${i}`, question: "บอกชื่อ 1 คน", source: "https://example.org", answers }));
+    const one = createDaily([{ id: "one", name: "ONE", questions }]);
+    for (const [text, canonical] of [["Sora Kaito", "โซระ ไคโตะ"], ["Kaito Sora", "ไคโตะ โซระ"], ["โซระ ไคโตะ", "โซระ ไคโตะ"]]) {
+      const question = asking(one.play(one.answer(one.start(["one"], 0, T0), text!, T0 + 1000), T0 + 1000));
+      expect(question.status === "hit" && question.hit.answer.names[0]).toBe(canonical!);
+    }
   });
 });
 

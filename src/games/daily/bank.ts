@@ -1,4 +1,4 @@
-import { normalizeName } from "@/games/daily/names";
+import { normalizeName, reversedName } from "@/games/daily/names";
 import { RARITIES, type MixedAnswer, type MixedQuestion, type OpenAnswer, type OpenQuestion, type TitleTag } from "@/games/daily/question";
 
 /** The fewest answers an open question may have. */
@@ -16,8 +16,8 @@ const WRONG_VERB = "ตั้งชื่อ";
  * Every problem with a title's open-questions.json, empty when it is fit to
  * ship: the shape, repeated ids, a prompt that says ตั้งชื่อ (coin a name) for
  * บอกชื่อ (tell the name), too few answers or rarities, a name that two answers
- * (or one answer twice) spell alike once normalized, and a source that isn't
- * an https URL.
+ * (or one answer twice) spell alike once normalized, a name that read in the
+ * other order spells another answer's, and a source that isn't an https URL.
  */
 export function dailyIssues(raw: unknown): string[] {
   return read(raw, titleQuestion).issues;
@@ -145,13 +145,26 @@ function read<Q>(raw: unknown, kind: Kind<Q>): { questions: Q[]; issues: string[
     if (!rarities.has(1)) issue("rarity1 is empty");
     if (rarities.size < MIN_RARITIES) issue(`answers in ${rarities.size} rarities, needs ${MIN_RARITIES}`);
 
-    const spelled = new Map<string, string>();
-    for (const name of answers.flatMap((a) => a.names)) {
-      const key = normalizeName(name);
-      const earlier = spelled.get(key);
-      if (key === "") issue(`"${name}" has no letters or digits`);
-      else if (earlier !== undefined) issue(`"${earlier}" and "${name}" read the same`);
-      else spelled.set(key, name);
+    const spelled = new Map<string, { name: string; answer: OpenAnswer }>();
+    for (const answer of answers) {
+      for (const name of answer.names) {
+        const key = normalizeName(name);
+        const earlier = spelled.get(key);
+        if (key === "") issue(`"${name}" has no letters or digits`);
+        else if (earlier !== undefined) issue(`"${earlier.name}" and "${name}" read the same`);
+        else spelled.set(key, { name, answer });
+      }
+    }
+    // A name read in the other order scores too, so it must not read as another answer's name.
+    const turned = new Map<string, { name: string; answer: OpenAnswer }>();
+    for (const answer of answers) {
+      for (const name of answer.names) {
+        const key = reversedName(name);
+        if (key === null) continue;
+        const clash = [spelled.get(key), turned.get(key)].find((other) => other !== undefined && other.answer !== answer);
+        if (clash) issue(`"${name}" read in the other order is "${clash.name}"`);
+        else if (!turned.has(key)) turned.set(key, { name, answer });
+      }
     }
 
     questions.push(kind.finish(q, { id: at, question: String(q.question), answers }, issue));

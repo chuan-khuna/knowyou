@@ -68,6 +68,8 @@ A title's daily bank is `src/games/<slug>/open-questions.json`. The same script 
    - It requires one name of each answer in that page's text.
    - It compares names as whole words, ignoring case, long-vowel marks, spaces and hyphens. "Gokakyu" finds "Gōkakyū"; "Nel" does not find "channel".
 3. If an answer fails, add the spelling the page uses as an alias. If no spelling is on the page, drop the answer.
+   - You need not list a full name in both orders. The daily reads อิทาจิ อุจิวะ as อุจิวะ อิทาจิ, and `dailyIssues` reports a name that, read in the other order, is another answer's.
+   - A given or family name alone does not score. A miss offers the answers that carry it. List it as an alias only when fans call the character by it, such as อิทาจิ.
 4. Ship only when the check prints `N/N open questions`. When `questions.json` exists too, the check also prints its quote count.
 5. Run `bun scripts/quiz-sources.ts rarity <slug>`. The command does not edit the bank.
    - For each answer, it counts the saved pages that mention any of its names.

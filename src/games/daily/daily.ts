@@ -8,7 +8,7 @@
 
 import { bandFor, type ScoreBand } from "@/games/quiz";
 import { RESULT_BANDS } from "@/games/daily/bands";
-import { nearest, normalizeName, type Spelling } from "@/games/daily/names";
+import { createMarker, type Marker } from "@/games/daily/names";
 import { MIXED, RARITY, type DailyTitle, type MixedAnswer, type MixedQuestion, type OpenAnswer, type OpenQuestion, type TitleTag } from "@/games/daily/question";
 
 export const QUESTIONS_PER_DAILY = 7;
@@ -32,7 +32,7 @@ export interface DailyLog {
   readonly events: readonly DailyEvent[];
 }
 
-/** A close name offered after a miss. */
+/** A name offered after a miss: close to what was typed, or carrying the given or family name typed. Never its rarity. */
 export interface Suggestion {
   /** The name as the bank spells it; submitting it scores. */
   readonly text: string;
@@ -114,11 +114,6 @@ export interface Daily {
   play(log: DailyLog, now: number): DailyPlay;
 }
 
-interface Marking {
-  readonly byKey: ReadonlyMap<string, DailyAnswer>;
-  readonly spellings: readonly Spelling[];
-}
-
 type DailyQuestion = OpenQuestion | MixedQuestion;
 
 /**
@@ -142,21 +137,18 @@ export function createDaily(titles: readonly DailyTitle[], mixed: readonly Mixed
   }
   const mixedCycle = cycleOf(MIXED.id, mixed);
 
-  const markings = new Map<DailyQuestion, Marking>();
-  const markingOf = (question: DailyQuestion): Marking => {
-    let marking = markings.get(question);
-    if (!marking) {
-      const spellings = question.answers.flatMap((answer) => answer.names.map((text) => ({ key: normalizeName(text), text, answer })));
-      markings.set(question, (marking = { byKey: new Map(spellings.map((s) => [s.key, s.answer])), spellings }));
-    }
-    return marking;
+  const markers = new Map<DailyQuestion, Marker<DailyAnswer>>();
+  const markerOf = (question: DailyQuestion): Marker<DailyAnswer> => {
+    let marker = markers.get(question);
+    if (!marker) markers.set(question, (marker = createMarker<DailyAnswer>(question.answers)));
+    return marker;
   };
 
   const mark = (question: DailyQuestion, text: string, at: number): DailyTry => {
-    const { byKey, spellings } = markingOf(question);
-    const answer = byKey.get(normalizeName(text));
+    const marker = markerOf(question);
+    const answer = marker.mark(text);
     if (answer) return { kind: "hit", text, at, answer, points: RARITY[answer.rarity].points };
-    const suggestions = nearest(text, spellings).map((s) => ({ text: s.text, name: s.answer.names[0] }));
+    const suggestions = marker.suggest(text).map((s) => ({ text: s.text, name: s.answer.names[0] }));
     return { kind: "miss", text, at, suggestions };
   };
 
