@@ -23,7 +23,7 @@ export type DailyEvent =
   | { readonly kind: "next"; readonly at: number };
 
 export interface DailyLog {
-  /** Title ids, such as ["bleach"]. */
+  /** The title selection's ids, sorted, such as ["bleach", "naruto"]. */
   readonly selection: readonly string[];
   readonly seed: number;
   /** When the first question opened, in ms since the epoch. */
@@ -90,7 +90,11 @@ export type DailyPlay = AskingDailyPlay | FinishedDailyPlay;
 
 export interface Daily {
   readonly titles: readonly DailyTitle[];
-  /** A new play's log. Throws on an empty selection, or a title that is unknown or listed twice. */
+  /**
+   * A new play's log. The selection is a set, kept sorted, so the same titles
+   * in any order give the same play. Throws on an empty selection, or a title
+   * that is unknown or listed twice.
+   */
   start(selection: readonly string[], seed: number, at: number): DailyLog;
   /** Records a typed answer. A try on a locked question or after its deadline is ignored. */
   answer(log: DailyLog, text: string, at: number): DailyLog;
@@ -109,13 +113,13 @@ interface Marking {
 
 /** Throws when a title is listed twice or has fewer open questions than a play asks. */
 export function createDaily(titles: readonly DailyTitle[]): Daily {
-  const cycles = new Map<string, { title: DailyTitle; cycle: readonly OpenQuestion[] }>();
+  const cycles = new Map<string, Cycle>();
   for (const title of titles) {
     if (cycles.has(title.id)) throw new Error(`title ${title.id} is listed twice`);
     if (title.questions.length < QUESTIONS_PER_DAILY) {
       throw new Error(`title ${title.id} has ${title.questions.length} open questions, a daily asks ${QUESTIONS_PER_DAILY}`);
     }
-    cycles.set(title.id, { title, cycle: cycleOf(title) });
+    cycles.set(title.id, { title, questions: cycleOf(title), turn: hash(title.id) });
   }
 
   const markings = new Map<OpenQuestion, Marking>();
@@ -137,22 +141,33 @@ export function createDaily(titles: readonly DailyTitle[]): Daily {
   };
 
   /**
-   * Seven questions spread over the selection in its order, the first titles
-   * taking any extra. A seed is a position in each title's cycle: a title
-   * that gives `take` questions a play starts at `seed * take`, so day after
-   * day walks the cycle without a repeat until it wraps.
+   * The play's seven questions. The chosen titles take turns in a fixed order,
+   * by a hash of their ids, so the order a selection lists them in never
+   * matters, and share the seven as `spread` says. Each title's questions
+   * continue its cycle from where the seeds before this one left off, so one
+   * selection's seeds in a row walk every cycle with no gap and no repeat: a
+   * title's question comes back only after its others. The seven are then put
+   * in a seeded order, so the first question isn't always the same title's.
    */
   const draw = (selection: readonly string[], seed: number) => {
     if (selection.length === 0) throw new Error("a daily needs at least one title");
     if (new Set(selection).size !== selection.length) throw new Error("a title is selected twice");
-    return selection.flatMap((id, i) => {
-      const entry = cycles.get(id);
-      if (!entry) throw new Error(`the daily has no title ${id}`);
-      const take = Math.floor(QUESTIONS_PER_DAILY / selection.length) + (i < QUESTIONS_PER_DAILY % selection.length ? 1 : 0);
-      const { title, cycle } = entry;
-      const from = (seed * take) % cycle.length;
-      return Array.from({ length: take }, (_, j) => ({ title, question: cycle[(from + j) % cycle.length]! }));
+    const chosen = selection.map((id) => {
+      const cycle = cycles.get(id);
+      if (!cycle) throw new Error(`the daily has no title ${id}`);
+      return cycle;
     });
+    chosen.sort((a, b) => a.turn - b.turn || (a.title.id < b.title.id ? -1 : 1));
+    // Ticket 14's seam: all anime will keep one of the seven for a mixed question.
+    const shares = spread(chosen.length, QUESTIONS_PER_DAILY, seed);
+    return chosen
+      .flatMap(({ title, questions }, i) => {
+        const { take, given } = shares[i]!;
+        return Array.from({ length: take }, (_, j) => ({ title, question: questions[(given + j) % questions.length]! }));
+      })
+      .map((drawn) => ({ drawn, key: hash(`${seed}:${drawn.title.id}:${drawn.question.id}`) }))
+      .sort((a, b) => a.key - b.key)
+      .map(({ drawn }) => drawn);
   };
 
   const play = (log: DailyLog, now: number): DailyPlay => {
@@ -199,13 +214,38 @@ export function createDaily(titles: readonly DailyTitle[]): Daily {
     titles,
     start: (selection, seed, at) => {
       draw(selection, seed);
-      return { selection: [...selection], seed, startedAt: at, events: [] };
+      return { selection: [...selection].sort(), seed, startedAt: at, events: [] };
     },
     answer: (log, text, at) => ({ ...log, events: [...log.events, { kind: "try", text, at }] }),
     skip: (log, at) => ({ ...log, events: [...log.events, { kind: "skip", at }] }),
     next: (log, at) => ({ ...log, events: [...log.events, { kind: "next", at }] }),
     play,
   };
+}
+
+/** A title in a daily: its questions in cycle order, and its turn among the chosen titles. */
+interface Cycle {
+  readonly title: DailyTitle;
+  readonly questions: readonly OpenQuestion[];
+  readonly turn: number;
+}
+
+/**
+ * How `slots` questions spread over `count` titles on `seed`, as evenly as
+ * they go. Every title gives floor(slots / count), and the rest go round the
+ * titles in turn, as many each seed as are left over, so which titles give one
+ * more moves on with the seed and over `count` seeds in a row every title
+ * gives the same. With more titles than slots, the seed picks which titles ask
+ * at all. `given` is how many the title gave on every seed before, which is
+ * where its cycle goes on from.
+ */
+function spread(count: number, slots: number, seed: number): { take: number; given: number }[] {
+  const base = Math.floor(slots / count);
+  const extra = slots % count;
+  return Array.from({ length: count }, (_, i) => ({
+    take: base + ((((i - seed * extra) % count) + count) % count < extra ? 1 : 0),
+    given: seed * base + Math.floor((seed * extra + count - 1 - i) / count),
+  }));
 }
 
 /**

@@ -7,6 +7,7 @@ import {
   dailySeed,
   parseOpenQuestions,
   type AskedQuestion,
+  type Daily,
   type DailyLog,
   type DailyPlay,
 } from "@/games/daily";
@@ -167,33 +168,102 @@ describe("a whole play", () => {
 });
 
 describe("the draw", () => {
-  const drawn = (seed: number, selection = ["alpha"]) => {
-    let log = daily.start(selection, seed, T0);
-    for (let i = 1; i <= 7; i++) log = daily.next(daily.skip(log, T0 + i), T0 + i);
-    return daily.play(log, T0 + 8).asked.map((q) => q.id);
+  /** Eight titles of 20 questions, as the home page's anime will be once Dragon Ball's are in. */
+  const ANIME = ["bleach", "dragon-ball", "haikyu", "kuroko-no-basket", "naruto", "prince-of-tennis", "reborn", "solo-leveling"];
+  const anime = createDaily(ANIME.map((id) => fixtureTitle(id, 20)));
+  /** 1 December 2026 in Bangkok, the day after launch. */
+  const DEC_1 = dailySeed(Date.parse("2026-12-01T09:00:00+07:00"));
+
+  /** The seven a play asks, in order, as title:question. */
+  const drawn = (selection: readonly string[], seed: number, from: Daily = anime) => {
+    let log = from.start(selection, seed, T0);
+    for (let i = 1; i <= 7; i++) log = from.next(from.skip(log, T0 + i), T0 + i);
+    return from.play(log, T0 + 8).asked.map((q) => `${q.title.id}:${q.id}`);
   };
+  /** How many of the seven each title asks, by title id. */
+  const shares = (selection: readonly string[], seed: number) =>
+    Object.fromEntries(selection.map((id) => [id, drawn(selection, seed).filter((q) => q.startsWith(`${id}:`)).length]));
 
-  test("seed 0 draws a fixed seven (golden)", () => {
-    expect(drawn(0)).toEqual(["q07", "q08", "q12", "q04", "q10", "q11", "q05"]);
+  test("all anime on 1 Dec 2026 asks one question from each of seven of the eight titles (golden)", () => {
+    expect(drawn(ANIME, DEC_1)).toEqual([
+      "kuroko-no-basket:q16",
+      "bleach:q03",
+      "reborn:q14",
+      "haikyu:q12",
+      "naruto:q15",
+      "prince-of-tennis:q18",
+      "solo-leveling:q18",
+    ]);
   });
 
-  test("the next seed walks on through the cycle, so a 14-question title repeats nothing until it wraps", () => {
-    const today = drawn(0);
-    const tomorrow = drawn(1);
-    expect(new Set([...today, ...tomorrow]).size).toBe(14);
-    expect(drawn(2)).toEqual(today);
+  test("one title on 1 Dec 2026 asks seven of its questions (golden)", () => {
+    expect(drawn(["naruto"], DEC_1)).toEqual(["naruto:q08", "naruto:q13", "naruto:q10", "naruto:q17", "naruto:q14", "naruto:q07", "naruto:q05"]);
   });
 
-  test("every question in a play is different and comes from the chosen title", () => {
-    const ids = drawn(3, ["beta"]);
+  test("two titles on 1 Dec 2026 ask four and three (golden)", () => {
+    expect(drawn(["bleach", "naruto"], DEC_1)).toEqual(["bleach:q15", "naruto:q11", "bleach:q10", "naruto:q00", "bleach:q14", "bleach:q08", "naruto:q04"]);
+  });
+
+  test("a selection is a set: the same titles in any order give the same play, kept sorted in the log", () => {
+    expect(drawn(["naruto", "bleach", "reborn"], DEC_1)).toEqual(drawn(["reborn", "bleach", "naruto"], DEC_1));
+    expect(anime.start(["reborn", "bleach", "naruto"], DEC_1, T0).selection).toEqual(["bleach", "naruto", "reborn"]);
+  });
+
+  test.each([1, 2, 3, 4, 5, 6, 7, 8])("%i titles share the seven as evenly as they go", (count) => {
+    const selection = ANIME.slice(0, count);
+    for (let seed = 0; seed < 10; seed++) {
+      const counts = Object.values(shares(selection, seed));
+      expect(counts.reduce((a, b) => a + b, 0)).toBe(7);
+      expect(Math.max(...counts) - Math.min(...counts)).toBeLessThanOrEqual(1);
+    }
+  });
+
+  test("the seed, not the selection's order, picks which title asks the extra question", () => {
+    const withFour = (seed: number) => Object.entries(shares(["bleach", "naruto"], seed)).find(([, n]) => n === 4)![0];
+    const picks = [0, 1, 2, 3].map(withFour);
+    expect(new Set(picks)).toEqual(new Set(["bleach", "naruto"]));
+  });
+
+  test("with eight titles, each sits out exactly one of any eight days in a row", () => {
+    const out = [3, 4, 5, 6, 7, 8, 9, 10].map((seed) => ANIME.find((id) => shares(ANIME, seed)[id] === 0));
+    expect(new Set(out)).toEqual(new Set(ANIME));
+  });
+
+  test.each([
+    ["all anime", ANIME],
+    ["two titles", ["haikyu", "reborn"]],
+    ["one title", ["bleach"]],
+  ])("day after day, %s asks no question of a title again until its other 19 have been asked", (_, selection) => {
+    // Each title's asks, one list per day; any run of days asking at most 20 of a title asks no question twice.
+    const days = Array.from({ length: 40 }, (_, seed) => drawn(selection, seed));
+    for (const id of selection) {
+      const perDay = days.map((asked) => asked.filter((q) => q.startsWith(`${id}:`)));
+      for (let from = 0; from < perDay.length; from++) {
+        const run: string[] = [];
+        for (let to = from; to < perDay.length && run.length + perDay[to]!.length <= 20; to++) run.push(...perDay[to]!);
+        expect(new Set(run).size).toBe(run.length);
+        if (from + 25 < perDay.length) expect(run.length).toBeGreaterThanOrEqual(20 - 7);
+      }
+      expect(new Set(perDay.flat()).size).toBe(20);
+    }
+  });
+
+  test("the seven come in a seeded order, so the first question isn't always the same title's", () => {
+    const firsts = new Set([0, 1, 2, 3, 4, 5, 6, 7].map((seed) => drawn(ANIME, seed)[0]!.split(":")[0]));
+    expect(firsts.size).toBeGreaterThan(1);
+  });
+
+  test("a play from a 7-question title asks each of its questions once, from that title", () => {
+    const ids = drawn(["beta"], 3, daily);
     expect(new Set(ids).size).toBe(7);
-    const play = daily.play(daily.start(["beta"], 3, T0), T0);
-    expect(play.asked[0]!.title).toEqual({ id: "beta", name: "BETA" });
+    expect(ids.every((q) => q.startsWith("beta:"))).toBe(true);
+    expect(daily.play(daily.start(["beta"], 3, T0), T0).asked[0]!.title).toEqual({ id: "beta", name: "BETA" });
   });
 
-  test("an unknown or empty selection, or a title too small for a play, is refused", () => {
+  test("an unknown, empty or repeated selection, or a title too small for a play, is refused", () => {
     expect(() => daily.start(["gamma"], 0, T0)).toThrow("no title gamma");
     expect(() => daily.start([], 0, T0)).toThrow("at least one title");
+    expect(() => daily.start(["alpha", "alpha"], 0, T0)).toThrow("selected twice");
     expect(() => createDaily([fixtureTitle("tiny", 6)])).toThrow("tiny has 6 open questions");
   });
 });

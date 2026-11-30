@@ -1,5 +1,16 @@
 import { describe, expect, test } from "bun:test";
-import { createDaily, parseOpenQuestions, selectionName, shareText, thaiDate, type DailyLog, type FinishedDailyPlay } from "@/games/daily";
+import {
+  createDaily,
+  dailySeed,
+  dailyShareQuery,
+  parseOpenQuestions,
+  readDailyShareQuery,
+  selectionName,
+  shareText,
+  thaiDate,
+  type DailyLog,
+  type FinishedDailyPlay,
+} from "@/games/daily";
 
 const ANSWERS = {
   rarity1: [
@@ -17,7 +28,7 @@ const questions = parseOpenQuestions(
 );
 const daily = createDaily([{ id: "bleach", name: "Bleach", questions }]);
 const T0 = Date.parse("2026-12-01T09:00:00+07:00");
-const LINK = "https://byou.example/daily";
+const LINK = "https://byou.example/rarest";
 
 /** Plays seven questions: each entry is an answer that hits, "skip", or a miss left to time out. */
 function finish(seed: number, moves: readonly string[]): FinishedDailyPlay {
@@ -64,11 +75,51 @@ describe("the shown words", () => {
     expect(thaiDate(Date.parse("2026-11-30T23:30:00Z"))).toBe("1 ธ.ค. 69");
   });
 
-  test("a selection names its titles in order", () => {
-    const titles = [
-      { id: "bleach", name: "Bleach" },
-      { id: "naruto", name: "Naruto" },
-    ];
-    expect(selectionName(titles, ["naruto", "bleach"])).toBe("Naruto, Bleach");
+  const titles = [
+    { id: "bleach", name: "Bleach" },
+    { id: "haikyu", name: "Haikyu!!" },
+    { id: "naruto", name: "Naruto" },
+  ];
+
+  test("a selection names its titles in the daily's order, whatever order it lists them in", () => {
+    expect(selectionName(titles, ["naruto", "bleach"])).toBe("Bleach, Naruto");
+    expect(selectionName(titles, ["haikyu"])).toBe("Haikyu!!");
+  });
+
+  test("a selection of every title is all anime", () => {
+    expect(selectionName(titles, ["naruto", "haikyu", "bleach"])).toBe("อนิเมะทุกเรื่อง");
+  });
+});
+
+describe("the share link", () => {
+  const titles = ["bleach", "haikyu", "naruto"].map((id) => ({ id, name: id }));
+
+  test("carries the seed code and the titles, sorted, with bare commas", () => {
+    expect(dailyShareQuery(titles, { seed: 123, selection: ["naruto", "bleach"] })).toBe("?seed=00003F&t=bleach,naruto");
+  });
+
+  test("leaves the titles out for all anime", () => {
+    expect(dailyShareQuery(titles, { seed: 1, selection: ["bleach", "haikyu", "naruto"] })).toBe("?seed=000001");
+  });
+
+  test("reads back the play it names", () => {
+    for (const selection of [["haikyu"], ["bleach", "naruto"], ["bleach", "haikyu", "naruto"]]) {
+      expect(readDailyShareQuery(titles, dailyShareQuery(titles, { seed: 777, selection }))).toEqual({ seed: 777, selection });
+    }
+  });
+
+  test("a seed code is a day's number, so a link with 000001 opens the daily of the day after launch", () => {
+    expect(readDailyShareQuery(titles, "?seed=000001")!.seed).toBe(dailySeed(Date.parse("2026-12-01T12:00:00+07:00")));
+  });
+
+  test("drops titles the daily lacks, and falls back to all anime when none are left", () => {
+    expect(readDailyShareQuery(titles, "?seed=00000A&t=naruto,dragon-ball")).toEqual({ seed: 10, selection: ["naruto"] });
+    expect(readDailyShareQuery(titles, "?seed=00000A&t=dragon-ball")).toEqual({ seed: 10, selection: ["bleach", "haikyu", "naruto"] });
+  });
+
+  test("is null without a good seed code", () => {
+    expect(readDailyShareQuery(titles, "?t=bleach")).toBeNull();
+    expect(readDailyShareQuery(titles, "?seed=TOOLONG1&t=bleach")).toBeNull();
+    expect(readDailyShareQuery(titles, "")).toBeNull();
   });
 });
