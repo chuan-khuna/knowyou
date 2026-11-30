@@ -1,0 +1,475 @@
+[
+  {
+    "id": "shadow-soldier",
+    "question": "ตั้งชื่อทหารเงาที่มีชื่อของซองจินอู 1 ตน",
+    "source": "https://solo-leveling.fandom.com/wiki/Shadows",
+    "rarity1": [
+      ["อิกริส", "Igris"],
+      ["เบรู", "เบรุ", "Beru"]
+    ],
+    "rarity2": [
+      ["เบลเลียน", "Bellion"],
+      ["ทัสก์", "Tusk"],
+      ["ไอรอน", "Iron"],
+      ["แทงค์", "Tank"],
+      ["ไคเซล", "Kaisel"]
+    ],
+    "rarity3": [
+      ["กรีด", "Greed"],
+      ["จีมา", "Jima"],
+      ["คามิช", "Kamish"]
+    ],
+    "rarity4": [
+      ["ราชินีมด", "Ant Queen", "Yeowanggaemi"],
+      ["มินบยองกยู", "บยองกยู", "Min Byung-Gyu", "Min Byeonggyu", "Byung-Gyu"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "monarch",
+    "question": "ตั้งชื่อหนึ่งในเหล่าราชา (Monarch) 1 ตน",
+    "source": "https://solo-leveling.fandom.com/wiki/Monarchs",
+    "rarity1": [
+      ["แอชบอร์น", "Ashborn", "Aseubon", "ราชาแห่งเงา", "Monarch of Shadows", "Shadow Monarch", "King of the Dead"],
+      ["ซองจินอู", "จินอู", "Sung Jinwoo", "Seong Jinu", "Jinwoo"]
+    ],
+    "rarity2": [
+      ["แอนทาเรส", "Antares", "ราชาแห่งการทำลายล้าง", "ราชามังกร", "Monarch of Destruction", "King of Dragons"],
+      ["บารัน", "Baran", "ราชาแห่งเปลวเพลิงขาว", "ราชาปีศาจ", "Monarch of White Flames", "King of Demons"],
+      ["ราคาน", "Rakan", "ราชาแห่งเขี้ยว", "ราชาสัตว์ป่า", "Monarch of Fangs", "King of Beasts"]
+    ],
+    "rarity3": [
+      ["ซิลลาด", "Sillad", "ราชาแห่งน้ำแข็ง", "Monarch of Frost", "King of Snow Folk"],
+      ["เลเกีย", "Legia", "ราชาแห่งปฐมกาล", "ราชายักษ์", "Monarch of the Beginning", "King of Giants"],
+      ["เควเรชา", "Querehsha", "ราชินีแห่งโรคระบาด", "ราชินีแมลง", "Monarch of Plagues", "Queen of Insects"]
+    ],
+    "rarity4": [
+      ["ทาร์นัก", "Tarnak", "ราชาแห่งกายเหล็ก", "Monarch of the Iron Body", "King of Monstrous Humanoids"],
+      ["โยกุมุนท์", "Yogumunt", "ราชาแห่งการแปลงร่าง", "Monarch of Transfiguration", "King of Demonic Spectres"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "ruler-vessel",
+    "question": "ตั้งชื่อฮันเตอร์ที่เป็นภาชนะของเหล่าผู้ปกครอง 1 คน",
+    "source": "https://solo-leveling.fandom.com/wiki/Rulers",
+    "rarity1": [
+      ["โทมัส อังเดร", "โทมัส", "Thomas Andre", "Thomas", "โกไลแอธ", "Goliath"],
+      ["ซองอิลฮวาน", "อิลฮวาน", "Sung Il-Hwan", "Seong Ilhwan", "Il-Hwan"]
+    ],
+    "rarity2": [
+      ["หลิว จื้อกัง", "Liu Zhigang", "Zhigang"],
+      ["โกกอนฮี", "กอนฮี", "Go Gunhee", "Go Geonhui", "Gunhee"]
+    ],
+    "rarity3": [
+      ["คริสโตเฟอร์ รีด", "Christopher Reed", "Reed"]
+    ],
+    "rarity4": [
+      ["สิทธารถ พัจจัน", "Siddharth Bachchan", "Siddharth"],
+      ["โจนัส", "Jonas"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "korean-s-rank",
+    "question": "ตั้งชื่อฮันเตอร์แรงก์ S ชาวเกาหลี 1 คน",
+    "source": "https://solo-leveling.fandom.com/wiki/S-Rank",
+    "rarity1": [
+      ["ซองจินอู", "จินอู", "Sung Jinwoo", "Seong Jinu", "Jinwoo"],
+      ["ชาแฮอิน", "แฮอิน", "Cha Hae-In", "Hae-In"]
+    ],
+    "rarity2": [
+      ["ชเวจงอิน", "จงอิน", "Choi Jong-In", "Choe Jongin", "Jong-In"],
+      ["แบคยุนโฮ", "ยุนโฮ", "Baek Yoonho", "Baek Yunho", "Yoonho"],
+      ["โกกอนฮี", "กอนฮี", "Go Gunhee", "Go Geonhui", "Gunhee"]
+    ],
+    "rarity3": [
+      ["ลิมแทกยู", "แทกยู", "Lim Tae-Gyu", "Im Taegyu", "Tae-Gyu"],
+      ["มาดงอุก", "ดงอุก", "Ma Dongwook", "Ma Donguk", "Dongwook"],
+      ["มินบยองกยู", "บยองกยู", "Min Byung-Gyu", "Min Byeonggyu", "Byung-Gyu"]
+    ],
+    "rarity4": [
+      ["ฮวังดงซู", "ดงซู", "Hwang Dongsoo", "Hwang Dongsu", "Dongsoo"]
+    ],
+    "rarity5": [
+      ["อีอึนซอก", "อึนซอก", "Lee Eunseok", "I Eunseok", "Eunseok"]
+    ]
+  },
+  {
+    "id": "draw-sword-s-rank",
+    "question": "ตั้งชื่อฮันเตอร์แรงก์ S ของกิลด์ชักดาบ 1 คน",
+    "source": "https://solo-leveling.fandom.com/wiki/Draw_Sword_Guild",
+    "rarity1": [
+      ["โกโตะ ริวจิ", "โกโตะ", "Goto Ryuji", "Ryuji Goto", "Goto"]
+    ],
+    "rarity2": [
+      ["ซูกิโมโตะ เรจิ", "ซูกิโมโต้ เรจิ", "Sugimoto Reiji", "Reiji Sugimoto", "Sugimoto"],
+      ["โฮชิโนะ มิโนรุ", "Hoshino Minoru", "Minoru Hoshino", "Hoshino"]
+    ],
+    "rarity3": [
+      ["ทาวาตะ คานาเอะ", "Tawata Kanae", "Kanae Tawata", "Tawata"],
+      ["คุมาโมโตะ อัตสึชิ", "คุมาโมโต้ อสึกิ", "Kumamoto Atsushi", "Atsushi Kumamoto", "Kumamoto"]
+    ],
+    "rarity4": [
+      ["ชิมิสึ อาคาริ", "ชิมิสุ อาคาริ", "Shimizu Akari", "Akari Shimizu", "Shimizu"],
+      ["ทานากะ เคนโซ", "Tanaka Kenzo", "Kenzo Tanaka", "Tanaka"],
+      ["อิชิดะ มาริ", "Ishida Mari", "Mari Ishida", "Ishida"],
+      ["เคย์", "Kei"]
+    ],
+    "rarity5": [
+      ["ฟุจิชิมะ ทัทสึมิ", "Fujishima Tatsumi", "Tatsumi Fujishima", "Fujishima"],
+      ["อิซาวะ อิปเป", "Izawa Ippei", "Ippei Izawa", "Izawa"]
+    ]
+  },
+  {
+    "id": "hunter-guild",
+    "question": "ตั้งชื่อกิลด์ฮันเตอร์ 1 กิลด์",
+    "source": "https://solo-leveling.fandom.com/wiki/Guilds",
+    "rarity1": [
+      ["กิลด์ฮันเตอร์ส", "Hunters Guild", "Heonteoseu Gildeu"],
+      ["กิลด์อาจิน", "อาจิน", "Ahjin Guild", "Ahjin", "Ajin"]
+    ],
+    "rarity2": [
+      ["กิลด์เสือขาว", "เสือขาว", "White Tiger Guild", "White Tiger", "Baekho"],
+      ["กิลด์อัศวิน", "Knights Guild", "Gisadan Gildeu"]
+    ],
+    "rarity3": [
+      ["กิลด์ปีศาจ", "Fiend Guild", "Fiend", "Sasin Gildeu", "Reapers Guild"],
+      ["กิลด์ชักดาบ", "Draw Sword Guild", "Draw Sword", "Balgeom Gildeu"],
+      ["กิลด์สกาเวนเจอร์", "สกาเวนเจอร์", "Scavenger Guild", "Scavenger", "Seukebinjeo"],
+      ["กิลด์เกียรติยศ", "Fame Guild", "Myeongseong Gildeu"]
+    ],
+    "rarity4": [],
+    "rarity5": []
+  },
+  {
+    "id": "hunter-class",
+    "question": "ตั้งชื่อสายอาชีพ (คลาส) ของฮันเตอร์ 1 สาย",
+    "source": "https://solo-leveling.fandom.com/wiki/Hunters",
+    "rarity1": [
+      ["ไฟเตอร์", "Fighter", "Fighters", "นักสู้"],
+      ["เมจ", "Mage", "Mages", "จอมเวท"]
+    ],
+    "rarity2": [
+      ["แทงเกอร์", "Tanker", "Tankers", "Tank", "แทงค์"],
+      ["ฮีลเลอร์", "Healer", "Healers", "ผู้รักษา"]
+    ],
+    "rarity3": [
+      ["แอสแซสซิน", "Assassin", "Assassins", "นักฆ่า"],
+      ["เรนเจอร์", "Ranger", "Rangers"]
+    ],
+    "rarity4": [],
+    "rarity5": []
+  },
+  {
+    "id": "hunters-guild-member",
+    "question": "ตั้งชื่อสมาชิกกิลด์ฮันเตอร์ส 1 คน",
+    "source": "https://solo-leveling.fandom.com/wiki/Hunters_Guild",
+    "rarity1": [
+      ["ชาแฮอิน", "แฮอิน", "Cha Hae-In", "Hae-In"],
+      ["ชเวจงอิน", "จงอิน", "Choi Jong-In", "Choe Jongin", "Jong-In"]
+    ],
+    "rarity2": [
+      ["ซนกีฮุน", "กีฮุน", "Son Kihoon", "Son Gihun", "Kihoon"],
+      ["จีนา", "Gina", "Jina"]
+    ],
+    "rarity3": [
+      ["อีโบรา", "โบรา", "Lee Bora", "I Bora", "Bora"],
+      ["ฮันเซมิ", "เซมิ", "Han Semi", "Semi"],
+      ["ซอจีอู", "จีอู", "Seo Jiwoo", "Seo Jiu", "Jiwoo"]
+    ],
+    "rarity4": [
+      ["แบยุนซอก", "Bae Yoon-Suk", "Bae Yunseok"],
+      ["ชินซอกจิน", "Shin Seokjin", "Sin Seokjin"]
+    ],
+    "rarity5": [
+      ["อีกอนอุก", "Lee Geonguk", "I Geonguk"],
+      ["มยองชอล", "Myung-chul", "Myeongcheol"],
+      ["คิมอึนซู", "Kim Eunsoo", "Gim Eunsu"],
+      ["อีซองกู", "Lee Sung-Gu", "I Seonggu"]
+    ]
+  },
+  {
+    "id": "white-tiger-guild-member",
+    "question": "ตั้งชื่อสมาชิกหรือพนักงานกิลด์เสือขาว 1 คน",
+    "source": "https://solo-leveling.fandom.com/wiki/White_Tiger_Guild",
+    "rarity1": [
+      ["แบคยุนโฮ", "ยุนโฮ", "Baek Yoonho", "Baek Yunho", "Yoonho"]
+    ],
+    "rarity2": [
+      ["อันซังมิน", "ซังมิน", "Ahn Sangmin", "An Sangmin", "Sangmin"],
+      ["คิมชอล", "คิมชูล", "Kim Chul", "Gim Cheol"]
+    ],
+    "rarity3": [
+      ["พัคฮีจิน", "ฮีจิน", "Park Heejin", "Bak Huijin", "Heejin"],
+      ["โกมยองฮวาน", "Go Myung-Hwan", "Go Myeonghwan"]
+    ],
+    "rarity4": [
+      ["ฮยอนกีชอล", "กีชอล", "Hyun Kichul", "Hyeon Gicheol", "Kichul"],
+      ["แบคมีโฮ", "มีโฮ", "Baek Miho", "Miho"],
+      ["ยุนกีจุง", "Yoon Kijoong", "Yun Gijung"]
+    ],
+    "rarity5": [
+      ["จูซองชาน", "Joo Sungchan", "Ju Seongchan"]
+    ]
+  },
+  {
+    "id": "jinwoo-active-skill",
+    "question": "ตั้งชื่อสกิลแอ็กทีฟหรือสกิลอาชีพของซองจินอู 1 สกิล",
+    "source": "https://solo-leveling.fandom.com/wiki/Sung_Jinwoo",
+    "rarity1": [
+      ["สกัดเงา", "Shadow Extraction", "Geurimja Chuchul", "อาไรส์", "Arise"]
+    ],
+    "rarity2": [
+      ["สลับเงา", "Shadow Exchange", "Geurimja Gyohwan"],
+      ["ล่องหน", "Stealth"],
+      ["กระหายเลือด", "เจตนาสังหาร", "Bloodlust", "Murderous Intent"],
+      ["อำนาจผู้ปกครอง", "Ruler's Authority", "Jibaejaui Gwonneung", "มือผู้ปกครอง", "Ruler's Hands", "Dominator's Touch"]
+    ],
+    "rarity3": [
+      ["อาณาเขตของราชา", "Monarch's Domain"],
+      ["ความกลัวมังกร", "Dragon's Fear", "Deuraegon Pieo"]
+    ],
+    "rarity4": [
+      ["ควิกซิลเวอร์", "Quicksilver"],
+      ["เก็บรักษาเงา", "Shadow Preservation", "Shadow Storage"],
+      ["ฟันจุดตาย", "Mutilation"],
+      ["แดกเกอร์รัช", "Dagger Rush"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "jinwoo-passive-skill",
+    "question": "ตั้งชื่อสกิลติดตัว (พาสซีฟ) ของซองจินอู 1 สกิล",
+    "source": "https://solo-leveling.fandom.com/wiki/Sung_Jinwoo",
+    "rarity1": [
+      ["ทรหด", "Tenacity"],
+      ["ล้างพิษ", "Detoxification", "Detox"]
+    ],
+    "rarity2": [
+      ["เจตจำนงฟื้นฟู", "Will To Recover"]
+    ],
+    "rarity3": [
+      ["เทคนิคกริชขั้นสูง", "Advanced Dagger Techniques"]
+    ],
+    "rarity4": [
+      ["อายุยืน", "Longevity"]
+    ],
+    "rarity5": [
+      ["ภูมิคุ้มกัน", "Immunity"]
+    ]
+  },
+  {
+    "id": "jinwoo-weapon",
+    "question": "ตั้งชื่ออาวุธของซองจินอู 1 อย่าง",
+    "source": "https://solo-leveling.fandom.com/wiki/Sung_Jinwoo/Items",
+    "rarity1": [
+      ["กริชของราชาปีศาจ", "Demon King's Daggers", "Demon King's Dagger"],
+      ["เขี้ยวพิษของคาซาก้า", "Kasaka's Venom Fang"]
+    ],
+    "rarity2": [
+      ["ความพิโรธของคามิช", "Kamish's Wrath"],
+      ["นักฆ่าอัศวิน", "Knight Killer"]
+    ],
+    "rarity3": [
+      ["กริชของบารูก้า", "Baruka's Dagger"]
+    ],
+    "rarity4": [
+      ["ดาบยาวของราชาปีศาจ", "Demon King's Longsword"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "jinwoo-dungeon",
+    "question": "ตั้งชื่อดันเจี้ยนที่ซองจินอูเคยบุก 1 แห่ง",
+    "source": "https://solo-leveling.fandom.com/wiki/Dungeons",
+    "rarity1": [
+      ["ดันเจี้ยนคู่", "วิหารคาร์เทนอน", "Double Dungeon", "Cartenon Temple"],
+      ["ปราสาทปีศาจ", "Demon Castle"]
+    ],
+    "rarity2": [
+      ["ประตูแดง", "ดันเจี้ยนประตูแดง", "Red Gate", "Red Gate Dungeon", "Red Gate Incident"],
+      ["ประตูกิลด์ฮันเตอร์ส", "ดันเจี้ยนกิลด์ฮันเตอร์ส", "Hunters Guild Gate", "Hunters Guild Dungeon"]
+    ],
+    "rarity3": [
+      ["ดันเจี้ยนแมลง", "Insects Dungeon"],
+      ["สถานีรถไฟใต้ดินฮับจอง", "ฮับจอง", "Hapjeong Subway Station", "Hapjeong"]
+    ],
+    "rarity4": [
+      ["ดันเจี้ยนก็อบลิน", "Goblins Dungeon", "Goblin Dungeon"],
+      ["ประตูแรงก์ A ปูซาน", "ประตูปูซาน", "ดันเจี้ยนปูซาน", "Busan A-Rank Gate", "Busan A-Rank Dungeon", "Busan Gate"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "system-quest",
+    "question": "ตั้งชื่อเควสต์ที่ระบบมอบให้ซองจินอู 1 เควสต์",
+    "source": "https://solo-leveling.fandom.com/wiki/Quests",
+    "rarity1": [
+      ["การเตรียมตัวเพื่อเป็นผู้แข็งแกร่ง", "เควสต์รายวัน", "The Preparation To Become Powerful", "Preparation To Become Powerful", "Daily Quest"],
+      ["เควสต์เปลี่ยนอาชีพ", "Job Change Quest", "Job Change"]
+    ],
+    "rarity2": [
+      ["ความกล้าของผู้อ่อนแอ", "Courage of the Weak"],
+      ["เอาชีวิตรอด", "Survival"]
+    ],
+    "rarity3": [
+      ["สังหารศัตรู", "Kill the Enemies"]
+    ],
+    "rarity4": [
+      ["รวบรวมวิญญาณปีศาจ", "Collect Demon Souls"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "s-rank-magic-beast",
+    "question": "ตั้งชื่อสัตว์อสูรแรงก์ S 1 ตัว",
+    "source": "https://solo-leveling.fandom.com/wiki/Magic_Beasts",
+    "rarity1": [
+      ["ราชามด", "Ant King", "Gaemiwang"],
+      ["คามิช", "Kamish"]
+    ],
+    "rarity2": [
+      ["บารูก้า", "Baruka"],
+      ["คาร์กัลกัน", "Kargalgan"],
+      ["ราชินีมด", "Ant Queen", "Yeowanggaemi"],
+      ["คันดิอารู", "สถาปนิก", "Kandiaru", "Architect", "Geonchukga"]
+    ],
+    "rarity3": [
+      ["วัลแคน", "Vulcan"],
+      ["เอซิล ราดิรู", "เอซิล", "Esil Radiru", "Esil"],
+      ["ยักษ์", "Giants", "Giant"]
+    ],
+    "rarity4": [
+      ["เมทัส", "Metus"]
+    ],
+    "rarity5": [
+      ["ยักษ์ดิน", "Earth Giant"],
+      ["อาร์คลิช", "Arch Lich", "Lich"]
+    ]
+  },
+  {
+    "id": "magic-beast-species",
+    "question": "ตั้งชื่อเผ่าพันธุ์สัตว์อสูร 1 ชนิด",
+    "source": "https://solo-leveling.fandom.com/wiki/Magic_Beasts",
+    "rarity1": [
+      ["ก็อบลิน", "Goblins", "Goblin"],
+      ["มด", "Ants", "Ant", "Gaemi"]
+    ],
+    "rarity2": [
+      ["ไฮออร์ค", "ออร์ค", "High Orcs", "High Orc", "Orc"],
+      ["เอลฟ์น้ำแข็ง", "Ice Elves", "Ice Elf"],
+      ["หมีน้ำแข็ง", "Ice Bears", "Ice Bear"],
+      ["ยักษ์", "Giants", "Giant"]
+    ],
+    "rarity3": [
+      ["มนุษย์หมาป่า", "Werewolves", "Werewolf"],
+      ["นาคา", "Nagas", "Naga"],
+      ["ตะขาบยักษ์เขี้ยวพิษ", "Poisoned-Toothed Giant Desert Centipedes", "Giant Desert Centipedes", "Centipede"]
+    ],
+    "rarity4": [
+      ["หมาจิ้งจอกดันเจี้ยน", "Dungeon Jackals", "Dungeon Jackal"],
+      ["เยติ", "Yetis", "Yeti"],
+      ["อัศวินแห่งความตาย", "Death Knights", "Death Knight"],
+      ["ไรคานเขี้ยวเหล็ก", "ไรคาน", "Steel-Fanged Raikan", "Raikan", "Raikans"]
+    ],
+    "rarity5": [
+      ["โกเลมหิน", "Stone Golem"],
+      ["โกเลมดิน", "Earth Golems", "Earth Golem"],
+      ["โอเกอร์สองหัว", "Twin-Headed Ogres", "Ogre"]
+    ]
+  },
+  {
+    "id": "insects-dungeon-raider",
+    "question": "ตั้งชื่อคนที่ร่วมบุกดันเจี้ยนแมลงกับซองจินอู 1 คน",
+    "source": "https://solo-leveling.fandom.com/wiki/Insects_Dungeon",
+    "rarity1": [
+      ["ยูจินโฮ", "จินโฮ", "Yoo Jinho", "Yu Jinho", "Jinho"],
+      ["ฮวังดงซอก", "ดงซอก", "Hwang Dongsuk", "Hwang Dongseok", "Dongsuk"]
+    ],
+    "rarity2": [],
+    "rarity3": [
+      ["โชคยูฮวาน", "Cho Kyuhwan", "Jo Gyuhwan"],
+      ["อีชอลจิน", "Lee Chul-Jin", "I Cheoljin"]
+    ],
+    "rarity4": [
+      ["กูจุนแท", "Goo Juntae", "Gu Juntae"]
+    ],
+    "rarity5": [
+      ["ซอกมิน", "Sukmin", "Seokmin"],
+      ["จินซอก", "Jinsuk", "Jinseok"]
+    ]
+  },
+  {
+    "id": "double-dungeon-raider",
+    "question": "ตั้งชื่อฮันเตอร์ในทีมที่ติดอยู่ในดันเจี้ยนคู่ครั้งแรก 1 คน",
+    "source": "https://solo-leveling.fandom.com/wiki/D-Rank_Dungeon_Arc",
+    "rarity1": [
+      ["ซองจินอู", "จินอู", "Sung Jinwoo", "Seong Jinu", "Jinwoo"],
+      ["อีจูฮี", "จูฮี", "Lee Joohee", "I Juhui", "Joohee"]
+    ],
+    "rarity2": [
+      ["ซงชียูล", "ชียูล", "Song Chi-Yul", "Song Chiyeol", "Chi-Yul"]
+    ],
+    "rarity3": [
+      ["คิมซังชิก", "ซังชิก", "Kim Sangshik", "Gim Sangsik", "Sangshik"]
+    ],
+    "rarity4": [
+      ["คังจองโฮ", "จองโฮ", "Kang Jeongho", "Gang Jeongho", "Jeongho"],
+      ["พัคบอมชิก", "Park Beom-Shik", "Bak Beomsik"]
+    ],
+    "rarity5": [
+      ["จูแจฮวาน", "Joo Jae-Hwan", "Ju Jaehwan"]
+    ]
+  },
+  {
+    "id": "jinwoo-inventory-item",
+    "question": "ตั้งชื่อไอเท็มในช่องเก็บของของซองจินอูที่ไม่ใช่อาวุธหรือชุดเกราะ 1 อย่าง",
+    "source": "https://solo-leveling.fandom.com/wiki/Sung_Jinwoo/Items",
+    "rarity1": [
+      ["น้ำศักดิ์สิทธิ์แห่งชีวิต", "Holy Water of Life"],
+      ["กุญแจปราสาทปีศาจ", "Demon Castle Key"]
+    ],
+    "rarity2": [
+      ["กุญแจดันเจี้ยน", "Dungeon Key"],
+      ["ลูกแก้วแห่งความละโมบ", "Orb of Avarice"],
+      ["หินเคลื่อนย้ายทันที", "Instant Teleportation Stone", "Hearthstone", "Teleportation Stone", "Instant Return Stone"]
+    ],
+    "rarity3": [
+      ["ยาฟื้นฟูมานา", "Mana Potion"],
+      ["ยาฟื้นฟูพลังชีวิต", "Healing Potion"]
+    ],
+    "rarity4": [
+      ["เศษต้นไม้โลก", "World Tree's Fragment"],
+      ["เลือดราชาปีศาจที่ชำระแล้ว", "Purify Blood of the Demon King", "Purified Blood of the Demon King"],
+      ["น้ำพุจากป่าแห่งเสียงสะท้อน", "Spring Water of the Echoing Forest", "Spring Water from the Forest of Echoes"],
+      ["เขาของวัลแคน", "Vulcan's Horn"]
+    ],
+    "rarity5": [
+      ["กุญแจประตูปราสาท", "Castle Door Key"],
+      ["ใบอนุญาตเข้าชั้น", "Entry Permit"],
+      ["เขาปีศาจชั้นต่ำ", "Low-Grade Demon's Horn"]
+    ]
+  },
+  {
+    "id": "scavenger-guild-member",
+    "question": "ตั้งชื่อสมาชิกหรือพนักงานกิลด์สกาเวนเจอร์ 1 คน",
+    "source": "https://solo-leveling.fandom.com/wiki/Scavenger_Guild",
+    "rarity1": [
+      ["โทมัส อังเดร", "โทมัส", "Thomas Andre", "Thomas", "โกไลแอธ", "Goliath"]
+    ],
+    "rarity2": [
+      ["ฮวังดงซู", "ดงซู", "Hwang Dongsoo", "Hwang Dongsu", "Dongsoo"]
+    ],
+    "rarity3": [
+      ["ลอร่า", "Laura", "Lola"]
+    ],
+    "rarity4": [
+      ["แรนดอล์ฟ", "Randolph"]
+    ],
+    "rarity5": [
+      ["เดเร็ก จอห์นสัน", "Derek Johson", "Derek Johnson", "Derek"],
+      ["เจอรัลด์", "Gerald"]
+    ]
+  }
+]
