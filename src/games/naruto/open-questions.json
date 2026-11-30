@@ -1,0 +1,532 @@
+[
+  {
+    "id": "akatsuki-member",
+    "question": "ตั้งชื่อสมาชิกแสงอุษา 1 คน",
+    "source": "https://naruto.fandom.com/wiki/Akatsuki",
+    "rarity1": [
+      ["อุจิวะ อิทาจิ", "อิทาจิ", "Itachi Uchiha", "Uchiha Itachi", "Itachi"],
+      ["นางาโตะ", "เพน", "Nagato", "Pain", "Pein"],
+      ["อุจิวะ โอบิโตะ", "โอบิโตะ", "Obito Uchiha", "Uchiha Obito", "Obito", "โทบิ", "Tobi"]
+    ],
+    "rarity2": [
+      ["เดดาระ", "Deidara"],
+      ["ซาโซริ", "Sasori"],
+      ["โฮชิงากิ คิซาเมะ", "คิซาเมะ", "Kisame Hoshigaki", "Hoshigaki Kisame", "Kisame"],
+      ["ฮิดัน", "Hidan"],
+      ["คาคุสึ", "Kakuzu"]
+    ],
+    "rarity3": [
+      ["โคนัน", "Konan"],
+      ["โอโรจิมารุ", "Orochimaru"],
+      ["เซ็ตสึ", "เซ็ตสึขาว", "เซ็ตสึดำ", "Zetsu", "White Zetsu", "Black Zetsu"]
+    ],
+    "rarity4": [
+      ["ยาฮิโกะ", "Yahiko"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "jinchuriki",
+    "question": "ตั้งชื่อพลังสถิตร่างของสัตว์หาง 1 คน",
+    "source": "https://naruto.fandom.com/wiki/Jinchūriki",
+    "rarity1": [
+      ["อุซึมากิ นารูโตะ", "นารูโตะ", "Naruto Uzumaki", "Uzumaki Naruto", "Naruto"],
+      ["กาอาระ", "Gaara"],
+      ["คิลเลอร์บี", "บี", "Killer B", "Killer Bee"]
+    ],
+    "rarity2": [
+      ["อุซึมากิ คุชินะ", "คุชินะ", "Kushina Uzumaki", "Uzumaki Kushina", "Kushina"],
+      ["นี ยูงิโตะ", "ยูงิโตะ", "Yugito Nii", "Nii Yugito", "Yugito"],
+      ["อุจิวะ โอบิโตะ", "โอบิโตะ", "Obito Uchiha", "Uchiha Obito", "Obito"],
+      ["อุจิวะ มาดาระ", "มาดาระ", "Madara Uchiha", "Uchiha Madara", "Madara"]
+    ],
+    "rarity3": [
+      ["คาราตาจิ ยางุระ", "ยางุระ", "Yagura Karatachi", "Karatachi Yagura", "Yagura"],
+      ["โรชิ", "Rōshi"],
+      ["ฮัน", "Han"],
+      ["อุทาคาตะ", "Utakata"],
+      ["ฟู", "Fū"],
+      ["นามิคาเสะ มินาโตะ", "มินาโตะ", "Minato Namikaze", "Namikaze Minato", "Minato"],
+      ["โนฮาระ ริน", "ริน", "Rin Nohara", "Nohara Rin", "Rin"],
+      ["โอสึสึกิ ฮาโงโรโมะ", "ฮาโงโรโมะ", "Hagoromo Ōtsutsuki", "Ōtsutsuki Hagoromo", "Hagoromo", "เซียนหกวิถี", "Sage of Six Paths"]
+    ],
+    "rarity4": [
+      ["อุซึมากิ มิโตะ", "มิโตะ", "Mito Uzumaki", "Uzumaki Mito", "Mito"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "tailed-beast",
+    "question": "ตั้งชื่อจริงของสัตว์หาง 1 ตัว",
+    "source": "https://naruto.fandom.com/wiki/Tailed_Beast",
+    "rarity1": [
+      ["คุรามะ", "Kurama"],
+      ["ชุคาคุ", "Shukaku"]
+    ],
+    "rarity2": [
+      ["กิวกิ", "Gyūki"],
+      ["ซงโกคุ", "Son Gokū"]
+    ],
+    "rarity3": [
+      ["มาตาทาบิ", "Matatabi"],
+      ["อิโซบุ", "Isobu"]
+    ],
+    "rarity4": [
+      ["โคคุโอ", "Kokuō"],
+      ["ไซเคน", "Saiken"],
+      ["โชเม", "Chōmei"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "hokage",
+    "question": "ตั้งชื่อคนที่เคยเป็นโฮคาเงะ 1 คน",
+    "source": "https://naruto.fandom.com/wiki/Hokage",
+    "rarity1": [
+      ["อุซึมากิ นารูโตะ", "นารูโตะ", "Naruto Uzumaki", "Uzumaki Naruto", "Naruto"],
+      ["ฮาตาเกะ คาคาชิ", "คาคาชิ", "Kakashi Hatake", "Hatake Kakashi", "Kakashi"],
+      ["สึนาเดะ", "Tsunade"],
+      ["นามิคาเสะ มินาโตะ", "มินาโตะ", "Minato Namikaze", "Namikaze Minato", "Minato"]
+    ],
+    "rarity2": [
+      ["ซารุโทบิ ฮิรุเซ็น", "ฮิรุเซ็น", "Hiruzen Sarutobi", "Sarutobi Hiruzen", "Hiruzen"],
+      ["เซนจู ฮาชิรามะ", "ฮาชิรามะ", "Hashirama Senju", "Senju Hashirama", "Hashirama"]
+    ],
+    "rarity3": [
+      ["เซนจู โทบิรามะ", "โทบิรามะ", "Tobirama Senju", "Senju Tobirama", "Tobirama"]
+    ],
+    "rarity4": [],
+    "rarity5": []
+  },
+  {
+    "id": "seven-swordsmen-member",
+    "question": "ตั้งชื่อสมาชิกเจ็ดนินจาดาบแห่งหมอก 1 คน",
+    "source": "https://naruto.fandom.com/wiki/Seven_Ninja_Swordsmen_of_the_Mist",
+    "rarity1": [
+      ["โมโมจิ ซาบุสะ", "ซาบุสะ", "Zabuza Momochi", "Momochi Zabuza", "Zabuza"],
+      ["โฮชิงากิ คิซาเมะ", "คิซาเมะ", "Kisame Hoshigaki", "Hoshigaki Kisame", "Kisame"]
+    ],
+    "rarity2": [
+      ["โชจูโร่", "Chōjūrō"]
+    ],
+    "rarity3": [
+      ["โฮซึกิ มังเก็ตสึ", "มังเก็ตสึ", "Mangetsu Hōzuki", "Hōzuki Mangetsu", "Mangetsu"],
+      ["ซุยคาซัง ฟุกุกิ", "ฟุกุกิ", "Fuguki Suikazan", "Suikazan Fuguki", "Fuguki"],
+      ["มุนาชิ จินปาจิ", "จินปาจิ", "Jinpachi Munashi", "Munashi Jinpachi", "Jinpachi"],
+      ["คุริอาราเระ คุชิมารุ", "คุชิมารุ", "Kushimaru Kuriarare", "Kuriarare Kushimaru", "Kushimaru"]
+    ],
+    "rarity4": [
+      ["ริงโกะ อาเมยูริ", "อาเมยูริ", "Ameyuri Ringo", "Ringo Ameyuri", "Ameyuri"],
+      ["อาเคบิโนะ จินิน", "จินิน", "Jinin Akebino", "Akebino Jinin", "Jinin"]
+    ],
+    "rarity5": [
+      ["บิวะ จูโซ", "จูโซ", "Jūzō Biwa", "Biwa Jūzō", "Jūzō"]
+    ]
+  },
+  {
+    "id": "seven-swords",
+    "question": "ตั้งชื่อดาบของเจ็ดนินจาดาบแห่งหมอก 1 เล่ม",
+    "source": "https://naruto.fandom.com/wiki/Seven_Ninja_Swordsmen_of_the_Mist",
+    "rarity1": [
+      ["ดาบหนังฉลาม", "ซาเมะฮาดะ", "Samehada"],
+      ["ดาบสะบั่นหัว", "คุบิคิริโบโจ", "Kubikiribōchō", "Executioner's Blade"]
+    ],
+    "rarity2": [
+      ["ดาบคู่ปลาลิ้นหมา", "ฮิราเมะคาเรย์", "Hiramekarei"]
+    ],
+    "rarity3": [
+      ["ดาบเขี้ยว", "คิบะ", "Kiba"],
+      ["ดาบระเบิดละอองน้ำ", "ชิบูกิ", "Shibuki"]
+    ],
+    "rarity4": [
+      ["ดาบเข็มเย็บผ้า", "นุยบาริ", "Nuibari"],
+      ["ดาบผ่าหมวกเกราะ", "คาบุโตะวาริ", "Kabutowari"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "mangekyo-sharingan-technique",
+    "question": "ตั้งชื่อคาถาของเนตรวงแหวนกระจกเงาหมื่นบุปผา 1 อย่าง",
+    "source": "https://naruto.fandom.com/wiki/Mangekyō_Sharingan",
+    "rarity1": [
+      ["อ่านจันทรา", "สึคุโยมิ", "Tsukuyomi"],
+      ["เทวีสุริยา", "อามาเทราสึ", "Amaterasu"],
+      ["เทพวายุ", "ซูซาโนโอะ", "Susanoo"]
+    ],
+    "rarity2": [
+      ["คามุย", "Kamui"]
+    ],
+    "rarity3": [
+      ["เทพต่างสวรรค์", "โคโตะอามัตสึคามิ", "Kotoamatsukami"],
+      ["คางุทสึจิ", "Blaze Release: Kagutsuchi", "Kagutsuchi"]
+    ],
+    "rarity4": [
+      ["ยาซากะ มากาทามะ", "Yasaka Magatama"],
+      ["ศรอินทรา", "Indra's Arrow"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "rinnegan-technique",
+    "question": "ตั้งชื่อคาถาของเนตรสังสาระ 1 อย่าง",
+    "source": "https://naruto.fandom.com/wiki/Rinnegan",
+    "rarity1": [
+      ["ชินระเทนเซ", "Shinra Tensei", "Almighty Push"]
+    ],
+    "rarity2": [
+      ["ชิบาคุเท็นเซย์", "Chibaku Tensei", "Planetary Devastation"],
+      ["บันโชเทนอิน", "Banshō Ten'in", "Universal Pull"],
+      ["หกวิถีเพน", "Six Paths of Pain", "Pein Rikudō"],
+      ["วิถีเทพ", "Deva Path", "Tendō"]
+    ],
+    "rarity3": [
+      ["วิถีภายนอก", "เกโด", "Outer Path", "Gedō"],
+      ["วิถีเดรัจฉาน", "Animal Path", "Chikushōdō"],
+      ["วิถีอสูร", "Asura Path", "Shuradō"],
+      ["เทนไกชินเซ", "Tengai Shinsei"]
+    ],
+    "rarity4": [
+      ["วิถีมนุษย์", "Human Path", "Ningendō"],
+      ["วิถีเปรต", "Preta Path", "Gakidō"],
+      ["วิถีนรก", "Naraka Path", "Jigokudō"],
+      ["ลิมโบ", "Limbo: Border Jail", "Rinbo: Hengoku"]
+    ],
+    "rarity5": [
+      ["อาเมโนะเทจิคาระ", "Amenotejikara"]
+    ]
+  },
+  {
+    "id": "impure-world-reincarnation-revived",
+    "question": "ตั้งชื่อคนที่ถูกปลุกด้วยคาถาสัมภเวสีคืนชีพ 1 คน",
+    "source": "https://naruto.fandom.com/wiki/Summoning:_Impure_World_Reincarnation",
+    "rarity1": [
+      ["อุจิวะ อิทาจิ", "อิทาจิ", "Itachi Uchiha", "Uchiha Itachi", "Itachi"],
+      ["อุจิวะ มาดาระ", "มาดาระ", "Madara Uchiha", "Uchiha Madara", "Madara"]
+    ],
+    "rarity2": [
+      ["เซนจู ฮาชิรามะ", "ฮาชิรามะ", "Hashirama Senju", "Senju Hashirama", "Hashirama"],
+      ["เซนจู โทบิรามะ", "โทบิรามะ", "Tobirama Senju", "Senju Tobirama", "Tobirama"],
+      ["ซารุโทบิ ฮิรุเซ็น", "ฮิรุเซ็น", "Hiruzen Sarutobi", "Sarutobi Hiruzen", "Hiruzen"],
+      ["นามิคาเสะ มินาโตะ", "มินาโตะ", "Minato Namikaze", "Namikaze Minato", "Minato"],
+      ["นางาโตะ", "เพน", "Nagato", "Pain", "Pein"],
+      ["เดดาระ", "Deidara"],
+      ["ซาโซริ", "Sasori"],
+      ["คาคุสึ", "Kakuzu"],
+      ["โมโมจิ ซาบุสะ", "ซาบุสะ", "Zabuza Momochi", "Momochi Zabuza", "Zabuza"],
+      ["ฮาคุ", "Haku"],
+      ["ซารุโทบิ อาสึมะ", "อาสึมะ", "Asuma Sarutobi", "Sarutobi Asuma", "Asuma"]
+    ],
+    "rarity3": [
+      ["ยายจิโยะ", "จิโยะ", "Chiyo"],
+      ["คิมิมาโร่", "Kimimaro"],
+      ["ฮันโซ", "Hanzō"],
+      ["ฮิวงะ ฮิซาชิ", "ฮิซาชิ", "Hizashi Hyūga", "Hyūga Hizashi", "Hizashi"],
+      ["คาโต้ ดัน", "ดัน", "Dan Katō", "Katō Dan", "Dan"],
+      ["คินคาคุ", "Kinkaku"],
+      ["กินคาคุ", "Ginkaku"],
+      ["ไรคาเงะรุ่นที่สาม", "เอ", "Third Raikage", "A"],
+      ["มู", "ซึจิคาเงะรุ่นที่สอง", "Mū", "Second Tsuchikage"],
+      ["โฮซึกิ เก็นเก็ตสึ", "เก็นเก็ตสึ", "Gengetsu Hōzuki", "Hōzuki Gengetsu", "Gengetsu", "มิซึคาเงะรุ่นที่สอง", "Second Mizukage"],
+      ["ราสะ", "คาเซคาเงะรุ่นที่สี่", "Rasa", "Fourth Kazekage"],
+      ["นี ยูงิโตะ", "ยูงิโตะ", "Yugito Nii", "Nii Yugito", "Yugito"],
+      ["คาราตาจิ ยางุระ", "ยางุระ", "Yagura Karatachi", "Karatachi Yagura", "Yagura"],
+      ["โรชิ", "Rōshi"],
+      ["ฮัน", "Han"],
+      ["อุทาคาตะ", "Utakata"],
+      ["ฟู", "Fū"]
+    ],
+    "rarity4": [
+      ["โฮซึกิ มังเก็ตสึ", "มังเก็ตสึ", "Mangetsu Hōzuki", "Hōzuki Mangetsu", "Mangetsu"],
+      ["ซุยคาซัง ฟุกุกิ", "ฟุกุกิ", "Fuguki Suikazan", "Suikazan Fuguki", "Fuguki"],
+      ["มุนาชิ จินปาจิ", "จินปาจิ", "Jinpachi Munashi", "Munashi Jinpachi", "Jinpachi"],
+      ["ปาคุระ", "Pakura"],
+      ["การิ", "Gari"],
+      ["ชิน", "Shin"],
+      ["อาบุราเมะ โทรุเนะ", "โทรุเนะ", "Torune Aburame", "Aburame Torune", "Torune"],
+      ["ยามานากะ ฟู", "Fū Yamanaka", "Yamanaka Fū"]
+    ],
+    "rarity5": [
+      ["คุริอาราเระ คุชิมารุ", "คุชิมารุ", "Kushimaru Kuriarare", "Kuriarare Kushimaru", "Kushimaru"],
+      ["ริงโกะ อาเมยูริ", "อาเมยูริ", "Ameyuri Ringo", "Ringo Ameyuri", "Ameyuri"],
+      ["อาเคบิโนะ จินิน", "จินิน", "Jinin Akebino", "Akebino Jinin", "Jinin"],
+      ["โทรอย", "Toroi"],
+      ["ชูคิจิ", "Chūkichi"]
+    ]
+  },
+  {
+    "id": "uchiha-clan-member",
+    "question": "ตั้งชื่อคนในตระกูลอุจิวะ 1 คน",
+    "source": "https://naruto.fandom.com/wiki/Uchiha_Clan",
+    "rarity1": [
+      ["อุจิวะ ซาสึเกะ", "ซาสึเกะ", "Sasuke Uchiha", "Uchiha Sasuke", "Sasuke"],
+      ["อุจิวะ อิทาจิ", "อิทาจิ", "Itachi Uchiha", "Uchiha Itachi", "Itachi"],
+      ["อุจิวะ มาดาระ", "มาดาระ", "Madara Uchiha", "Uchiha Madara", "Madara"],
+      ["อุจิวะ โอบิโตะ", "โอบิโตะ", "Obito Uchiha", "Uchiha Obito", "Obito"]
+    ],
+    "rarity2": [
+      ["อุจิวะ ชิซุย", "ชิซุย", "Shisui Uchiha", "Uchiha Shisui", "Shisui"],
+      ["อุจิวะ ฟุงาคุ", "ฟุงาคุ", "Fugaku Uchiha", "Uchiha Fugaku", "Fugaku"]
+    ],
+    "rarity3": [
+      ["อุจิวะ อิซึนะ", "อิซึนะ", "Izuna Uchiha", "Uchiha Izuna", "Izuna"],
+      ["อุจิวะ มิโคโตะ", "มิโคโตะ", "Mikoto Uchiha", "Uchiha Mikoto", "Mikoto"]
+    ],
+    "rarity4": [
+      ["อุจิวะ คางามิ", "คางามิ", "Kagami Uchiha", "Uchiha Kagami", "Kagami"],
+      ["อุจิวะ ทาจิมะ", "ทาจิมะ", "Tajima Uchiha", "Uchiha Tajima", "Tajima"],
+      ["อุจิวะ ยาชิโระ", "ยาชิโระ", "Yashiro Uchiha", "Uchiha Yashiro", "Yashiro"],
+      ["อุจิวะ อินาบิ", "อินาบิ", "Inabi Uchiha", "Uchiha Inabi", "Inabi"]
+    ],
+    "rarity5": [
+      ["อุจิวะ ฮิคาคุ", "ฮิคาคุ", "Hikaku Uchiha", "Uchiha Hikaku", "Hikaku"],
+      ["อุจิวะ เท็กกะ", "เท็กกะ", "Tekka Uchiha", "Uchiha Tekka", "Tekka"],
+      ["อุจิวะ เทยากิ", "เทยากิ", "Teyaki Uchiha", "Uchiha Teyaki", "Teyaki"],
+      ["อุจิวะ อุรุจิ", "อุรุจิ", "Uruchi Uchiha", "Uchiha Uruchi", "Uruchi"]
+    ]
+  },
+  {
+    "id": "hyuga-clan-member",
+    "question": "ตั้งชื่อคนในตระกูลฮิวงะ 1 คน",
+    "source": "https://naruto.fandom.com/wiki/Hyūga_Clan",
+    "rarity1": [
+      ["ฮิวงะ ฮินาตะ", "ฮินาตะ", "Hinata Hyūga", "Hyūga Hinata", "Hinata"],
+      ["ฮิวงะ เนจิ", "เนจิ", "Neji Hyūga", "Hyūga Neji", "Neji"]
+    ],
+    "rarity2": [
+      ["ฮิวงะ ฮานาบิ", "ฮานาบิ", "Hanabi Hyūga", "Hyūga Hanabi", "Hanabi"],
+      ["ฮิวงะ ฮิอาชิ", "ฮิอาชิ", "Hiashi Hyūga", "Hyūga Hiashi", "Hiashi"]
+    ],
+    "rarity3": [
+      ["ฮิวงะ ฮิซาชิ", "ฮิซาชิ", "Hizashi Hyūga", "Hyūga Hizashi", "Hizashi"],
+      ["ฮิวงะ โค", "โค", "Kō Hyūga", "Hyūga Kō", "Kō"]
+    ],
+    "rarity4": [
+      ["ฮิวงะ โทคุมะ", "โทคุมะ", "Tokuma Hyūga", "Hyūga Tokuma", "Tokuma"]
+    ],
+    "rarity5": [
+      ["ฮิวงะ โฮเฮโตะ", "โฮเฮโตะ", "Hoheto Hyūga", "Hyūga Hoheto", "Hoheto"]
+    ]
+  },
+  {
+    "id": "senju-clan-member",
+    "question": "ตั้งชื่อคนในตระกูลเซนจู 1 คน",
+    "source": "https://naruto.fandom.com/wiki/Senju_Clan",
+    "rarity1": [
+      ["เซนจู ฮาชิรามะ", "ฮาชิรามะ", "Hashirama Senju", "Senju Hashirama", "Hashirama"],
+      ["สึนาเดะ", "Tsunade"]
+    ],
+    "rarity2": [
+      ["เซนจู โทบิรามะ", "โทบิรามะ", "Tobirama Senju", "Senju Tobirama", "Tobirama"]
+    ],
+    "rarity3": [
+      ["นาวากิ", "Nawaki"],
+      ["อุซึมากิ มิโตะ", "มิโตะ", "Mito Uzumaki", "Uzumaki Mito", "Mito"]
+    ],
+    "rarity4": [
+      ["เซนจู บุทสึมะ", "บุทสึมะ", "Butsuma Senju", "Senju Butsuma", "Butsuma"]
+    ],
+    "rarity5": [
+      ["เซนจู อิทามะ", "อิทามะ", "Itama Senju", "Senju Itama", "Itama"],
+      ["เซนจู คาวารามะ", "คาวารามะ", "Kawarama Senju", "Senju Kawarama", "Kawarama"]
+    ]
+  },
+  {
+    "id": "konoha-clan",
+    "question": "ตั้งชื่อตระกูลในหมู่บ้านโคโนฮะ 1 ตระกูล",
+    "source": "https://naruto.fandom.com/wiki/Konohagakure",
+    "rarity1": [
+      ["อุจิวะ", "ตระกูลอุจิวะ", "Uchiha", "Uchiha Clan"],
+      ["ฮิวงะ", "ตระกูลฮิวงะ", "Hyūga", "Hyūga Clan"]
+    ],
+    "rarity2": [
+      ["นารา", "ตระกูลนารา", "Nara", "Nara Clan"],
+      ["อุซึมากิ", "ตระกูลอุซึมากิ", "Uzumaki", "Uzumaki Clan"],
+      ["เซนจู", "ตระกูลเซนจู", "Senju", "Senju Clan"],
+      ["ยามานากะ", "ตระกูลยามานากะ", "Yamanaka", "Yamanaka Clan"],
+      ["อาคิมิจิ", "ตระกูลอาคิมิจิ", "Akimichi", "Akimichi Clan"],
+      ["อินุซึกะ", "ตระกูลอินุซึกะ", "Inuzuka", "Inuzuka Clan"],
+      ["อาบุราเมะ", "ตระกูลอาบุราเมะ", "Aburame", "Aburame Clan"]
+    ],
+    "rarity3": [
+      ["ซารุโทบิ", "ตระกูลซารุโทบิ", "Sarutobi", "Sarutobi Clan"],
+      ["ฮาตาเกะ", "ตระกูลฮาตาเกะ", "Hatake", "Hatake Clan"]
+    ],
+    "rarity4": [
+      ["ชิมูระ", "ตระกูลชิมูระ", "Shimura", "Shimura Clan"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "chunin-exam-examinee",
+    "question": "ตั้งชื่อคนที่เข้าสอบจูนินในภาคแรก 1 คน",
+    "source": "https://naruto.fandom.com/wiki/Chūnin_Exams_(Arc)",
+    "rarity1": [
+      ["อุซึมากิ นารูโตะ", "นารูโตะ", "Naruto Uzumaki", "Uzumaki Naruto", "Naruto"],
+      ["อุจิวะ ซาสึเกะ", "ซาสึเกะ", "Sasuke Uchiha", "Uchiha Sasuke", "Sasuke"],
+      ["ฮารุโนะ ซากุระ", "ซากุระ", "Sakura Haruno", "Haruno Sakura", "Sakura"],
+      ["กาอาระ", "Gaara"],
+      ["ร็อค ลี", "ลี", "Rock Lee", "Lee"],
+      ["ฮิวงะ เนจิ", "เนจิ", "Neji Hyūga", "Hyūga Neji", "Neji"],
+      ["นารา ชิกามารุ", "ชิกามารุ", "Shikamaru Nara", "Nara Shikamaru", "Shikamaru"]
+    ],
+    "rarity2": [
+      ["ฮิวงะ ฮินาตะ", "ฮินาตะ", "Hinata Hyūga", "Hyūga Hinata", "Hinata"],
+      ["อินุซึกะ คิบะ", "คิบะ", "Kiba Inuzuka", "Inuzuka Kiba", "Kiba"],
+      ["อาบุราเมะ ชิโนะ", "ชิโนะ", "Shino Aburame", "Aburame Shino", "Shino"],
+      ["ยามานากะ อิโนะ", "อิโนะ", "Ino Yamanaka", "Yamanaka Ino", "Ino"],
+      ["อาคิมิจิ โจจิ", "โจจิ", "Chōji Akimichi", "Akimichi Chōji", "Chōji"],
+      ["เท็นเท็น", "Tenten"],
+      ["เท็มาริ", "Temari"],
+      ["คังคุโร่", "Kankurō"],
+      ["ยาคุชิ คาบุโตะ", "คาบุโตะ", "Kabuto Yakushi", "Yakushi Kabuto", "Kabuto"]
+    ],
+    "rarity3": [
+      ["คินุตะ โดสึ", "โดสึ", "Dosu Kinuta", "Kinuta Dosu", "Dosu"],
+      ["อาบุมิ ซาคุ", "ซาคุ", "Zaku Abumi", "Abumi Zaku", "Zaku"],
+      ["ซึจิ คิน", "คิน", "Kin Tsuchi", "Tsuchi Kin", "Kin"]
+    ],
+    "rarity4": [
+      ["อาคาโดะ โยโรอิ", "โยโรอิ", "Yoroi Akadō", "Akadō Yoroi", "Yoroi"],
+      ["สึรุกิ มิสึมิ", "มิสึมิ", "Misumi Tsurugi", "Tsurugi Misumi", "Misumi"],
+      ["โอโบโระ", "Oboro"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "sage-mode-user",
+    "question": "ตั้งชื่อผู้ใช้โหมดเซียน 1 คน",
+    "source": "https://naruto.fandom.com/wiki/Sage_Mode",
+    "rarity1": [
+      ["อุซึมากิ นารูโตะ", "นารูโตะ", "Naruto Uzumaki", "Uzumaki Naruto", "Naruto"],
+      ["จิไรยะ", "Jiraiya"]
+    ],
+    "rarity2": [
+      ["ฟุคาซาคุ", "Fukasaku"],
+      ["ยาคุชิ คาบุโตะ", "คาบุโตะ", "Kabuto Yakushi", "Yakushi Kabuto", "Kabuto"]
+    ],
+    "rarity3": [
+      ["ชิมะ", "Shima"],
+      ["เซนจู ฮาชิรามะ", "ฮาชิรามะ", "Hashirama Senju", "Senju Hashirama", "Hashirama"],
+      ["จูโกะ", "Jūgo"]
+    ],
+    "rarity4": [
+      ["นามิคาเสะ มินาโตะ", "มินาโตะ", "Minato Namikaze", "Namikaze Minato", "Minato"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "allied-shinobi-forces-leader",
+    "question": "ตั้งชื่อผู้นำทัพหรือหัวหน้าหน่วยในกองกำลังพันธมิตรนินจา 1 คน",
+    "source": "https://naruto.fandom.com/wiki/Allied_Shinobi_Forces",
+    "rarity1": [
+      ["กาอาระ", "Gaara"],
+      ["ฮาตาเกะ คาคาชิ", "คาคาชิ", "Kakashi Hatake", "Hatake Kakashi", "Kakashi"]
+    ],
+    "rarity2": [
+      ["เอ", "ไรคาเงะรุ่นที่สี่", "A", "Fourth Raikage"],
+      ["คังคุโร่", "Kankurō"],
+      ["นารา ชิกามารุ", "ชิกามารุ", "Shikamaru Nara", "Nara Shikamaru", "Shikamaru"]
+    ],
+    "rarity3": [
+      ["ชิซึเนะ", "Shizune"],
+      ["ดารุย", "Darui"],
+      ["อาโอะ", "Ao"],
+      ["มิฟุเนะ", "Mifune"],
+      ["ยามานากะ อิโนอิจิ", "อิโนอิจิ", "Inoichi Yamanaka", "Yamanaka Inoichi", "Inoichi"]
+    ],
+    "rarity4": [
+      ["คิทสึจิ", "Kitsuchi"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "mount-myoboku-toad",
+    "question": "ตั้งชื่อกบแห่งภูเขาเมียวโบคุ 1 ตัว",
+    "source": "https://naruto.fandom.com/wiki/Mount_Myōboku",
+    "rarity1": [
+      ["กามะบุนตะ", "Gamabunta"]
+    ],
+    "rarity2": [
+      ["กามะคิจิ", "Gamakichi"],
+      ["ฟุคาซาคุ", "Fukasaku"],
+      ["ชิมะ", "Shima"]
+    ],
+    "rarity3": [
+      ["กามะทัตสึ", "Gamatatsu"],
+      ["กามะมารุ", "เซียนกบผู้ยิ่งใหญ่", "Gamamaru", "Great Toad Sage"]
+    ],
+    "rarity4": [
+      ["กามะฮิโระ", "Gamahiro"],
+      ["กามะเคน", "Gamaken"],
+      ["เกโรโทระ", "Gerotora"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "eight-gates-technique",
+    "question": "ตั้งชื่อท่าที่ใช้ได้เมื่อเปิดแปดประตู 1 ท่า",
+    "source": "https://naruto.fandom.com/wiki/Eight_Gates",
+    "rarity1": [
+      ["บัวหน้า", "Front Lotus", "Omote Renge"],
+      ["ผีเสื้อราตรี", "Night Guy", "Yagai"]
+    ],
+    "rarity2": [
+      ["บัวหลัง", "Reverse Lotus", "Ura Renge"],
+      ["นกยูงยามเช้า", "Morning Peacock", "Asakujaku"]
+    ],
+    "rarity3": [
+      ["พยัคฆ์กลางวัน", "Daytime Tiger", "Hirudora"],
+      ["คชสารยามเย็น", "Evening Elephant", "Sekizō"]
+    ],
+    "rarity4": [],
+    "rarity5": []
+  },
+  {
+    "id": "konoha-place",
+    "question": "ตั้งชื่อสถานที่ในหมู่บ้านโคโนฮะ 1 แห่ง",
+    "source": "https://naruto.fandom.com/wiki/Konohagakure",
+    "rarity1": [
+      ["ผาโฮคาเงะ", "หน้าผาโฮคาเงะ", "Hokage Rock"],
+      ["ร้านราเม็งอิจิราคุ", "ราเม็งอิจิราคุ", "อิจิราคุ", "Ramen Ichiraku", "Ichiraku Ramen", "Ichiraku"]
+    ],
+    "rarity2": [
+      ["ป่ามรณะ", "สนามฝึกที่ 44", "Forty-Fourth Training Ground", "Forest of Death"],
+      ["โรงเรียนนินจา", "Academy", "Ninja Academy"]
+    ],
+    "rarity3": [
+      ["โรงพยาบาลโคโนฮะ", "โรงพยาบาล", "Konoha Hospital"],
+      ["บ้านพักโฮคาเงะ", "Hokage Residence"],
+      ["ย่านอุจิวะ", "ย่านตระกูลอุจิวะ", "Uchiha District"],
+      ["หินอนุสรณ์", "Memorial Stone"],
+      ["ร้านปิ้งย่างคิว", "Yakiniku Q"],
+      ["สนามฝึกที่ 3", "Third Training Ground"],
+      ["ศาลเจ้านากะ", "Naka Shrine"]
+    ],
+    "rarity4": [
+      ["ร้านดอกไม้ยามานากะ", "Yamanaka Flowers"],
+      ["แม่น้ำนากะ", "Naka River"],
+      ["อามากุริอามะ", "Amaguriama"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "sound-four-member",
+    "question": "ตั้งชื่อสมาชิกสี่นินจาเสียง 1 คน",
+    "source": "https://naruto.fandom.com/wiki/Sound_Four",
+    "rarity1": [
+      ["คิมิมาโร่", "Kimimaro"]
+    ],
+    "rarity2": [
+      ["ทายูยะ", "Tayuya"],
+      ["คิโดมารุ", "Kidōmaru"],
+      ["จิโรโบ", "Jirōbō"]
+    ],
+    "rarity3": [
+      ["ซาคอน", "Sakon"]
+    ],
+    "rarity4": [
+      ["อุคอน", "Ukon"]
+    ],
+    "rarity5": []
+  }
+]
