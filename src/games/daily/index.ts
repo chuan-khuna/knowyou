@@ -26,4 +26,6 @@ export {
 } from "@/games/daily/daily";
 export { MAX_SUGGESTIONS, normalizeName } from "@/games/daily/names";
 export { RARITIES, RARITY, type DailyTitle, type OpenAnswer, type OpenQuestion, type Rarity } from "@/games/daily/question";
-export { dailySeed } from "@/games/daily/seed";
+export { DAILY_RECORD_KEY, encodeDailyRecord, parseDailyRecord, type DailyRecord } from "@/games/daily/record";
+export { bangkokDate, dailySeed } from "@/games/daily/seed";
+export { countPlay, isPractice, streak, type CountedDay, type CountedDays } from "@/games/daily/streak";
