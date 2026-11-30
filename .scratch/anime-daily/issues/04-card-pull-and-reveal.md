@@ -12,3 +12,5 @@ Prototype: `scratchpad/daily-proto/` (throwaway; input A with C's card for SR+, 
 - [ ] The share line has no answer names.
 - [ ] Verified in the browser in light and dark themes, with screenshots.
 - [ ] The drawn sound-word effect on the result (ticket 01's ตึ้ง!!) overlaps the band title at 390 px; keep it clear of text.
+- [ ] The drawn sound words also land on content elsewhere: ticket 03's intro shot (`08-intro-practice.png`) has ปัง! over the rarity chips. Keep every drawn effect clear of text and controls on the daily screens.
+- [ ] Close the reset loophole ticket 03 found (look at all seven questions, reset, then finish a counted play): hide the reset button during the day's first play of the daily seed, so the ranked play is the one honest try; practice plays keep it.
