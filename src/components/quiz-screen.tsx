@@ -15,7 +15,6 @@ import {
   shareQuery,
   type AnsweredQuizQuestion,
   type FinishedQuizPlay,
-  type Gloss,
   type Quiz,
   type QuizCard,
   type QuizOption,
@@ -23,12 +22,15 @@ import {
   type Tier,
 } from "@/games/quiz";
 import { setRevealOn, useRevealOn } from "@/lib/quiz-reveal";
-import { answerEffect, copyEffect, expectLanding, finishEffect, nextEffect, pickEffect, pressPoint, rollEffect, startEffect, stepEffect, warmEffects } from "@/lib/anime-fx";
+import { answerEffect, expectLanding, finishEffect, nextEffect, pressPoint, startEffect, stepEffect, warmEffects } from "@/lib/anime-fx";
 import { sound } from "@/lib/sound";
 import { AdsCafe, AdsFigure, AdsManga, AdsRamen, AdsSketchbook } from "@/components/ads";
 import { BigButton, optionButton, PlayAgainBar, Shell, type Press } from "@/components/play-screen";
 import { ResultHeading } from "@/components/result-heading";
+import { GlossLines, NameWithAka, TermNotes } from "@/components/glosses";
 import { AnimeSwitch } from "@/components/anime-switch";
+import { SeedCodeField, SettingPicker, fieldOf } from "@/components/play-settings";
+import { SeedChip } from "@/components/seed-chip";
 
 interface QuizScreenProps {
   readonly quiz: Quiz;
@@ -216,11 +218,20 @@ export function QuizScreen({ quiz, title, intro }: QuizScreenProps) {
       <Shell>
         <h1 className="mt-10 text-3xl sm:text-[2.75rem]">{title}</h1>
         <div className="mt-5 space-y-3 text-lg">{intro}</div>
-        <SettingPicker setting={setting} onChange={setSetting} />
+        <SettingPicker
+          choices={[...PRESET_COUNTS.map((count) => ({ value: count, label: `${count} ข้อ` })), { value: "advanced", label: "ขั้นสูง" }]}
+          value={setting}
+          onChange={setSetting}
+        />
         {advanced ? (
           <div className="mt-6 grid gap-8 sm:grid-cols-2">
             <CountField size={quiz.size} text={countText} valid={countValid} onChange={setCountText} />
-            <SeedCodeField text={codeText} onChange={setCodeText} />
+            <SeedCodeField
+              text={codeText}
+              onChange={setCodeText}
+              placeholder="สุ่ม"
+              hint={`A ถึง Z หรือ 0 ถึง 9 ไม่เกิน ${SEED_CODE_LENGTH} ตัว เว้นว่างเพื่อสุ่ม ใส่รหัสและจำนวนข้อเดียวกับเพื่อนเพื่อเล่นชุดเดียวกัน`}
+            />
           </div>
         ) : null}
         <label className="toggle-row mt-8">
@@ -295,49 +306,6 @@ export function QuizScreen({ quiz, title, intro }: QuizScreenProps) {
   );
 }
 
-/** The intro's setting: 20 ข้อ, 30 ข้อ, or ขั้นสูง for any count and a seed code. */
-function SettingPicker({ setting, onChange }: { setting: Setting; onChange: (setting: Setting) => void }) {
-  const choices: { setting: Setting; label: string }[] = [
-    ...PRESET_COUNTS.map((count) => ({ setting: count, label: `${count} ข้อ` })),
-    { setting: "advanced", label: "ขั้นสูง" },
-  ];
-  return (
-    <fieldset className="mt-8">
-      <legend className="font-semibold">ตั้งค่า</legend>
-      <div className="mt-3 grid grid-cols-3 gap-3">
-        {choices.map((choice) => (
-          <button
-            key={choice.setting}
-            type="button"
-            className="stock num"
-            aria-pressed={setting === choice.setting}
-            onClick={(event) => {
-              if (setting !== choice.setting) pickEffect(event.currentTarget);
-              onChange(choice.setting);
-            }}
-          >
-            {choice.label}
-          </button>
-        ))}
-      </div>
-    </fieldset>
-  );
-}
-
-/** A die showing five, for the seed code field's random button. */
-function DiceIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
-      <rect x="3" y="3" width="14" height="14" rx="3.5" />
-      <circle cx="7.25" cy="7.25" r="1" fill="currentColor" stroke="none" />
-      <circle cx="12.75" cy="7.25" r="1" fill="currentColor" stroke="none" />
-      <circle cx="10" cy="10" r="1" fill="currentColor" stroke="none" />
-      <circle cx="7.25" cy="12.75" r="1" fill="currentColor" stroke="none" />
-      <circle cx="12.75" cy="12.75" r="1" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
-
 function StepIcon({ plus }: { plus: boolean }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
@@ -403,55 +371,6 @@ function CountField({ size, text, valid, onChange }: { size: number; text: strin
   );
 }
 
-/**
- * The intro's seed code: up to 6 letters or digits, uppercased as typed, with
- * any other character dropped. Empty means a random play.
- */
-/** The input in the same `.stepper` as `button`, for an effect that pops its value. */
-function fieldOf(button: Element): HTMLInputElement | null {
-  return button.closest(".stepper")?.querySelector("input") ?? null;
-}
-
-function SeedCodeField({ text, onChange }: { text: string; onChange: (text: string) => void }) {
-  return (
-    <div className="min-w-0">
-      <label htmlFor="seed-code-field" className="block font-semibold">
-        รหัสชุดคำถาม
-      </label>
-      <div className="stepper seed-input mt-3">
-        <input
-          id="seed-code-field"
-          type="text"
-          inputMode="text"
-          autoCapitalize="characters"
-          autoComplete="off"
-          spellCheck={false}
-          maxLength={SEED_CODE_LENGTH}
-          placeholder="สุ่ม"
-          value={text}
-          onChange={(event) => onChange(event.target.value.toUpperCase().replace(/[^0-9A-Z]/g, "").slice(0, SEED_CODE_LENGTH))}
-          aria-describedby="seed-code-hint"
-          className="seed-code uppercase"
-        />
-        <button
-          type="button"
-          aria-label="สุ่มรหัส"
-          title="สุ่มรหัส"
-          onClick={(event) => {
-            rollEffect(event.currentTarget, fieldOf(event.currentTarget));
-            onChange(seedCode(randomSeed()));
-          }}
-        >
-          <DiceIcon />
-        </button>
-      </div>
-      <p id="seed-code-hint" className="mt-2 text-sm text-muted">
-        A ถึง Z หรือ 0 ถึง 9 ไม่เกิน {SEED_CODE_LENGTH} ตัว เว้นว่างเพื่อสุ่ม ใส่รหัสและจำนวนข้อเดียวกับเพื่อนเพื่อเล่นชุดเดียวกัน
-      </p>
-    </div>
-  );
-}
-
 /** The top strip's เฉลยทุกข้อ switch: an open eye when each answer is shown right away, a crossed eye when not. */
 function RevealToggle({ on }: { on: boolean }) {
   return (
@@ -468,61 +387,6 @@ function RevealToggle({ on }: { on: boolean }) {
         <circle cx="12" cy="12" r="3" />
         {on ? null : <line x1="3" x2="21" y1="3" y2="21" />}
       </svg>
-    </button>
-  );
-}
-
-/**
- * The play's seed code as a chip. Double-click, or Enter when focused, copies
- * it, and the chip says คัดลอกแล้ว for a moment and throws a small drawn
- * flourish (`copyEffect`).
- */
-function SeedChip({
-  code,
-  link,
-  className = "",
-}: {
-  code: string;
-  /** A share link to copy in place of the bare code, as on the result. */
-  link?: string;
-  className?: string;
-}) {
-  const [copied, setCopied] = useState(false);
-  useEffect(() => {
-    if (!copied) return;
-    const timer = setTimeout(() => setCopied(false), 1500);
-    return () => clearTimeout(timer);
-  }, [copied]);
-  const copy = (chip: HTMLElement) => {
-    navigator.clipboard?.writeText(link ?? code).then(
-      () => {
-        setCopied(true);
-        sound.copy();
-        copyEffect(chip);
-      },
-      () => {}, // Clipboard can be blocked; the code is still on screen to copy by hand.
-    );
-  };
-  return (
-    <button
-      type="button"
-      className={`seed-chip ${className}`}
-      title={link ? "ดับเบิลคลิกเพื่อคัดลอกลิงก์ ส่งให้เพื่อนเล่นชุดเดียวกัน" : "ดับเบิลคลิกเพื่อคัดลอกรหัส ใส่รหัสนี้และจำนวนข้อเท่ากันเพื่อเล่นชุดเดียวกัน"}
-      aria-label={`รหัสชุดคำถาม ${code} กด Enter เพื่อคัดลอก${link ? "ลิงก์" : ""}`}
-      data-copied={copied || undefined}
-      onDoubleClick={(event) => copy(event.currentTarget)}
-      onKeyDown={(event) => {
-        if (event.key === "Enter") {
-          event.preventDefault();
-          copy(event.currentTarget);
-        }
-      }}
-    >
-      <span className="seed-chip-label">{copied ? (link ? "คัดลอกลิงก์แล้ว" : "คัดลอกแล้ว") : "รหัส"}</span>
-      <span className="seed-code">{code}</span>
-      <span className="sr-only" aria-live="polite">
-        {copied ? (link ? "คัดลอกลิงก์แล้ว" : "คัดลอกแล้ว") : ""}
-      </span>
     </button>
   );
 }
@@ -561,20 +425,7 @@ function QuestionHeading({ card }: { card: QuizCard }) {
       <h2 key={card.id} className="mt-3 max-w-none text-xl text-pretty">
         {card.prompt}
       </h2>
-      {card.terms.length > 0 ? (
-        <dl className="term-notes mt-3">
-          {card.terms.map((term) => (
-            <div key={term.label}>
-              <dt>
-                <NameWithAka label={term.label} gloss={term.gloss} />
-              </dt>
-              <dd>
-                <GlossLines gloss={term.gloss} />
-              </dd>
-            </div>
-          ))}
-        </dl>
-      ) : null}
+      <TermNotes terms={card.terms} />
     </>
   );
 }
@@ -626,32 +477,6 @@ function OptionLabel({ option, className = "" }: { option: QuizOption; className
       </span>
       {option.gloss ? <GlossLines gloss={option.gloss} /> : null}
     </span>
-  );
-}
-
-/** A label and, when its gloss has other Thai names, those names in small muted text after it: โกคู โงกุน. */
-function NameWithAka({ label, gloss }: { label: string; gloss?: Gloss | undefined }) {
-  const aka = gloss?.aka ?? [];
-  return (
-    <>
-      {label}
-      {aka.length > 0 ? <span className="aka">{aka.join(", ")}</span> : null}
-    </>
-  );
-}
-
-/** Two lines: the original name, `Romaji, 漢字` or `romanization, 한글`, then the English name. */
-function GlossLines({ gloss }: { gloss: Gloss }) {
-  const [latin, native, lang] = "hangul" in gloss ? [gloss.romanization, gloss.hangul, "ko"] : [gloss.romaji, gloss.kanji, "ja"];
-  return (
-    <>
-      <span lang={`${lang}-Latn`} className="block text-sm font-normal text-muted">
-        {latin}, <span lang={lang}>{native}</span>
-      </span>
-      <span lang="en" className="block text-sm font-normal text-muted">
-        {gloss.english}
-      </span>
-    </>
   );
 }
 

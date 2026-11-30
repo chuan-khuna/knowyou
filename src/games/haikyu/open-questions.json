@@ -1,0 +1,494 @@
+[
+  {
+    "id": "karasuno-player",
+    "question": "บอกชื่อผู้เล่นชมรมวอลเลย์บอลชายคาราสุโนะในปีที่ฮินาตะเข้าชมรม 1 คน",
+    "source": "https://haikyuu.fandom.com/wiki/Karasuno_High",
+    "rarity1": [
+      ["ฮินาตะ โชโย", "ฮินาตะ", "Shōyō Hinata", "Hinata Shōyō", "Hinata", "โชโย", "Shōyō"],
+      ["คาเงยามะ โทบิโอะ", "คาเงยามะ", "Tobio Kageyama", "Kageyama Tobio", "Kageyama", "โทบิโอะ", "Tobio"]
+    ],
+    "rarity2": [
+      ["ซาวามุระ ไดจิ", "ซาวามุระ", "Daichi Sawamura", "Sawamura Daichi", "Sawamura", "ไดจิ", "Daichi"],
+      ["สึกะวาระ โคชิ", "สึกะวาระ", "Kōshi Sugawara", "Sugawara Kōshi", "Sugawara", "สึกะ", "Suga"],
+      ["นิชิโนะยะ ยู", "นิชิโนะยะ", "Yū Nishinoya", "Nishinoya Yū", "Nishinoya", "โนยะ", "Noya"],
+      ["สึกิชิมะ เคย์", "สึกิชิมะ", "Kei Tsukishima", "Tsukishima Kei", "Tsukishima", "สึกกี้", "Tsukki"],
+      ["ทานากะ ริวโนสุเกะ", "ทานากะ", "Ryūnosuke Tanaka", "Tanaka Ryūnosuke", "Tanaka"],
+      ["อาซึมาเนะ อาซาฮิ", "อาซึมาเนะ", "Asahi Azumane", "Azumane Asahi", "Azumane", "อาซาฮิ", "Asahi"]
+    ],
+    "rarity3": [
+      ["ยามากุจิ ทาดาชิ", "ยามากุจิ", "Tadashi Yamaguchi", "Yamaguchi Tadashi", "Yamaguchi"],
+      ["เอ็นโนะชิตะ ชิคาระ", "เอ็นโนะชิตะ", "Chikara Ennoshita", "Ennoshita Chikara", "Ennoshita"]
+    ],
+    "rarity4": [
+      ["คิโนชิตะ ฮิซาชิ", "คิโนชิตะ", "Hisashi Kinoshita", "Kinoshita Hisashi", "Kinoshita"]
+    ],
+    "rarity5": [
+      ["นาริตะ คาซึฮิโตะ", "นาริตะ", "Kazuhito Narita", "Narita Kazuhito", "Narita"]
+    ]
+  },
+  {
+    "id": "karasuno-alumni",
+    "question": "บอกชื่ออดีตผู้เล่นชมรมวอลเลย์บอลชายคาราสุโนะที่จบไปก่อนฮินาตะเข้าชมรม 1 คน",
+    "source": "https://haikyuu.fandom.com/wiki/Karasuno_High",
+    "rarity1": [
+      ["อุได เท็นมะ", "อุได", "Tenma Udai", "Udai Tenma", "Udai", "ยักษ์ใหญ่ตัวจิ๋ว", "Little Giant", "Small Giant", "Chiisana Kyojin"],
+      ["สึกิชิมะ อากิเทรุ", "สึกิชิมะ", "Akiteru Tsukishima", "Tsukishima Akiteru", "Tsukishima", "อากิเทรุ", "Akiteru"]
+    ],
+    "rarity2": [
+      ["อุไค เคย์ชิน", "Keishin Ukai", "Ukai Keishin", "เคย์ชิน", "Keishin"],
+      ["อุไค อิกเคย์", "Ikkei Ukai", "Ukai Ikkei", "อิกเคย์", "Ikkei"]
+    ],
+    "rarity3": [
+      ["ทาคิโนะอุเอะ ยูสุเกะ", "ทาคิโนะอุเอะ", "Yūsuke Takinoue", "Takinoue Yūsuke", "Takinoue"],
+      ["ชิมาดะ มาโกโตะ", "ชิมาดะ", "Makoto Shimada", "Shimada Makoto", "Shimada"]
+    ],
+    "rarity4": [
+      ["ทาชิโระ ฮิเดมิ", "ทาชิโระ", "Hidemi Tashiro", "Tashiro Hidemi", "Tashiro"],
+      ["คุโรคาวะ ฮิโรกิ", "คุโรคาวะ", "Hiroki Kurokawa", "Kurokawa Hiroki", "Kurokawa"]
+    ],
+    "rarity5": [
+      ["คาวาดะ", "Kawada"]
+    ]
+  },
+  {
+    "id": "nekoma-player",
+    "question": "บอกชื่อผู้เล่นชมรมวอลเลย์บอลชายเนโคมะ 1 คน",
+    "source": "https://haikyuu.fandom.com/wiki/Nekoma_High",
+    "rarity1": [
+      ["โคซึเมะ เค็นมะ", "โคซึเมะ", "Kenma Kozume", "Kozume Kenma", "Kozume", "เค็นมะ", "Kenma"],
+      ["คุโรโอะ เท็ตสึโร่", "คุโรโอะ", "Tetsurō Kuroo", "Kuroo Tetsurō", "Kuroo"]
+    ],
+    "rarity2": [
+      ["ไฮบะ เลฟ", "ไฮบะ", "Lev Haiba", "Haiba Lev", "Haiba", "เลฟ", "Lev"],
+      ["ยาคุ โมริสุเกะ", "ยาคุ", "Morisuke Yaku", "Yaku Morisuke", "Yaku"],
+      ["ยามาโมโตะ ทาเคโทระ", "ยามาโมโตะ", "Taketora Yamamoto", "Yamamoto Taketora", "Yamamoto", "ทาเคโทระ", "Taketora"]
+    ],
+    "rarity3": [
+      ["ไค โนบุยูกิ", "ไค", "Nobuyuki Kai", "Kai Nobuyuki", "Kai"],
+      ["อินุโอกะ โซ", "อินุโอกะ", "Sō Inuoka", "Inuoka Sō", "Inuoka"],
+      ["ชิบายามะ ยูกิ", "ชิบายามะ", "Yūki Shibayama", "Shibayama Yūki", "Shibayama"]
+    ],
+    "rarity4": [
+      ["ฟุคุนากะ โชเฮ", "ฟุคุนากะ", "Shōhei Fukunaga", "Fukunaga Shōhei", "Fukunaga"]
+    ],
+    "rarity5": [
+      ["เทชิโระ ทามาฮิโกะ", "เทชิโระ", "Tamahiko Teshiro", "Teshiro Tamahiko", "Teshiro"]
+    ]
+  },
+  {
+    "id": "aoba-johsai-player",
+    "question": "บอกชื่อผู้เล่นชมรมวอลเลย์บอลชายอาโอบะโจไซ 1 คน",
+    "source": "https://haikyuu.fandom.com/wiki/Aoba_Johsai_High",
+    "rarity1": [
+      ["โออิคาวะ โทรุ", "โออิคาวะ", "Tōru Oikawa", "Oikawa Tōru", "Oikawa"],
+      ["อิวาอิซุมิ ฮาจิเมะ", "อิวาอิซุมิ", "Hajime Iwaizumi", "Iwaizumi Hajime", "Iwaizumi"]
+    ],
+    "rarity2": [
+      ["คินดะอิจิ ยูทาโร่", "คินดะอิจิ", "Yūtarō Kindaichi", "Kindaichi Yūtarō", "Kindaichi"],
+      ["คุนิมิ อากิระ", "คุนิมิ", "Akira Kunimi", "Kunimi Akira", "Kunimi"],
+      ["เคียวทานิ เคนทาโร่", "เคียวทานิ", "Kentarō Kyōtani", "Kyōtani Kentarō", "Kyōtani"]
+    ],
+    "rarity3": [
+      ["มัตสึคาวะ อิซเซย์", "มัตสึคาวะ", "Issei Matsukawa", "Matsukawa Issei", "Matsukawa"],
+      ["ฮานามากิ ทาคาฮิโระ", "ฮานามากิ", "Takahiro Hanamaki", "Hanamaki Takahiro", "Hanamaki"],
+      ["ยาฮาบะ ชิเงรุ", "ยาฮาบะ", "Shigeru Yahaba", "Yahaba Shigeru", "Yahaba"]
+    ],
+    "rarity4": [
+      ["วาตาริ ชินจิ", "วาตาริ", "Shinji Watari", "Watari Shinji", "Watari"]
+    ],
+    "rarity5": [
+      ["ยูดะ คาเนโอะ", "ยูดะ", "Kaneo Yuda", "Yuda Kaneo", "Yuda"],
+      ["ซาวาอุจิ โมโตมุ", "ซาวาอุจิ", "Motomu Sawauchi", "Sawauchi Motomu", "Sawauchi"],
+      ["ชิโดะ เฮสุเกะ", "ชิโดะ", "Heisuke Shido", "Shido Heisuke", "Shido"]
+    ]
+  },
+  {
+    "id": "shiratorizawa-player",
+    "question": "บอกชื่อผู้เล่นหรืออดีตผู้เล่นชมรมวอลเลย์บอลชายชิราโทริซาวะ 1 คน",
+    "source": "https://haikyuu.fandom.com/wiki/Shiratorizawa_Academy",
+    "rarity1": [
+      ["อุชิจิมะ วาคาโทชิ", "อุชิจิมะ", "Wakatoshi Ushijima", "Ushijima Wakatoshi", "Ushijima", "อุชิวากะ", "Ushiwaka"],
+      ["เท็นโด ซาโตริ", "เท็นโด", "Satori Tendō", "Tendō Satori", "Tendō"]
+    ],
+    "rarity2": [
+      ["ชิราบุ เคนจิโร่", "ชิราบุ", "Kenjirō Shirabu", "Shirabu Kenjirō", "Shirabu"],
+      ["โกชิกิ ซึโตมุ", "โกชิกิ", "Tsutomu Goshiki", "Goshiki Tsutomu", "Goshiki"],
+      ["เซมิ เอตะ", "เซมิ", "Eita Semi", "Semi Eita", "Semi"]
+    ],
+    "rarity3": [
+      ["โอฮิระ เรอง", "โอฮิระ", "Reon Ōhira", "Ōhira Reon", "Ōhira"],
+      ["คาวานิชิ ไทจิ", "คาวานิชิ", "Taichi Kawanishi", "Kawanishi Taichi", "Kawanishi"],
+      ["ยามากาตะ ฮายาโตะ", "ยามากาตะ", "Hayato Yamagata", "Yamagata Hayato", "Yamagata"]
+    ],
+    "rarity4": [
+      ["ลูซิโอ คาโต้", "ลูซิโอ", "Lucio Katō", "Katō Lucio", "Katō"],
+      ["อุตสึอิ ทาคาชิ", "อุตสึอิ", "Takashi Utsui", "Utsui Takashi", "Utsui"],
+      ["โซเอคาวะ จิน", "โซเอคาวะ", "Jin Soekawa", "Soekawa Jin", "Soekawa"]
+    ],
+    "rarity5": [
+      ["ยุโนะฮามะ", "Yunohama"],
+      ["ชิบาตะ ยู", "ชิบาตะ", "Yu Shibata", "Shibata Yu", "Shibata"],
+      ["อาคาคุระ ไค", "อาคาคุระ", "Kai Akakura", "Akakura Kai", "Akakura"],
+      ["ซากาเอะ ยูโช", "ซากาเอะ", "Yūshō Sagae", "Sagae Yūshō", "Sagae"],
+      ["อุเมดะ", "Umeda"]
+    ]
+  },
+  {
+    "id": "date-tech-player",
+    "question": "บอกชื่อผู้เล่นหรืออดีตผู้เล่นชมรมวอลเลย์บอลชายดาเตะโค 1 คน",
+    "source": "https://haikyuu.fandom.com/wiki/Date_Tech_High",
+    "rarity1": [
+      ["อาโอเนะ ทาคาโนบุ", "อาโอเนะ", "Takanobu Aone", "Aone Takanobu", "Aone"]
+    ],
+    "rarity2": [
+      ["ฟุตาคุจิ เคนจิ", "ฟุตาคุจิ", "Kenji Futakuchi", "Futakuchi Kenji", "Futakuchi"],
+      ["โคกาเนงาวะ คันจิ", "โคกาเนงาวะ", "Kanji Koganegawa", "Koganegawa Kanji", "Koganegawa"]
+    ],
+    "rarity3": [
+      ["โมนิวะ คานาเมะ", "โมนิวะ", "Kaname Moniwa", "Moniwa Kaname", "Moniwa"],
+      ["คามาซากิ ยาซึชิ", "คามาซากิ", "Yasushi Kamasaki", "Kamasaki Yasushi", "Kamasaki"],
+      ["ซาคุนามิ โคสุเกะ", "ซาคุนามิ", "Kōsuke Sakunami", "Sakunami Kōsuke", "Sakunami"]
+    ],
+    "rarity4": [
+      ["ซาซายะ ทาเคฮิโตะ", "ซาซายะ", "Takehito Sasaya", "Sasaya Takehito", "Sasaya"],
+      ["โอบาระ ยูทากะ", "โอบาระ", "Yutaka Obara", "Obara Yutaka", "Obara"]
+    ],
+    "rarity5": [
+      ["โอนากาวะ ทาโร่", "โอนากาวะ", "Tarō Onagawa", "Onagawa Tarō", "Onagawa"],
+      ["ฟุคิอาเกะ จินโกะ", "ฟุคิอาเกะ", "Jingo Fukiage", "Fukiage Jingo", "Fukiage"]
+    ]
+  },
+  {
+    "id": "fukurodani-player",
+    "question": "บอกชื่อผู้เล่นชมรมวอลเลย์บอลชายฟุคุโรดานิ 1 คน",
+    "source": "https://haikyuu.fandom.com/wiki/Fukurōdani_Academy",
+    "rarity1": [
+      ["โบคุโตะ โคทาโร่", "โบคุโตะ", "Kōtarō Bokuto", "Bokuto Kōtarō", "Bokuto"]
+    ],
+    "rarity2": [
+      ["อาคาอาชิ เคย์จิ", "อาคาอาชิ", "Keiji Akaashi", "Akaashi Keiji", "Akaashi"]
+    ],
+    "rarity3": [
+      ["โคโนฮะ อากิโนริ", "โคโนฮะ", "Akinori Konoha", "Konoha Akinori", "Konoha"],
+      ["โคมิ ฮารุกิ", "โคมิ", "Haruki Komi", "Komi Haruki", "Komi"],
+      ["วาชิโอะ ทัตสึกิ", "วาชิโอะ", "Tatsuki Washio", "Washio Tatsuki", "Washio"]
+    ],
+    "rarity4": [
+      ["ซารุคุอิ ยามาโตะ", "ซารุคุอิ", "Yamato Sarukui", "Sarukui Yamato", "Sarukui"],
+      ["โอนากะ วาตารุ", "โอนากะ", "Wataru Onaga", "Onaga Wataru", "Onaga"]
+    ],
+    "rarity5": [
+      ["อะนะโฮริ ชูอิจิ", "อะนะโฮริ", "Shūichi Anahori", "Anahori Shūichi", "Anahori"]
+    ]
+  },
+  {
+    "id": "inarizaki-player",
+    "question": "บอกชื่อผู้เล่นชมรมวอลเลย์บอลชายอินาริซากิ 1 คน",
+    "source": "https://haikyuu.fandom.com/wiki/Inarizaki_High",
+    "rarity1": [
+      ["มิยะ อัตสึมุ", "Atsumu Miya", "Miya Atsumu", "อัตสึมุ", "Atsumu"],
+      ["มิยะ โอซามุ", "Osamu Miya", "Miya Osamu", "โอซามุ", "Osamu"]
+    ],
+    "rarity2": [
+      ["คิตะ ชินสุเกะ", "คิตะ", "Shinsuke Kita", "Kita Shinsuke", "Kita"],
+      ["ซุนะ รินทาโร่", "ซุนะ", "Rintarō Suna", "Suna Rintarō", "Suna"],
+      ["โอจิโระ อารัน", "โอจิโระ", "Aran Ojiro", "Ojiro Aran", "Ojiro"]
+    ],
+    "rarity3": [
+      ["อาคางิ มิจินาริ", "อาคางิ", "Michinari Akagi", "Akagi Michinari", "Akagi"],
+      ["กินจิมะ ฮิโตชิ", "กินจิมะ", "Hitoshi Ginjima", "Ginjima Hitoshi", "Ginjima"]
+    ],
+    "rarity4": [
+      ["โอมิมิ เร็น", "โอมิมิ", "Ren Ōmimi", "Ōmimi Ren", "Ōmimi"],
+      ["ริเซกิ เฮสุเกะ", "ริเซกิ", "Heisuke Riseki", "Riseki Heisuke", "Riseki"]
+    ],
+    "rarity5": [
+      ["โคซาคุ ยูโตะ", "โคซาคุ", "Yūto Kosaku", "Kosaku Yūto", "Kosaku"]
+    ]
+  },
+  {
+    "id": "kamomedai-player",
+    "question": "บอกชื่อผู้เล่นชมรมวอลเลย์บอลชายคาโมเมะได 1 คน",
+    "source": "https://haikyuu.fandom.com/wiki/Kamomedai_High",
+    "rarity1": [
+      ["โฮชิอุมิ โคไร", "โฮชิอุมิ", "Kōrai Hoshiumi", "Hoshiumi Kōrai", "Hoshiumi"]
+    ],
+    "rarity2": [
+      ["ฮิรุงามิ ซาจิโร่", "ฮิรุงามิ", "Sachirō Hirugami", "Hirugami Sachirō", "Hirugami"]
+    ],
+    "rarity3": [
+      ["ฮาคุบะ กาโอ", "ฮาคุบะ", "Gao Hakuba", "Hakuba Gao", "Hakuba"],
+      ["ซุวะ ไอคิจิ", "ซุวะ", "Aikichi Suwa", "Suwa Aikichi", "Suwa"]
+    ],
+    "rarity4": [
+      ["เบ็ตโช คาซึโยชิ", "เบ็ตโช", "Kazuyoshi Bessho", "Bessho Kazuyoshi", "Bessho"]
+    ],
+    "rarity5": [
+      ["โนซาวะ อิซุรุ", "โนซาวะ", "Izuru Nozawa", "Nozawa Izuru", "Nozawa"],
+      ["โนริคุระ อิซาโอะ", "โนริคุระ", "Isao Norikura", "Norikura Isao", "Norikura"],
+      ["โทคุระ เลียม", "โทคุระ", "Liam Tokura", "Tokura Liam", "Tokura"],
+      ["คันบายาชิ เคย์อิจิโร่", "คันบายาชิ", "Keiichirō Kanbayashi", "Kanbayashi Keiichirō", "Kanbayashi"]
+    ]
+  },
+  {
+    "id": "johzenji-player",
+    "question": "บอกชื่อผู้เล่นหรืออดีตผู้เล่นชมรมวอลเลย์บอลชายโจเซ็นจิ 1 คน",
+    "source": "https://haikyuu.fandom.com/wiki/Johzenji_High",
+    "rarity1": [
+      ["เทรุชิมะ ยูจิ", "เทรุชิมะ", "Yūji Terushima", "Terushima Yūji", "Terushima"]
+    ],
+    "rarity2": [
+      ["โบบาตะ คาซึมะ", "โบบาตะ", "Kazuma Bobata", "Bobata Kazuma", "Bobata"],
+      ["ฟุตามาตะ ทาเคฮารุ", "ฟุตามาตะ", "Takeharu Futamata", "Futamata Takeharu", "Futamata"]
+    ],
+    "rarity3": [
+      ["ฮิงาชิยามะ คัตสึมิจิ", "ฮิงาชิยามะ", "Katsumichi Higashiyama", "Higashiyama Katsumichi", "Higashiyama"],
+      ["นุมะจิริ รินทาโร่", "นุมะจิริ", "Rintarō Numajiri", "Numajiri Rintarō", "Numajiri"]
+    ],
+    "rarity4": [
+      ["อิซากะ โนบุโยชิ", "อิซากะ", "Nobuyoshi Īzaka", "Īzaka Nobuyoshi", "Īzaka"],
+      ["ซึจิยุ อาราตะ", "ซึจิยุ", "Arata Tsuchiyu", "Tsuchiyu Arata", "Tsuchiyu"]
+    ],
+    "rarity5": [
+      ["โอคุดาเกะ เซย์จิ", "โอคุดาเกะ", "Seiji Okudake", "Okudake Seiji", "Okudake"]
+    ]
+  },
+  {
+    "id": "wakutani-minami-player",
+    "question": "บอกชื่อผู้เล่นหรืออดีตผู้เล่นชมรมวอลเลย์บอลชายวาคุทานิมินามิ 1 คน",
+    "source": "https://haikyuu.fandom.com/wiki/Wakutani_Minami_High",
+    "rarity1": [
+      ["นาคาชิมะ ทาเครุ", "นาคาชิมะ", "Takeru Nakashima", "Nakashima Takeru", "Nakashima"]
+    ],
+    "rarity2": [
+      ["ฮานายามะ คาซึมาสะ", "ฮานายามะ", "Kazumasa Hanayama", "Hanayama Kazumasa", "Hanayama"],
+      ["คาวาตาบิ ชุนกิ", "คาวาตาบิ", "Shunki Kawatabi", "Kawatabi Shunki", "Kawatabi"]
+    ],
+    "rarity3": [
+      ["อากิอุ คาซึเทรุ", "อากิอุ", "Kazuteru Akiu", "Akiu Kazuteru", "Akiu"],
+      ["ชิโรอิชิ ยูกิ", "ชิโรอิชิ", "Yūki Shiroishi", "Shiroishi Yūki", "Shiroishi"],
+      ["นารุโกะ เท็ปเป", "นารุโกะ", "Teppei Naruko", "Naruko Teppei", "Naruko"]
+    ],
+    "rarity4": [
+      ["มัตสึชิมะ สึโยชิ", "มัตสึชิมะ", "Tsuyoshi Matsushima", "Matsushima Tsuyoshi", "Matsushima"],
+      ["นาคาชิมะ อิซามุ", "Isamu Nakashima", "Nakashima Isamu"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "kakugawa-player",
+    "question": "บอกชื่อผู้เล่นคาคุกาวะที่ลงสนามพบคาราสุโนะในศึกคัดเลือกตัวแทนจังหวัดมิยางิ 1 คน",
+    "source": "https://haikyuu.fandom.com/wiki/Karasuno_vs_Kakugawa",
+    "rarity1": [
+      ["เฮียคุซาวะ ยูได", "เฮียคุซาวะ", "Yūdai Hyakuzawa", "Hyakuzawa Yūdai", "Hyakuzawa"]
+    ],
+    "rarity2": [
+      ["โคมากิ ยุซุรุ", "โคมากิ", "Yuzuru Komaki", "Komaki Yuzuru", "Komaki"]
+    ],
+    "rarity3": [
+      ["อาซามุชิ ไคโตะ", "อาซามุชิ", "Kaito Asamushi", "Asamushi Kaito", "Asamushi"],
+      ["มินามิดะ ไทชิ", "มินามิดะ", "Taishi Minamida", "Minamida Taishi", "Minamida"]
+    ],
+    "rarity4": [
+      ["นุรุคาวะ โยชิอากิ", "นุรุคาวะ", "Yoshiaki Nurukawa", "Nurukawa Yoshiaki", "Nurukawa"],
+      ["มาคาโดะ เอย์จิ", "มาคาโดะ", "Eiji Makado", "Makado Eiji", "Makado"]
+    ],
+    "rarity5": [
+      ["อินางากิ อิซาโอะ", "อินางากิ", "Isao Inagaki", "Inagaki Isao", "Inagaki"]
+    ]
+  },
+  {
+    "id": "ohgiminami-player",
+    "question": "บอกชื่อผู้เล่นหรืออดีตผู้เล่นโองิมินามิที่ปรากฏในแมตช์พบคาราสุโนะ 1 คน",
+    "source": "https://haikyuu.fandom.com/wiki/Karasuno_vs_Ohgiminami",
+    "rarity1": [
+      ["โทวาดะ โยชิกิ", "โทวาดะ", "Yoshiki Towada", "Towada Yoshiki", "Towada"]
+    ],
+    "rarity2": [
+      ["อากิมิยะ โนโบรุ", "อากิมิยะ", "Noboru Akimiya", "Akimiya Noboru", "Akimiya"]
+    ],
+    "rarity3": [
+      ["ทาซาวะ ยูกิ", "ทาซาวะ", "Yūki Tazawa", "Tazawa Yūki", "Tazawa"],
+      ["โอยาสุ โซมะ", "โอยาสุ", "Sōma Oyasu", "Oyasu Sōma", "Oyasu"]
+    ],
+    "rarity4": [
+      ["โยโกเตะ ชุน", "โยโกเตะ", "Shun Yokote", "Yokote Shun", "Yokote"],
+      ["นัตสึเสะ อิบุกิ", "นัตสึเสะ", "Ibuki Natsuse", "Natsuse Ibuki", "Natsuse"]
+    ],
+    "rarity5": [
+      ["คารามัตสึ ทาคุมิ", "คารามัตสึ", "Takumi Karamatsu", "Karamatsu Takumi", "Karamatsu"],
+      ["โมริทาเกะ อายูมุ", "โมริทาเกะ", "Ayumu Moritake", "Moritake Ayumu", "Moritake"]
+    ]
+  },
+  {
+    "id": "msby-black-jackal-player",
+    "question": "บอกชื่อผู้เล่นทีมเอ็มเอสบีวาย แบล็คแจ็คคัลส์ 1 คน",
+    "source": "https://haikyuu.fandom.com/wiki/MSBY_Black_Jackal",
+    "rarity1": [
+      ["ฮินาตะ โชโย", "ฮินาตะ", "Shōyō Hinata", "Hinata Shōyō", "Hinata", "โชโย", "Shōyō"],
+      ["มิยะ อัตสึมุ", "มิยะ", "Atsumu Miya", "Miya Atsumu", "Miya", "อัตสึมุ", "Atsumu"],
+      ["โบคุโตะ โคทาโร่", "โบคุโตะ", "Kōtarō Bokuto", "Bokuto Kōtarō", "Bokuto"]
+    ],
+    "rarity2": [
+      ["ซากุสะ คิโยโอมิ", "ซากุสะ", "Kiyoomi Sakusa", "Sakusa Kiyoomi", "Sakusa"]
+    ],
+    "rarity3": [
+      ["เมเอียน ชูโงะ", "เมเอียน", "Shūgo Meian", "Meian Shūgo", "Meian"]
+    ],
+    "rarity4": [
+      ["อินุนากิ ชิออน", "อินุนากิ", "Shion Inunaki", "Inunaki Shion", "Inunaki"],
+      ["โอลิเวอร์ บาร์นส์", "Oriver Barnes", "Oliver Barnes", "บาร์นส์", "Barnes"]
+    ],
+    "rarity5": [
+      ["เอเดรีย โทมัส", "Adriah Tomas", "Adriah Thomas", "โทมัส", "Tomas"],
+      ["อเล็กซองดร์ จอฟเฟ", "Alexandre Joffe", "จอฟเฟ", "Joffe"]
+    ]
+  },
+  {
+    "id": "schweiden-adlers-player",
+    "question": "บอกชื่อผู้เล่นทีมชไวเดน แอดเลอร์ส 1 คน",
+    "source": "https://haikyuu.fandom.com/wiki/Schweiden_Adlers",
+    "rarity1": [
+      ["คาเงยามะ โทบิโอะ", "คาเงยามะ", "Tobio Kageyama", "Kageyama Tobio", "Kageyama", "โทบิโอะ", "Tobio"],
+      ["อุชิจิมะ วาคาโทชิ", "อุชิจิมะ", "Wakatoshi Ushijima", "Ushijima Wakatoshi", "Ushijima", "อุชิวากะ", "Ushiwaka"]
+    ],
+    "rarity2": [
+      ["โฮชิอุมิ โคไร", "โฮชิอุมิ", "Kōrai Hoshiumi", "Hoshiumi Kōrai", "Hoshiumi"]
+    ],
+    "rarity3": [
+      ["นิโคลัส โรเมโร่", "Nicollas Romero", "โรเมโร่", "Romero"],
+      ["ฮิรุงามิ ฟุคุโร่", "ฮิรุงามิ", "Fukurō Hirugami", "Hirugami Fukurō", "Hirugami"]
+    ],
+    "rarity4": [
+      ["เฮวะจิมะ โทชิโร่", "เฮวะจิมะ", "Toshirō Heiwajima", "Heiwajima Toshirō", "Heiwajima"],
+      ["โซโคลอฟ ทัตสึโตะ", "โซโคลอฟ", "Tatsuto Sokolov", "Sokolov Tatsuto", "Sokolov"]
+    ],
+    "rarity5": [
+      ["นิชิอุระ เคย์โงะ", "นิชิอุระ", "Keigo Nishiura", "Nishiura Keigo", "Nishiura"],
+      ["อินุโบซากิ เทรุสึงุ", "อินุโบซากิ", "Terutsugu Inubousaki", "Inubousaki Terutsugu", "Inubousaki"]
+    ]
+  },
+  {
+    "id": "pro-club",
+    "question": "บอกชื่อทีมวอลเลย์บอลอาชีพระดับสโมสรที่ตัวละครไปเล่นหลังข้ามเวลา 1 ทีม",
+    "source": "https://haikyuu.fandom.com/wiki/Professional_Teams",
+    "rarity1": [
+      ["เอ็มเอสบีวาย แบล็คแจ็คคัลส์", "แบล็คแจ็คคัลส์", "MSBY Black Jackals", "MSBY Black Jackal", "Black Jackals", "MSBY"],
+      ["ชไวเดน แอดเลอร์ส", "แอดเลอร์ส", "Schweiden Adlers", "Adlers"]
+    ],
+    "rarity2": [
+      ["เซนได ฟร็อกส์", "Sendai Frogs"],
+      ["อาซัส เซาเปาโล", "Asas São Paulo"],
+      ["อาลี โรมา", "Ali Roma"],
+      ["ซีเอ ซานฮวน", "CA San Juan", "Club Atlético San Juan"]
+    ],
+    "rarity3": [
+      ["อีเจพี ไรจิน", "EJP Raijin", "Raijin"],
+      ["ทาจิบานะ เรดฟัลคอนส์", "Tachibana Red Falcons", "Red Falcons"],
+      ["ออร์เซล วาร์ซาวา", "Orzeł Warszawa"],
+      ["ติกร์ เยคาเตรินบุร์ก", "Tigr Ekaterinburg"]
+    ],
+    "rarity4": [
+      ["อาซึมะ ฟาร์มาซี กรีนร็อกเก็ตส์", "Azuma Pharmacy Green Rockets", "Green Rockets"],
+      ["เจแปน เรลเวย์ วอร์ริเออร์ส", "Japan Railway Warriors", "Dai Nihon Dentetsu Warriors"],
+      ["วีซี คานางาวะ", "VC Kanagawa"],
+      ["เดเซโอ ฮอร์เน็ตส์", "DESEO Hornets"],
+      ["ฮิคาริ ชินยากุ เรดแรบบิตส์", "Hikari Pharmaceutical Red Rabbits", "Red Rabbits"]
+    ],
+    "rarity5": [
+      ["วีซี ฮิโรชิมะ", "VC Hiroshima"],
+      ["ฮิอาชิ ออโตโมทีฟ ไลออนส์", "Hiashi Automotive Lions"],
+      ["ทามาเดน เอเลแฟนต์ส", "Tamaden Elephants"],
+      ["โทไก จูโค เอสเปรันซา", "Tōkai Heavy Industries Esperanza", "Tōkai Jūkō Esperanza"],
+      ["โยตสึยะ มอเตอร์ สปิริตส์", "Yotsuya Motor Spirits"],
+      ["พีเน็กต์ จากัวร์ส", "Penect Jaguars"],
+      ["คินิโระ สปอร์ตส์ จัมเปอร์ส", "Kiniro Sports Jumpers"]
+    ]
+  },
+  {
+    "id": "karasuno-miyagi-opponent",
+    "question": "บอกชื่อโรงเรียนที่คาราสุโนะเคยเจอในศึกคัดเลือกตัวแทนจังหวัดมิยางิ 1 โรงเรียน",
+    "source": "https://haikyuu.fandom.com/wiki/List_of_Matches",
+    "rarity1": [
+      ["อาโอบะโจไซ", "เซโจ", "Aoba Johsai", "Aoba Jōsai", "Seijoh", "Seijō"],
+      ["ชิราโทริซาวะ", "Shiratorizawa"]
+    ],
+    "rarity2": [
+      ["ดาเตะโค", "Date Tech", "Date Kōgyō"]
+    ],
+    "rarity3": [
+      ["โจเซ็นจิ", "Johzenji", "Jōzenji"],
+      ["วาคุทานิมินามิ", "วาคุนัน", "Wakutani Minami", "Wakunan"]
+    ],
+    "rarity4": [
+      ["คาคุกาวะ", "Kakugawa"],
+      ["โองิมินามิ", "Ohgiminami", "Ōgiminami"]
+    ],
+    "rarity5": [
+      ["โทโคนามิ", "Tokonami"]
+    ]
+  },
+  {
+    "id": "spring-high-quarterfinalist",
+    "question": "บอกชื่อโรงเรียนที่เข้ารอบ 8 ทีมสุดท้ายของฮารุโคในปีแรกของฮินาตะ 1 โรงเรียน",
+    "source": "https://haikyuu.fandom.com/wiki/Spring_Tournament",
+    "rarity1": [
+      ["คาราสุโนะ", "Karasuno"],
+      ["ฟุคุโรดานิ", "Fukurōdani"]
+    ],
+    "rarity2": [
+      ["คาโมเมะได", "Kamomedai"],
+      ["อิทาจิยามะ", "Itachiyama"]
+    ],
+    "rarity3": [
+      ["มุจินาซากะ", "Mujinazaka"]
+    ],
+    "rarity4": [
+      ["อิจิบายาชิ", "Ichibayashi"],
+      ["อินุบุชิ ฮิงาชิ", "Inubushi Higashi"]
+    ],
+    "rarity5": [
+      ["ชิริทสึ ซาคาเอะ", "ซาคาเอะ", "Shiritsu Sakae", "Sakae"]
+    ]
+  },
+  {
+    "id": "serve-type",
+    "question": "บอกชื่อรูปแบบการเสิร์ฟ 1 แบบ",
+    "source": "https://haikyuu.fandom.com/wiki/Volleyball",
+    "rarity1": [
+      ["เสิร์ฟกระโดด", "จัมป์เสิร์ฟ", "Jump Serve"],
+      ["เสิร์ฟลอยกระโดด", "จัมป์ฟลอตเสิร์ฟ", "Jump Float Serve", "Jump Float", "Jump Floater"]
+    ],
+    "rarity2": [
+      ["เสิร์ฟลูกลอย", "ฟลอตเสิร์ฟ", "Float Serve", "Float"],
+      ["เสิร์ฟมือล่าง", "อันเดอร์แฮนด์เสิร์ฟ", "Underhand Serve", "Underhand"]
+    ],
+    "rarity3": [
+      ["เสิร์ฟท็อปสปิน", "ท็อปสปินเสิร์ฟ", "Topspin Serve", "Topspin"]
+    ],
+    "rarity4": [
+      ["สกายบอลเสิร์ฟ", "เสิร์ฟสกายบอล", "Sky Ball Serve", "Sky Ball"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "block-type",
+    "question": "บอกชื่อรูปแบบการบล็อก 1 แบบ",
+    "source": "https://haikyuu.fandom.com/wiki/Volleyball",
+    "rarity1": [
+      ["รีดบล็อก", "Read Block", "Read"],
+      ["เกสบล็อก", "Guess Block", "Guess"]
+    ],
+    "rarity2": [
+      ["คอมมิตบล็อก", "Commit Block", "Commit"]
+    ],
+    "rarity3": [
+      ["คิลบล็อก", "Kill Block", "Kill"],
+      ["ซอฟต์บล็อก", "Soft Block", "Soft"]
+    ],
+    "rarity4": [
+      ["ลีดบล็อก", "Lead Block", "Lead"]
+    ],
+    "rarity5": []
+  }
+]

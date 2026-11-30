@@ -14,6 +14,10 @@ _Avoid_: Mode, quiz
 A set of questions about one title that each have one right answer, ending in a score and the right answers. It guesses nothing about the player, so it is not a game. The titles are Bleach, Dragon Ball, Kuroko no Basket, Naruto, Prince of Tennis, Reborn and Solo Leveling.
 _Avoid_: Game, test, trivia game
 
+**Daily**:
+Seven open questions a day, the same for every player with the same title selection, where any right answer scores and a rarer one scores more. It has many right answers per question, so it is not a quiz, and it guesses nothing, so it is not a game.
+_Avoid_: Daily quiz, challenge, game of the day
+
 **Hidden value**:
 The fact a game guesses about the player: one province, one university, or one age.
 _Avoid_: Target, answer, label
@@ -31,6 +35,18 @@ _Avoid_: Multiple choice, which-one question
 **Signature**:
 Something a local recognises as their own. For a province it is a food, tradition or souvenir, such as ข้าวสังข์หยด for Phatthalung, never a landmark. For a university it is a tradition, campus place, food or song a student there would know, such as รับน้องขึ้นดอย for Chiang Mai University. Pick questions name signatures.
 _Avoid_: Landmark, specialty, OTOP
+
+**Open question**:
+A daily's question that asks the player to name one thing of a kind, such as "บอกชื่อสมาชิกแสงอุษา 1 คน", with no options and many right answers.
+_Avoid_: Prompt, free-text question
+
+**Rarity**:
+How uncommon a right answer to an open question is, from most to least common: N, R, SR, SSR, UR. A rarer answer scores more.
+_Avoid_: Tier (a quiz question's difficulty), level
+
+**Mixed question**:
+An open question whose right answers come from several titles, such as a character with yellow hair. Each answer names its title and its own page. Every all-anime daily asks exactly one; a daily of picked titles asks none.
+_Avoid_: Crossover question, general question
 
 **Question bank**:
 All the questions a game can ask.
@@ -75,8 +91,16 @@ A play kept in the browser so a refresh doesn't lose it: its seed, its answer ke
 _Avoid_: Session, save game
 
 **Seed code**:
-A quiz play's seed written as up to 6 letters or digits, shown on the result as รหัสชุดคำถาม. The same seed code and count give the same quiz play.
+A quiz or daily play's seed written as up to 6 letters or digits, shown on the result as รหัสชุดคำถาม. The same seed code and count give the same quiz play; the same seed code and title selection give the same daily play. A daily's seed is its day number since launch, so a typed code such as 00000A replays the daily of launch day + 10 for that title selection.
 _Avoid_: Room code, game ID, PIN
+
+**Title selection**:
+The titles a daily asks about: all anime, or the one or several the player picked. It is a set, so the order of the picks doesn't matter, and picking every title is all anime.
+_Avoid_: Pool, filter, category
+
+**Streak**:
+How many days in a row, by Thailand time, the player finished that day's daily as their first play of the day.
+_Avoid_: Combo, chain
 
 **Memory strata**:
 The Anime Age result view: era bands showing how much of each era's anime the player knew.

@@ -1,7 +1,8 @@
 /**
- * The Solo Leveling quiz: the module's only entry point. Code outside
- * src/games/solo-leveling imports from here; boundaries.test.ts fails on any
- * deeper import. The quiz itself is the shared one in src/games/quiz.
+ * The Solo Leveling quiz: one of the module's two entry points, with daily.ts for
+ * its daily title. Code outside src/games/solo-leveling imports from these two only;
+ * boundaries.test.ts fails on any deeper import. The quiz is the shared one in
+ * src/games/quiz.
  *
  * Questions cover the main story only: the webtoon chapters 1 to 179, and the
  * anime where it adapts them. No side stories, Ragnarok, games, film-only

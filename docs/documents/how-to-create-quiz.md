@@ -58,8 +58,73 @@ Prefer the Kuroko way for a new title. The agent that writes a question reads on
     - Start `bun run dev`, open `/<slug>` and play one round.
 11. **Close the work.** Update the table and the score bands in [quiz.md](quiz.md), add the title's scope under "How to add a question" there, and fix the counts in its spec. Set the spec to `Status: done` with a `## Comments` line for the commit. Keep `tmp/<slug>/` out of the commit.
 
+## Check open questions for the daily
+
+A title's daily bank is `src/games/<slug>/open-questions.json`. The same script checks it against the saved pages in `tmp/<slug>/`, and proposes rarities from them. Every command takes `--tmp <dir>` when the pages are saved outside `tmp/`.
+
+1. Save the source pages as in step 2 above.
+2. Run `bun scripts/quiz-sources.ts check <slug>`.
+   - The script finds the saved page for each question's `source`.
+   - It requires one name of each answer in that page's text.
+   - It compares names as whole words, ignoring case, long-vowel marks, spaces and hyphens. "Gokakyu" finds "Gōkakyū"; "Nel" does not find "channel".
+3. If an answer fails, add the spelling the page uses as an alias. If no spelling is on the page, drop the answer.
+   - You need not list a full name in both orders. The daily reads อิทาจิ อุจิวะ as อุจิวะ อิทาจิ, and `dailyIssues` reports a name that, read in the other order, is another answer's.
+   - A given or family name alone does not score. A miss offers the answers that carry it. List it as an alias only when fans call the character by it, such as อิทาจิ.
+4. Ship only when the check prints `N/N open questions`. When `questions.json` exists too, the check also prints its quote count.
+5. Run `bun scripts/quiz-sources.ts rarity <slug>`. The command does not edit the bank.
+   - For each answer, it counts the saved pages that mention any of its names.
+   - It ranks the question's answers by that count. The top 15% get N, then R to 40%, SR to 65%, SSR to 85%, and UR for the rest. Tied answers get the same rarity; an answer on no page gets UR.
+   - It prints each answer's count, bank rarity and proposed rarity. `~` marks one rarity apart, and `!` marks more.
+6. Read the proposal as evidence, not a verdict. Set the final rarity in the bank yourself.
+7. Add `src/games/<slug>/daily.ts`, exporting the title's `DailyTitle` with `questions: parseOpenQuestions(openQuestions)` and `glosses: parseGlossary(glossary)`. Import only `@/games/daily`, `@/games/quiz`, the open questions and the glossary in it; `boundaries.test.ts` fails on anything else, so the daily's page never ships the quiz bank.
+8. Run `bun scripts/daily-terms.ts <slug>`. The command lists each prompt that names a glossary term (`+`, with its terms) and each that names none (`-`). `bun scripts/daily-terms.ts mixed` reads the mixed questions against every title's glossary.
+   - The daily shows a term's gloss under the prompt, as the quiz does.
+   - For each proper noun a `-` prompt names (a group, school, team, technique or place), add a glossary entry from a saved page: `romaji`, `kanji` and `english` for a Japanese name, or `romanization`, `hangul` and `english` for a Korean one (`quiz.md`, How to add a question). Write the label exactly as the prompt spells it.
+   - The title's bank test passes the open questions to `quizIssues`, so an entry for a term only the daily names passes.
+9. Add the title to `ANIME_DAILY_TITLES` in `src/games/anime-daily.ts`, in the home page's order. That one entry puts it in all anime and in ขั้นสูง's title picker, and lets a mixed question take answers from it.
+
+The proposal is weakest where navigation boxes repeat a group's names on every page: most of Bleach's Sternritter answers sit between 48 and 77 pages, and its Kidō answers between 77 and 110. Short aliases that are also English words, such as "Love" or "Rose", add pages that do not name the character. On Bleach's first ten questions the proposal matched the hand-set rarity for 62 of 158 answers, and was within one rarity for 139.
+
+## Write mixed questions for the daily
+
+A mixed question is an open question whose right answers come from several titles, such as "บอกชื่อตัวละครผมสีทอง 1 คน". The daily keeps its own bank of them in `src/games/daily/mixed-questions.json`. Every all-anime play asks exactly one, in the place of one title's question; a play of picked titles asks none. The mixed questions take turns in their own seeded cycle, one each day, so a question comes back only after the others.
+
+A mixed question has the shape of a title's open question, with a `sources` map in place of `source`. The map groups the answers by title id. Under each title, it maps each answer's canonical (first) name to the page that names it:
+
+```json
+{
+  "id": "blond-hair",
+  "question": "บอกชื่อตัวละครผมสีทอง 1 คน",
+  "sources": {
+    "naruto": { "อุซึมากิ นารูโตะ": "https://naruto.fandom.com/wiki/Naruto_Uzumaki" },
+    "haikyu": { "สึกิชิมะ เค": "https://haikyuu.fandom.com/wiki/Kei_Tsukishima" }
+  },
+  "rarity1": [["อุซึมากิ นารูโตะ", "นารูโตะ", "Naruto Uzumaki", "Naruto"]],
+  "rarity2": [["สึกิชิมะ เค", "สึกิชิมะ", "Kei Tsukishima", "Tsukishima"]],
+  "rarity3": [],
+  "rarity4": [],
+  "rarity5": []
+}
+```
+
+1. Find each answer on its own title's saved pages in `tmp/<title>/`. Take an answer only when its own page states the trait for that character.
+2. Use the Thai spelling from the title's `open-questions.json`, `glossary.json` or `questions.json`. If no bank spells the name, add your spelling to `.scratch/anime-daily/notes/mixed.md`.
+3. Put each answer's canonical name under its title in `sources`, with the URL from the page's `URL:` line.
+4. Run `bun scripts/quiz-sources.ts check mixed`.
+   - The script looks for each answer's page in its own title's folder, `tmp/<title>/`.
+   - It requires one name of the answer in that page's text.
+5. Ship only when the check prints `mixed: N/N`.
+6. Run `bun scripts/quiz-sources.ts rarity mixed`. The command ranks each question's answers by the share of their own title's saved pages that mention them, because the title folders differ in size. Set the final rarity yourself.
+7. Run `bun test src/games/daily`. `mixedIssues` must return nothing. Its rules are the rules of a title's open question, plus these:
+   - Every answer has exactly one page in `sources`, and `sources` has no other names.
+   - Every title id in `sources` is in `ANIME_DAILY_TITLES`.
+   - The answers come from 2 titles or more.
+
+The reveal list tags each answer of a mixed question with its title, and an SR, SSR or UR card names the answer's title.
+
 ## Limits
 
 - `scripts/quiz-sources.ts` checks that a quote is on its page, not that the page backs the answer. A reviewer still reads the question against the quote.
+- The open-question check finds a name on the page, not a statement that the answer fits the question. For a mixed question, the name is on the character's own page, so the check proves only the page. `.scratch/anime-daily/notes/mixed.md` quotes each answer's page for the trait; a reviewer reads those quotes.
 - For Naruto, Dragon Ball and Reborn, the source notes live outside the repo. Ask the user for them before you extend those banks.
 - Thai move names are the weakest data. A name with no Thai edition behind it is a guess; flag it.

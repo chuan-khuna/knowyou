@@ -1,0 +1,485 @@
+[
+  {
+    "id": "vongola-decimo-guardian",
+    "question": "บอกชื่อผู้พิทักษ์ของวองโกเล่รุ่นที่ 10 1 คน",
+    "source": "https://reborn.fandom.com/wiki/Vongola_Decimo_&_Guardians",
+    "rarity1": [
+      ["โกคุเดระ ฮายาโตะ", "โกคุเดระ", "Hayato Gokudera", "Gokudera Hayato", "Gokudera"],
+      ["ยามาโมโตะ ทาเคชิ", "ยามาโมโตะ", "Takeshi Yamamoto", "Yamamoto Takeshi", "Yamamoto"],
+      ["ฮิบาริ เคียวยะ", "ฮิบาริ", "Kyōya Hibari", "Hibari Kyōya", "Hibari"]
+    ],
+    "rarity2": [
+      ["ซาซางาวะ เรียวเฮ", "เรียวเฮ", "Ryōhei Sasagawa", "Sasagawa Ryōhei", "Ryōhei"],
+      ["แรมโบ้", "Lambo"],
+      ["โรคุโด มุคุโร่", "มุคุโร่", "Mukuro Rokudō", "Rokudō Mukuro", "Mukuro"]
+    ],
+    "rarity3": [
+      ["โครม โดคุโร", "โครม", "Chrome Dokuro", "Chrome", "นางิ", "Nagi"]
+    ],
+    "rarity4": [],
+    "rarity5": []
+  },
+  {
+    "id": "vongola-primo-family",
+    "question": "บอกชื่อวองโกเล่รุ่นที่ 1 หรือผู้พิทักษ์ของเขา 1 คน",
+    "source": "https://reborn.fandom.com/wiki/Vongola_Primo_&_Guardians",
+    "rarity1": [
+      ["จีอ็อตโต้", "Giotto", "วองโกเล่รุ่นที่ 1", "Vongola Primo", "Primo"],
+      ["เดม่อน สเปโด", "เดม่อน", "Demon Spade", "Daemon Spade", "Demon", "Daemon", "สเปโด", "Spade"]
+    ],
+    "rarity2": [
+      ["จี", "G"],
+      ["อาซาริ อุเกทสึ", "อุเกทสึ", "อาซาริ", "Ugetsu Asari", "Asari Ugetsu", "Ugetsu", "Asari"],
+      ["อลาวดี้", "Alaudi"]
+    ],
+    "rarity3": [
+      ["นัคเคิล", "Knuckle"],
+      ["แลมโป", "Lampow", "Lampo"]
+    ],
+    "rarity4": [],
+    "rarity5": []
+  },
+  {
+    "id": "vongola-nono-family",
+    "question": "บอกชื่อวองโกเล่รุ่นที่ 9 หรือผู้พิทักษ์ของเขา 1 คน",
+    "source": "https://reborn.fandom.com/wiki/Vongola_Nono_&_Guardians",
+    "rarity1": [
+      ["ทิโมเตโอ", "Timoteo", "วองโกเล่รุ่นที่ 9", "Vongola Nono", "Nono"]
+    ],
+    "rarity2": [
+      ["โคโยตี้ นูกาต์", "โคโยตี้", "Coyote Nougat", "Coyote"],
+      ["กานาช ที่ 3", "กานาช", "Ganauche III", "Ganauche"]
+    ],
+    "rarity3": [
+      ["บราบันเตอร์ ชนิทเทน", "บราบันเตอร์", "Brabanter Schnitten", "Brabanter"],
+      ["นี บราว จูเนียร์", "Nie Brow Jr.", "Nie Brow"],
+      ["วิสคอนติ", "Visconti"],
+      ["โครกองต์ บูช", "Croquant Bouche", "Croquant"]
+    ],
+    "rarity4": [],
+    "rarity5": []
+  },
+  {
+    "id": "vongola-boss",
+    "question": "บอกชื่อบอสวองโกเล่รุ่นใดก็ได้ 1 คน",
+    "source": "https://reborn.fandom.com/wiki/Vongola_Boss",
+    "rarity1": [
+      ["ซาวาดะ สึนะโยชิ", "สึนะ", "Tsunayoshi Sawada", "Sawada Tsunayoshi", "Tsuna", "วองโกเล่รุ่นที่ 10", "Vongola Decimo", "Decimo"],
+      ["จีอ็อตโต้", "Giotto", "วองโกเล่รุ่นที่ 1", "Vongola Primo", "Primo"]
+    ],
+    "rarity2": [
+      ["ทิโมเตโอ", "Timoteo", "วองโกเล่รุ่นที่ 9", "Vongola Nono", "Nono"]
+    ],
+    "rarity3": [
+      ["ดาเนียลา", "Daniela", "วองโกเล่รุ่นที่ 8", "Vongola Ottavo", "Ottavo"]
+    ],
+    "rarity4": [
+      ["ฟาบิโอ", "Fabio", "วองโกเล่รุ่นที่ 7", "Vongola Settimo", "Settimo"],
+      ["ซิโมรา", "Simora", "วองโกเล่รุ่นที่ 6", "Vongola Sesto", "Sesto"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "varia-member",
+    "question": "บอกชื่อสมาชิกหน่วยวาเรีย 1 คน",
+    "source": "https://reborn.fandom.com/wiki/Varia",
+    "rarity1": [
+      ["ซันซัส", "Xanxus"],
+      ["สเปลบี สควอโล่", "สควอโล่", "Superbia Squalo", "Squalo"]
+    ],
+    "rarity2": [
+      ["เบลเฟกอล", "Belphegor", "Bel"],
+      ["ลุสซูเรีย", "Lussuria"],
+      ["เลวี่ อาแทน", "เลวี่", "Levi A Than", "Levi"],
+      ["มาม่อน", "Mammon", "ไวเปอร์", "Viper"],
+      ["ฟราน", "Fran"]
+    ],
+    "rarity3": [
+      ["โกร่า มอสก้า", "มอสก้า", "Gola Moska", "Gola Mosca", "Moska", "Mosca"]
+    ],
+    "rarity4": [
+      ["ทูล", "Tyr"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "arcobaleno",
+    "question": "บอกชื่ออัลโกบาเลโน่หรืออดีตอัลโกบาเลโน่ 1 คน",
+    "source": "https://reborn.fandom.com/wiki/Arcobaleno",
+    "rarity1": [
+      ["รีบอร์น", "Reborn"],
+      ["โคโรเนโร่", "Colonnello", "Collonello"]
+    ],
+    "rarity2": [
+      ["รัล มิลจิ", "รัล", "Lal Mirch", "Lal"],
+      ["สกัล", "Skull"],
+      ["ฟง", "Fon"],
+      ["ไวเปอร์", "Viper", "มาม่อน", "Mammon"],
+      ["เวลเด้", "Verde"],
+      ["ยูนิ", "Uni", "Yuni"]
+    ],
+    "rarity3": [
+      ["ลูเช่", "Luce"],
+      ["อาเรีย", "Aria"],
+      ["เบอร์มิวด้า ฟอน วิคเค่นสไตน์", "เบอร์มิวด้า", "Bermuda von Veckenschtein", "Bermuda"]
+    ],
+    "rarity4": [
+      ["เยเกอร์", "Jaeger", "Jager"]
+    ],
+    "rarity5": [
+      ["แจ็ค", "Jack"],
+      ["อเลฮานโดร", "Alejandro"],
+      ["สมอล เกีย", "Small Gia"],
+      ["บิ๊ก ปิโน่", "Big Pino"]
+    ]
+  },
+  {
+    "id": "funeral-wreath",
+    "question": "บอกชื่อสมาชิก 6 บุปผาอาลัยของมิลฟีโอเล่ ตัวจริงหรือตัวปลอมก็ได้ 1 คน",
+    "source": "https://reborn.fandom.com/wiki/Six_Funeral_Wreaths",
+    "rarity1": [
+      ["คิเคียว", "Kikyo"],
+      ["บลูเบล", "Bluebell"]
+    ],
+    "rarity2": [
+      ["ซาคุโร่", "Zakuro"],
+      ["เดซี่", "Deisy", "Daisy"],
+      ["โทริคาบูโตะ", "Torikabuto"],
+      ["อิริเอะ โชอิจิ", "โชอิจิ", "Shōichi Irie", "Irie Shōichi", "Shōichi"],
+      ["แกมม่า", "Gamma"]
+    ],
+    "rarity3": [
+      ["โกสต์", "Ghost"],
+      ["เกนคิชิ", "Genkishi"],
+      ["โกร คิชิเนีย", "Glo Xinia"]
+    ],
+    "rarity4": [
+      ["ราซิเอล", "Rasiel"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "millefiore-member",
+    "question": "บอกชื่อสมาชิกมิลฟีโอเล่แฟมิลี่ที่ไม่เคยเป็น 6 บุปผาอาลัย 1 คน",
+    "source": "https://reborn.fandom.com/wiki/Millefiore_Famiglia",
+    "rarity1": [
+      ["เบียคุรัน", "Byakuran"],
+      ["ยูนิ", "Uni", "Yuni"]
+    ],
+    "rarity2": [
+      ["สปาน่า", "Spanner"],
+      ["จินเจอร์ เบรด", "Ginger Bread"]
+    ],
+    "rarity3": [
+      ["ไอริส เฮปเบิร์น", "ไอริส", "Iris Hepburn", "Iris"],
+      ["ไบชาน่า", "Baishana"],
+      ["โนซารุ", "Nosaru"],
+      ["ทาซารุ", "Tazaru"]
+    ],
+    "rarity4": [
+      ["ไนเจลล่า เบียแบงคูล", "ไนเจลล่า", "Nigella Beabankul", "Nigella"],
+      ["เดนโดร ชิลัม", "Dendro Chilum", "Dendro"],
+      ["โอลเกิร์ต", "Olgert"]
+    ],
+    "rarity5": [
+      ["เลโอนาร์โด ลิปปี", "Leonardo Lippi", "Leonardo"]
+    ]
+  },
+  {
+    "id": "simon-famiglia",
+    "question": "บอกชื่อสมาชิกชิม่อนแฟมิลี่ 1 คน",
+    "source": "https://reborn.fandom.com/wiki/Simon_Famiglia",
+    "rarity1": [
+      ["โคซาโตะ เอ็นมะ", "เอ็นมะ", "Enma Kozato", "Kozato Enma", "Enma"]
+    ],
+    "rarity2": [
+      ["ซูซูกิ อเดลไฮด์", "อเดลไฮด์", "Adelheid Suzuki", "Suzuki Adelheid", "Adelheid"],
+      ["คาโต้ จูลี่", "จูลี่", "Julie Kato", "Kato Julie", "Julie"],
+      ["ชิม่อน โคซาร์ต", "โคซาร์ต", "Simon Cozzato", "Cozart Simon", "Cozzato", "Cozart"]
+    ],
+    "rarity3": [
+      ["อาโอบะ โคโย", "โคโย", "Kouyou Aoba", "Aoba Kouyou", "Kouyou", "Koyo"],
+      ["ชิทท์ พี", "Shitt P!"],
+      ["โอยามะ ราวจิ", "ราวจิ", "Large Ooyama", "Rauji Ooyama", "Ooyama Rauji", "Rauji"]
+    ],
+    "rarity4": [
+      ["มิซูโนะ คาโอรุ", "คาโอรุ", "Kaoru Mizuno", "Mizuno Kaoru", "Kaoru"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "kokuyo-gang",
+    "question": "บอกชื่อสมาชิกแก๊งโกคุโย 1 คน",
+    "source": "https://reborn.fandom.com/wiki/Kokuyo_Junior_High_Gang",
+    "rarity1": [
+      ["โรคุโด มุคุโร่", "มุคุโร่", "Mukuro Rokudō", "Rokudō Mukuro", "Mukuro"],
+      ["โจชิมะ เคน", "เคน", "Ken Joshima", "Joshima Ken", "Ken"],
+      ["คาคิโมโตะ จิกุสะ", "จิกุสะ", "Chikusa Kakimoto", "Kakimoto Chikusa", "Chikusa"]
+    ],
+    "rarity2": [
+      ["โครม โดคุโร", "โครม", "Chrome Dokuro", "Chrome", "นางิ", "Nagi"],
+      ["M.M", "เอ็มเอ็ม"],
+      ["ลันเชีย", "Lancia"]
+    ],
+    "rarity3": [
+      ["ฟราน", "Fran"],
+      ["เบิร์ด", "Birds", "Bird"]
+    ],
+    "rarity4": [
+      ["ดีดี้กับจีจี้", "ฝาแฝดบลัดดี้", "Didi and Gigi", "Bloody Twins", "Didi", "Gigi"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "cedef-member",
+    "question": "บอกชื่อสมาชิกผู้ดูแลนอกแก๊ง (CEDEF) 1 คน",
+    "source": "https://reborn.fandom.com/wiki/CEDEF",
+    "rarity1": [
+      ["ซาวาดะ อิเอมิสึ", "อิเอมิสึ", "Iemitsu Sawada", "Sawada Iemitsu", "Iemitsu"],
+      ["บาจิล", "Basil"]
+    ],
+    "rarity2": [
+      ["รัล มิลจิ", "รัล", "Lal Mirch", "Lal"]
+    ],
+    "rarity3": [
+      ["อลาวดี้", "Alaudi"],
+      ["ออริกาโน่", "Oregano"]
+    ],
+    "rarity4": [
+      ["เทอร์เมอริก", "Turmeric"],
+      ["โมเร็ตติ", "Moretti"]
+    ],
+    "rarity5": []
+  },
+  {
+    "id": "mafia-famiglia",
+    "question": "บอกชื่อแฟมิลี่มาเฟียในเรื่อง 1 แฟมิลี่",
+    "source": "https://reborn.fandom.com/wiki/Mafia",
+    "rarity1": [
+      ["วองโกเล่", "Vongola Famiglia", "Vongola"],
+      ["มิลฟีโอเล่", "Millefiore Famiglia", "Millefiore"]
+    ],
+    "rarity2": [
+      ["ชิม่อน", "Simon Famiglia", "Simon"],
+      ["คาบัคโรเน่", "Cavallone Famiglia", "Cavallone"],
+      ["จิลโยเนโร", "Giglio Nero Famiglia", "Giglio Nero"],
+      ["โบวีโน่", "Bovino Famiglia", "Bovino"]
+    ],
+    "rarity3": [
+      ["เอสตราเนโอ", "Estraneo Famiglia", "Estraneo"],
+      ["คัลคัสซ่า", "Carcassa Famiglia", "Carcassa"],
+      ["โทมาโซ", "Tomaso Famiglia", "Tomaso"]
+    ],
+    "rarity4": [
+      ["มัคคีน่า", "Macchina Famiglia", "Macchina"],
+      ["เปสก้า", "Pesca Famiglia", "Pesca"]
+    ],
+    "rarity5": [
+      ["เนโร่", "Nero Famiglia", "Nero"],
+      ["เบ็คคิโอ", "Beccio Famiglia", "Beccio"],
+      ["นูโว", "Nouveau Famiglia", "Nouveau"]
+    ]
+  },
+  {
+    "id": "vongola-box-animal",
+    "question": "บอกชื่อสัตว์กล่องวองโกเล่ 1 ตัว",
+    "source": "https://reborn.fandom.com/wiki/Box_Weapon",
+    "rarity1": [
+      ["นัตสึ", "Natsu", "Nuts", "Leone di Cieli ver. Vongola", "Leone di Cieli"],
+      ["อุริ", "Uri", "Gatto Tempesta ver. Vongola", "Gatto Tempesta"],
+      ["โรล", "Roll", "Porcospino Nuvola ver. Vongola", "Porcospino Nuvola"]
+    ],
+    "rarity2": [
+      ["กังการิว", "Garyu", "Kangaryū", "Canguro del Sereno ver. Vongola", "Canguro del Sereno"],
+      ["กิวด้ง", "Gyudon", "Bufalo Fulmine ver. Vongola", "Bufalo Fulmine"],
+      ["จิโร่", "Jiro", "Ziro", "Cane di Pioggia ver. Vongola", "Cane di Pioggia"]
+    ],
+    "rarity3": [
+      ["โคจิโร่", "Kojiro", "Koziro", "Rondine di Pioggia ver. Vongola", "Rondine di Pioggia"],
+      ["มุคุโรว์", "Mukurou", "Mukurowl", "Gufo di Nebbia ver. Vongola", "Gufo di Nebbia"]
+    ],
+    "rarity4": [],
+    "rarity5": []
+  },
+  {
+    "id": "dying-will-flame",
+    "question": "บอกชื่อธาตุของไฟดับเครื่องชน 1 ธาตุ",
+    "source": "https://reborn.fandom.com/wiki/Dying_Will_Flame",
+    "rarity1": [
+      ["นภา", "ไฟนภา", "Ōzora", "Sky Flame", "Sky"],
+      ["วายุ", "ไฟวายุ", "Arashi", "Storm Flame", "Storm"],
+      ["พิรุณ", "ไฟพิรุณ", "Ame", "Rain Flame", "Rain"],
+      ["อรุณ", "ไฟอรุณ", "Hare", "Sun Flame", "Sun"],
+      ["อัสนี", "ไฟอัสนี", "Kaminari", "Lightning Flame", "Lightning"],
+      ["เมฆา", "ไฟเมฆา", "Kumo", "Cloud Flame", "Cloud"],
+      ["สายหมอก", "ไฟสายหมอก", "Kiri", "Mist Flame", "Mist"]
+    ],
+    "rarity2": [
+      ["ปฐพี", "ไฟปฐพี", "Daichi", "Earth Flame", "Earth"],
+      ["ไฟแห่งรัตติกาล", "รัตติกาล", "Flame of Night", "Night Flame", "Night"]
+    ],
+    "rarity3": [
+      ["ไฟพิโรธ", "พิโรธ", "Flame of Wrath", "Flame of Rage", "Wrath"],
+      ["ธารน้ำแข็ง", "ไฟธารน้ำแข็ง", "Glacier Flame", "Glacier"]
+    ],
+    "rarity4": [
+      ["บึง", "ไฟบึง", "Swamp Flame", "Swamp"],
+      ["ป่า", "ไฟป่า", "Forest Flame", "Forest"],
+      ["ขุนเขา", "ไฟขุนเขา", "Mountain Flame", "Mountain"],
+      ["ทะเลทราย", "ไฟทะเลทราย", "Desert Flame", "Desert"]
+    ],
+    "rarity5": [
+      ["ไฟแห่งคำสาบาน", "คำสาบาน", "Oath Flame", "Oath"]
+    ]
+  },
+  {
+    "id": "six-paths-realm",
+    "question": "บอกชื่อภพในดวงตาวัฏสงสารของมุคุโร่ 1 ภพ",
+    "source": "https://reborn.fandom.com/wiki/Six_Paths_of_Reincarnation",
+    "rarity1": [
+      ["พิภพนรก", "นรก", "Jigokudou", "Realm of Hell", "Hell Path", "Naraka Path"],
+      ["พิภพมนุษย์", "มนุษย์", "Ningendou", "Realm of Humans", "Human Path", "Manuṣya Path"]
+    ],
+    "rarity2": [
+      ["พิภพสวรรค์", "สวรรค์", "Tendou", "Realm of Heavens", "Heaven Path", "Deva Path"],
+      ["พิภพอสูร", "อสูร", "Ashuradou", "Realm of Demons", "Asura Path"]
+    ],
+    "rarity3": [
+      ["พิภพเดรัจฉาน", "เดรัจฉาน", "Chikushoudou", "Realm of Beasts", "Animal Path", "Tiryagyoni Path"],
+      ["พิภพเปรต", "เปรต", "Gakidou", "Realm of Hungry Ghosts", "Preta Path"]
+    ],
+    "rarity4": [],
+    "rarity5": []
+  },
+  {
+    "id": "tsuna-technique",
+    "question": "บอกชื่อท่าของสึนะ 1 ท่า",
+    "source": "https://reborn.fandom.com/wiki/Tsunayoshi_Sawada",
+    "rarity1": [
+      ["เอ็กซ์เบอร์เนอร์", "X-Burner"],
+      ["เดือดทะลุจุดศูนย์ ฉบับต้นตำรับ", "Zero Chiten Toppa: Fāsuto Edishon", "Zero Point Breakthrough: First Edition"]
+    ],
+    "rarity2": [
+      ["เดือดทะลุจุดศูนย์ ดัดแปลง", "Zero Chiten Toppa: Kai", "Zero Point Breakthrough: Revised"],
+      ["บิ๊กแบง แอ็กเซล", "Big Bang Axle"]
+    ],
+    "rarity3": [
+      ["เบิร์นนิ่ง แอ็กเซล", "Burning Axle"],
+      ["เอ็กซ์สตรีม", "X-Stream"],
+      ["ดับเบิลเอ็กซ์เบอร์เนอร์", "XX-Burner"]
+    ],
+    "rarity4": [
+      ["ไฮเปอร์เอ็กซ์สตรีม", "Hyper X-Stream"],
+      ["เอ็กซ์แคนนอน", "X-Cannon"]
+    ],
+    "rarity5": [
+      ["คอนเดนซ์เอ็กซ์เบอร์เนอร์", "Condensed X-Burner"]
+    ]
+  },
+  {
+    "id": "gokudera-technique",
+    "question": "บอกชื่อท่าของโกคุเดระ 1 ท่า",
+    "source": "https://reborn.fandom.com/wiki/Hayato_Gokudera",
+    "rarity1": [
+      ["ร็อกเก็ต บอมบ์", "Rocket Bombs", "Rocket Bomb"],
+      ["ดับเบิลบอมบ์", "Double Bombs"]
+    ],
+    "rarity2": [
+      ["ทริปเปิลบอมบ์", "Triple Bombs"]
+    ],
+    "rarity3": [
+      ["แกตลิงแอร์โรว์", "Gatling Arrow"],
+      ["ทอร์นาโดเฟลมแอร์โรว์", "Tornado Flame Arrow"],
+      ["เฟลมธันเดอร์", "Flame Thunder"]
+    ],
+    "rarity4": [
+      ["บอมบ์สเปรย์", "Bomb Spray"],
+      ["บอมบ์บลิตซ์", "Bomb Blitz"],
+      ["สปีดบอมบ์", "Speed Bomb"]
+    ],
+    "rarity5": [
+      ["แอร์บอมบ์", "Air Bomb"],
+      ["อุริบอมบ์", "Uri Bomb"],
+      ["พิกพ็อกเก็ตบอมบ์", "Pickpocket Bomb"],
+      ["เฟลมมิสไซล์", "Flame Missile"]
+    ]
+  },
+  {
+    "id": "special-bullet",
+    "question": "บอกชื่อกระสุนพิเศษในเรื่อง 1 แบบ",
+    "source": "https://reborn.fandom.com/wiki/Dying_Will_Bullet",
+    "rarity1": [
+      ["กระสุนดับเครื่องชน", "Shinu Ki Dan", "Dying Will Bullet"]
+    ],
+    "rarity2": [
+      ["กระสุนเสียงบ่น", "Criticism Shot", "Rebuke Bullet", "Scolding Bullet"],
+      ["กระสุนสิงสู่", "Possession Bullet"]
+    ],
+    "rarity3": [
+      ["กระสุนสุดระทม", "Desolation Bullet"],
+      ["กระสุนหมัดเมกะตัน", "Megaton Panchi-dan", "Megaton Punch Bullet"],
+      ["กระสุนกระเพาะเหล็ก", "Aiansutomakku-dan", "Iron Stomach Bullet"]
+    ],
+    "rarity4": [
+      ["กระสุนกำปั้น", "Genkotsu-dan", "Fist Bullet"],
+      ["กระสุนกระโดด", "Janpu-dan", "Jump Bullet"]
+    ],
+    "rarity5": [
+      ["กระสุนเร่งผมงอก", "Ikumō-dan", "Hair Growth Bullet"],
+      ["กระสุนจ้องตา", "Niramekko-dan", "Staring Bullet"],
+      ["กระสุนผิวทนร้อน", "Tainetsu Hifu-dan", "Heat-resistant Skin Bullet"],
+      ["กระสุนเท้าสกรู", "Ashi Sukuryū-dan", "Foot Screw Bullet"],
+      ["กระสุนแขนเหล็ก", "Aian Āmu-dan", "Iron Arm Bullet"]
+    ]
+  },
+  {
+    "id": "ring-kind",
+    "question": "บอกชื่อแหวนชนิดหนึ่งในเรื่อง 1 ชนิด",
+    "source": "https://reborn.fandom.com/wiki/Ring",
+    "rarity1": [
+      ["แหวนวองโกเล่", "Vongola Ring"],
+      ["แหวนมาเล่", "Māre Ringu", "Mare Ring"]
+    ],
+    "rarity2": [
+      ["เฮลริง", "Heru Ringu", "Hell Ring"],
+      ["แหวนชิม่อน", "Simon Ring"]
+    ],
+    "rarity3": [
+      ["แหวนวาเรีย", "Varia Ring"],
+      ["แหวนมาเล่ปลอม", "Fake Mare Ring"],
+      ["แหวนสัตว์", "Animal Ring"]
+    ],
+    "rarity4": [
+      ["แหวนหัวกะโหลก", "Skull Ring", "Skull Rings"],
+      ["แหวนพรางตัว", "Stealth Ring"]
+    ],
+    "rarity5": [
+      ["แหวนบอสของลันเชีย", "Lancia's Boss Ring"],
+      ["แหวนตะขาบเมฆา", "Cloud Centipede Ring"]
+    ]
+  },
+  {
+    "id": "animal-partner",
+    "question": "บอกชื่อสัตว์คู่ใจที่ไม่ใช่อาวุธกล่อง 1 ตัว",
+    "source": "https://reborn.fandom.com/wiki/List_of_characters",
+    "rarity1": [
+      ["เลออน", "Leon"],
+      ["ฮิเบิร์ด", "Hibird"]
+    ],
+    "rarity2": [
+      ["เอนซิโอ", "Enzio", "Enzo"],
+      ["ฟัลโก้", "Falco"]
+    ],
+    "rarity3": [
+      ["แฟนทัสมา", "Fantasma"],
+      ["ทาโกะ", "Tako", "Oodako"]
+    ],
+    "rarity4": [
+      ["รีช", "Reach"],
+      ["เคย์แมน", "Cayman"]
+    ],
+    "rarity5": [
+      ["คอสโม", "Cosmo"]
+    ]
+  }
+]

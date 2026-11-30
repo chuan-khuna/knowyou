@@ -54,6 +54,14 @@
   --color-drop: light-dark(oklch(74% 0.025 250), oklch(38% 0.075 255));
   /* A drawn switch's knob: white by day, lifted off the dark track by night. */
   --color-knob: light-dark(oklch(98.8% 0.007 95), oklch(44% 0.025 255));
+  /* The daily's rarities, N to UR: grey, blue, purple, gold, red. */
+  --color-rarity-1: light-dark(oklch(58% 0.02 262), oklch(72% 0.015 262));
+  --color-rarity-2: light-dark(oklch(52% 0.16 250), oklch(72% 0.13 250));
+  --color-rarity-3: light-dark(oklch(50% 0.19 305), oklch(72% 0.15 305));
+  --color-rarity-4: light-dark(oklch(74% 0.15 78), oklch(78% 0.13 80));
+  --color-rarity-5: light-dark(oklch(55% 0.21 25), oklch(70% 0.18 25));
+  /* A rarity badge's label: paper-white on the deep tones by day, ink on the light tones by night. */
+  --color-rarity-ink: light-dark(oklch(99% 0.005 95), oklch(20% 0.014 255));
   --font-display: var(--font-mali), ui-rounded, ui-sans-serif, sans-serif;
   --font-body: var(--font-thai), ui-sans-serif, system-ui, sans-serif;
   --radius-card: 24px;

@@ -80,6 +80,13 @@ describe("quizIssues rejects what the types can't check", () => {
     expect(quizIssues({ ...withQuestion({ prompt: "ใครใช้ท่าไม้ตาย นี้?" }), glosses: { ท่าไม้ตาย: gloss } })).toEqual([]);
   });
 
+  test("a gloss may name a term only the title's other prompts name, such as its daily's open questions", () => {
+    const glossed = { ...good, glosses: { แสงอุษา: gloss } };
+    expect(quizIssues(glossed, ["บอกชื่อสมาชิกแสงอุษา 1 คน"])).toEqual([]);
+    expect(quizIssues(glossed, ["บอกชื่อเอสปาด้า 1 คน"])).toContain("gloss แสงอุษา: names no option or prompt term");
+    expect(quizIssues(glossed)).toContain("gloss แสงอุษา: names no option or prompt term");
+  });
+
   test.each([
     ["a tier short of questions", fixtureContent(MIN_QUESTIONS_PER_TIER - 1), "tier easy: 14 questions, needs 15"],
     ["an empty prompt", withQuestion({ prompt: "  " }), "easy-0: empty prompt"],

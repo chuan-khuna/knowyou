@@ -1,7 +1,8 @@
 /**
- * The Kuroko no Basket quiz: the module's only entry point. Code outside
- * src/games/kuroko-no-basket imports from here; boundaries.test.ts fails on any
- * deeper import. The quiz itself is the shared one in src/games/quiz.
+ * The Kuroko no Basket quiz: one of the module's two entry points, with daily.ts for
+ * its daily title. Code outside src/games/kuroko-no-basket imports from these two only;
+ * boundaries.test.ts fails on any deeper import. The quiz is the shared one in
+ * src/games/quiz.
  *
  * Questions cover the manga, the three TV seasons and the EXTRA GAME sequel.
  * No Last Game film-only changes, novels, games or stage plays.

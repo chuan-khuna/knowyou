@@ -28,12 +28,13 @@ Sound reinforces visible feedback, never replaces it. Every sound below has a vi
 | เริ่มเลย, เล่นอีกครั้ง | `sound.start` | `start` |
 | Choosing an answer, a quiz answer before the last with the reveal switch off | `sound.answer` | `select` |
 | The guess appears, the quiz result opens | `sound.guess` | `complete` |
-| The player says the guess is right, a right quiz answer with the reveal switch on | `sound.right` | `success` |
-| The player says it is wrong, a wrong quiz answer with the reveal switch on | `sound.wrong` | `info`, never the harsh `error` |
+| The player says the guess is right, a right quiz answer with the reveal switch on, an N or R hit in the daily | `sound.right` | `success` |
+| An SR, SSR or UR hit in the daily, as its card flips (uisfx: "a rare milestone deserves a fuller celebration") | `sound.rare` | `achievement` |
+| The player says it is wrong, a wrong quiz answer with the reveal switch on, a miss in the daily | `sound.wrong` | `info`, never the harsh `error` |
 | The real-age stepper | `sound.step` | `progress-step` |
 | A game card on the home page | `sound.openGame` | `open` |
 | Picking a real province | `sound.pickProvince` | `select` |
-| Copying a quiz seed code or share link, once the clipboard takes it | `sound.copy` | `copy` |
+| Copying a quiz seed code or share link, or the daily result's seed code, once the clipboard takes it | `sound.copy` | `copy` |
 
 ## Mute and the first gesture
 
