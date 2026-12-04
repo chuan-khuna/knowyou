@@ -5,7 +5,8 @@
  *
  *   bun scripts/quiz-sources.ts fetch <slug> <https://host/wiki/Page> ...
  *     Saves each page to tmp/<slug>/<Page>.txt. The first line is `URL: <page url>`.
- *     Works for any MediaWiki: a fandom wiki (api.php) or Wikipedia (w/api.php).
+ *     A /wiki/ URL is read through the MediaWiki API: a fandom wiki (api.php), Wikipedia or
+ *     Wiktionary (w/api.php). Any other URL is saved from its HTML, named by host and path.
  *
  *   bun scripts/quiz-sources.ts check <slug>...
  *     For every question in src/games/<slug>/questions.json, finds the saved page for its
@@ -40,10 +41,13 @@ function normalize(text: string): string {
     .trim();
 }
 
-/** A page URL without its fragment or query, with the title decoded, so links to one page compare equal. */
+/**
+ * A page URL without its fragment, with the path decoded, so links to one page compare equal.
+ * The query stays: some sites serve different articles from one path, told apart by it.
+ */
 function pageKey(url: string): string {
   const u = new URL(url);
-  return `${u.host}${decodeURIComponent(u.pathname).replace(/ /g, "_")}`;
+  return `${u.host}${decodeURIComponent(u.pathname).replace(/ /g, "_")}${decodeURIComponent(u.search)}`;
 }
 
 function htmlToText(html: string): string {
@@ -65,19 +69,54 @@ function htmlToText(html: string): string {
     .trim();
 }
 
+/**
+ * Fetches with the script's user agent, a second apart. Wikimedia answers a burst with 429:
+ * wait as long as Retry-After says (or 20 s), up to four tries.
+ */
+async function politeFetch(url: string): Promise<Response> {
+  for (let tries = 1; ; tries++) {
+    await Bun.sleep(1000);
+    const res = await fetch(url, { headers: { "User-Agent": USER_AGENT } });
+    if (res.status !== 429 || tries === 4) return res;
+    const wait = Number(res.headers.get("retry-after")) || 20;
+    console.error(`429 from ${new URL(url).host}, waiting ${wait} s`);
+    await Bun.sleep(wait * 1000);
+  }
+}
+
+/** Wikipedia and Wiktionary serve their API under /w/; a fandom wiki serves it at the root. */
+const WIKIMEDIA = /(^|\.)(wikipedia|wiktionary)\.org$/;
+
 async function fetchPage(tmp: string, slug: string, pageUrl: string): Promise<void> {
   const u = new URL(pageUrl);
+  if (!u.pathname.startsWith("/wiki/")) return fetchPlainPage(tmp, slug, pageUrl);
   const title = decodeURIComponent(u.pathname.replace(/^\/wiki\//, ""));
-  const api = u.host.endsWith("wikipedia.org") ? `https://${u.host}/w/api.php` : `https://${u.host}/api.php`;
+  const api = WIKIMEDIA.test(u.host) ? `https://${u.host}/w/api.php` : `https://${u.host}/api.php`;
   const query = new URLSearchParams({ action: "parse", page: title, prop: "text", redirects: "1", format: "json", formatversion: "2" });
-  const res = await fetch(`${api}?${query}`, { headers: { "User-Agent": USER_AGENT } });
+  const res = await politeFetch(`${api}?${query}`);
   const body = (await res.json()) as { parse?: { title: string; text: string }; error?: { info: string } };
   if (!body.parse) throw new Error(`${pageUrl}: ${body.error?.info ?? res.status}`);
   const finalUrl = `https://${u.host}/wiki/${body.parse.title.replace(/ /g, "_")}`;
   const dir = join(tmp, slug);
   mkdirSync(dir, { recursive: true });
-  const file = join(dir, `${body.parse.title.replace(/[/\\:]/g, "_")}.txt`);
+  // A Wiktionary entry shares its title with the Wikipedia article, so it is named for its host too.
+  const host = u.host.endsWith("wiktionary.org") ? `${u.host}_` : "";
+  const file = join(dir, `${host}${body.parse.title.replace(/[/\\:]/g, "_")}.txt`);
   writeFileSync(file, `URL: ${finalUrl}\n\n${htmlToText(body.parse.text)}\n`);
+  console.log(`${file}  ${finalUrl}${finalUrl === pageUrl ? "" : `  (from ${pageUrl})`}`);
+}
+
+/** Any page that isn't a wiki's: its HTML as text, saved under its host and path. */
+async function fetchPlainPage(tmp: string, slug: string, pageUrl: string): Promise<void> {
+  const res = await politeFetch(pageUrl);
+  if (!res.ok) throw new Error(`${pageUrl}: ${res.status}`);
+  const finalUrl = res.url || pageUrl;
+  const u = new URL(finalUrl);
+  const name = decodeURIComponent(`${u.host}${u.pathname}${u.search}`).replace(/[/\\:?&=#]+/g, "_").slice(0, 150);
+  const dir = join(tmp, slug);
+  mkdirSync(dir, { recursive: true });
+  const file = join(dir, `${name}.txt`);
+  writeFileSync(file, `URL: ${finalUrl}\n\n${htmlToText(await res.text())}\n`);
   console.log(`${file}  ${finalUrl}${finalUrl === pageUrl ? "" : `  (from ${pageUrl})`}`);
 }
 
