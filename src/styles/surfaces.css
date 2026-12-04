@@ -1,4 +1,4 @@
-/* Surfaces: the confidence meter, paper sheets, the cue, the guess figure, links and the mock ads. */
+/* Surfaces: the confidence meter, the question timer, paper sheets, the cue, the guess figure, links and the mock ads. */
 @layer components {
   .meter {
     height: 10px;
@@ -17,6 +17,46 @@
 
   .meter-fill--inferred {
     background: color-mix(in oklab, var(--color-mint) 45%, var(--color-paper-3));
+  }
+
+  /* The question timer of the daily and a timed quiz: the time left as a mint bar that empties, coral in its last 10 seconds. */
+  .timer {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  .timer-track {
+    flex: 1;
+    height: 10px;
+    overflow: hidden;
+    border-radius: var(--radius-pill);
+    background: var(--color-paper-3);
+  }
+
+  .timer-fill {
+    height: 100%;
+    border-radius: var(--radius-pill);
+    background: var(--color-mint);
+    transform-origin: left;
+    transition: transform 250ms linear;
+  }
+
+  .timer-num {
+    min-width: 3.2em;
+    text-align: right;
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .timer[data-low] .timer-fill {
+    background: var(--color-accent-3);
+  }
+
+  .timer[data-low] .timer-num {
+    color: color-mix(in oklch, var(--color-accent-3) 70%, var(--color-ink));
   }
 
   .sheet {

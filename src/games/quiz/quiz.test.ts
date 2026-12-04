@@ -10,6 +10,7 @@ import {
   quizRecordKey,
   randomSeed,
   readShareQuery,
+  restoreAskedAt,
   restoreQuiz,
   seedCode,
   seedFromCode,
@@ -335,5 +336,83 @@ describe("a saved play", () => {
   test("is dropped when the bank changed and the saved answers belong to other questions", () => {
     const raw = encodeQuizRecord(playThrough(quiz, 6, 10));
     expect(restoreQuiz(createQuiz(fixtureContent(9)), raw)).toBeNull();
+  });
+});
+
+describe("a time limit", () => {
+  const timed = createQuiz(fixtureContent(8, { questionMs: 30_000 }));
+
+  test("a timed quiz carries its limit, and an untimed one has none", () => {
+    expect(timed.questionMs).toBe(30_000);
+    expect(quiz.questionMs).toBeUndefined();
+  });
+
+  test.each([0, -1, 1.5, Number.NaN])("refuses a limit of %p", (questionMs) => {
+    expect(() => createQuiz(fixtureContent(8, { questionMs }))).toThrow();
+  });
+
+  test("a question whose time runs out counts as wrong and says so", () => {
+    const first = timed.start(5);
+    const play = timed.timeOut(first);
+    const last = play.answered.at(-1)!;
+    expect(last).toMatchObject({ correct: false, timedOut: true, chosenKey: `${first.question.id}:timeout` });
+    expect(play.score).toBe(0);
+    expect(play.phase === "asking" && play.question.number).toBe(2);
+  });
+
+  test("an answer that beat the clock did not time out", () => {
+    const first = timed.start(5);
+    expect(timed.answer(first, rightKey(first)).answered.at(-1)).toMatchObject({ correct: true, timedOut: false });
+  });
+
+  test("timeouts and answers replay the same play from a saved record", () => {
+    let play: QuizPlay = timed.start(11);
+    for (let i = 0; i < 6 && play.phase === "asking"; i++) {
+      play = i % 2 === 0 ? timed.timeOut(play) : timed.answer(play, rightKey(play));
+    }
+    expect(restoreQuiz(timed, encodeQuizRecord(play))).toEqual(play);
+  });
+
+  test("the last question can time out, which finishes the play", () => {
+    let play: QuizPlay = timed.start(2, MIN_QUESTIONS_PER_PLAY);
+    while (play.phase === "asking") play = timed.timeOut(play);
+    expect(play).toMatchObject({ phase: "finished", score: 0 });
+    expect(play.answered.every((a) => a.timedOut)).toBe(true);
+  });
+
+  test("an untimed quiz refuses a timeout", () => {
+    const first = quiz.start(5);
+    expect(() => quiz.timeOut(first)).toThrow();
+    expect(() => quiz.answer(first, `${first.question.id}:timeout`)).toThrow();
+  });
+
+  test("a timeout names its question, so one for another question is refused", () => {
+    const first = timed.start(5);
+    const second = timed.answer(first, rightKey(first)) as AskingQuizPlay;
+    expect(() => timed.answer(second, `${first.question.id}:timeout`)).toThrow();
+  });
+
+  test("the saved record keeps when the question on screen started its clock", () => {
+    const play = timed.timeOut(timed.start(5));
+    const raw = encodeQuizRecord(play, 1_700_000_000_000);
+    expect(restoreAskedAt(raw)).toBe(1_700_000_000_000);
+    expect(restoreQuiz(timed, raw)).toEqual(play);
+  });
+
+  test("a record without a clock, or with a malformed one, has none", () => {
+    const play = timed.start(5);
+    expect(restoreAskedAt(encodeQuizRecord(play))).toBeNull();
+    expect(restoreAskedAt(encodeQuizRecord(play, null))).toBeNull();
+    for (const askedAt of ["1", -5, 1.5, null]) {
+      expect(restoreAskedAt(JSON.stringify({ v: 1, seed: 5, answerKeys: [], askedAt }))).toBeNull();
+    }
+    expect(restoreAskedAt(null)).toBeNull();
+    expect(restoreAskedAt("{oops")).toBeNull();
+  });
+
+  test("a finished play keeps no clock", () => {
+    let play: QuizPlay = timed.start(2, MIN_QUESTIONS_PER_PLAY);
+    while (play.phase === "asking") play = timed.timeOut(play);
+    expect(restoreAskedAt(encodeQuizRecord(play, 1_700_000_000_000))).toBeNull();
   });
 });

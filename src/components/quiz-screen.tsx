@@ -9,6 +9,7 @@ import {
   quizRecordKey,
   randomSeed,
   readShareQuery,
+  restoreAskedAt,
   restoreQuiz,
   seedCode,
   seedFromCode,
@@ -31,6 +32,7 @@ import { GlossLines, NameWithAka, TermNotes } from "@/components/glosses";
 import { AnimeSwitch } from "@/components/anime-switch";
 import { SeedCodeField, SettingPicker, fieldOf } from "@/components/play-settings";
 import { SeedChip } from "@/components/seed-chip";
+import { QuestionTimer } from "@/components/question-timer";
 
 interface QuizScreenProps {
   readonly quiz: Quiz;
@@ -49,12 +51,17 @@ const TIER_LABELS: Record<Tier, string> = {
 /**
  * `seen` counts the answers the player has moved past. While the reveal
  * switch is on and `seen` trails the play's answer log, the last answer is on
- * show with its right or wrong.
+ * show with its right or wrong. `askedAt` is when the clock of a timed quiz's
+ * question on screen started; it is null while no clock runs: on an untimed
+ * quiz, during a reveal, and on the result.
  */
 type Screen =
   | { readonly kind: "checking" }
   | { readonly kind: "intro" }
-  | { readonly kind: "playing"; readonly play: QuizPlay; readonly seen: number };
+  | { readonly kind: "playing"; readonly play: QuizPlay; readonly seen: number; readonly askedAt: number | null };
+
+/** How often a running clock redraws. */
+const TICK_MS = 200;
 
 /** The intro's choice: one of the preset counts, or ขั้นสูง with its own count and seed code. */
 const PRESET_COUNTS = [QUESTIONS_PER_PLAY, 30] as const;
@@ -81,12 +88,15 @@ function writeStored(key: string, value: string | null): void {
  * The screen every quiz title shares: intro with the count and the reveal
  * switch, one question at a time, then the score, the fan title and every
  * answer. With the reveal switch on, each answer shows its right or wrong
- * before the next question; with it off, nothing says until the result. A
- * play with at least one answer is kept in localStorage under the title's key
- * until the player starts again, so a refresh doesn't lose it.
+ * before the next question; with it off, nothing says until the result. On a
+ * timed quiz each question's clock runs out into a timeout, which counts as
+ * wrong. A play with at least one answer is kept in localStorage under the
+ * title's key until the player starts again, so a refresh doesn't lose it, nor
+ * the time a question has already used.
  */
 export function QuizScreen({ quiz, title, intro }: QuizScreenProps) {
   const [screen, setScreen] = useState<Screen>({ kind: "checking" });
+  const [now, setNow] = useState(0);
   const [setting, setSetting] = useState<Setting>(QUESTIONS_PER_PLAY);
   const [countText, setCountText] = useState(String(QUESTIONS_PER_PLAY));
   const [codeText, setCodeText] = useState("");
@@ -97,6 +107,12 @@ export function QuizScreen({ quiz, title, intro }: QuizScreenProps) {
   const advanced = setting === "advanced";
   const count = advanced ? Number(countText) : setting;
   const countValid = !advanced || (countText !== "" && Number.isInteger(count) && count >= MIN_QUESTIONS_PER_PLAY && count <= quiz.size);
+
+  /** The clock for `play` from `at`, when the quiz is timed and a question is on screen. */
+  const clockFrom = useCallback(
+    (play: QuizPlay, at: number) => (quiz.questionMs !== undefined && play.phase === "asking" ? at : null),
+    [quiz],
+  );
 
   useEffect(() => {
     const shared = readShareQuery(window.location.search);
@@ -111,15 +127,19 @@ export function QuizScreen({ quiz, title, intro }: QuizScreenProps) {
         return;
       }
     }
-    const play = restoreQuiz(quiz, readStored(storageKey));
+    const raw = readStored(storageKey);
+    const play = restoreQuiz(quiz, raw);
     if (play === null) writeStored(storageKey, null);
-    setScreen(play === null ? { kind: "intro" } : { kind: "playing", play, seen: play.answered.length });
-  }, [quiz, storageKey]);
+    // A record saved during a reveal keeps no clock, so the next question's starts now.
+    const at = Date.now();
+    setNow(at);
+    setScreen(play === null ? { kind: "intro" } : { kind: "playing", play, seen: play.answered.length, askedAt: clockFrom(play, restoreAskedAt(raw) ?? at) });
+  }, [quiz, storageKey, clockFrom]);
 
   useEffect(() => {
     if (screen.kind === "checking") return;
     const keep = screen.kind === "playing" && screen.play.answerKeys.length > 0;
-    writeStored(storageKey, keep ? encodeQuizRecord(screen.play) : null);
+    writeStored(storageKey, keep ? encodeQuizRecord(screen.play, screen.askedAt) : null);
   }, [screen, storageKey]);
 
   // Switching the reveal off, here or in another tab, moves past an answer on show.
@@ -129,17 +149,22 @@ export function QuizScreen({ quiz, title, intro }: QuizScreenProps) {
         sound.guess();
         expectLanding();
       }
-      setScreen({ ...screen, seen: screen.play.answered.length });
+      const at = Date.now();
+      setNow(at);
+      setScreen({ ...screen, seen: screen.play.answered.length, askedAt: clockFrom(screen.play, at) });
     }
-  }, [revealOn, screen]);
+  }, [revealOn, screen, clockFrom]);
 
   const startWith = useCallback(
     (n: number, seed: number = randomSeed()) => {
       sound.start();
       writeStored(storageKey, null);
-      setScreen({ kind: "playing", play: quiz.start(seed, n), seen: 0 });
+      const play = quiz.start(seed, n);
+      const at = Date.now();
+      setNow(at);
+      setScreen({ kind: "playing", play, seen: 0, askedAt: clockFrom(play, at) });
     },
-    [quiz, storageKey],
+    [quiz, storageKey, clockFrom],
   );
   // An empty seed code field means a random play; the field only ever holds a valid code or nothing.
   const start = useCallback(() => {
@@ -159,35 +184,63 @@ export function QuizScreen({ quiz, title, intro }: QuizScreenProps) {
   useEffect(warmEffects, []);
 
   const revealing = revealOn && screen.kind === "playing" && screen.seen < screen.play.answered.length;
+  const askedAt = screen.kind === "playing" ? screen.askedAt : null;
+  // The clock only runs on a question on screen, so a reveal or the result has none.
+  const left = quiz.questionMs !== undefined && askedAt !== null ? quiz.questionMs - (now - askedAt) : null;
 
-  const choose = useCallback(
-    (key: string, press: Press = { el: optionButton(key) }) => {
-      if (play?.phase !== "asking" || revealing) return;
-      const next = quiz.answer(play, key);
+  useEffect(() => {
+    if (askedAt === null) return;
+    setNow(Date.now());
+    const timer = setInterval(() => setNow(Date.now()), TICK_MS);
+    return () => clearInterval(timer);
+  }, [askedAt]);
+
+  /** Moves to `next`, the play after an answer or a timeout: its reveal, or the next question with its clock. */
+  const moveTo = useCallback(
+    (from: QuizPlay, next: QuizPlay, press: Press | null) => {
       if (revealOn) {
         if (next.answered.at(-1)!.correct) sound.right();
         else sound.wrong();
-        answerEffect(press.el, press.at);
-        setScreen({ kind: "playing", play: next, seen: play.answered.length });
+        if (press) answerEffect(press.el, press.at);
+        setScreen({ kind: "playing", play: next, seen: from.answered.length, askedAt: null });
         return;
       }
       if (next.phase === "finished") {
         sound.guess();
-        finishEffect(press.el, press.at);
+        if (press) finishEffect(press.el, press.at);
+        else expectLanding();
       } else {
         sound.answer();
-        answerEffect(press.el, press.at);
+        if (press) answerEffect(press.el, press.at);
       }
-      setScreen({ kind: "playing", play: next, seen: next.answered.length });
+      const at = Date.now();
+      setNow(at);
+      setScreen({ kind: "playing", play: next, seen: next.answered.length, askedAt: clockFrom(next, at) });
     },
-    [quiz, play, revealing, revealOn],
+    [revealOn, clockFrom],
   );
+
+  const choose = useCallback(
+    (key: string, press: Press = { el: optionButton(key) }) => {
+      if (play?.phase !== "asking" || revealing) return;
+      moveTo(play, quiz.answer(play, key), press);
+    },
+    [quiz, play, revealing, moveTo],
+  );
+
+  // The clock ran out on the question on screen, or ran out while the page was closed.
+  useEffect(() => {
+    if (left === null || left > 0 || play?.phase !== "asking" || revealing) return;
+    moveTo(play, quiz.timeOut(play), null);
+  }, [left, play, revealing, quiz, moveTo]);
 
   const advance = useCallback(() => {
     if (!play || !revealing) return;
     if (play.phase === "finished") sound.guess();
-    setScreen({ kind: "playing", play, seen: play.answered.length });
-  }, [play, revealing]);
+    const at = Date.now();
+    setNow(at);
+    setScreen({ kind: "playing", play, seen: play.answered.length, askedAt: clockFrom(play, at) });
+  }, [play, revealing, clockFrom]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -285,6 +338,7 @@ export function QuizScreen({ quiz, title, intro }: QuizScreenProps) {
   return (
     <Shell status={status(current.question.number)} onReset={reset} crowded>
       <QuestionHeading card={current.question} />
+      {left === null || quiz.questionMs === undefined ? null : <QuestionTimer left={left} total={quiz.questionMs} />}
       <ol className="mt-6 grid gap-4">
         {current.question.options.map((option, i) => (
           <li key={option.key}>
@@ -436,8 +490,10 @@ function Reveal({ answer }: { answer: AnsweredQuizQuestion }) {
     <>
       {/* The option tags show right or wrong; this line only tells a screen reader. */}
       <p className="sr-only" role="status">
-        {answer.correct ? "ถูกต้อง!" : `ยังไม่ถูก คำตอบคือ ${rightLabel}`}
+        {answer.correct ? "ถูกต้อง!" : answer.timedOut ? `หมดเวลา คำตอบคือ ${rightLabel}` : `ยังไม่ถูก คำตอบคือ ${rightLabel}`}
       </p>
+      {/* No option says a timeout, so the bar stays on show, empty. */}
+      {answer.timedOut ? <TimedOut /> : null}
       <ol className="mt-6 grid gap-4">
         {answer.question.options.map((option, i) => {
           const right = option.key === answer.rightKey;
@@ -466,6 +522,16 @@ function Reveal({ answer }: { answer: AnsweredQuizQuestion }) {
       </ol>
       {answer.note ? <p className="cue mt-6 text-lg">{answer.note}</p> : null}
     </>
+  );
+}
+
+/** A timed-out question's reveal: the empty bar, coral, and หมดเวลา where the seconds were. */
+function TimedOut() {
+  return (
+    <div className="timer mt-4" data-low aria-hidden="true">
+      <div className="timer-track" />
+      <span className="timer-num">หมดเวลา</span>
+    </div>
   );
 }
 
@@ -544,7 +610,7 @@ function ReviewItem({ answer }: { answer: AnsweredQuizQuestion }) {
           <NameWithAka label={right.label} gloss={right.gloss} />
         </span>
         {right.gloss ? <GlossLines gloss={right.gloss} /> : null}
-        {answer.correct ? null : <span className="block text-sm">คุณตอบ: {option(answer.chosenKey).label}</span>}
+        {answer.correct ? null : <span className="block text-sm">{answer.timedOut ? "หมดเวลา" : `คุณตอบ: ${option(answer.chosenKey).label}`}</span>}
         {answer.note ? <span className="mt-1 block text-sm text-muted">{answer.note}</span> : null}
       </span>
     </li>

@@ -1,7 +1,9 @@
 /**
  * A play of a quiz is an immutable value: its count, its seed and the answer
  * keys so far. Every other field is derived from those by `advance`, so a play
- * replays exactly and a saved record needs nothing else.
+ * replays exactly and a saved record needs nothing else. A question whose time
+ * ran out is in the log too, under its timeout key; the clock itself is the
+ * screen's, so the play holds no time.
  */
 
 import { bandFor, type ScoreBand } from "./bands";
@@ -14,6 +16,8 @@ export const QUESTIONS_PER_PLAY = 20;
 export const MIN_QUESTIONS_PER_PLAY = 5;
 
 const SLOTS = ["a", "b", "c", "d"] as const;
+/** The slot of a timeout's key, `<question id>:timeout`. */
+const TIMEOUT_SLOT = "timeout";
 
 export interface QuizOption {
   /** `<question id>:<slot>`, so a saved key never replays onto a different question. */
@@ -37,8 +41,11 @@ export interface QuizCard {
 export interface AnsweredQuizQuestion {
   readonly question: QuizCard;
   readonly rightKey: string;
+  /** The option picked, or `<question id>:timeout` when the time ran out first. */
   readonly chosenKey: string;
   readonly correct: boolean;
+  /** The time limit ran out before an answer. It is never correct. */
+  readonly timedOut: boolean;
   readonly note?: string;
   readonly source: string;
 }
@@ -75,6 +82,8 @@ export interface QuizContent {
   readonly glosses: Readonly<Record<string, Gloss>>;
   /** Lowest first, covering 0 to QUESTIONS_PER_PLAY with no gap or overlap. */
   readonly bands: readonly ScoreBand[];
+  /** How long each question may take, in milliseconds. Leave it out for an untimed quiz. */
+  readonly questionMs?: number;
 }
 
 export interface Quiz extends QuizContent {
@@ -82,8 +91,13 @@ export interface Quiz extends QuizContent {
   readonly size: number;
   /** Throws if `count` is not a whole number from MIN_QUESTIONS_PER_PLAY to `size`. Defaults to QUESTIONS_PER_PLAY. */
   start(seed: number, count?: number): AskingQuizPlay;
-  /** Throws if `optionKey` is not one of the current question's options. */
+  /**
+   * Throws if `optionKey` is not one of the current question's options, or, on a timed quiz,
+   * its timeout key.
+   */
   answer(play: AskingQuizPlay, optionKey: string): QuizPlay;
+  /** Records that the current question's time ran out. Throws on an untimed quiz. */
+  timeOut(play: AskingQuizPlay): QuizPlay;
 }
 
 interface DrawnQuestion {
@@ -94,7 +108,10 @@ interface DrawnQuestion {
 }
 
 export function createQuiz(content: QuizContent): Quiz {
-  const { bank, glosses, bands } = content;
+  const { bank, glosses, bands, questionMs } = content;
+  if (questionMs !== undefined && !(Number.isInteger(questionMs) && questionMs > 0)) {
+    throw new Error(`a question's time limit is a whole number of milliseconds above 0, not ${questionMs}`);
+  }
   // Sorted by id, so a seed draws the same play however the bank file is ordered.
   const byTier = TIERS.map((tier) =>
     Object.keys(bank)
@@ -148,6 +165,7 @@ export function createQuiz(content: QuizContent): Quiz {
         rightKey,
         chosenKey,
         correct: chosenKey === rightKey,
+        timedOut: chosenKey === timeoutKey(card),
         ...(note === undefined ? {} : { note }),
         source,
       };
@@ -159,11 +177,21 @@ export function createQuiz(content: QuizContent): Quiz {
     return { ...base, phase: "finished", band: bandFor(bands, Math.round((score * QUESTIONS_PER_PLAY) / drawn.length)) };
   };
 
+  const answer = (play: AskingQuizPlay, optionKey: string): QuizPlay => {
+    if (play.phase !== "asking") throw new Error("the quiz is finished");
+    const timeout = questionMs !== undefined && optionKey === timeoutKey(play.question);
+    if (!timeout && !play.question.options.some((o) => o.key === optionKey)) {
+      throw new Error(`"${optionKey}" is not an option of question ${play.question.number}`);
+    }
+    return advance(play.total, play.seed, [...play.answerKeys, optionKey]);
+  };
+
   return {
     id: content.id,
     bank,
     glosses,
     bands,
+    ...(questionMs === undefined ? {} : { questionMs }),
     size,
     start: (seed, count = QUESTIONS_PER_PLAY) => {
       if (!Number.isInteger(count) || count < MIN_QUESTIONS_PER_PLAY || count > size) {
@@ -171,14 +199,17 @@ export function createQuiz(content: QuizContent): Quiz {
       }
       return advance(count, seed, []) as AskingQuizPlay;
     },
-    answer: (play, optionKey) => {
-      if (play.phase !== "asking") throw new Error("the quiz is finished");
-      if (!play.question.options.some((o) => o.key === optionKey)) {
-        throw new Error(`"${optionKey}" is not an option of question ${play.question.number}`);
-      }
-      return advance(play.total, play.seed, [...play.answerKeys, optionKey]);
+    answer,
+    timeOut: (play) => {
+      if (questionMs === undefined) throw new Error("this quiz has no time limit");
+      return answer(play, timeoutKey(play.question));
     },
   };
+}
+
+/** A timeout names its question, like an option key, so it never replays onto another question. */
+function timeoutKey(card: QuizCard): string {
+  return `${card.id}:${TIMEOUT_SLOT}`;
 }
 
 /**
