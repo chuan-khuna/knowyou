@@ -7,7 +7,7 @@ One bullet per document: `- Title — one-line summary`.
 - [Drawn effects](drawn-effects.md) — byou's fork of the Sakuga VFX core and its MIT licence, the Thai sound words drawn from Playpen Sans Thai, how a word keeps clear of text, how it loads, its colours, and which moment draws which effect
 - [Province engine design](province-engine.md) — the Province game's facts, question schema, engine, pick questions, maps from Natural Earth, and measured results
 - [How to create a quiz](how-to-create-quiz.md) — how a new quiz title is researched from source pages, checked, built and shipped, with how each shipped title's data was collected, how to check a daily bank's open questions and propose their rarities, how to list which daily prompts name a glossary term, how to add a title to the daily, and how to write the daily's mixed questions
-- [Quiz](quiz.md) — the shared quiz module and screen, the question shape, play length and the reveal switch, how a play is drawn, prompt terms, each title's score bands, the saved play, and how to add a title or a question
+- [Quiz](quiz.md) — the shared quiz module and screen, the question shape, play length and the reveal switch, how a play is drawn, the time limit, prompt terms, each title's score bands, the saved play, and how to add a title or a question
 - [Shared play screen](play-screen.md) — how the shared play screen runs a play, how a play is saved and restored across a refresh, and the reset button
 - [Theme switch](theme.md) — light and dark through `light-dark()` tokens, the stored choice, the no-flash head script, and where the switch shows
 - [UI sound](sound.md) — the uisfx sounds, the pack, which moment plays which cue, the mute switch, and the licence
