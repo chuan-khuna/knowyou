@@ -11,7 +11,7 @@ One guessing game, defined by the hidden fact it guesses and its question bank. 
 _Avoid_: Mode, quiz
 
 **Quiz**:
-A set of questions about one title that each have one right answer, ending in a score and the right answers. It guesses nothing about the player, so it is not a game. The titles are Bleach, Dragon Ball, Kuroko no Basket, Naruto, Prince of Tennis, Reborn and Solo Leveling.
+A set of questions about one title or topic that each have one right answer, ending in a score and the right answers. It guesses nothing about the player, so it is not a game. The titles are Bleach, Dragon Ball, Haikyu!!, Kuroko no Basket, Naruto, Prince of Tennis, Reborn and Solo Leveling, and the topic is Isan, in คุณเป็นคนอีสานเนทีฟรึป่าว.
 _Avoid_: Game, test, trivia game
 
 **Daily**:
@@ -86,8 +86,12 @@ _Avoid_: Heatmap, progress map
 A province whose belief has fallen below 1% of the leader's. It fades on the live map, but a later answer can still bring it back.
 _Avoid_: Eliminated, excluded
 
+**Time limit**:
+How long a question waits for an answer: 30 seconds in the daily and in a timed quiz, such as the Isan quiz. A quiz question whose time runs out is a **timeout** and counts as wrong.
+_Avoid_: Countdown, timer (the bar on screen)
+
 **Saved play**:
-A play kept in the browser so a refresh doesn't lose it: its seed, its answer keys and the reveal. It is kept until the player starts again.
+A play kept in the browser so a refresh doesn't lose it: its seed, its answer keys and the reveal, and in a timed quiz when the question on screen started its time limit. It is kept until the player starts again.
 _Avoid_: Session, save game
 
 **Seed code**:

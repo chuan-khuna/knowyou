@@ -14,23 +14,38 @@ export function quizRecordKey(quiz: Pick<Quiz, "id">): string {
 /**
  * `count` is left out for a play of QUESTIONS_PER_PLAY, so a record saved
  * before counts existed still restores. Such a record may instead hold
- * `mode: "all"`, which meant the whole bank.
+ * `mode: "all"`, which meant the whole bank. `askedAt` is when the clock of a
+ * timed quiz's question on screen started, in epoch milliseconds; it is left
+ * out when no clock runs, such as during a reveal.
  */
 interface QuizRecord {
   readonly v: 1;
   readonly count?: number;
   readonly seed: number;
   readonly answerKeys: readonly string[];
+  readonly askedAt?: number;
 }
 
-export function encodeQuizRecord(play: QuizPlay): string {
+export function encodeQuizRecord(play: QuizPlay, askedAt: number | null = null): string {
   const record: QuizRecord = {
     v: 1,
     ...(play.total === QUESTIONS_PER_PLAY ? {} : { count: play.total }),
     seed: play.seed,
     answerKeys: play.answerKeys,
+    ...(askedAt === null || play.phase === "finished" ? {} : { askedAt }),
   };
   return JSON.stringify(record);
+}
+
+/** When the saved question's clock started, or null when the record keeps none or a malformed one. */
+export function restoreAskedAt(raw: string | null): number | null {
+  if (raw === null) return null;
+  try {
+    const { askedAt } = JSON.parse(raw) as { askedAt?: unknown };
+    return typeof askedAt === "number" && Number.isInteger(askedAt) && askedAt >= 0 ? askedAt : null;
+  } catch {
+    return null;
+  }
 }
 
 /** Rebuilds a saved play, or returns null when the record is missing, corrupt, or no longer replays on the bank. */

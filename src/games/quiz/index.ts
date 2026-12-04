@@ -23,5 +23,5 @@ export {
   type QuizOption,
   type QuizPlay,
 } from "./quiz";
-export { encodeQuizRecord, quizRecordKey, restoreQuiz } from "./record";
+export { encodeQuizRecord, quizRecordKey, restoreAskedAt, restoreQuiz } from "./record";
 export { SEED_CODE_LENGTH, randomSeed, readShareQuery, seedCode, seedFromCode, shareQuery } from "./seed";

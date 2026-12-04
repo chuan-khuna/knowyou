@@ -39,6 +39,7 @@ import { ResultHeading } from "@/components/result-heading";
 import { TermNotes } from "@/components/glosses";
 import { TitleCard, cardMotion } from "@/components/title-card";
 import { SeedChip } from "@/components/seed-chip";
+import { QuestionTimer } from "@/components/question-timer";
 
 interface DailyScreenProps {
   readonly daily: Daily;
@@ -370,7 +371,7 @@ function QuestionView({
       </p>
       <h2 className="mt-3 max-w-none text-2xl text-pretty">{question.question}</h2>
       <TermNotes terms={question.terms} />
-      <Timer left={left} />
+      <QuestionTimer left={left} total={QUESTION_MS} />
 
       {/* A rare hit's card takes the field's place, as the gacha pull it is. */}
       <form onSubmit={submit} className="mt-6" hidden={pull !== null}>
@@ -470,21 +471,6 @@ function QuestionView({
         </BigButton>
       )}
     </>
-  );
-}
-
-function Timer({ left }: { left: number }) {
-  const clamped = Math.min(QUESTION_MS, Math.max(0, left));
-  const seconds = Math.ceil(clamped / 1000);
-  return (
-    <div className="timer mt-4" data-low={seconds <= 10 || undefined} role="timer" aria-label={`เหลือ ${seconds} วินาที`}>
-      <div className="timer-track">
-        <div className="timer-fill" style={{ transform: `scaleX(${clamped / QUESTION_MS})` }} />
-      </div>
-      <span className="timer-num" aria-hidden="true">
-        {seconds} วิ
-      </span>
-    </div>
   );
 }
 
