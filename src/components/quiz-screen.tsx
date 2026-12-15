@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import {
   MIN_QUESTIONS_PER_PLAY,
   QUESTIONS_PER_PLAY,
@@ -23,14 +23,15 @@ import {
   type Tier,
 } from "@/games/quiz";
 import { setRevealOn, useRevealOn } from "@/lib/quiz-reveal";
-import { answerEffect, expectLanding, finishEffect, nextEffect, pressPoint, startEffect, stepEffect, warmEffects } from "@/lib/anime-fx";
+import { expectLanding, fromButton, hit, press, type SakugaButtonElement } from "@/lib/sakuga";
 import { sound } from "@/lib/sound";
 import { AdsCafe, AdsFigure, AdsManga, AdsRamen, AdsSketchbook } from "@/components/ads";
-import { BigButton, optionButton, PlayAgainBar, Shell, type Press } from "@/components/play-screen";
-import { ResultHeading } from "@/components/result-heading";
+import { BigButton, optionButton, PlayAgainBar, Shell } from "@/components/play-screen";
+import { ResultCard } from "@/components/result-card";
+import { ScoreDial } from "@/components/score-dial";
 import { GlossLines, NameWithAka, TermNotes } from "@/components/glosses";
 import { AnimeSwitch } from "@/components/anime-switch";
-import { SeedCodeField, SettingPicker, fieldOf } from "@/components/play-settings";
+import { SeedCodeField, SettingPicker } from "@/components/play-settings";
 import { SeedChip } from "@/components/seed-chip";
 import { QuestionTimer } from "@/components/question-timer";
 
@@ -98,15 +99,14 @@ export function QuizScreen({ quiz, title, intro }: QuizScreenProps) {
   const [screen, setScreen] = useState<Screen>({ kind: "checking" });
   const [now, setNow] = useState(0);
   const [setting, setSetting] = useState<Setting>(QUESTIONS_PER_PLAY);
-  const [countText, setCountText] = useState(String(QUESTIONS_PER_PLAY));
+  const [customCount, setCustomCount] = useState<number>(QUESTIONS_PER_PLAY);
   const [codeText, setCodeText] = useState("");
   const revealOn = useRevealOn();
   const storageKey = quizRecordKey(quiz);
 
   // A preset is a count with a random seed; ขั้นสูง takes both from its fields.
   const advanced = setting === "advanced";
-  const count = advanced ? Number(countText) : setting;
-  const countValid = !advanced || (countText !== "" && Number.isInteger(count) && count >= MIN_QUESTIONS_PER_PLAY && count <= quiz.size);
+  const count = advanced ? customCount : setting;
 
   /** The clock for `play` from `at`, when the quiz is timed and a question is on screen. */
   const clockFrom = useCallback(
@@ -121,7 +121,7 @@ export function QuizScreen({ quiz, title, intro }: QuizScreenProps) {
       window.history.replaceState(null, "", window.location.pathname);
       if (shared.count >= MIN_QUESTIONS_PER_PLAY && shared.count <= quiz.size) {
         setSetting("advanced");
-        setCountText(String(shared.count));
+        setCustomCount(shared.count);
         setCodeText(seedCode(shared.seed));
         setScreen({ kind: "intro" });
         return;
@@ -168,8 +168,8 @@ export function QuizScreen({ quiz, title, intro }: QuizScreenProps) {
   );
   // An empty seed code field means a random play; the field only ever holds a valid code or nothing.
   const start = useCallback(() => {
-    if (countValid) startWith(count, (advanced ? seedFromCode(codeText) : null) ?? undefined);
-  }, [countValid, count, advanced, codeText, startWith]);
+    startWith(count, (advanced ? seedFromCode(codeText) : null) ?? undefined);
+  }, [count, advanced, codeText, startWith]);
   const playAgain = useCallback(
     () => startWith(screen.kind === "playing" ? screen.play.total : QUESTIONS_PER_PLAY),
     [startWith, screen],
@@ -178,10 +178,8 @@ export function QuizScreen({ quiz, title, intro }: QuizScreenProps) {
   const reset = useCallback(() => setScreen({ kind: "intro" }), []);
 
   const play = screen.kind === "playing" ? screen.play : null;
-  const startButton = useRef<HTMLButtonElement>(null);
-  const advanceButton = useRef<HTMLButtonElement>(null);
-
-  useEffect(warmEffects, []);
+  const startButton = useRef<SakugaButtonElement>(null);
+  const advanceButton = useRef<SakugaButtonElement>(null);
 
   const revealing = revealOn && screen.kind === "playing" && screen.seen < screen.play.answered.length;
   const askedAt = screen.kind === "playing" ? screen.askedAt : null;
@@ -195,23 +193,25 @@ export function QuizScreen({ quiz, title, intro }: QuizScreenProps) {
     return () => clearInterval(timer);
   }, [askedAt]);
 
-  /** Moves to `next`, the play after an answer or a timeout: its reveal, or the next question with its clock. */
+  /**
+   * Moves to `next`, the play after an answer from `button` or a timeout: its
+   * reveal, or the next question with its clock. The option's button has drawn
+   * its own light press; the answer that ends the play hits.
+   */
   const moveTo = useCallback(
-    (from: QuizPlay, next: QuizPlay, press: Press | null) => {
+    (from: QuizPlay, next: QuizPlay, button: Element | null) => {
       if (revealOn) {
         if (next.answered.at(-1)!.correct) sound.right();
         else sound.wrong();
-        if (press) answerEffect(press.el, press.at);
         setScreen({ kind: "playing", play: next, seen: from.answered.length, askedAt: null });
         return;
       }
       if (next.phase === "finished") {
         sound.guess();
-        if (press) finishEffect(press.el, press.at);
+        if (button) hit(button);
         else expectLanding();
       } else {
         sound.answer();
-        if (press) answerEffect(press.el, press.at);
       }
       const at = Date.now();
       setNow(at);
@@ -221,9 +221,9 @@ export function QuizScreen({ quiz, title, intro }: QuizScreenProps) {
   );
 
   const choose = useCallback(
-    (key: string, press: Press = { el: optionButton(key) }) => {
+    (key: string, button: Element) => {
       if (play?.phase !== "asking" || revealing) return;
-      moveTo(play, quiz.answer(play, key), press);
+      moveTo(play, quiz.answer(play, key), button);
     },
     [quiz, play, revealing, moveTo],
   );
@@ -234,9 +234,13 @@ export function QuizScreen({ quiz, title, intro }: QuizScreenProps) {
     moveTo(play, quiz.timeOut(play), null);
   }, [left, play, revealing, quiz, moveTo]);
 
+  // ดูคะแนน hits by itself, as a full butter button; its result lands.
   const advance = useCallback(() => {
     if (!play || !revealing) return;
-    if (play.phase === "finished") sound.guess();
+    if (play.phase === "finished") {
+      sound.guess();
+      expectLanding();
+    }
     const at = Date.now();
     setNow(at);
     setScreen({ kind: "playing", play, seen: play.answered.length, askedAt: clockFrom(play, at) });
@@ -245,24 +249,20 @@ export function QuizScreen({ quiz, title, intro }: QuizScreenProps) {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.altKey || event.ctrlKey || event.metaKey) return;
-      // A focused button takes Enter itself, so a count preset picks its count rather than starting.
-      if (event.key === "Enter" && event.target instanceof HTMLButtonElement) return;
+      // A focused button takes Enter itself.
+      if (event.key === "Enter" && fromButton(event)) return;
+      // A key presses the button a tap would, so it shows the same reaction and runs the same handler.
       if (event.key === "Enter" && (screen.kind === "intro" || revealing)) {
         event.preventDefault();
-        if (screen.kind === "intro") {
-          if (countValid) startEffect(startButton.current);
-          return start();
-        }
-        if (play) (play.phase === "finished" ? finishEffect : nextEffect)(advanceButton.current);
-        return advance();
+        return press(screen.kind === "intro" ? startButton.current : advanceButton.current);
       }
       if (play?.phase !== "asking" || revealing) return;
       const option = play.question.options[Number(event.key) - 1];
-      if (option) choose(option.key);
+      if (option) press(optionButton(option.key));
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [screen.kind, play, revealing, countValid, start, choose, advance]);
+  }, [screen.kind, play, revealing]);
 
   if (screen.kind === "checking") return <Shell>{null}</Shell>;
 
@@ -278,7 +278,7 @@ export function QuizScreen({ quiz, title, intro }: QuizScreenProps) {
         />
         {advanced ? (
           <div className="mt-6 grid gap-8 sm:grid-cols-2">
-            <CountField size={quiz.size} text={countText} valid={countValid} onChange={setCountText} />
+            <CountField size={quiz.size} count={customCount} onChange={setCustomCount} />
             <SeedCodeField
               text={codeText}
               onChange={setCodeText}
@@ -292,9 +292,9 @@ export function QuizScreen({ quiz, title, intro }: QuizScreenProps) {
             <span className="block text-lg font-semibold">เฉลยทุกข้อ</span>
             <span className="block text-sm text-muted">ดูว่าถูกหรือผิดทันทีหลังตอบแต่ละข้อ เปิดปิดระหว่างเล่นได้</span>
           </span>
-          <AnimeSwitch checked={revealOn} onChange={setRevealOn} />
+          <AnimeSwitch label="เฉลยทุกข้อ" checked={revealOn} onChange={setRevealOn} />
         </label>
-        <BigButton ref={startButton} onClick={start} fx={startEffect} disabled={!countValid}>
+        <BigButton ref={startButton} onClick={start}>
           เริ่มเลย
         </BigButton>
         <AdsCafe />
@@ -318,7 +318,7 @@ export function QuizScreen({ quiz, title, intro }: QuizScreenProps) {
       <Shell status={status(last.question.number)} onReset={reset} crowded>
         <QuestionHeading card={last.question} />
         <Reveal answer={last} />
-        <BigButton ref={advanceButton} onClick={advance} fx={current.phase === "finished" ? finishEffect : nextEffect} autoFocus>
+        <BigButton ref={advanceButton} onClick={advance} light={current.phase !== "finished"} autoFocus>
           {current.phase === "finished" ? "ดูคะแนน" : "ข้อต่อไป"}
         </BigButton>
         <p className="mt-4 hidden select-none text-center text-sm text-muted sm:block">กด Enter เพื่อไปต่อ</p>
@@ -342,15 +342,15 @@ export function QuizScreen({ quiz, title, intro }: QuizScreenProps) {
       <ol className="mt-6 grid gap-4">
         {current.question.options.map((option, i) => (
           <li key={option.key}>
-            <button
-              type="button"
-              onClick={(event) => choose(option.key, { el: event.currentTarget, at: pressPoint(event) })}
-              className="stock option"
+            <sakuga-button
+              variant="secondary"
+              onClick={(event) => choose(option.key, event.currentTarget)}
+              className="sk-option"
               data-option-key={option.key}
             >
               <kbd className="option-key">{i + 1}</kbd>
               <OptionLabel option={option} />
-            </button>
+            </sakuga-button>
           </li>
         ))}
       </ol>
@@ -360,88 +360,52 @@ export function QuizScreen({ quiz, title, intro }: QuizScreenProps) {
   );
 }
 
-function StepIcon({ plus }: { plus: boolean }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
-      <path d="M4 10h12" />
-      {plus ? <path d="M10 4v12" /> : null}
-    </svg>
-  );
-}
-
-/** ขั้นสูง's count: any whole number from the minimum to the bank's size. */
-function CountField({ size, text, valid, onChange }: { size: number; text: string; valid: boolean; onChange: Dispatch<SetStateAction<string>> }) {
-  // A step from an empty or out-of-range field lands back in range.
-  const step = (current: string, by: number) => {
-    const n = Number(current);
-    const from = current === "" || !Number.isFinite(n) ? QUESTIONS_PER_PLAY : Math.round(n);
-    return Math.min(size, Math.max(MIN_QUESTIONS_PER_PLAY, from + by));
-  };
+/**
+ * ขั้นสูง's count, a `<sakuga-stepper>`: any whole number from the minimum to
+ * the bank's size, by − and +, held down to run, or the arrow, Page, Home and
+ * End keys. Before Sakuga loads it shows the count as text.
+ */
+function CountField({ size, count, onChange }: { size: number; count: number; onChange: (count: number) => void }) {
   return (
     <div className="min-w-0">
-      <label htmlFor="count-field" className="block font-semibold">
+      <p className="font-semibold" aria-hidden="true">
         จำนวนข้อ
-      </label>
-      <div className="stepper mt-3">
-        <button
-          type="button"
-          aria-label="ลดจำนวนข้อ"
-          onClick={(event) => {
-            stepEffect(event.currentTarget, fieldOf(event.currentTarget), -1);
-            onChange((current) => String(step(current, -1)));
-          }}
-          disabled={Number(text) <= MIN_QUESTIONS_PER_PLAY}
-        >
-          <StepIcon plus={false} />
-        </button>
-        <input
-          id="count-field"
-          type="number"
-          inputMode="numeric"
-          min={MIN_QUESTIONS_PER_PLAY}
-          max={size}
-          step={1}
-          value={text}
-          onChange={(event) => onChange(event.target.value)}
-          aria-invalid={!valid}
-          aria-describedby="count-range"
-        />
-        <button
-          type="button"
-          aria-label="เพิ่มจำนวนข้อ"
-          onClick={(event) => {
-            stepEffect(event.currentTarget, fieldOf(event.currentTarget), 1);
-            onChange((current) => String(step(current, 1)));
-          }}
-          disabled={Number(text) >= size}
-        >
-          <StepIcon plus />
-        </button>
-      </div>
-      <p id="count-range" className={`mt-2 text-sm ${valid ? "text-muted" : "verdict--wrong"}`}>
-        ใส่ได้ {MIN_QUESTIONS_PER_PLAY} ถึง {size} ข้อ (ทั้งหมด {size})
+      </p>
+      <sakuga-stepper
+        label="จำนวนข้อ"
+        decrease-label="ลดจำนวนข้อ"
+        increase-label="เพิ่มจำนวนข้อ"
+        // The range before the value: React sets them in order, and the value is clamped to the range as it is set.
+        min={MIN_QUESTIONS_PER_PLAY}
+        max={size}
+        value={count}
+        onChange={(event) => onChange(event.currentTarget.value)}
+        className="mt-3"
+      >
+        {count}
+      </sakuga-stepper>
+      <p className="mt-2 text-sm text-muted">
+        เลือกได้ {MIN_QUESTIONS_PER_PLAY} ถึง {size} ข้อ (ทั้งหมด {size})
       </p>
     </div>
   );
 }
 
-/** The top strip's เฉลยทุกข้อ switch: an open eye when each answer is shown right away, a crossed eye when not. */
+/** The top strip's เฉลยทุกข้อ switch, with an eye: on shows each answer's right or wrong right away. */
 function RevealToggle({ on }: { on: boolean }) {
   return (
-    <button
-      type="button"
-      className="icon-button"
-      aria-label="เฉลยทุกข้อ"
-      aria-pressed={on}
+    <AnimeSwitch
+      label="เฉลยทุกข้อ"
       title={on ? "เฉลยทุกข้อ: เปิด" : "เฉลยทุกข้อ: ปิด"}
-      onClick={() => setRevealOn(!on)}
-    >
-      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
-        <circle cx="12" cy="12" r="3" />
-        {on ? null : <line x1="3" x2="21" y1="3" y2="21" />}
-      </svg>
-    </button>
+      checked={on}
+      onChange={setRevealOn}
+      icon={
+        <>
+          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+          <circle cx="12" cy="12" r="3" />
+        </>
+      }
+    />
   );
 }
 
@@ -562,18 +526,16 @@ function shareLink(play: FinishedQuizPlay): string {
 function Result({ play, playAgain }: { play: FinishedQuizPlay; playAgain: () => void }) {
   return (
     <div>
-      <section className="sheet--gold mt-8 rounded-card p-6 sm:p-8">
+      <ResultCard>
         <p className="font-semibold">คะแนนของคุณ</p>
-        <p className="guess">
-          {play.score}/{play.total}
-        </p>
-        <ResultHeading className="mt-4 max-w-none text-3xl">{play.band.title}</ResultHeading>
+        <ScoreDial score={play.score} total={play.total} className="mt-3" />
+        <h1 className="mt-4 max-w-none text-3xl">{play.band.title}</h1>
         <p className="mt-2 text-lg">{play.band.line}</p>
         <div className="mt-5 flex flex-wrap items-center gap-2">
           <SeedChip code={seedCode(play.seed)} link={shareLink(play)} className="inline-flex" />
           <span className="count-chip num">{play.total} ข้อ</span>
         </div>
-      </section>
+      </ResultCard>
 
       <PlayAgainBar onClick={playAgain} pin="top" />
 

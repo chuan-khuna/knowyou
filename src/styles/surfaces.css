@@ -70,6 +70,20 @@
     color: var(--color-highlight-ink);
   }
 
+  /* A result card landing (resultLanding in src/lib/sakuga): hidden while the ending press's word goes,
+     then blank while it drops and slams down, pivoting on its bottom edge, until it rebounds. */
+  [data-landing] {
+    transform-origin: 50% 100%;
+  }
+
+  [data-landing="waiting"] {
+    visibility: hidden;
+  }
+
+  [data-landing="dropping"] > * {
+    opacity: 0;
+  }
+
   .cue {
     margin: 0;
     padding: var(--space-md) var(--space-lg);
@@ -146,7 +160,6 @@
   .mock-ad {
     --ad-edge: var(--color-line);
     --ad-shadow: color-mix(in oklch, var(--ad-tone) 28%, var(--color-rule));
-    --fx-tone: var(--ad-tone); /* the drawn effects' tone, src/lib/anime-fx */
     position: relative;
     border: 2px solid var(--ad-edge);
     border-radius: var(--radius-stock);

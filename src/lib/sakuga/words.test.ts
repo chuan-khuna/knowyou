@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
-import { WORDS, type WordId } from "@/lib/anime-fx/words";
+import { WORDS, type WordId } from "@/lib/sakuga/words";
 
-/** Every word a moment or a mock ad names. */
+/** Every word a moment, a mock ad or a vendored component (UPSTREAM_WORDS) shows. */
 const USED: WordId[] = ["pang", "ting", "fiw", "pok", "tueng"];
 
 describe("sound words", () => {

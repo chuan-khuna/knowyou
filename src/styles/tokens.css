@@ -48,12 +48,10 @@
   --color-highlight: light-dark(oklch(92% 0.07 92), oklch(72% 0.09 86));
   --color-highlight-ink: oklch(33% 0.045 262);
   --color-card: light-dark(oklch(98.8% 0.007 95), oklch(25.5% 0.02 255));
-  /* The drawn line: the anime controls' and mock ads' borders, and the effects' outline (src/lib/anime-fx). */
+  /* The drawn line: the anime controls' and mock ads' borders, and the effects' outline (--sk-fx-line). */
   --color-line: color-mix(in oklch, var(--color-ink) 80%, var(--color-paper));
   /* The flat shadow under a drawn control: a grey-blue by day, a night blue that still shows on the dark page. */
   --color-drop: light-dark(oklch(74% 0.025 250), oklch(38% 0.075 255));
-  /* A drawn switch's knob: white by day, lifted off the dark track by night. */
-  --color-knob: light-dark(oklch(98.8% 0.007 95), oklch(44% 0.025 255));
   /* The daily's rarities, N to UR: grey, blue, purple, gold, red. */
   --color-rarity-1: light-dark(oklch(58% 0.02 262), oklch(72% 0.015 262));
   --color-rarity-2: light-dark(oklch(52% 0.16 250), oklch(72% 0.13 250));
@@ -104,6 +102,36 @@
   --z-tooltip: 600;
   --rule-hair: 1px;
   --display-weight: 500;
+  /* Sakuga VFX's variables (src/lib/sakuga), from byou's tokens, so its elements follow light and dark.
+     Here, outside any layer, they beat upstream's own :where(:root) defaults. A look in controls.css
+     overrides some of them per element. */
+  --sk-card: var(--color-card);
+  --sk-ink: var(--color-ink);
+  --sk-dim: var(--color-muted);
+  --sk-soft: color-mix(in oklch, var(--color-accent-2) 20%, var(--color-card));
+  --sk-pri: var(--color-accent);
+  --sk-pri-ink: var(--color-accent-ink);
+  --sk-on-pri: var(--color-accent-ink);
+  --sk-acc: var(--color-focus);
+  --sk-track: var(--color-paper-3);
+  --sk-fill: var(--color-accent);
+  --sk-tick: var(--color-ink);
+  --sk-r: var(--radius-stock);
+  --sk-bw: 2px;
+  --sk-drop: var(--color-drop);
+  --sk-sh: 3px 4px 0 0 var(--sk-drop);
+  --sk-btn-sh: var(--sk-sh);
+  --sk-btn-line: var(--color-line);
+  --sk-alt-sh: var(--sk-btn-sh);
+  --sk-alt-line: var(--sk-btn-line);
+  /* SakugaFX.P, the effects' palette: src/lib/sakuga reads these on load and on each theme change.
+     Solid words are the line colour edged in the fill; hollow words are the reverse. */
+  --sk-fx-fill: var(--color-card);
+  --sk-fx-shade: color-mix(in oklch, var(--color-accent-2) 20%, var(--color-card));
+  --sk-fx-shade-deep: color-mix(in oklch, var(--color-accent-2) 40%, var(--color-card));
+  --sk-fx-line: var(--color-line);
+  --sk-fx-accent: color-mix(in oklch, var(--color-accent-2) 55%, var(--color-card));
+  --sk-fx-ink: var(--color-ink);
 }
 /* Each colour token is light-dark(light, dark). The page follows the device until the
    theme switch pins one scheme through data-theme on <html> (src/lib/theme.ts). */
