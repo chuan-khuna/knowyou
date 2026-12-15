@@ -1,6 +1,6 @@
 # How to create a quiz
 
-How a new quiz title goes from an idea to a shipped route, and above all how its data is collected. Terms follow `GLOSSARY.md`; a quiz is a **Quiz**, not a **Game**. How the quiz module runs, and the exact file shapes, are in [quiz.md](quiz.md). The research brief for question writers is [prince-of-tennis-quiz-format.md](prince-of-tennis-quiz-format.md). The newest worked example is `.scratch/kuroko-quiz/spec.md` with `src/games/kuroko-no-basket/`.
+How a new quiz title goes from an idea to a shipped route, and above all how its data is collected. Terms follow `GLOSSARY.md`; a quiz is a **Quiz**, not a **Game**. How the quiz module runs, and the exact file shapes, are in [quiz.md](quiz.md). The research brief for question writers, for any anime title, is [anime-quiz-format.md](anime-quiz-format.md). The newest worked example is `.scratch/kuroko-quiz/spec.md` with `src/games/kuroko-no-basket/`.
 
 ## How the data is collected
 
@@ -33,8 +33,19 @@ Prefer the Kuroko way for a new title. The agent that writes a question reads on
    - Thai spellings: the edition fans use for names (the Kuroko spec uses the Siam Inter Comics edition).
    - Route slug in kebab-case, the Thai title `คุณรู้จัก <ชื่อเรื่อง> ดีแค่ไหน`, and five score bands.
 2. **Save the source pages as plain text.** Run `bun scripts/quiz-sources.ts fetch <slug> <page url>...`. It saves one text file per page in `tmp/<slug>/`, with the page URL on the first line. Save main characters, teams or schools, techniques, arcs and episodes. A redirect saves the target page, so cite that URL in `source`. A `/wiki/` URL is read through the MediaWiki API, so it works with a fandom wiki, Wikipedia or Wiktionary; find page titles with the wiki's `api.php`, such as `list=categorymembers`. Any other URL is saved from its HTML; a page told apart from others only by its query string keeps the query, so cite the URL exactly as the file's first line gives it. The script waits a second between requests and backs off when Wikimedia answers 429. It can't read a PDF.
+   You can also save a page with Firecrawl Local (`firecrawl-local`, [quickstart](https://docs.firecrawl.dev/quickstarts/firecrawl-local)). It runs on your machine and needs no API key. It renders a page built by JavaScript and keeps tables and lists as markdown. Prefer `fetch` for a `/wiki/` page, because the MediaWiki API text is cleaner. To save a page with it:
+   1. Install it with `cargo install firecrawl-local`. If the page needs JavaScript, install Chrome or Chromium too.
+   2. Save the page with its `URL:` line first. `check` finds a saved page only by that line, in a `.txt` file:
+      ```sh
+      url='https://example.fandom.com/wiki/Page'
+      { echo "URL: $url"; echo; firecrawl-local scrape "$url" --markdown --public-only; } > tmp/<slug>/Page.txt
+      ```
+   3. If the URL redirects, write the target page's URL on the first line. Cite that URL in `source`.
+   4. Wait a second between pages, as `fetch` does.
+   5. Copy each `evidence` quote from a stretch of plain words. Markdown keeps link and bold marks, and `check` matches a quote character for character.
+
    Write a Thai name sheet beside the pages before drafting, so every pass spells names the same way.
-3. **Draft the questions in parallel passes.** Split the source by topic, such as characters, techniques, teams and story arcs, and give each pass to one agent. Brief each agent with the question fields and rules in [prince-of-tennis-quiz-format.md](prince-of-tennis-quiz-format.md), the saved text only, and the scope from the spec. Each agent returns one JSON file with `questions` and `glossary`. An agent must not write a question the text cannot confirm.
+3. **Draft the questions in parallel passes.** Split the source by topic, such as characters, techniques, teams and story arcs, and give each pass to one agent. Brief each agent with the question fields and rules in [anime-quiz-format.md](anime-quiz-format.md), the saved text only, the scope from the spec and the Thai name sheet. Each agent returns one JSON file with `questions` and `glossary`. An agent must not write a question the text cannot confirm.
 4. **Merge the passes.** Check the whole set, not each file:
    - Every `id` is new, kebab-case and stable. A saved play names its questions by id, so never rename or reuse one.
    - No two questions ask the same fact in other words.

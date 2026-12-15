@@ -2,7 +2,7 @@
 
 Status: ready-for-agent
 
-Terms follow `GLOSSARY.md`. The quiz module and screen are in `docs/documents/quiz.md`. The Prince of Tennis title (`src/games/prince-of-tennis/`) is the model, and `docs/documents/prince-of-tennis-quiz-format.md` the model for the research brief.
+Terms follow `GLOSSARY.md`. The quiz module and screen are in `docs/documents/quiz.md`. The Prince of Tennis title (`src/games/prince-of-tennis/`) is the model, and `docs/documents/anime-quiz-format.md` (then `prince-of-tennis-quiz-format.md`) the model for the research brief.
 
 ## Problem Statement
 

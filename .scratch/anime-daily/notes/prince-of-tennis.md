@@ -4,7 +4,7 @@ Ticket: `.scratch/anime-daily/issues/11-open-questions-prince-of-tennis.md`. The
 
 ## Scope
 
-The questions keep the quiz's scope from `docs/documents/prince-of-tennis-quiz-format.md`: the manga, the TV anime and the National Tournament OVAs, up to the end of the National Tournament. No The New Prince of Tennis, so no U-17 camp question, even though its pages are saved. Answers that only exist in New Prince of Tennis are left out of in-scope lists:
+The questions keep the quiz's scope from `docs/documents/anime-quiz-format.md` (Title notes, Prince of Tennis): the manga, the TV anime and the National Tournament OVAs, up to the end of the National Tournament. No The New Prince of Tennis, so no U-17 camp question, even though its pages are saved. Answers that only exist in New Prince of Tennis are left out of in-scope lists:
 
 - `hyotei-member`: OBs Ochi Tsukimitsu and S. Akamèche, and the four pre-regulars (Kaida, Ogawa, Chikabayashi, Kashiwa), whose debut the page does not give.
 - `shitenhoji-member`: OBs Taira Yoshiyuki and Hara Tetsuya, and former member Mōri Jūsaburō.
