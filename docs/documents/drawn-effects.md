@@ -10,7 +10,7 @@ Code:
 - `src/lib/sakuga/words.ts`: the Thai words as paths. `scripts/fx-words.py` writes it.
 - `src/lib/sakuga/jsx.d.ts`: the JSX types for the `sakuga-*` elements byou uses.
 - `src/components/sakuga-loader.tsx`: mounted once in the root layout, it loads Sakuga after hydration.
-- `src/lib/knob.ts`: the drawn switches' knob keyframes, which are byou's own.
+- `src/components/anime-switch.tsx`: `AnimeSwitch`, every switch, a `<sakuga-toggle>` driven from React.
 
 ## Where it comes from
 
@@ -51,7 +51,9 @@ Code:
 
 ## The elements
 
-A Sakuga element replaces a byou control only when it can do the control's whole job: show Thai text, keep the role and state a screen reader hears, work from the keyboard, take its value from React, and fit a 390px phone. byou cannot change what is inside an element's shadow root, so when any of these fails in there, the control stays plain and draws its moment through `window.SakugaFX` (see Moments). The verdict for every control is in `.scratch/sakuga-components/spec.md`.
+A Sakuga element replaces a byou control only when it can do the control's whole job: show Thai text, keep the role and state a screen reader hears, work from the keyboard, take its value from React, and fit a 390px phone. byou changes what is inside an element's shadow root only through the vendor script's patches (see What the script changes). A control whose element fails one of these, with no patch chosen, stays plain and draws its moment through `window.SakugaFX` (see Moments). The verdict for every control is in `.scratch/sakuga-components/spec.md`.
+
+One exception was chosen by the user on 2026-12-15: the switches are upstream's toggle as it is drawn, painted frames in upstream's fixed purple with カチッ! painted in. It is the one place byou shows katakana and colours that are not its own.
 
 | Control | Element | Look class |
 | --- | --- | --- |
@@ -67,17 +69,19 @@ A Sakuga element replaces a byou control only when it can do the control's whole
 | Persona copy (dev only) | `sakuga-button variant="secondary"` | none |
 | Reset (เริ่มใหม่) | `sakuga-button variant="secondary"` | `sk-icon`, `sk-armed` while armed |
 | ตั้งค่า presets (quiz, games, daily) | `sakuga-radio` | none |
+| Switches: เฉลยทุกข้อ, the reveal, the theme, sound (`AnimeSwitch`) | `sakuga-toggle` | none; a strip switch sits in `.strip-switch` with its icon |
 
-These stay plain: the theme switch, `AnimeSwitch`, the sound and reveal buttons (upstream's toggle is painted frames with カチッ! painted in, in fixed colours, and a `sakuga-button` cannot carry `aria-pressed`), the seed chip (`sakuga-copy` says "Copied!"), `QuestionTimer` and the progress chip (`sakuga-progress` shows a percentage), the count and seed fields and the daily's answer field (`sakuga-input` cannot submit the outside form or turn off autocorrect), the province and university select (no type-ahead for 77 provinces), the daily's title cards, its `aria-disabled` and `aria-expanded` text buttons, the mock ads and the game cards.
+These stay plain: the seed chip (`sakuga-copy` says "Copied!"), `QuestionTimer` and the progress chip (`sakuga-progress` shows a percentage), the count and seed fields and the daily's answer field (`sakuga-input` cannot submit the outside form or turn off autocorrect), the province and university select (no type-ahead for 77 provinces), the daily's title cards, its `aria-disabled` and `aria-expanded` text buttons, the mock ads and the game cards.
 
 ### Driving an element from React
 
 - **Props.** React 19 sets a custom element's known properties (`value`, `disabled`) and passes the rest as attributes. `disabled` reaches the button inside, which then takes no tap and no Enter. `variant` is read once, when the element is defined, so `BigButton` changes it by remounting (`key`).
 - **Events.** `onClick` on the host fires once per press. `onChange` on `<sakuga-radio>` is the element's own `change` event; read the picked value from `event.currentTarget.value`, a string.
-- **Names.** An `aria-label` on the host does not reach the button inside. A button with an icon is named by slotted text in `.sr-only`. `title` on the host still gives the tooltip.
+- **Names.** An `aria-label` on the host does not reach the button inside. A button with an icon is named by slotted text in `.sr-only`. A toggle, a stepper and a dial take a `label` attribute instead. `title` on the host still gives the tooltip.
+- **A switch.** `AnimeSwitch` passes `checked` as a property and reads the new state from the element's `change` event. A `<label>` around it clicks the host, and that click never reaches the button inside, so the host passes it on with `press`. Space and Enter work on the button inside.
 - **Keys.** A number key or Enter calls `press(host)`, which clicks the button inside the shadow root. The element runs its own reaction, and React's `onClick` fires as for a tap, so a key shows the same reaction. A key listener on `window` sees a key from inside an element as coming from the host; `fromButton(event)` tells whether a focused button had it.
 - **The ending press.** `hit(host)` calls the element's `impact()`, the primary press's full hit with ปัง!, on either variant, and arms the result landing. `impact()` centres ปัง! on the button and cannot move it, so a button too near the screen's edge for the word (ข้ามข้อนี้) gets the same kind of hit drawn by byou, with the word kept on screen.
-- **Before it is defined.** Sakuga loads after hydration. Until then the element is plain markup: CSS draws the same look from the same variables (`:not(:defined)` in `controls.css`), a tap on a button reaches its `onClick`, and a tap on a preset picks it (`SettingPicker`). The buttons join the tab order once defined: on the static build served locally, the chunk is fetched about 50 ms after `DOMContentLoaded`; a slow connection adds its download. Number keys and Enter work throughout.
+- **Before it is defined.** Sakuga loads after hydration. Until then the element is plain markup: CSS draws the same look from the same variables (`:not(:defined)` in `controls.css`), a tap on a button reaches its `onClick`, a tap on a preset picks it (`SettingPicker`), and a switch shows its resting frame from the sprite sheet and flips on a tap (`AnimeSwitch`). The buttons join the tab order once defined: on the static build served locally, the chunk is fetched about 50 ms after `DOMContentLoaded`; a slow connection adds its download. Number keys and Enter work throughout.
 
 ## The sound words
 
@@ -96,9 +100,9 @@ Once the vendored file has run, `loadSakuga` registers every byou word under its
 | id | Word | Where |
 | --- | --- | --- |
 | `pang` | ปัง! | a primary button's press (เริ่มเลย, เล่นอีกครั้ง), the press that ends a play; the night-market ad |
-| `ting` | ติ๊ง! | a copied seed code or share link; `AnimeSwitch` turning on; the cafe ad |
+| `ting` | ติ๊ง! | a copied seed code or share link; the cafe ad |
 | `fiw` | ฟิ้ว | the sketchbook ad |
-| `pok` | ป๊อก | a preset picked; turning sound on; the ramen and manga ads |
+| `pok` | ป๊อก | a preset picked; the ramen and manga ads |
 | `kruen` | ครืน… | not used yet |
 | `tueng` | ตึ้ง!! | a result landing; the figure ad |
 
@@ -141,6 +145,7 @@ The elements draw their own reaction:
 - **A secondary press** (answers, ข้อต่อไป, ส่ง, chips, steps, reset): the button squashes, and three ticks fly off its top-right corner.
 - **A primary press** (เริ่มเลย, เล่นอีกครั้ง, ดูคะแนน, ดูผล): ticks on the press, then the hit: a one-frame ink inversion, a burst behind the button, shards, clouds either side, ปัง! above, and smoke rings.
 - **A preset picked**: the dot springs in, wedges fly off it, two puffs drift away, and a hollow ป๊อก pops up.
+- **A switch flipped**: its 43 painted frames at 30 a second. Turning on, the knob smears across with a torn tail, slams into the end with a splash crown and カチッ!, and the track floods, sloshes and settles with a glint (1.4 s). Turning off, the dash plays back (0.4 s). The frames are raster, so they draw nothing on the canvas. With reduced motion the switch shows its end frame at once.
 
 The play moments fire from the play logic, beside the sound cue of the same moment (`sound.md`):
 
@@ -161,16 +166,10 @@ The controls with no element draw through `SakugaFX`:
 | A daily title card unpicked, as it breaks | `breakEffect` | A small blast at the crack's impact: a jagged star, five wedges flying off away from the name, a wisp of smoke, and a 260 ms shake of the card. ไม่เลือกเลย breaks the cards 30 ms apart, each with the star alone, so the row reads as a chain |
 | − or + beside the count field | `popValue` (`play-settings.tsx`) | The button's own press, and the number pops 122% and springs back |
 | The dice beside the seed code | `popValue`, `tumble` (`play-settings.tsx`) | The button's own press; the die tumbles a full turn and the new code pops |
-| The เฉลยทุกข้อ switch's knob reaching its end (`AnimeSwitch`) | `switchEffect` | Turning on: a small impact at the right end, three wedges and ติ๊ง! above the knob. Turning off: one small puff at the left end |
-| A drawn switch's knob setting off (the theme switch and `AnimeSwitch`) | `dashEffect` | 70 ms in, four speed lines streak out behind the knob |
-| The knob slamming into the far end, as the new theme starts to show | `slamEffect` | A small impact star at the end it hit, three wedges off that end; then to light a ring of rays like a sun flare, to dark three stars around the switch |
-| The sound button | `soundEffect` | The button squashes and springs back. Turning on: three ticks to the right, like sound waves, and a small ป๊อก below. Turning off: one small puff |
 
 No effect depends on whether an answer was right. The quiz's reveal stays the only thing that shows that.
 
 byou's squashes and pops are Web Animations, skipped under reduced motion. A double-click or a key shows no `:active` state, so CSS alone could not show the press.
-
-Both drawn switches move their knob with the keyframes in `knob.ts`: a crouch, a smear across, a slam squashed into the far end, and a spring back to round. The theme switch plays the dash and the settle as two animations around its view transition. `AnimeSwitch` changes state at once and plays `flipFrames`, the whole flip measured from the knob's new end. The theme switch's slam fires once its view transition is ready, after `data-theme` has changed, so it draws in the new theme inside the growing circle (`theme.md`).
 
 ## Checking a change
 

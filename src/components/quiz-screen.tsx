@@ -292,7 +292,7 @@ export function QuizScreen({ quiz, title, intro }: QuizScreenProps) {
             <span className="block text-lg font-semibold">เฉลยทุกข้อ</span>
             <span className="block text-sm text-muted">ดูว่าถูกหรือผิดทันทีหลังตอบแต่ละข้อ เปิดปิดระหว่างเล่นได้</span>
           </span>
-          <AnimeSwitch checked={revealOn} onChange={setRevealOn} />
+          <AnimeSwitch label="เฉลยทุกข้อ" checked={revealOn} onChange={setRevealOn} />
         </label>
         <BigButton ref={startButton} onClick={start} disabled={!countValid}>
           เริ่มเลย
@@ -427,23 +427,21 @@ function CountField({ size, text, valid, onChange }: { size: number; text: strin
   );
 }
 
-/** The top strip's เฉลยทุกข้อ switch: an open eye when each answer is shown right away, a crossed eye when not. */
+/** The top strip's เฉลยทุกข้อ switch, with an eye: on shows each answer's right or wrong right away. */
 function RevealToggle({ on }: { on: boolean }) {
   return (
-    <button
-      type="button"
-      className="icon-button"
-      aria-label="เฉลยทุกข้อ"
-      aria-pressed={on}
+    <AnimeSwitch
+      label="เฉลยทุกข้อ"
       title={on ? "เฉลยทุกข้อ: เปิด" : "เฉลยทุกข้อ: ปิด"}
-      onClick={() => setRevealOn(!on)}
-    >
-      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
-        <circle cx="12" cy="12" r="3" />
-        {on ? null : <line x1="3" x2="21" y1="3" y2="21" />}
-      </svg>
-    </button>
+      checked={on}
+      onChange={setRevealOn}
+      icon={
+        <>
+          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+          <circle cx="12" cy="12" r="3" />
+        </>
+      }
+    />
   );
 }
 

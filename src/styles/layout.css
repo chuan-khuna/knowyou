@@ -104,9 +104,9 @@
     }
   }
 
-  /* While the reset asks เริ่มใหม่?, the status gives up its room, so a narrow phone keeps the sound icon on screen.
+  /* While the reset asks เริ่มใหม่?, the status gives up its room, so a narrow phone keeps the sound switch on screen.
      Important because a status may carry a display utility, and utilities outrank this layer. */
-  .topbar-end:has(> .sk-armed) > :not(button, sakuga-button) {
+  .topbar-end:has(> .sk-armed) > :not(button, sakuga-button, .strip-switch) {
     display: none !important;
   }
 }

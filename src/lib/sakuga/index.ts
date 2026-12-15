@@ -3,12 +3,12 @@
  * `vendor/sakuga-vfx.js` (written by scripts/vendor-sakuga.ts).
  *
  * `loadSakuga` runs once, after hydration, from `SakugaLoader` in the root
- * layout, and never on the server. It loads the bundle, which defines
- * `<sakuga-button>` and `<sakuga-radio>` and sets `window.SakugaFX`. Then it
+ * layout, and never on the server. It loads the bundle, which defines the
+ * `sakuga-*` elements byou uses and sets `window.SakugaFX`. Then it
  * registers byou's Thai words over every upstream word key, draws the effects
  * in the page's tokens (again on each theme change), and sizes the words.
  *
- * The other exports are moments. `press` and `hit` drive a `<sakuga-button>`
+ * The other exports are moments. `press` and `hit` drive a Sakuga element
  * from the play logic. The rest draw through `SakugaFX` for the controls
  * that have no Sakuga element. Each reads its element's box when called and
  * draws once Sakuga is ready, so a button the press unmounts still gets its
@@ -188,10 +188,10 @@ function squash(el: Element): void {
 // ───────── a sakuga-button from the play logic ─────────
 
 /**
- * Presses a `<sakuga-button>` as a tap would, for a key that answers or moves
- * on without touching it: it clicks the button inside, so the element plays
- * its own reaction and the click reaches React's handler. Before Sakuga has
- * defined the element, the host itself is clicked.
+ * Presses a `<sakuga-button>` or `<sakuga-toggle>` as a tap would, for a key
+ * or a label that presses it without touching it: it clicks the button
+ * inside, so the element plays its own reaction and the click reaches React's
+ * handler. Before Sakuga has defined the element, the host itself is clicked.
  */
 export function press(host: Element | null | undefined): void {
   if (!(host instanceof HTMLElement)) return;
@@ -286,59 +286,6 @@ export function copyEffect(el: Element): void {
     word(fx, "ting", box.cx, box.top - 18, 44, { life: 0.8 });
     fx.kira(box.right - 4, box.cy, { r: 7 });
     fx.ticks(box.right, box.top, { dir: -1, n: 3, r: 5, len: 12, fan: 0.36, life: 0.5 });
-  });
-}
-
-/** A drawn switch's knob setting off, moving `dir` (1 right, -1 left): speed lines streak out behind it as it smears. */
-export function dashEffect(knob: Element, dir: number): void {
-  draw(knob, (fx, box) => {
-    setTimeout(() => fx.lines(dir > 0 ? box.left + 2 : box.right - 2, box.cy, { n: 4, dir: dir > 0 ? Math.PI : 0, len: 16, spread: 6, life: 0.24 }), 70);
-  });
-}
-
-/**
- * The theme switch's knob slamming into the far end, as the new theme starts
- * to show: a small impact at the end it hit, wedges flying off that end, then
- * a sun flare (to light) or a few stars (to dark).
- */
-export function slamEffect(knob: Element, dark: boolean): void {
-  draw(knob, (fx, box) => {
-    const edge = dark ? box.right : box.left;
-    fx.burst(edge, box.cy, { r: 12, spikes: 9, life: 0.26 });
-    fx.ticks(edge, box.cy, { n: 3, r: 10, len: 9, dir: dark ? 0 : Math.PI, fan: 0.55, life: 0.4 });
-    if (dark) {
-      fx.kira(box.left - 14, box.top - 2, { r: 6, life: 0.55 });
-      fx.kira(box.cx - 26, box.bottom + 4, { r: 5, life: 0.5 });
-      fx.kira(box.cx + 2, box.top - 12, { r: 8, life: 0.6 });
-    } else {
-      fx.ticks(box.cx, box.cy, { dir: -Math.PI / 2, n: 5, r: 15, len: 8, fan: 0.6, life: 0.45 });
-    }
-  });
-}
-
-/** A drawn switch's knob reaching its end: turning on, a small impact, wedges off the end and ติ๊ง! above; turning off, one small puff. */
-export function switchEffect(knob: Element, on: boolean): void {
-  draw(knob, (fx, box) => {
-    if (on) {
-      fx.burst(box.right, box.cy, { r: 11, spikes: 9, life: 0.26 });
-      fx.ticks(box.right, box.cy, { n: 3, r: 10, len: 9, dir: 0, fan: 0.55, life: 0.4 });
-      word(fx, "ting", box.cx - 4, box.top - 20, 46, { life: 0.7 });
-    } else {
-      fx.puff(box.left - 2, box.cy - 2, { n: 3, size: 7, vx: -10, vy: -10, life: 0.5 });
-    }
-  });
-}
-
-/** The sound switch: it squashes; turning on throws sound waves and a small ป๊อก, turning off one small puff. */
-export function soundEffect(el: Element, on: boolean): void {
-  squash(el);
-  draw(el, (fx, box) => {
-    if (on) {
-      fx.ticks(box.right - 10, box.cy, { dir: 0, n: 3, r: 8, len: 9, fan: 0.5, life: 0.45 });
-      word(fx, "pok", box.cx, box.bottom + 10, 36, { life: 0.6 });
-    } else {
-      fx.puff(box.cx + 8, box.cy - 4, { n: 3, size: 7, vy: -12, life: 0.5 });
-    }
   });
 }
 

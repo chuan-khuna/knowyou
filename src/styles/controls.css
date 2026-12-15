@@ -1,4 +1,4 @@
-/* Controls: card-stock buttons, answer options, the province select, the icon button and the Sakuga elements' looks. */
+/* Controls: card-stock buttons, answer options, the province select and the Sakuga elements' looks. */
 @layer components {
   /* Card stock, drawn: a 2px line and a flat shadow at --drop-x --drop-y. Hover lifts it off the shadow,
      a press sinks it into the shadow with a small squash, and release springs back. */
@@ -41,7 +41,7 @@
     transition-duration: 60ms;
   }
 
-  /* A whole-row setting on card stock: the text on the left, a .switch on the right. */
+  /* A whole-row setting on card stock: the text on the left, a sakuga-toggle on the right. */
   .toggle-row {
     display: flex;
     align-items: center;
@@ -62,72 +62,8 @@
     box-shadow: 4px 5px 0 0 var(--color-drop);
   }
 
-  .toggle-row:has(.switch input:checked) {
+  .toggle-row:has(sakuga-toggle[checked]) {
     background: color-mix(in oklch, var(--color-mint) 10%, var(--color-card));
-  }
-
-  /* A drawn switch (src/components/anime-switch.tsx): a real checkbox, transparent, over a track and
-     a knob. Off: a white track. On: a mint track and a tick on the knob. The knob's dash is a Web
-     Animation; KNOB_TRAVEL in src/lib/knob.ts is the track's inside width less the knob (52 - 2·2 - 2·2 - 22). */
-  .switch {
-    position: relative;
-    display: inline-flex;
-    flex: none;
-  }
-
-  .switch input {
-    appearance: none;
-    position: absolute;
-    inset: 0;
-    margin: 0;
-    border-radius: var(--radius-pill);
-    cursor: pointer;
-  }
-
-  .switch:has(input:focus-visible) {
-    outline: 2px solid var(--color-focus);
-    outline-offset: 3px;
-    border-radius: var(--radius-pill);
-  }
-
-  .switch-track {
-    position: relative;
-    width: 52px;
-    height: 30px;
-    border: 2px solid var(--color-line);
-    border-radius: var(--radius-pill);
-    background: var(--color-card);
-    pointer-events: none;
-  }
-
-  .switch:has(input:checked) .switch-track {
-    background: color-mix(in oklch, var(--color-mint) 55%, var(--color-card));
-  }
-
-  .switch-knob {
-    position: absolute;
-    top: 2px;
-    left: 2px;
-    display: grid;
-    place-items: center;
-    width: 22px;
-    height: 22px;
-    border: 2px solid var(--color-line);
-    border-radius: 50%;
-    background: var(--color-knob);
-    color: var(--color-mint-deep);
-  }
-
-  .switch:has(input:checked) .switch-knob {
-    translate: 22px 0;
-  }
-
-  .switch-knob svg {
-    opacity: 0;
-  }
-
-  .switch:has(input:checked) .switch-knob svg {
-    opacity: 1;
   }
 
   /* A number field between − and + buttons, on the same stock as .select. */
@@ -379,128 +315,6 @@
     font-weight: 600;
   }
 
-  .icon-button {
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    border: 0;
-    border-radius: var(--radius-input);
-    background: transparent;
-    color: var(--color-muted);
-    cursor: pointer;
-    transition:
-      background-color var(--dur-micro) var(--ease-snap),
-      color var(--dur-micro) var(--ease-snap),
-      translate var(--dur-micro) var(--ease-snap);
-  }
-
-  .icon-button:hover {
-    background: var(--color-paper-2);
-    color: var(--color-ink);
-  }
-
-  .icon-button:active {
-    translate: 0 1px;
-    background: var(--color-paper-3);
-  }
-
-  .icon-button:focus-visible {
-    outline: 2px solid var(--color-focus);
-    outline-offset: 2px;
-    transition: none;
-  }
-
-  .icon-button:disabled {
-    cursor: not-allowed;
-    opacity: 0.5;
-    translate: none;
-  }
-
-  /* The theme switch (src/components/theme-toggle.tsx): a white track by day and a night track
-     by night, and a knob that is the sun or the moon, each a light tone, a shadow tone and a line. The knob's dash is a Web Animation;
-     KNOB_TRAVEL in src/lib/knob.ts is the track's inside width less the knob (52 - 2·2 - 2·2 - 22). */
-  .theme-switch {
-    --switch-line: var(--color-line);
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    justify-content: center;
-    width: 58px;
-    height: 44px;
-    padding: 0;
-    border: 0;
-    border-radius: var(--radius-input);
-    background: transparent;
-    cursor: pointer;
-  }
-
-  .theme-switch:focus-visible {
-    outline: 2px solid var(--color-focus);
-    outline-offset: 2px;
-  }
-
-  .theme-switch-track {
-    position: relative;
-    width: 52px;
-    height: 30px;
-    border: 2px solid var(--switch-line);
-    border-radius: 999px;
-    /* Each track shows only in its own theme: white card in light, the night in dark. */
-    background: var(--color-card);
-  }
-
-  .theme-switch[aria-checked="true"] .theme-switch-track {
-    background: color-mix(in oklch, var(--color-accent-2) 22%, var(--color-paper));
-  }
-
-  .theme-switch-knob {
-    position: absolute;
-    top: 2px;
-    left: 2px;
-    display: grid;
-    place-items: center;
-    width: 22px;
-    height: 22px;
-    transition: scale var(--dur-micro) var(--ease-snap);
-  }
-
-  .theme-switch-knob svg {
-    overflow: visible;
-  }
-
-  .theme-switch-line {
-    fill: none;
-    stroke: var(--switch-line);
-    stroke-width: 1.8;
-  }
-
-  .theme-switch-sun .theme-switch-light { fill: var(--color-accent); }
-  .theme-switch-sun .theme-switch-shade { fill: var(--color-accent-deep); }
-  .theme-switch-points {
-    fill: var(--color-accent-deep);
-    stroke: var(--switch-line);
-    stroke-width: 1.4;
-    stroke-linejoin: round;
-  }
-
-  /* In dark mode the ink is the light cream, so the moon is drawn from it, with the dark paper as its line. */
-  .theme-switch-moon .theme-switch-light { fill: var(--color-ink); }
-  .theme-switch-moon .theme-switch-shade,
-  .theme-switch-moon .theme-switch-crater { fill: color-mix(in oklch, var(--color-ink) 72%, var(--color-paper)); }
-  .theme-switch-moon .theme-switch-line { stroke: var(--color-paper); stroke-width: 1.4; }
-
-  .theme-switch[aria-checked="true"] .theme-switch-knob {
-    translate: 22px 0;
-  }
-
-  .theme-switch:hover .theme-switch-knob {
-    scale: 1.08;
-  }
-
   .game-card {
     flex-direction: column;
     align-items: flex-start;
@@ -717,7 +531,7 @@
     font-size: var(--text-2xl);
   }
 
-  /* An icon in the top strip, as .icon-button: the reset button. Armed, it widens to its words on butter. */
+  /* An icon in the top strip: the reset button, 44px square and muted, filling on hover. Armed, it widens to its words on butter. */
   .sk-icon {
     --sk-card: transparent;
     --sk-btn-line: transparent;
@@ -808,6 +622,48 @@
 
   sakuga-radio:not(:defined) option[data-picked]::before {
     background: radial-gradient(circle, var(--sk-pri) 0 9px, var(--sk-card) 10px);
+  }
+
+  /* A switch (AnimeSwitch): upstream's painted frames, in its own purple, with カチッ! painted in.
+     Upstream draws it 108 by 54 with 2x frames, so a little under half size stays crisp, about 50 by
+     25, and leaves a quiz's top strip room for an icon beside each switch from 360px up. Its splash
+     reaches 89px above it and 21px either side; upstream's margins reserve that room, and these drop
+     it, since the canvas takes no pointer events and the splash may draw over what is near. */
+  sakuga-toggle {
+    flex: none;
+    zoom: 0.46;
+    margin: 0;
+  }
+
+  /* A switch in the top strip: an icon that says which it is, then the switch, in one label. */
+  .strip-switch {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 2px;
+    color: var(--color-muted);
+    cursor: pointer;
+  }
+
+  /* Under 352px a crowded strip (a quiz's, the daily's) has no room for the icons; the switches keep their names and titles. */
+  @media (max-width: 22rem) {
+    .topbar[data-crowded] .strip-switch > svg {
+      display: none;
+    }
+  }
+
+  /* Before Sakuga loads: the resting frame from the same sheet, off (frame 0) or on (frame 42), cut
+     to the host's box. A frame is 150 by 162.5 here, and the host's box starts 21px in and 88.6px down. */
+  sakuga-toggle:not(:defined) {
+    display: inline-block;
+    width: 108px;
+    height: 54px;
+    background: url("/sakuga/toggle-frames.webp") -21px -88.6px / 1200px 975px no-repeat;
+    cursor: pointer;
+  }
+
+  sakuga-toggle[checked]:not(:defined) {
+    background-position: -321px -901.1px;
   }
 
   /* With reduced motion the elements keep still: no squash, no tilt, no pop. */

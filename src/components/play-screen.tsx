@@ -193,12 +193,12 @@ function CueText({ cue }: { cue: Cue }) {
 
 /**
  * `onReset` is given only while a play is in progress; it shows the reset button.
- * `crowded` hides the theme button on a phone, for a status too wide to leave it room.
+ * `crowded` hides the theme switch on a phone, for a status too wide to leave it room, and the switches' icons on the narrowest.
  */
 export function Shell({ status, onReset, crowded = false, children }: { status?: ReactNode; onReset?: () => void; crowded?: boolean; children: ReactNode }) {
   return (
     <main className="shell">
-      <header className="topbar">
+      <header className="topbar" data-crowded={crowded || undefined}>
         <Link href="/" className="wordmark">
           byou
         </Link>
