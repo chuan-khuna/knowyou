@@ -66,7 +66,7 @@
     background: color-mix(in oklch, var(--color-mint) 10%, var(--color-card));
   }
 
-  /* A number field between − and + buttons, on the same stock as .select. */
+  /* The seed code field with its dice button, on the same stock as .select. */
   .stepper {
     display: flex;
     align-items: stretch;
@@ -82,10 +82,6 @@
     outline-offset: 2px;
   }
 
-  .stepper:has(input[aria-invalid="true"]) {
-    border-color: var(--color-error);
-  }
-
   .stepper input {
     flex: 1;
     min-width: 0;
@@ -96,14 +92,6 @@
     font-variant-numeric: tabular-nums;
     text-align: center;
     outline: none;
-    appearance: textfield;
-    -moz-appearance: textfield;
-  }
-
-  .stepper input::-webkit-outer-spin-button,
-  .stepper input::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
   }
 
   /* The seed code field has one button, on the right: keep the code centred by padding the left to match. */
@@ -491,7 +479,7 @@
     gap: 0;
   }
 
-  /* A button inside a .stepper: − and +, and the seed code's dice. Inset 4px, so a hover fill never paints over the field's border. */
+  /* A button inside a .stepper: the seed code's dice. Inset 4px, so a hover fill never paints over the field's border. */
   .sk-step {
     --sk-card: transparent;
     --sk-btn-line: transparent;
@@ -633,6 +621,28 @@
     flex: none;
     zoom: 0.46;
     margin: 0;
+  }
+
+  /* ขั้นสูง's count (sakuga-stepper): upstream's pill, on byou's line and drop like a button. */
+  sakuga-stepper::part(stepper) {
+    border-color: var(--sk-btn-line);
+    box-shadow: var(--sk-sh);
+  }
+
+  /* Before Sakuga loads: the same pill, 194 by 58, with the count as text. */
+  sakuga-stepper:not(:defined) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 194px;
+    min-height: 58px;
+    border: var(--sk-bw) solid var(--sk-btn-line);
+    border-radius: 999px;
+    background: var(--sk-card);
+    color: var(--sk-ink);
+    box-shadow: var(--sk-sh);
+    font: 900 26px/1 system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
   }
 
   /* A switch in the top strip: an icon that says which it is, then the switch, in one label. */

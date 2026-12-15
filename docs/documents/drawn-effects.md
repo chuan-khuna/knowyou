@@ -63,15 +63,16 @@ One exception was chosen by the user on 2026-12-15: the switches are upstream's 
 | ส่ง (daily) | `sakuga-button variant="secondary"` | `sk-primary sk-send` |
 | ข้ามข้อนี้ (daily) | `sakuga-button variant="secondary"` | `sk-text` |
 | หรือหมายถึง chips (daily) | `sakuga-button variant="secondary"` | `sk-chip` |
-| − and + of the count, the dice | `sakuga-button variant="secondary"` | `sk-step` |
+| The seed code's dice | `sakuga-button variant="secondary"` | `sk-step` |
 | ถูก, ไม่ถูก (game results) | `sakuga-button variant="secondary"` | ถูก `sk-primary` |
 | − and + of the real age (Anime Age) | `sakuga-button variant="secondary"` | `sk-round` |
 | Persona copy (dev only) | `sakuga-button variant="secondary"` | none |
 | Reset (เริ่มใหม่) | `sakuga-button variant="secondary"` | `sk-icon`, `sk-armed` while armed |
 | ตั้งค่า presets (quiz, games, daily) | `sakuga-radio` | none |
+| ขั้นสูง's count (quiz) | `sakuga-stepper` | none; `::part(stepper)` takes byou's line and drop |
 | Switches: เฉลยทุกข้อ, the reveal, the theme, sound (`AnimeSwitch`) | `sakuga-toggle` | none; a strip switch sits in `.strip-switch` with its icon |
 
-These stay plain: the seed chip (`sakuga-copy` says "Copied!"), `QuestionTimer` and the progress chip (`sakuga-progress` shows a percentage), the count and seed fields and the daily's answer field (`sakuga-input` cannot submit the outside form or turn off autocorrect), the province and university select (no type-ahead for 77 provinces), the daily's title cards, its `aria-disabled` and `aria-expanded` text buttons, the mock ads and the game cards.
+These stay plain: the seed chip (`sakuga-copy` says "Copied!"), `QuestionTimer` and the progress chip (`sakuga-progress` shows a percentage), the seed field and the daily's answer field (`sakuga-input` cannot submit the outside form or turn off autocorrect), the province and university select (no type-ahead for 77 provinces), the daily's title cards, its `aria-disabled` and `aria-expanded` text buttons, the mock ads and the game cards.
 
 ### Driving an element from React
 
@@ -145,6 +146,7 @@ The elements draw their own reaction:
 - **A secondary press** (answers, ข้อต่อไป, ส่ง, chips, steps, reset): the button squashes, and three ticks fly off its top-right corner.
 - **A primary press** (เริ่มเลย, เล่นอีกครั้ง, ดูคะแนน, ดูผล): ticks on the press, then the hit: a one-frame ink inversion, a burst behind the button, shards, clouds either side, ปัง! above, and smoke rings.
 - **A preset picked**: the dot springs in, wedges fly off it, two puffs drift away, and a hollow ป๊อก pops up.
+- **A step of the count** (− or +, held, or a key): the pill squashes and tilts, the pressed cap flashes, wedges fly off it with a puff, and the number rolls up (+) or down (−) through a trail of ghosts in the palette's deep shade, with ป๊อก beside it. Held, a cap repeats: 420 ms, then faster down to every 40 ms, so 5 to 169 takes about 8.5 s; End gets there in one key.
 - **A switch flipped**: its 43 painted frames at 30 a second. Turning on, the knob smears across with a torn tail, slams into the end with a splash crown and カチッ!, and the track floods, sloshes and settles with a glint (1.4 s). Turning off, the dash plays back (0.4 s). The frames are raster, so they draw nothing on the canvas. With reduced motion the switch shows its end frame at once.
 
 The play moments fire from the play logic, beside the sound cue of the same moment (`sound.md`):
@@ -164,7 +166,6 @@ The controls with no element draw through `SakugaFX`:
 | A seed code or share link copied | `copyEffect` | The chip squashes and springs back; ติ๊ง! just above it, a glint on its right end, three ticks off its top-right corner |
 | A daily title card picked, as it mends (`TitleCard`, `styles.md`) | `mendEffect` | 240 ms in, as the pieces snap shut: the card pops a size up and back, a glint where it had cracked, and three ticks off its top-right corner |
 | A daily title card unpicked, as it breaks | `breakEffect` | A small blast at the crack's impact: a jagged star, five wedges flying off away from the name, a wisp of smoke, and a 260 ms shake of the card. ไม่เลือกเลย breaks the cards 30 ms apart, each with the star alone, so the row reads as a chain |
-| − or + beside the count field | `popValue` (`play-settings.tsx`) | The button's own press, and the number pops 122% and springs back |
 | The dice beside the seed code | `popValue`, `tumble` (`play-settings.tsx`) | The button's own press; the die tumbles a full turn and the new code pops |
 
 No effect depends on whether an answer was right. The quiz's reveal stays the only thing that shows that.

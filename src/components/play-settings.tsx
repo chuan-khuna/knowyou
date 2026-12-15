@@ -54,12 +54,12 @@ export function SettingPicker<T extends string | number>({
 }
 
 /** The input in the same `.stepper` as `button`, for a press that pops its value. */
-export function fieldOf(button: Element): HTMLInputElement | null {
+function fieldOf(button: Element): HTMLInputElement | null {
   return button.closest(".stepper")?.querySelector("input") ?? null;
 }
 
 /** A field's value changing under a press: it pops a size up and springs back. */
-export function popValue(field: Element | null): void {
+function popValue(field: Element | null): void {
   if (!field || matchMedia(REDUCED_MOTION).matches) return;
   field.animate([{ scale: "1" }, { scale: "1.22", offset: 0.3 }, { scale: "0.96", offset: 0.65 }, { scale: "1" }], { duration: 300, easing: "ease-out" });
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import {
   MIN_QUESTIONS_PER_PLAY,
   QUESTIONS_PER_PLAY,
@@ -30,7 +30,7 @@ import { BigButton, optionButton, PlayAgainBar, Shell } from "@/components/play-
 import { ResultHeading } from "@/components/result-heading";
 import { GlossLines, NameWithAka, TermNotes } from "@/components/glosses";
 import { AnimeSwitch } from "@/components/anime-switch";
-import { SeedCodeField, SettingPicker, fieldOf, popValue } from "@/components/play-settings";
+import { SeedCodeField, SettingPicker } from "@/components/play-settings";
 import { SeedChip } from "@/components/seed-chip";
 import { QuestionTimer } from "@/components/question-timer";
 
@@ -98,15 +98,14 @@ export function QuizScreen({ quiz, title, intro }: QuizScreenProps) {
   const [screen, setScreen] = useState<Screen>({ kind: "checking" });
   const [now, setNow] = useState(0);
   const [setting, setSetting] = useState<Setting>(QUESTIONS_PER_PLAY);
-  const [countText, setCountText] = useState(String(QUESTIONS_PER_PLAY));
+  const [customCount, setCustomCount] = useState<number>(QUESTIONS_PER_PLAY);
   const [codeText, setCodeText] = useState("");
   const revealOn = useRevealOn();
   const storageKey = quizRecordKey(quiz);
 
   // A preset is a count with a random seed; ขั้นสูง takes both from its fields.
   const advanced = setting === "advanced";
-  const count = advanced ? Number(countText) : setting;
-  const countValid = !advanced || (countText !== "" && Number.isInteger(count) && count >= MIN_QUESTIONS_PER_PLAY && count <= quiz.size);
+  const count = advanced ? customCount : setting;
 
   /** The clock for `play` from `at`, when the quiz is timed and a question is on screen. */
   const clockFrom = useCallback(
@@ -121,7 +120,7 @@ export function QuizScreen({ quiz, title, intro }: QuizScreenProps) {
       window.history.replaceState(null, "", window.location.pathname);
       if (shared.count >= MIN_QUESTIONS_PER_PLAY && shared.count <= quiz.size) {
         setSetting("advanced");
-        setCountText(String(shared.count));
+        setCustomCount(shared.count);
         setCodeText(seedCode(shared.seed));
         setScreen({ kind: "intro" });
         return;
@@ -168,8 +167,8 @@ export function QuizScreen({ quiz, title, intro }: QuizScreenProps) {
   );
   // An empty seed code field means a random play; the field only ever holds a valid code or nothing.
   const start = useCallback(() => {
-    if (countValid) startWith(count, (advanced ? seedFromCode(codeText) : null) ?? undefined);
-  }, [countValid, count, advanced, codeText, startWith]);
+    startWith(count, (advanced ? seedFromCode(codeText) : null) ?? undefined);
+  }, [count, advanced, codeText, startWith]);
   const playAgain = useCallback(
     () => startWith(screen.kind === "playing" ? screen.play.total : QUESTIONS_PER_PLAY),
     [startWith, screen],
@@ -278,7 +277,7 @@ export function QuizScreen({ quiz, title, intro }: QuizScreenProps) {
         />
         {advanced ? (
           <div className="mt-6 grid gap-8 sm:grid-cols-2">
-            <CountField size={quiz.size} text={countText} valid={countValid} onChange={setCountText} />
+            <CountField size={quiz.size} count={customCount} onChange={setCustomCount} />
             <SeedCodeField
               text={codeText}
               onChange={setCodeText}
@@ -294,7 +293,7 @@ export function QuizScreen({ quiz, title, intro }: QuizScreenProps) {
           </span>
           <AnimeSwitch label="เฉลยทุกข้อ" checked={revealOn} onChange={setRevealOn} />
         </label>
-        <BigButton ref={startButton} onClick={start} disabled={!countValid}>
+        <BigButton ref={startButton} onClick={start}>
           เริ่มเลย
         </BigButton>
         <AdsCafe />
@@ -360,68 +359,32 @@ export function QuizScreen({ quiz, title, intro }: QuizScreenProps) {
   );
 }
 
-function StepIcon({ plus }: { plus: boolean }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
-      <path d="M4 10h12" />
-      {plus ? <path d="M10 4v12" /> : null}
-    </svg>
-  );
-}
-
-/** ขั้นสูง's count: any whole number from the minimum to the bank's size. */
-function CountField({ size, text, valid, onChange }: { size: number; text: string; valid: boolean; onChange: Dispatch<SetStateAction<string>> }) {
-  // A step from an empty or out-of-range field lands back in range.
-  const step = (current: string, by: number) => {
-    const n = Number(current);
-    const from = current === "" || !Number.isFinite(n) ? QUESTIONS_PER_PLAY : Math.round(n);
-    return Math.min(size, Math.max(MIN_QUESTIONS_PER_PLAY, from + by));
-  };
+/**
+ * ขั้นสูง's count, a `<sakuga-stepper>`: any whole number from the minimum to
+ * the bank's size, by − and +, held down to run, or the arrow, Page, Home and
+ * End keys. Before Sakuga loads it shows the count as text.
+ */
+function CountField({ size, count, onChange }: { size: number; count: number; onChange: (count: number) => void }) {
   return (
     <div className="min-w-0">
-      <label htmlFor="count-field" className="block font-semibold">
+      <p className="font-semibold" aria-hidden="true">
         จำนวนข้อ
-      </label>
-      <div className="stepper mt-3">
-        <sakuga-button
-          variant="secondary"
-          className="sk-step"
-          onClick={(event) => {
-            popValue(fieldOf(event.currentTarget));
-            onChange((current) => String(step(current, -1)));
-          }}
-          disabled={Number(text) <= MIN_QUESTIONS_PER_PLAY}
-        >
-          <StepIcon plus={false} />
-          <span className="sr-only">ลดจำนวนข้อ</span>
-        </sakuga-button>
-        <input
-          id="count-field"
-          type="number"
-          inputMode="numeric"
-          min={MIN_QUESTIONS_PER_PLAY}
-          max={size}
-          step={1}
-          value={text}
-          onChange={(event) => onChange(event.target.value)}
-          aria-invalid={!valid}
-          aria-describedby="count-range"
-        />
-        <sakuga-button
-          variant="secondary"
-          className="sk-step"
-          onClick={(event) => {
-            popValue(fieldOf(event.currentTarget));
-            onChange((current) => String(step(current, 1)));
-          }}
-          disabled={Number(text) >= size}
-        >
-          <StepIcon plus />
-          <span className="sr-only">เพิ่มจำนวนข้อ</span>
-        </sakuga-button>
-      </div>
-      <p id="count-range" className={`mt-2 text-sm ${valid ? "text-muted" : "verdict--wrong"}`}>
-        ใส่ได้ {MIN_QUESTIONS_PER_PLAY} ถึง {size} ข้อ (ทั้งหมด {size})
+      </p>
+      <sakuga-stepper
+        label="จำนวนข้อ"
+        decrease-label="ลดจำนวนข้อ"
+        increase-label="เพิ่มจำนวนข้อ"
+        // The range before the value: React sets them in order, and the value is clamped to the range as it is set.
+        min={MIN_QUESTIONS_PER_PLAY}
+        max={size}
+        value={count}
+        onChange={(event) => onChange(event.currentTarget.value)}
+        className="mt-3"
+      >
+        {count}
+      </sakuga-stepper>
+      <p className="mt-2 text-sm text-muted">
+        เลือกได้ {MIN_QUESTIONS_PER_PLAY} ถึง {size} ข้อ (ทั้งหมด {size})
       </p>
     </div>
   );
