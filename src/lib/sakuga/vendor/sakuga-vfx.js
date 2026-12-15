@@ -2,6 +2,7 @@
  * Source: https://github.com/finktheartist/sakuga-vfx at commit 44754e024fcfe0364a6ff9fe8fc2e2ed7f9faac0 (2026-12-10T21:16:38Z).
  * Files: core.js, button/button.js, radio/radio.js. Each component's stamped copy of
  * the core is removed, and upstream's katakana WORDS table is emptied: src/lib/sakuga registers byou's Thai words.
+ * hollow() fills with the palette's P.fill, not white, so a hollow word follows the theme.
  *
  * MIT License
  *
@@ -2612,7 +2613,7 @@ function sfx(name, x, y, { size = 68, rot = -0.12, life = 0.95, col, edge, dots 
     g.drawImage(c, -c.width / 2 * sc, -c.height / 2 * sc, c.width * sc, c.height * sc);
   });
 }
-const hollow = () => ({ col: '#ffffff', edge: P.ink }), dotted = () => ({ dots: true, edge: P.ink });
+const hollow = () => ({ col: P.fill, edge: P.ink }), dotted = () => ({ dots: true, edge: P.ink });
 
 // ───────── for components ─────────
 const at = (el, fx = 0.5, fy = 0.5) => { const b = el.getBoundingClientRect(); return { x: b.left + scrollX + b.width * fx, y: b.top + scrollY + b.height * fy, w: b.width, h: b.height }; };

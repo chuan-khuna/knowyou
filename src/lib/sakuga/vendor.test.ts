@@ -23,4 +23,8 @@ describe("the vendored Sakuga bundle", () => {
   test("ships no katakana outside comments", () => {
     expect(code).not.toMatch(/[゠-ヿ]/);
   });
+
+  test("fills a hollow word from the palette, not with white", () => {
+    expect(code).toContain("const hollow = () => ({ col: P.fill, edge: P.ink })");
+  });
 });

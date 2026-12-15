@@ -3,7 +3,8 @@
  * src/lib/sakuga/vendor/sakuga-vfx.js: upstream's MIT notice and the commit,
  * then the core once, then each component with its stamped copy of the core
  * removed. Upstream's katakana WORDS table is emptied; src/lib/sakuga registers
- * byou's Thai words over it.
+ * byou's Thai words over it. Its one hard-coded effect colour, the white fill of
+ * a hollow word, follows the palette's fill instead, so ป๊อก reads in dark too.
  *
  *   bun scripts/vendor-sakuga.ts                 write the bundle
  *   bun scripts/vendor-sakuga.ts --check         exit 1 if the bundle on disk differs
@@ -26,6 +27,7 @@ const OUT = join(import.meta.dir, "..", "src/lib/sakuga/vendor/sakuga-vfx.js");
 
 const WORDS_TABLE = /(\/\/ >>> words[^\n]*\nconst WORDS = )\{[\s\S]*?\}(;\n\/\/ <<< words)/;
 const STAMPED_CORE = /\/\/ >>> sakuga core[\s\S]*?\/\/ <<< sakuga core\n/;
+const HOLLOW_WHITE = /(const hollow = \(\) => \(\{ col: )'#ffffff'(, edge: P\.ink \}\))/;
 
 async function fetchText(url: string): Promise<string> {
   const response = await fetch(url);
@@ -66,13 +68,14 @@ async function build(): Promise<string> {
     ` * Source: https://github.com/${REPO} at commit ${COMMIT} (${date}).`,
     ` * Files: core.js, ${COMPONENTS.map((name) => `${name}/${name}.js`).join(", ")}. Each component's stamped copy of`,
     " * the core is removed, and upstream's katakana WORDS table is emptied: src/lib/sakuga registers byou's Thai words.",
+    " * hollow() fills with the palette's P.fill, not white, so a hollow word follows the theme.",
     " *",
     ...license.trim().split("\n").map((line) => (line ? ` * ${line}` : " *")),
     " */",
   ].join("\n");
 
   const parts = [
-    `// ── core.js ──\n${replaceOnce(core.trim(), WORDS_TABLE, "$1{}$2", "core.js words")}`,
+    `// ── core.js ──\n${replaceOnce(replaceOnce(core.trim(), WORDS_TABLE, "$1{}$2", "core.js words"), HOLLOW_WHITE, "$1P.fill$2", "core.js hollow")}`,
     ...COMPONENTS.map((name, i) => {
       const body = replaceOnce(components[i]!, STAMPED_CORE, "", `${name}.js core`).trim();
       if (!body.includes("component(window.SakugaFX);")) throw new Error(`${name}.js: no component(window.SakugaFX) call`);
