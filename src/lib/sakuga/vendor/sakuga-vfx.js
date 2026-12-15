@@ -1,8 +1,23 @@
 /*! @license Sakuga VFX v2, vendored for byou by scripts/vendor-sakuga.ts. Do not edit by hand.
  * Source: https://github.com/finktheartist/sakuga-vfx at commit 44754e024fcfe0364a6ff9fe8fc2e2ed7f9faac0 (2026-12-10T21:16:38Z).
- * Files: core.js, button/button.js, radio/radio.js. Each component's stamped copy of
+ * Files: core.js, button/button.js, radio/radio.js, toggle/toggle.js, stepper/stepper.js, dial/dial.js. Each component's stamped copy of
  * the core is removed, and upstream's katakana WORDS table is emptied: src/lib/sakuga registers byou's Thai words.
- * hollow() fills with the palette's P.fill, not white, so a hollow word follows the theme.
+ * The toggle's sprite sheet is served from /sakuga/toggle-frames.webp, not inlined.
+ * Patches to upstream's code:
+ *   core: a hollow word fills with the palette's P.fill, not white, so it follows the theme
+ *   core: afterimageRoll's ghosts (the stepper's digit roll) are the palette's deep shade at rising opacity, not fixed lavender
+ *   stepper: `label`, `decrease-label` and `increase-label` name the spinbutton and its caps; the caps default to upstream's English
+ *   stepper: min and max have setters that write the attributes: React sets a property it finds on the element, and a getter alone throws
+ *   stepper: a value set before the element is set up is kept, not reset from the attribute
+ *   stepper: Page Up and Page Down step by 10, and Home and End go to min and max, as a spinbutton's keys do
+ *   stepper: a step of any size draws as a step of one in its direction, so a jump doesn't fling the wedges and the word off screen
+ *   stepper: a held cap repeats, faster the longer it is held, and stops at the end of the range; the click that ends a hold adds no step
+ *   stepper: a cap's hover is the palette's soft tone, not fixed lavender
+ *   dial: `readonly`: no presets, no drag, a plain cursor, a touch scrolls the page, and the gauge is a meter with no tab stop
+ *   dial: `label` names it, `readout` replaces its tag ("1.4 · Turbo") with its own text, and the readout is a part
+ *   dial: a value set before the element is set up, or its `value` attribute, places the needle and the redline there
+ *   dial: `still`, and reduced motion: a new value throws no effects, and no heat (no shake, rumble or sparks); reduced motion also snaps the needle
+ *   dial: its smear fan, its shaking needle's ghost and a preset's hover follow the palette, not fixed lavender and pink
  *
  * MIT License
  *
@@ -966,18 +981,18 @@ function afterimageRoll(x, y, fromTxt, toTxt, { dir = -1, dist = 94, life = 0.46
     g.font = font; g.textAlign = 'center'; g.textBaseline = 'middle';
     // 5 stepped flat-lavender ghosts rising smoothly with subtle scale progression (matching concept-f!)
     const steps = [
-      { u: 0.14, col: '#eceaff', sc: 0.84 },
-      { u: 0.34, col: '#dcd8ff', sc: 0.89 },
-      { u: 0.54, col: '#c7c2ff', sc: 0.94 },
-      { u: 0.74, col: '#ada8fb', sc: 0.99 },
-      { u: 0.92, col: '#9590f5', sc: 1.03 },
+      { u: 0.14, a: 0.18, sc: 0.84 },
+      { u: 0.34, a: 0.32, sc: 0.89 },
+      { u: 0.54, a: 0.5, sc: 0.94 },
+      { u: 0.74, a: 0.7, sc: 0.99 },
+      { u: 0.92, a: 0.92, sc: 1.03 },
     ];
     for (const s of steps) {
       if (p < s.u * 0.38) continue;
       const py = y + dir * dist * (s.u * p);
       const sc = s.sc * fade;
       g.save(); g.translate(x, py); g.scale(sc, sc * (1 + (1 - p) * 0.14));
-      g.fillStyle = s.col; g.fillText(fromTxt, 0, 0);
+      g.globalAlpha = s.a; g.fillStyle = P.shadeDeep; g.fillText(fromTxt, 0, 0);
       g.restore();
     }
     // Bold crisp landing number always cleanly ABOVE all ghosts at the peak!
@@ -2782,5 +2797,630 @@ class SakugaRadio extends fx.Base {
 fx.define('sakuga-radio', SakugaRadio);
 }
 
+component(window.SakugaFX);
+})();
+
+// ── toggle/toggle.js ──
+// Sakuga Toggle: a switch whose flip is a drawn animation, not a simulation.
+// Turn it on and the knob smears across with a torn tail, slams into the end and throws up a splash crown, and the track floods,
+// sloshes and settles with a glint. Turn it off and the dash plays back. 43 frames, painted with GPT Image from a sheet of keyframes,
+// played at 30 a second. The frames are inside this file as one sprite sheet (about 350 KB), so there is nothing else to fetch.
+//
+// One file, no dependencies. Load it with a script tag and use <sakuga-toggle label="Notifications"></sakuga-toggle>.
+// Read el.checked. It fires change when someone flips it. With a name, it is sent with its form like a checkbox.
+(() => {
+function component(fx) {
+const N = 43, FPS = 30, FW = 300, FH = 325, COLS = 8;
+const ON = Array.from({ length: N }, (_, i) => i), OFF = [11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0];
+let sheet = null;   // one decoded image for every toggle on the page
+const getSheet = () => sheet || (sheet = Object.assign(new Image(), { src: SHEET }));
+
+class SakugaToggle extends fx.Base {
+  static delegates = true;
+  static formAssociated = true;
+  static observedAttributes = ['checked', 'disabled', 'label'];
+  static css = `
+    :host { width: 108px; height: 54px; margin: 89px 21px 20px; }   /* the drawing is bigger than the button: this keeps room for all of it */
+    .tog { position: relative; display: block; width: 108px; height: 54px; padding: 0; border: 0; border-radius: 27px; background: none; cursor: pointer; }
+    .tog:disabled { cursor: not-allowed; opacity: .5; }
+    canvas { position: absolute; left: 50%; top: 50%; width: 150px; height: 162.5px; margin: -115.6px 0 0 -75px; pointer-events: none; }`;
+  get checked() { return this.hasAttribute('checked'); }
+  set checked(v) { this.toggleAttribute('checked', !!v); }
+  get disabled() { return this.hasAttribute('disabled'); }
+  set disabled(v) { this.toggleAttribute('disabled', !!v); }
+  get value() { return this.getAttribute('value') || 'on'; }
+  attributeChangedCallback(name) {
+    if (!this.b) return;
+    if (name === 'checked') { const on = this.checked; this.b.setAttribute('aria-checked', String(on)); if (!this.flipping) { this.seq = [on ? N - 1 : 0]; this.pos = 0; } this.form(); }
+    if (name === 'disabled') this.b.disabled = this.disabled;
+    if (name === 'label') this.b.setAttribute('aria-label', this.getAttribute('label') || 'Toggle');
+  }
+  form() { this.internals.setFormValue(this.checked ? this.value : null); }
+  render() {
+    return `<button class="tog" type="button" role="switch" part="switch" aria-checked="${this.checked}" aria-label="${fx.esc(this.getAttribute('label') || 'Toggle')}"${this.disabled ? ' disabled' : ''}><canvas width="${FW}" height="${FH}" aria-hidden="true"></canvas></button>`;
+  }
+  setup() {
+    this.b = this.$('.tog'); this.c = this.$('canvas').getContext('2d');
+    this.seq = [this.checked ? N - 1 : 0]; this.pos = 0; this.acc = 0; this.shown = -1;
+    const img = getSheet(); if (!img.complete) img.addEventListener('load', () => this.draw(this.cur()), { once: true });
+    this.b.addEventListener('click', () => this.flip());
+    this.form();
+  }
+  // what a click does: flip it and play the drawing
+  flip() {
+    if (this.disabled) return; const on = !this.checked;
+    this.flipping = true; this.checked = on; this.flipping = false;
+    this.seq = on ? ON : OFF; this.pos = fx.calm ? this.seq.length - 1 : 0; this.acc = 0; this.draw(this.cur());
+    this.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  cur() { return this.seq[Math.min(this.seq.length - 1, this.pos)]; }
+  draw(i) {
+    const img = getSheet(); if (!img.complete || !img.naturalWidth) return;
+    this.c.clearRect(0, 0, FW, FH); this.c.drawImage(img, (i % COLS) * FW, Math.floor(i / COLS) * FH, FW, FH, 0, 0, FW, FH); this.shown = i;
+  }
+  frame(dt) {
+    if (this.pos < this.seq.length - 1) { this.acc += dt * FPS; while (this.acc >= 1 && this.pos < this.seq.length - 1) { this.acc -= 1; this.pos++; } }
+    if (this.cur() !== this.shown) this.draw(this.cur());
+  }
+}
+fx.define('sakuga-toggle', SakugaToggle);
+}
+
+// >>> frames (toggle/frames.webp, written by tools/build.mjs)
+const SHEET = '/sakuga/toggle-frames.webp';
+// <<< frames
+component(window.SakugaFX);
+})();
+
+// ── stepper/stepper.js ──
+// Sakuga Kinetic Stepper: pressing − or + squashes the cap with pink wedges & bezel dust,
+// and launches the digit vertically on crisp multi-image key-animation afterimage echoes + カチャッ!
+(() => {
+function component(fx) {
+const { Spring, clamp, back, inn, at, esc, add, P, afterimageRoll, puff, sfx } = fx;
+
+class SakugaStepper extends fx.Base {
+  static delegates = true;
+  static formAssociated = true;
+  static observedAttributes = ['value', 'min', 'max'];
+  static css = `
+    :host { display: inline-block; }
+    .pill { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 6px 8px; border: var(--sk-bw) solid var(--sk-ink); border-radius: 999px; background: var(--sk-card); color: var(--sk-ink); box-shadow: 5px 6px 0 var(--sk-soft); user-select: none; -webkit-user-select: none; will-change: transform; }
+    .cap { position: relative; width: 42px; height: 42px; border: 0; border-radius: 50%; background: transparent; color: var(--sk-ink); font: 900 24px/1 -apple-system, "Segoe UI", system-ui, sans-serif; display: flex; align-items: center; justify-content: center; cursor: pointer; touch-action: manipulation; will-change: transform; transition: background .12s; }
+    .cap:hover { background: color-mix(in oklch, var(--sk-soft) 50%, transparent); }
+    .cap.hit { background: var(--sk-soft); }
+    .cap:disabled { opacity: .35; cursor: not-allowed; }
+    .readout { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 78px; font: 900 26px/1 -apple-system, "Segoe UI", system-ui, sans-serif; font-variant-numeric: tabular-nums; color: var(--sk-ink); }
+    .br { color: var(--sk-ink); font-weight: 800; opacity: .82; font-size: 23px; }
+    .num { display: inline-block; min-width: 34px; text-align: center; will-change: transform; }
+  `;
+
+  get min() { return +(this.getAttribute('min') ?? 0); }
+  set min(v) { this.setAttribute('min', v); }
+  get max() { return +(this.getAttribute('max') ?? 99); }
+  set max(v) { this.setAttribute('max', v); }
+  get value() { return this._v ?? +(this.getAttribute('value') ?? 4); }
+  set value(v) { this._v = clamp(Math.round(+v || 0), this.min, this.max); this.sync(); }
+
+  render() {
+    const v = String(this.value).padStart(2, '0');
+    return `<div class="pill" part="stepper" role="spinbutton" tabindex="0"${this.hasAttribute('label') ? ` aria-label="${esc(this.getAttribute('label'))}"` : ''} aria-valuemin="${this.min}" aria-valuemax="${this.max}" aria-valuenow="${this.value}">
+      <button type="button" class="cap dec" aria-label="${esc(this.getAttribute('decrease-label') || 'Decrease')}">−</button>
+      <div class="readout"><span class="br">[</span><span class="num">${esc(v)}</span><span class="br">]</span></div>
+      <button type="button" class="cap inc" aria-label="${esc(this.getAttribute('increase-label') || 'Increase')}">+</button>
+    </div>`;
+  }
+
+  setup() {
+    this.pill = this.$('.pill');
+    this.bDec = this.$('.dec');
+    this.bInc = this.$('.inc');
+    this.numEl = this.$('.num');
+    this._v = clamp(Math.round(this.value), this.min, this.max);
+    this.ps = new Spring(1, 480, 16);
+    this.ptilt = new Spring(0, 300, 12);
+    this.ny = new Spring(0, 520, 18);
+    this.sync();
+
+    const hold = (b, d) => {
+      let timer = 0, held = false;
+      const stop = () => clearTimeout(timer);
+      b.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
+        stop(); held = false;
+        let n = 0;
+        const go = () => {
+          if (d > 0 ? this._v >= this.max : this._v <= this.min) return;
+          held = true; this.step(d); n++;
+          timer = setTimeout(go, Math.max(40, 140 - n * 10));
+        };
+        timer = setTimeout(go, 420);
+      });
+      for (const type of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(type, stop);
+      b.addEventListener('click', () => { if (held) held = false; else this.step(d); });
+    };
+    hold(this.bDec, -1);
+    hold(this.bInc, 1);
+    this.pill.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowUp' || e.key === 'ArrowRight') { e.preventDefault(); this.step(1); }
+      else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') { e.preventDefault(); this.step(-1); }
+      else if (e.key === 'PageUp') { e.preventDefault(); this.step(10); }
+      else if (e.key === 'PageDown') { e.preventDefault(); this.step(-10); }
+      else if (e.key === 'Home') { e.preventDefault(); this.step(this.min - this._v); }
+      else if (e.key === 'End') { e.preventDefault(); this.step(this.max - this._v); }
+    });
+  }
+
+  sync() {
+    if (!this.numEl) return;
+    const s = String(this._v).padStart(2, '0');
+    this.numEl.textContent = s;
+    this.pill.setAttribute('aria-valuenow', String(this._v));
+    this.bDec.disabled = this._v <= this.min;
+    this.bInc.disabled = this._v >= this.max;
+    this.internals?.setFormValue(String(this._v));
+  }
+
+  step(by) {
+    const prev = this._v;
+    const next = clamp(prev + by, this.min, this.max);
+    const delta = Math.sign(by);
+    if (next === prev) {
+      this.ptilt.x = delta * 5; this.ptilt.to = 0;
+      return;
+    }
+    this._v = next;
+    this.sync();
+
+    const btn = delta > 0 ? this.bInc : this.bDec;
+    btn.classList.add('hit');
+    fx.later(160, () => btn.classList.remove('hit'));
+
+    // Pill squash & tilt kick
+    this.ps.x = 0.84; this.ps.to = 1;
+    this.ptilt.x = delta * 3.8; this.ptilt.to = 0;
+    this.ny.x = delta > 0 ? 14 : -14; this.ny.to = 0;
+
+    const nc = at(this.numEl), bc = at(btn);
+    const prevTxt = String(prev).padStart(2, '0'), nextTxt = String(next).padStart(2, '0');
+    const dir = delta > 0 ? -1 : 1; // + launches upward, - launches downward!
+
+    afterimageRoll(nc.x, nc.y - 12, prevTxt, nextTxt, { dir, dist: 96, life: 0.48 });
+    // Bold sculpted hot-pink impact wedges radiating off the pressed +/- cap (matching concept-f right panel!)
+    add(0.32, (k, t) => {
+      const s = back(clamp(t / 0.06)) * (1 - inn(clamp((k - 0.48) / 0.52)));
+      if (s < 0.08) return;
+      const g = fx.g;
+      const specs = delta > 0
+        ? [[-1.02, 16, 42, 11], [-0.42, 16, 28, 8.5], [0.95, 16, 32, 9.5]]
+        : [[-2.12, 16, 42, 11], [-2.72, 16, 28, 8.5], [2.19, 16, 32, 9.5]];
+      for (const [ang, r0, len, w] of specs) {
+        const ca = Math.cos(ang), sa = Math.sin(ang), nx = -sa, ny = ca;
+        const x0 = bc.x + ca * r0, y0 = bc.y + sa * r0;
+        const x1 = x0 + ca * len * s, y1 = y0 + sa * len * s;
+        g.beginPath();
+        g.moveTo(x0, y0); g.lineTo(x1 + nx * w * 0.5 * s, y1 + ny * w * 0.5 * s); g.lineTo(x1 - nx * w * 0.5 * s, y1 - ny * w * 0.5 * s);
+        g.closePath(); g.fillStyle = P.accent; g.fill();
+      }
+    });
+    puff(bc.x + delta * 26, bc.y + 16, { size: 7.0, n: 3, vx: delta * 18, vy: 8, life: 0.36 });
+    sfx('kacha', nc.x + delta * 82, nc.y + dir * 48, { size: 96, rot: delta > 0 ? 0.14 : -0.14, life: 0.44 });
+    this.emit('change', { value: next, prev });
+  }
+
+  frame(dt) {
+    const s = this.ps.step(dt), r = this.ptilt.step(dt), ny = this.ny.step(dt);
+    const still = Math.abs(s - 1) < 0.001 && Math.abs(this.ps.v) < 0.01 && Math.abs(r) < 0.02;
+    this.pill.style.transform = still ? '' : `rotate(${r.toFixed(2)}deg) scale(${(1 + (1 - s) * 0.24).toFixed(3)}, ${s.toFixed(3)})`;
+    this.numEl.style.transform = Math.abs(ny) < 0.2 && Math.abs(this.ny.v) < 1 ? '' : `translateY(${ny.toFixed(1)}px)`;
+  }
+}
+fx.define('sakuga-stepper', SakugaStepper);
+}
+component(window.SakugaFX);
+})();
+
+// ── dial/dial.js ──
+// Sakuga Overdrive Tachometer Dial (<sakuga-dial>):
+// Escalating energy as you approach Overdrive — calm & rock-steady at low RPM, progressive needle vibration + crackling sparks/lightning/steam & filling redline arc as you climb through Turbo,
+// erupting into a MASSIVE Overdrive Burst (double-layer starburst + 4 Yoshinari exhaust plumes + twin roaring flames + shockwave ring + 4 anime lightning bolts + 8 Yutapon 3D cubes + ドドド!!)
+// with sustained fierce redline needle shake & live sparks at 2.0 · MAX! Works on BOTH direct gauge scrubbing AND preset buttons!
+(() => {
+function component(fx) {
+const { Spring, clamp, later, at, animeBolt, dialBackfire, inkBurst, yutaponCubes, puff, lines, ticks, kira, sfx } = fx;
+
+const MIN_ANG = -124, MAX_ANG = 124; // degrees from 12 o'clock (-124° lower-left → +124° lower-right)
+const degToRad = (d) => ((d - 90) * Math.PI) / 180;
+const arcD = (cx, cy, r, a0, a1) => {
+  if (Math.abs(a1 - a0) < 1) return '';
+  const r0 = degToRad(a0), r1 = degToRad(a1);
+  const x0 = cx + Math.cos(r0) * r, y0 = cy + Math.sin(r0) * r;
+  const x1 = cx + Math.cos(r1) * r, y1 = cy + Math.sin(r1) * r;
+  const large = Math.abs(a1 - a0) > 180 ? 1 : 0;
+  return `M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 ${large} ${a1 >= a0 ? 1 : 0} ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+};
+const wedgeD = (cx, cy, r, a0, a1) => {
+  if (Math.abs(a1 - a0) < 2) return '';
+  const r0 = degToRad(a0), r1 = degToRad(a1);
+  const x0 = cx + Math.cos(r0) * r, y0 = cy + Math.sin(r0) * r;
+  const x1 = cx + Math.cos(r1) * r, y1 = cy + Math.sin(r1) * r;
+  const large = Math.abs(a1 - a0) > 180 ? 1 : 0;
+  return `M${cx} ${cy} L${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 ${large} ${a1 >= a0 ? 1 : 0} ${x1.toFixed(1)} ${y1.toFixed(1)} Z`;
+};
+
+class SakugaDial extends fx.Base {
+  static delegates = true;
+  static observedAttributes = ['value'];
+  static css = `
+    :host { display: inline-block; width: 210px; }
+    .wrap { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; user-select: none; -webkit-user-select: none; }
+    .gauge { position: relative; width: 176px; height: 148px; cursor: grab; touch-action: none; will-change: transform; }
+    .gauge:active { cursor: grabbing; }
+    :host([readonly]) .gauge { cursor: default; touch-action: auto; }
+    svg.dial { width: 100%; height: 100%; overflow: visible; }
+    .arc-sh { fill: none; stroke: var(--sk-soft); stroke-width: 11; stroke-linecap: round; }
+    .arc-red { fill: none; stroke: var(--sk-acc); stroke-width: 14; stroke-linecap: butt; opacity: 0; transition: opacity .08s; }
+    .arc-red.show { opacity: 1; }
+    .arc-out { fill: none; stroke: var(--sk-ink); stroke-width: 3.4; stroke-linecap: round; }
+    .ticks line { stroke: var(--sk-ink); stroke-linecap: round; }
+    .smear-a { fill: color-mix(in oklch, var(--sk-soft) 50%, var(--sk-card)); opacity: 0; }
+    .smear-b { fill: var(--sk-soft); opacity: 0; }
+    .smear-c { fill: color-mix(in oklch, var(--sk-soft), var(--sk-ink) 25%); opacity: 0; }
+    .smear-lines { fill: none; stroke: var(--sk-ink); stroke-width: 2.2; stroke-linecap: round; opacity: 0; }
+    .shake-ghost { fill: var(--sk-acc); opacity: 0; }
+    .shake-lines { fill: none; stroke: var(--sk-ink); stroke-width: 2.0; stroke-linecap: round; opacity: 0; }
+    .needle { fill: var(--sk-ink); }
+    .hub { fill: var(--sk-ink); }
+    .read { position: absolute; left: 0; right: 0; bottom: 16px; text-align: center; font: 900 15px/1 -apple-system, "Segoe UI", system-ui, sans-serif; color: var(--sk-ink); pointer-events: none; transition: color .1s; }
+    .read.hot { color: var(--sk-acc); }
+    .presets { display: flex; gap: 6px; }
+    .presets button { padding: 5px 10px; border: 2px solid var(--sk-ink); border-radius: 9px; background: var(--sk-card); color: var(--sk-ink); font: 700 11.5px/1 -apple-system, "Segoe UI", system-ui, sans-serif; cursor: pointer; }
+    .presets button:hover { background: color-mix(in oklch, var(--sk-soft) 50%, var(--sk-card)); }
+    .presets button.hot { border-color: var(--sk-acc); color: var(--sk-acc); }
+  `;
+
+  get value() { return this._val ?? clamp(+(this.getAttribute('value') ?? 0.4) || 0, 0, 2); }
+  set value(v) { if (this.read) this.setValue(+v, true); else this._val = clamp(+v || 0, 0, 2); }
+
+  render() {
+    const cx = 88, cy = 88, R = 74;
+    const tks = [];
+    for (let i = 0; i <= 24; i++) {
+      const a = MIN_ANG + (i / 24) * (MAX_ANG - MIN_ANG);
+      const rad = degToRad(a);
+      const major = i % 4 === 0;
+      const r0 = R - (major ? 14 : 8), r1 = R - 2;
+      tks.push(`<line x1="${(cx + Math.cos(rad) * r0).toFixed(1)}" y1="${(cy + Math.sin(rad) * r0).toFixed(1)}" x2="${(cx + Math.cos(rad) * r1).toFixed(1)}" y2="${(cy + Math.sin(rad) * r1).toFixed(1)}" stroke-width="${major ? 2.8 : 1.7}"/>`);
+    }
+    return `<div class="wrap">
+      <div class="gauge" part="gauge" ${this.hasAttribute('readonly') ? 'role="meter"' : 'role="slider" tabindex="0"'} aria-valuemin="0" aria-valuemax="2" aria-valuenow="${this.value}" aria-label="${fx.esc(this.getAttribute('label') || 'Overdrive dial')}">
+        <svg class="dial" viewBox="0 0 176 148" aria-hidden="true">
+          <path class="arc-sh" d="${arcD(cx - 2, cy + 3, R + 2, MIN_ANG, -55)}"/>
+          <circle cx="${cx}" cy="${cy}" r="${R}" fill="var(--sk-card)"/>
+          <path class="arc-red" d=""/>
+          <path class="smear-a" d=""/>
+          <path class="smear-b" d=""/>
+          <path class="smear-c" d=""/>
+          <path class="smear-lines" d=""/>
+          <path class="shake-lines" d=""/>
+          <g class="ticks">${tks.join('')}</g>
+          <path class="arc-out" d="${arcD(cx, cy, R, MIN_ANG, MAX_ANG)}"/>
+          <g class="ptr-ghost" transform="translate(88 88) rotate(-74)">
+            <polygon class="shake-ghost" points="-4,6 0,-60 4,6"/>
+          </g>
+          <g class="ptr" transform="translate(88 88) rotate(-74)">
+            <polygon class="needle" points="-5,10 0,-60 5,10"/>
+            <circle class="hub" cx="0" cy="0" r="9.5"/>
+          </g>
+        </svg>
+        <div class="read" part="readout">${fx.esc(this.tagFor(this.value))}</div>
+      </div>
+      ${this.hasAttribute('readonly') ? '' : `<div class="presets">
+        <button type="button" data-v="0.4">Calm</button>
+        <button type="button" data-v="1.8">Turbo</button>
+        <button type="button" class="hot" data-demo="1">Overdrive ▶</button>
+      </div>`}
+    </div>`;
+  }
+
+  setup() {
+    this.gauge = this.$('.gauge');
+    this.ptr = this.$('.ptr');
+    this.ptrGhost = this.$('.ptr-ghost');
+    this.shakeGhost = this.$('.shake-ghost');
+    this.shakeLines = this.$('.shake-lines');
+    this.arcRed = this.$('.arc-red');
+    this.smA = this.$('.smear-a');
+    this.smB = this.$('.smear-b');
+    this.smC = this.$('.smear-c');
+    this.smL = this.$('.smear-lines');
+    this.read = this.$('.read');
+    this.back = this.backLayer();
+
+    this._val = this.value;
+    this.seq = 0;
+    this._t = 0;
+    this._fxAcc = 0;
+    this._burstShake = 0;
+    this._burstCd = 0;
+    this.ang = new Spring(this.valToAng(this._val), 260, 14);
+    this.updateRedArc(this._val);
+    this.trailAng = this.ang.x;
+    this.sy = new Spring(1, 520, 14);
+    this.pop = new Spring(1, 360, 13);
+
+    if (this.hasAttribute('readonly')) return;
+    this.$$('[data-v]').forEach((b) => b.addEventListener('click', () => {
+      this.seq++;
+      this.setValue(+b.dataset.v, true);
+    }));
+    this.$('[data-demo]').addEventListener('click', () => this.simulateOverdrive());
+
+    // Direct drag/click scrubbing right on the gauge with FULL live escalating FX & Overdrive burst!
+    const fromPtr = (e) => {
+      const r = this.gauge.getBoundingClientRect();
+      const dx = e.clientX - (r.left + r.width * 0.5), dy = e.clientY - (r.top + r.height * 0.59);
+      let deg = (Math.atan2(dy, dx) * 180) / Math.PI + 90;
+      if (deg > 180) deg -= 360;
+      const u = clamp((deg - MIN_ANG) / (MAX_ANG - MIN_ANG));
+      return Math.round(u * 20) / 10;
+    };
+    let down = false;
+    this.gauge.addEventListener('pointerdown', (e) => {
+      down = true;
+      this.seq++;
+      try { this.gauge.setPointerCapture(e.pointerId); } catch {}
+      this.setValue(fromPtr(e), true);
+    });
+    this.gauge.addEventListener('pointermove', (e) => {
+      if (!down) return;
+      const v = fromPtr(e);
+      if (v !== this._val) this.setValue(v, true, true);
+    });
+    this.gauge.addEventListener('pointerup', () => { down = false; });
+    this.gauge.addEventListener('pointercancel', () => { down = false; });
+  }
+
+  valToAng(v) { return MIN_ANG + (clamp(v, 0, 2) / 2) * (MAX_ANG - MIN_ANG); }
+
+  tagFor(v) {
+    if (this.hasAttribute('readout')) return this.getAttribute('readout');
+    if (v >= 1.95) return `${v.toFixed(1)} · MAX`;
+    if (v >= 1.4)  return `${v.toFixed(1)} · Turbo`;
+    if (v >= 1.0)  return `${v.toFixed(1)} · Rev`;
+    return `${v.toFixed(1)} · Calm`;
+  }
+
+  updateRedArc(v) {
+    if (v >= 1.95) {
+      this.arcRed.setAttribute('d', arcD(88, 88, 67, MIN_ANG, MAX_ANG));
+      this.arcRed.classList.add('show');
+    } else if (v >= 1.05) {
+      // Progressive hot-pink redline arc charging upward with the needle as you approach Overdrive!
+      const tipA = Math.max(8, this.valToAng(v));
+      this.arcRed.setAttribute('d', arcD(88, 88, 67, 0, tipA));
+      this.arcRed.classList.add('show');
+    } else {
+      this.arcRed.classList.remove('show');
+    }
+    this.read.classList.toggle('hot', v >= 1.95);
+  }
+
+  // BIG OVERDRIVE BURST ANIMATION! Fires on both Overdrive ▶ AND manual drag all the way to 2.0 MAX!
+  triggerOverdriveBurst() {
+    const c = at(this.gauge);
+    this.sy.x = 0.74; this.sy.to = 1;
+    this.pop.x = 1.20; this.pop.to = 1;
+    this._burstShake = 1.0;
+    this._burstCd = 0.45;
+
+    // 1. Massive double-layer lavender + hot-pink anime impact starburst behind the entire dial!
+    inkBurst(c.x, c.y + 6, { r: 128, spikes: 16, life: 0.40, doubleLayer: true, layer: this.back });
+    // 2. Upgraded big Overdrive backfire: 4 Yoshinari exhaust plumes + twin roaring hot-pink flames + shockwave ring + 4 radial lightning bolts!
+    dialBackfire(c.x, c.y + 8, 74, { life: 0.44, big: true });
+    // 3. Tumbling 3D Yutapon cubes erupting out across upper fan!
+    yutaponCubes(c.x, c.y - 36, { n: 8, speed: 230, size: 12.2, life: 0.42, grav: 215, spread: 58, dir: -Math.PI / 2, arc: 2.1, focal: 175 });
+    // 4. Radial speed bursts framing the dial rim!
+    ticks(c.x, c.y + 6, { n: 10, r: 76, len: 24, fan: Math.PI * 1.4, dir: -Math.PI / 2, life: 0.30 });
+    sfx('dododo', c.x + 2, c.y - 96, { size: 148, rot: -0.05, life: 0.36 });
+  }
+
+  setValue(v, withFx = true, scrubbing = false) {
+    const next = clamp(Math.round(v * 10) / 10, 0, 2);
+    const prev = this._val;
+    this._val = next;
+    this.ang.to = this.valToAng(next);
+    this.read.textContent = this.tagFor(next);
+    this.gauge.setAttribute('aria-valuenow', String(next));
+    this.updateRedArc(next);
+
+    if (withFx && !fx.calm && !this.hasAttribute('still')) {
+      const c = at(this.gauge);
+      const enteredMax = next >= 1.95 && (prev < 1.95 || !scrubbing);
+      const enteredTurbo = next >= 1.4 && next < 1.95 && (prev < 1.4 || (!scrubbing && Math.abs(next - prev) >= 0.4));
+
+      if (enteredMax && this._burstCd <= 0) {
+        this.triggerOverdriveBurst();
+      } else if (enteredTurbo) {
+        this.sy.x = 0.90; this.sy.to = 1;
+        animeBolt(c.x + 42, c.y - 42, c.x + 96, c.y - 102, { width: 14, color: 'pink', life: 0.24 });
+        animeBolt(c.x + 56, c.y - 24, c.x + 106, c.y - 58, { width: 11, color: 'pink', life: 0.22 });
+        lines(c.x + 64, c.y - 22, { n: 5, dir: -0.45, len: 38, spread: 34, life: 0.22 });
+        sfx('buon', c.x - 16, c.y - 84, { size: 118, rot: -0.10, life: 0.22 });
+      } else if (scrubbing && next > prev && next >= 1.0) {
+        // Immediate tactile spark feedback as you scrub closer to Overdrive!
+        const rad = degToRad(this.valToAng(next));
+        const tx = c.x + Math.cos(rad) * 72, ty = c.y + 12 + Math.sin(rad) * 72;
+        ticks(tx, ty, { n: 3, dir: rad, r: 4, len: 14 + (next - 1) * 10, fan: 0.85, life: 0.16 });
+        if (next >= 1.6) {
+          animeBolt(tx, ty, tx + Math.cos(rad) * 44, ty + Math.sin(rad) * 44, { width: 9.5, color: 'pink', life: 0.16 });
+        }
+      }
+    }
+    this.emit('change', { value: next });
+  }
+
+  // Full 5-beat Overdrive Sequence:
+  // Calm → Whip Turn (smear fan + ビュン!) → Turbo Redline (climbing active needle shake + bolts + ブォン!!) → HUGE OVERDRIVE BURST (ドドド!!) → Sustained roaring Overdrive needle shake + sparks!
+  simulateOverdrive() {
+    const n = ++this.seq;
+    this._burstCd = 0;
+    this._burstShake = 0;
+    this.setValue(0.4, false);
+    this.ang.x = this.trailAng = this.valToAng(0.4);
+    const c = at(this.gauge);
+
+    // Beat 2: WHIP TURN! Sweeping needle + curved multi-frame flat-lavender smear fan + ビュン!
+    later(20, () => {
+      if (n !== this.seq) return;
+      this._val = 1.3;
+      this.ang.to = this.valToAng(1.3);
+      this.ang.v = 1180;
+      this.updateRedArc(1.3);
+      this.read.textContent = '';
+      sfx('byun', c.x + 4, c.y + 44, { size: 102, rot: -0.08, life: 0.17 });
+    });
+
+    // Beat 3: APPROACHING OVERDRIVE / REDLINE (1.8 · Turbo)! Active needle shake + hot-pink lightning bolts + ブォン!!
+    later(205, () => {
+      if (n !== this.seq) return;
+      this.setValue(1.8, true);
+    });
+
+    // Beat 4: MASSIVE OVERDRIVE BURST (2.0 · MAX)! Double starburst + 4 plumes + roaring flames + shockwave + 4 bolts + 8 3D cubes + ドドド!!
+    later(445, () => {
+      if (n !== this.seq) return;
+      this._burstCd = 0;
+      this.setValue(2.0, true);
+    });
+
+    // Beat 5: OVERDRIVE ACTIVE! Needle keeps shaking fiercely at 2.0 · MAX with live crackling sparks + hot-pink glints!
+    later(845, () => {
+      if (n !== this.seq) return;
+      kira(c.x + 74, c.y - 52, { r: 17, life: 0.85 });
+      later(55, () => {
+        if (n !== this.seq) return;
+        kira(c.x + 92, c.y - 30, { r: 9.5, life: 0.72 });
+      });
+    });
+  }
+
+  // Emit progressive ambient sparks/bolts/steam scaled smoothly by proximity to Overdrive!
+  emitHeatPulse(heat) {
+    const r = this.gauge.getBoundingClientRect();
+    if (r.width === 0 || r.bottom < 0 || r.top > window.innerHeight) return;
+    const c = { x: r.left + r.width * 0.5, y: r.top + r.height * 0.59 };
+    const rad = degToRad(this.ang.x);
+    const tipX = c.x + Math.cos(rad) * 70, tipY = c.y + Math.sin(rad) * 70;
+
+    if (heat >= 0.96) {
+      // OVERDRIVE MAX: continuous crackling bolts, hot-pink spark bursts, & sizzling lower vent steam!
+      const side = Math.random() < 0.5 ? -1 : 1;
+      const bAng = -Math.PI * 0.5 + side * (0.45 + Math.random() * 0.95);
+      const bx0 = c.x + Math.cos(bAng) * 68, by0 = c.y + Math.sin(bAng) * 68;
+      animeBolt(bx0, by0, bx0 + Math.cos(bAng) * 44, by0 + Math.sin(bAng) * 44, { width: 10.5, color: Math.random() < 0.72 ? 'pink' : 'lav', life: 0.16 });
+      ticks(tipX, tipY, { n: 3, dir: rad + (Math.random() - 0.5) * 0.6, r: 5, len: 18, fan: 0.9, life: 0.16 });
+      puff(c.x + side * 68, c.y + 20, { size: 7.5, n: 2, vx: side * 42, vy: -18, life: 0.22, layer: this.back });
+      if (Math.random() < 0.35) kira(c.x + side * (62 + Math.random() * 24), c.y - 36 - Math.random() * 28, { r: 10 + Math.random() * 5, life: 0.34 });
+    } else if (heat >= 0.52) {
+      // TURBO / APPROACHING OVERDRIVE (1.4 .. 1.9): crackling rim sparks, mini lightning, & speed lines!
+      ticks(tipX, tipY, { n: 2 + (heat > 0.75 ? 1 : 0), dir: rad, r: 4, len: 14 + heat * 8, fan: 0.85, life: 0.16 });
+      if (heat >= 0.68 || Math.random() < 0.55) {
+        const bAng = rad + (Math.random() - 0.5) * 0.55;
+        const bx0 = c.x + Math.cos(bAng) * 66, by0 = c.y + Math.sin(bAng) * 66;
+        animeBolt(bx0, by0, bx0 + Math.cos(bAng) * (28 + heat * 20), by0 + Math.sin(bAng) * (28 + heat * 20), { width: 8.5 + heat * 2.5, color: 'pink', life: 0.15 });
+      }
+      if (Math.random() < 0.55) {
+        const side = Math.random() < 0.5 ? -1 : 1;
+        puff(c.x + side * 66, c.y + 22, { size: 6.5, n: 2, vx: side * 28, vy: -14, life: 0.20, layer: this.back });
+      }
+    } else {
+      // WARMING UP / REVVING (0.95 .. 1.35): subtle energetic ticks & tiny steam puff
+      ticks(tipX, tipY, { n: 2, dir: rad, r: 4, len: 11, fan: 0.7, life: 0.14 });
+    }
+  }
+
+  frame(dt) {
+    this._t += dt;
+    if (this._burstCd > 0) this._burstCd = Math.max(0, this._burstCd - dt);
+    if (this._burstShake > 0) this._burstShake = Math.max(0, this._burstShake - dt * 2.4);
+
+    if (fx.calm) { this.ang.x = this.ang.to; this.ang.v = 0; this.trailAng = this.ang.x; }
+    const a = this.ang.step(dt);
+    const y = this.sy.step(dt), p = this.pop.step(dt);
+    this.trailAng += (a - this.trailAng) * Math.min(1, dt * 11);
+    const delta = a - this.trailAng;
+
+    // Continuous escalating heat (0 at Calm <= 0.75 → 1.0 at Overdrive 2.0 MAX!)
+    const heat = fx.calm || this.hasAttribute('still') ? 0 : clamp((this._val - 0.75) / 1.25);
+    let jitterDeg = 0;
+    if (heat > 0.02 || this._burstShake > 0.01) {
+      const freq = 34 + heat * 36;
+      const amp = heat * heat * 6.8 + this._burstShake * 5.2;
+      jitterDeg = (
+        Math.sin(this._t * freq) * 0.55 +
+        Math.sin(this._t * freq * 1.73 + 1.1) * 0.30 +
+        Math.cos(this._t * freq * 2.41 + 2.3) * 0.15
+      ) * amp;
+    }
+
+    const renderA = a + jitterDeg;
+    this.ptr.setAttribute('transform', `translate(88 88) rotate(${renderA.toFixed(2)})`);
+
+    // Crisp visual needle-shake echo & vibration arcs flanking the roaring needle as heat climbs!
+    if (heat >= 0.36 || this._burstShake > 0.08) {
+      const echoSpan = 4.5 + heat * 8.5 + this._burstShake * 5;
+      const ghostA = a - jitterDeg * 1.15;
+      this.ptrGhost.setAttribute('transform', `translate(88 88) rotate(${ghostA.toFixed(2)})`);
+      this.shakeGhost.style.opacity = String(Math.min(0.42, 0.16 + heat * 0.24));
+      this.shakeLines.setAttribute('d', `${arcD(88, 88, 56, renderA - echoSpan, renderA - 3.5)} ${arcD(88, 88, 56, renderA + 3.5, renderA + echoSpan)} ${arcD(88, 88, 84, renderA - echoSpan * 1.15, renderA + echoSpan * 1.15)}`);
+      this.shakeLines.style.opacity = String(Math.min(1, 0.45 + heat * 0.55));
+    } else {
+      this.shakeGhost.style.opacity = '0';
+      this.shakeLines.style.opacity = '0';
+    }
+
+    // Curved multi-frame lavender smear fan during fast needle sweeps
+    if (Math.abs(delta) > 6) {
+      const a0 = this.trailAng, a1 = a;
+      this.smA.setAttribute('d', wedgeD(88, 88, 66, a0, a1));
+      this.smB.setAttribute('d', wedgeD(88, 88, 66, a0 + delta * 0.35, a1));
+      this.smC.setAttribute('d', wedgeD(88, 88, 66, a0 + delta * 0.68, a1));
+      this.smL.setAttribute('d', `${arcD(88, 88, 84, a0 - 12, a1 + 8)} ${arcD(88, 88, 92, a0 + 18, a1 + 16)}`);
+      this.smA.style.opacity = '1';
+      this.smB.style.opacity = '1';
+      this.smC.style.opacity = '1';
+      this.smL.style.opacity = '1';
+    } else {
+      this.smA.style.opacity = '0';
+      this.smB.style.opacity = '0';
+      this.smC.style.opacity = '0';
+      this.smL.style.opacity = '0';
+    }
+
+    // Escalating live ambient effects as dial gets closer to Overdrive (and roaring at 2.0 MAX!)
+    if (heat >= 0.16 && document.visibilityState === 'visible') {
+      const interval = heat >= 0.96 ? 0.13 : (0.42 - heat * 0.28);
+      this._fxAcc += dt;
+      if (this._fxAcc >= interval) {
+        this._fxAcc = 0;
+        this.emitHeatPulse(heat);
+      }
+    } else {
+      this._fxAcc = 0;
+    }
+
+    // Engine micro-rumble + heavy Overdrive burst shake on the gauge body!
+    const rumble = (heat > 0.48 ? (heat - 0.48) * 3.1 : 0) + this._burstShake * 7.0;
+    const rx = rumble > 0.05 ? Math.sin(this._t * 62) * rumble : 0;
+    const ry = rumble > 0.05 ? Math.cos(this._t * 79 + 0.7) * rumble * 0.85 : 0;
+    const still = rumble < 0.05 && Math.abs(y - 1) < 0.001 && Math.abs(this.sy.v) < 0.01 && Math.abs(p - 1) < 0.001;
+    this.gauge.style.transform = still
+      ? ''
+      : `translate(${rx.toFixed(1)}px, ${ry.toFixed(1)}px) scale(${((1 + (1 - y) * 0.22) * p).toFixed(3)}, ${(y * p).toFixed(3)})`;
+  }
+}
+fx.define('sakuga-dial', SakugaDial);
+}
 component(window.SakugaFX);
 })();

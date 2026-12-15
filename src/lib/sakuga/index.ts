@@ -23,6 +23,10 @@ export type { WordId } from "@/lib/sakuga/words";
 export const UPSTREAM_WORDS = {
   don: "pang", // sakuga-button's impact
   pon: "pok", // sakuga-radio's pick
+  kacha: "pok", // sakuga-stepper's step
+  buon: "kruen", // sakuga-dial entering Turbo
+  dododo: "kruen", // sakuga-dial's Overdrive burst
+  byun: "fiw", // sakuga-dial's demo sweep, which a readonly dial never plays
 } as const satisfies Record<string, WordId>;
 
 /** Upstream's words are sized for a desktop gallery (ปัง! on a button is 176px wide); this brings them to byou's. */
@@ -70,6 +74,21 @@ interface SakugaFX {
 /** A defined `<sakuga-button>`: `impact()` plays the primary press's hit on either variant. */
 export interface SakugaButtonElement extends HTMLElement {
   impact(): void;
+}
+
+/** A defined `<sakuga-toggle>`. */
+export interface SakugaToggleElement extends HTMLElement {
+  checked: boolean;
+}
+
+/** A defined `<sakuga-stepper>`: its value is a whole number in its range. */
+export interface SakugaStepperElement extends HTMLElement {
+  value: number;
+}
+
+/** A defined `<sakuga-dial>`, from 0 to 2. Setting `value` once it is set up sweeps the needle there. */
+export interface SakugaDialElement extends HTMLElement {
+  value: number;
 }
 
 declare global {

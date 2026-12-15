@@ -6,8 +6,9 @@ Code:
 
 - `src/lib/sakuga/index.ts`: the one door to Sakuga. It loads it, registers the Thai words, sets the palette, and exports the moments.
 - `src/lib/sakuga/vendor/sakuga-vfx.js`: the vendored core and components. `scripts/vendor-sakuga.ts` writes it; never edit it by hand.
+- `public/sakuga/toggle-frames.webp`: the toggle's painted frames, written by the same script.
 - `src/lib/sakuga/words.ts`: the Thai words as paths. `scripts/fx-words.py` writes it.
-- `src/lib/sakuga/jsx.d.ts`: the JSX types for `<sakuga-button>` and `<sakuga-radio>`.
+- `src/lib/sakuga/jsx.d.ts`: the JSX types for the `sakuga-*` elements byou uses.
 - `src/components/sakuga-loader.tsx`: mounted once in the root layout, it loads Sakuga after hydration.
 - `src/lib/knob.ts`: the drawn switches' knob keyframes, which are byou's own.
 
@@ -15,17 +16,36 @@ Code:
 
 - **Upstream.** [finktheartist/sakuga-vfx](https://github.com/finktheartist/sakuga-vfx), commit `44754e024fcfe0364a6ff9fe8fc2e2ed7f9faac0` (2026-12-10), the commit that added v2. The licence is MIT, copyright 2026 Justin Finkelman. The notice and the commit are in the header of the vendored file, which ships in the bundle with the code. The home page footer (`SiteFooter`) also credits Sakuga VFX by Justin Finkelman, with a link to its gallery, for the anime look and the effects.
 - **The pin is younger than the 7-day rule.** byou installs nothing published in the last 7 days (`bunfig.toml`), and the vendor script applies the same rule to the commit. On 2026-12-15 no v2 commit was 7 days old, and v1 has no `registerWords`, so it cannot take Thai words. The pin was vendored with `--allow-young`. It turns 7 days old on 2026-12-17 21:16 UTC; from then on a plain run passes.
-- **What is vendored.** `core.js`, `button/button.js` and `radio/radio.js`, in one file. Each upstream component file carries a whole copy of the core; the script keeps the core once and strips the copies, so the bundle is about 143 KB instead of 435 KB. Take another component when a control needs it: add it to `COMPONENTS` in the script.
-- **What the script changes.** Two things, both in the core, both checked by `vendor.test.ts`:
-  - It empties upstream's katakana `WORDS` table, so no katakana ships even before byou's words are registered.
-  - It makes `hollow()` fill with the palette's fill instead of white, so a hollow word (the radio's ป๊อก) follows the theme. White was the one hard-coded colour the button and radio reach.
+- **What is vendored.** `core.js`, `button/button.js`, `radio/radio.js`, `toggle/toggle.js`, `stepper/stepper.js` and `dial/dial.js`, in one file. Each upstream component file carries a whole copy of the core; the script keeps the core once and strips the copies, so the bundle is about 177 KB instead of 1.3 MB. Take another component when a control needs it: add it to `COMPONENTS` in the script.
+- **The toggle's frames.** Upstream inlines the toggle's sprite sheet, 43 painted frames, as about 460 KB of base64 in `toggle.js`. The script writes it out as `public/sakuga/toggle-frames.webp` (338 KB) and points the bundle at `/sakuga/toggle-frames.webp`, so the JS every page loads stays small and the sheet is fetched only where a toggle shows.
+- **What the script changes.** Every change to upstream's code is an entry in `PATCHES` in the script: exact upstream strings, each found exactly once, and what replaces them. A string that is missing or found twice stops the script, since upstream changed. The bundle's header lists every patch. Besides emptying upstream's katakana `WORDS` table, so no katakana ships even before byou's words are registered, they are:
+
+  | File | Patch |
+  | --- | --- |
+  | core | A hollow word (the radio's ป๊อก) fills with the palette's fill, not white, so it follows the theme. |
+  | core | `afterimageRoll`'s ghosts, the stepper's digit roll, are the palette's deep shade at rising opacity, not fixed lavender. |
+  | stepper | `label` names the spinbutton; `decrease-label` and `increase-label` name its caps, defaulting to upstream's English. |
+  | stepper | `min` and `max` have setters. React sets a property it finds on an element, and upstream's getters alone would throw. |
+  | stepper | A value set before the element is set up is kept. |
+  | stepper | Page Up and Page Down step by 10; Home and End go to the ends of the range. |
+  | stepper | A step of any size draws as a step of one in its direction. |
+  | stepper | A held cap repeats, faster the longer it is held, and stops at the end of the range. |
+  | stepper | A cap's hover follows the palette. |
+  | dial | `readonly`: no presets, no drag, a plain cursor, a touch scrolls the page, and the gauge is a `meter` with no tab stop. |
+  | dial | `label` names it, `readout` replaces its tag (such as "1.4 · Turbo"), and the readout is a part. |
+  | dial | A value set before it is set up, or its `value` attribute, places the needle and the redline there. |
+  | dial | `still`, and reduced motion: a new value throws no effects and the needle neither shakes nor sparks; reduced motion also snaps the needle. |
+  | dial | Its smear fan, its shaking needle's ghost and a preset's hover follow the palette. |
+
+  `vendor.test.ts` checks the words, the hollow fill and the sheet's file.
 - **Updating the vendored file.**
   1. Pick an upstream commit at least 7 days old.
   2. Set `COMMIT` in `scripts/vendor-sakuga.ts`.
   3. Run `bun scripts/vendor-sakuga.ts`.
-  4. Run `bun test src/lib/sakuga`. A new word key in a component fails the test until `UPSTREAM_WORDS` maps it to a Thai word.
+  4. If the script stops at a patch, read the new upstream code, then fix that entry in `PATCHES`.
+  5. Run `bun test src/lib/sakuga`. A new word key in a component fails the test until `UPSTREAM_WORDS` maps it to a Thai word.
 
-  `bun scripts/vendor-sakuga.ts --check` exits 1 when the file on disk differs from what the commit gives. The output depends only on the commit, so a rerun gives the same bytes.
+  `bun scripts/vendor-sakuga.ts --check` exits 1 when the bundle or the sheet on disk differs from what the commit gives. The output depends only on the commit, so a rerun gives the same bytes. Until the pin is 7 days old, the check also needs `--allow-young`.
 - **Font.** The words are set in [Playpen Sans Thai](https://github.com/TypeTogether/Playpen-Sans) (TypeTogether and others). The licence is SIL OFL 1.1. It was taken from `google/fonts` at `ofl/playpensansthai`, commit `5026800714d07231937d92eb4cceabf06e05d74e`. The font and its `OFL.txt` are in `scripts/fonts/`. The font is a build input only: the browser gets the words as paths, never the font file.
 - **What it does on the page.** It makes no network requests, uses no `eval` and has no dependencies. It injects one `<style>` with upstream's `--sk-*` defaults (byou's values beat them, see Colours). On the first effect it appends one `canvas.sakuga-fx` to `<body>`: fixed over the viewport, no pointer events, `aria-hidden`. A primary `<sakuga-button>` also has a canvas inside its shadow root, behind its face, that reaches 200px past its edges; `html, body { overflow-x: clip }` in `base.css` keeps it from scrolling the page sideways. The canvases draw only while an effect is alive.
 

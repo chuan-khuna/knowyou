@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { UPSTREAM_WORDS } from "@/lib/sakuga";
 
@@ -22,6 +22,13 @@ describe("the vendored Sakuga bundle", () => {
 
   test("ships no katakana outside comments", () => {
     expect(code).not.toMatch(/[゠-ヿ]/);
+  });
+
+  test("loads the toggle's sprite sheet from a file in public/, not a data URI", () => {
+    expect(code).not.toContain("data:image");
+    const sheet = code.match(/const SHEET = '([^']+)'/)?.[1];
+    expect(sheet).toStartWith("/");
+    expect(existsSync(join(import.meta.dir, "../../../public", sheet!))).toBe(true);
   });
 
   test("fills a hollow word from the palette, not with white", () => {
