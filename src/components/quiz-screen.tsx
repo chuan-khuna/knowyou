@@ -27,7 +27,8 @@ import { expectLanding, fromButton, hit, press, type SakugaButtonElement } from 
 import { sound } from "@/lib/sound";
 import { AdsCafe, AdsFigure, AdsManga, AdsRamen, AdsSketchbook } from "@/components/ads";
 import { BigButton, optionButton, PlayAgainBar, Shell } from "@/components/play-screen";
-import { ResultHeading } from "@/components/result-heading";
+import { ResultCard } from "@/components/result-card";
+import { ScoreDial } from "@/components/score-dial";
 import { GlossLines, NameWithAka, TermNotes } from "@/components/glosses";
 import { AnimeSwitch } from "@/components/anime-switch";
 import { SeedCodeField, SettingPicker } from "@/components/play-settings";
@@ -525,18 +526,16 @@ function shareLink(play: FinishedQuizPlay): string {
 function Result({ play, playAgain }: { play: FinishedQuizPlay; playAgain: () => void }) {
   return (
     <div>
-      <section className="sheet--gold mt-8 rounded-card p-6 sm:p-8">
+      <ResultCard>
         <p className="font-semibold">คะแนนของคุณ</p>
-        <p className="guess">
-          {play.score}/{play.total}
-        </p>
-        <ResultHeading className="mt-4 max-w-none text-3xl">{play.band.title}</ResultHeading>
+        <ScoreDial score={play.score} total={play.total} className="mt-3" />
+        <h1 className="mt-4 max-w-none text-3xl">{play.band.title}</h1>
         <p className="mt-2 text-lg">{play.band.line}</p>
         <div className="mt-5 flex flex-wrap items-center gap-2">
           <SeedChip code={seedCode(play.seed)} link={shareLink(play)} className="inline-flex" />
           <span className="count-chip num">{play.total} ข้อ</span>
         </div>
-      </section>
+      </ResultCard>
 
       <PlayAgainBar onClick={playAgain} pin="top" />
 

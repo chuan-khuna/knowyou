@@ -645,6 +645,30 @@
     font-variant-numeric: tabular-nums;
   }
 
+  /* A result's score (sakuga-dial, ScoreDial): the readout in byou's display face, big enough to read the score by. */
+  sakuga-dial {
+    display: block;
+  }
+
+  sakuga-dial::part(readout) {
+    bottom: 10px;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Before Sakuga loads: the score as text, in the dial's 210 by 148 box. */
+  sakuga-dial:not(:defined) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 210px;
+    height: 148px;
+    font-family: var(--font-display);
+    font-size: var(--text-figure);
+    line-height: 1;
+  }
+
   /* A switch in the top strip: an icon that says which it is, then the switch, in one label. */
   .strip-switch {
     display: inline-flex;

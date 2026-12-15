@@ -14,7 +14,7 @@
  *   stepper: a held cap repeats, faster the longer it is held, and stops at the end of the range; the click that ends a hold adds no step
  *   stepper: a cap's hover is the palette's soft tone, not fixed lavender
  *   dial: `readonly`: no presets, no drag, a plain cursor, a touch scrolls the page, and the gauge is a meter with no tab stop
- *   dial: `label` names it, `readout` replaces its tag ("1.4 · Turbo") with its own text, and the readout is a part
+ *   dial: `label` names it, `readout` replaces its tag ("1.4 · Turbo") with its own text and is read out as its value, and the readout is a part
  *   dial: a value set before the element is set up, or its `value` attribute, places the needle and the redline there
  *   dial: `still`, and reduced motion: a new value throws no effects, and no heat (no shake, rumble or sparks); reduced motion also snaps the needle
  *   dial: its smear fan, its shaking needle's ghost and a preset's hover follow the palette, not fixed lavender and pink
@@ -3093,7 +3093,7 @@ class SakugaDial extends fx.Base {
       tks.push(`<line x1="${(cx + Math.cos(rad) * r0).toFixed(1)}" y1="${(cy + Math.sin(rad) * r0).toFixed(1)}" x2="${(cx + Math.cos(rad) * r1).toFixed(1)}" y2="${(cy + Math.sin(rad) * r1).toFixed(1)}" stroke-width="${major ? 2.8 : 1.7}"/>`);
     }
     return `<div class="wrap">
-      <div class="gauge" part="gauge" ${this.hasAttribute('readonly') ? 'role="meter"' : 'role="slider" tabindex="0"'} aria-valuemin="0" aria-valuemax="2" aria-valuenow="${this.value}" aria-label="${fx.esc(this.getAttribute('label') || 'Overdrive dial')}">
+      <div class="gauge" part="gauge" ${this.hasAttribute('readonly') ? 'role="meter"' : 'role="slider" tabindex="0"'} aria-valuemin="0" aria-valuemax="2" aria-valuenow="${this.value}" aria-label="${fx.esc(this.getAttribute('label') || 'Overdrive dial')}"${this.hasAttribute('readout') ? ` aria-valuetext="${fx.esc(this.getAttribute('readout'))}"` : ''}>
         <svg class="dial" viewBox="0 0 176 148" aria-hidden="true">
           <path class="arc-sh" d="${arcD(cx - 2, cy + 3, R + 2, MIN_ANG, -55)}"/>
           <circle cx="${cx}" cy="${cy}" r="${R}" fill="var(--sk-card)"/>

@@ -11,6 +11,8 @@ Code:
 - `src/lib/sakuga/jsx.d.ts`: the JSX types for the `sakuga-*` elements byou uses.
 - `src/components/sakuga-loader.tsx`: mounted once in the root layout, it loads Sakuga after hydration.
 - `src/components/anime-switch.tsx`: `AnimeSwitch`, every switch, a `<sakuga-toggle>` driven from React.
+- `src/components/result-card.tsx`: `ResultCard`, the gold card at the top of every result, which lands.
+- `src/components/score-dial.tsx`: `ScoreDial`, a result's score out of a total on a read-only `<sakuga-dial>`.
 
 ## Where it comes from
 
@@ -71,6 +73,7 @@ One exception was chosen by the user on 2026-12-15: the switches are upstream's 
 | ตั้งค่า presets (quiz, games, daily) | `sakuga-radio` | none |
 | ขั้นสูง's count (quiz) | `sakuga-stepper` | none; `::part(stepper)` takes byou's line and drop |
 | Switches: เฉลยทุกข้อ, the reveal, the theme, sound (`AnimeSwitch`) | `sakuga-toggle` | none; a strip switch sits in `.strip-switch` with its icon |
+| A score out of a total on a result: the quiz's, the daily's (`ScoreDial`) | `sakuga-dial readonly` | none; `::part(readout)` takes byou's display face |
 
 These stay plain: the seed chip (`sakuga-copy` says "Copied!"), `QuestionTimer` and the progress chip (`sakuga-progress` shows a percentage), the seed field and the daily's answer field (`sakuga-input` cannot submit the outside form or turn off autocorrect), the province and university select (no type-ahead for 77 provinces), the daily's title cards, its `aria-disabled` and `aria-expanded` text buttons, the mock ads and the game cards.
 
@@ -82,7 +85,7 @@ These stay plain: the seed chip (`sakuga-copy` says "Copied!"), `QuestionTimer` 
 - **A switch.** `AnimeSwitch` passes `checked` as a property and reads the new state from the element's `change` event. A `<label>` around it clicks the host, and that click never reaches the button inside, so the host passes it on with `press`. Space and Enter work on the button inside.
 - **Keys.** A number key or Enter calls `press(host)`, which clicks the button inside the shadow root. The element runs its own reaction, and React's `onClick` fires as for a tap, so a key shows the same reaction. A key listener on `window` sees a key from inside an element as coming from the host; `fromButton(event)` tells whether a focused button had it.
 - **The ending press.** `hit(host)` calls the element's `impact()`, the primary press's full hit with ปัง!, on either variant, and arms the result landing. `impact()` centres ปัง! on the button and cannot move it, so a button too near the screen's edge for the word (ข้ามข้อนี้) gets the same kind of hit drawn by byou, with the word kept on screen.
-- **Before it is defined.** Sakuga loads after hydration. Until then the element is plain markup: CSS draws the same look from the same variables (`:not(:defined)` in `controls.css`), a tap on a button reaches its `onClick`, a tap on a preset picks it (`SettingPicker`), and a switch shows its resting frame from the sprite sheet and flips on a tap (`AnimeSwitch`). The buttons join the tab order once defined: on the static build served locally, the chunk is fetched about 50 ms after `DOMContentLoaded`; a slow connection adds its download. Number keys and Enter work throughout.
+- **Before it is defined.** Sakuga loads after hydration. Until then the element is plain markup: CSS draws the same look from the same variables (`:not(:defined)` in `controls.css`), a tap on a button reaches its `onClick`, a tap on a preset picks it (`SettingPicker`), a switch shows its resting frame from the sprite sheet and flips on a tap (`AnimeSwitch`), and the stepper and the dial show their number as text. The buttons join the tab order once defined: on the static build served locally, the chunk is fetched about 50 ms after `DOMContentLoaded`; a slow connection adds its download. Number keys and Enter work throughout.
 
 ## The sound words
 
@@ -96,16 +99,16 @@ These stay plain: the seed chip (`sakuga-copy` says "Copied!"), `QuestionTimer` 
 
 To change a word, edit `WORDS` in the script and run `uv run scripts/fx-words.py`. `words.test.ts` checks that every word a moment uses exists and is a closed path inside its box.
 
-Once the vendored file has run, `loadSakuga` registers every byou word under its own id, and each upstream word key a component draws under a Thai word (`UPSTREAM_WORDS`): `don`, the button's impact, is ปัง!, and `pon`, the radio's pick, is ป๊อก. It registers after every file has run, because each upstream file registers its own words when it loads.
+Once the vendored file has run, `loadSakuga` registers every byou word under its own id, and each upstream word key a component draws under a Thai word (`UPSTREAM_WORDS`): `don`, the button's impact, is ปัง!; `pon`, the radio's pick, and `kacha`, the stepper's step, are ป๊อก; `buon` and `dododo`, the dial reaching Turbo and Overdrive, are ครืน…; and `byun`, the dial's demo sweep, which a read-only dial never plays, is ฟิ้ว. The toggle paints its カチッ! into its frames, so it draws no word. The landing draws byou's own words by id, ฟิ้ว for upstream's ヒュン and ตึ้ง!! for ズドン; the vendored dialog, which draws those, is not vendored. It registers after every file has run, because each upstream file registers its own words when it loads.
 
 | id | Word | Where |
 | --- | --- | --- |
 | `pang` | ปัง! | a primary button's press (เริ่มเลย, เล่นอีกครั้ง), the press that ends a play; the night-market ad |
 | `ting` | ติ๊ง! | a copied seed code or share link; the cafe ad |
-| `fiw` | ฟิ้ว | the sketchbook ad |
-| `pok` | ป๊อก | a preset picked; the ramen and manga ads |
-| `kruen` | ครืน… | not used yet |
-| `tueng` | ตึ้ง!! | a result landing; the figure ad |
+| `fiw` | ฟิ้ว | a result card's drop; the sketchbook ad |
+| `pok` | ป๊อก | a preset picked, a step of the count; the ramen and manga ads |
+| `kruen` | ครืน… | a score dial reaching Turbo or Overdrive |
+| `tueng` | ตึ้ง!! | a result card's slam; the figure ad |
 
 Upstream sizes its words for a desktop gallery (ปัง! on a button is 176px wide). `tune.sfxSize` is set to 0.55, so the elements' words land at about 97px on a phone. byou's own moments give their word sizes in screen pixels and keep each word inside the viewport. The core bakes a word once per colour pair into an offscreen canvas, so a word on screen costs one `drawImage` a frame. A word lands a size too big on a spring, wobbles while it stays, and leaves by shrinking.
 
@@ -115,7 +118,7 @@ A word no longer steps around text, as the fork's did. Upstream's elements put t
 
 `SakugaLoader` calls `loadSakuga()` in an effect, so it runs once per page load, after hydration, never on the server. `loadSakuga` imports the vendored file with a dynamic `import()`, a separate chunk. A failed load leaves the controls plain and working, and the next call tries again.
 
-With `prefers-reduced-motion: reduce`, the core draws nothing, and byou skips its squashes and pops. Every state change still happens. The one thing that still shows is a primary press's 190 ms ink flash, a colour change, not motion.
+With `prefers-reduced-motion: reduce`, the core draws nothing, and byou skips its squashes and pops. A result card shows in place without landing, and a score dial shows its needle at the score. Every state change still happens. The one thing that still shows is a primary press's 190 ms ink flash, a colour change, not motion.
 
 Each moment reads its element's page box when it is called, while the element is still on the page, and draws once Sakuga is ready. So a button that the press unmounts, such as an answer or เริ่มเลย, still gets its effect where it was. Coordinates are page coordinates, so an effect scrolls with what it belongs to.
 
@@ -139,7 +142,7 @@ Solid words are the line colour edged in the fill colour; hollow words are the r
 
 ## Moments
 
-Nothing loops, nothing runs on hover, and every effect is gone within about 1 s.
+Nothing loops, nothing runs on hover, and every effect is gone within about 1 s. A switch's painted flip, 1.4 s, is the one longer.
 
 The elements draw their own reaction:
 
@@ -147,6 +150,7 @@ The elements draw their own reaction:
 - **A primary press** (เริ่มเลย, เล่นอีกครั้ง, ดูคะแนน, ดูผล): ticks on the press, then the hit: a one-frame ink inversion, a burst behind the button, shards, clouds either side, ปัง! above, and smoke rings.
 - **A preset picked**: the dot springs in, wedges fly off it, two puffs drift away, and a hollow ป๊อก pops up.
 - **A step of the count** (− or +, held, or a key): the pill squashes and tilts, the pressed cap flashes, wedges fly off it with a puff, and the number rolls up (+) or down (−) through a trail of ghosts in the palette's deep shade, with ป๊อก beside it. Held, a cap repeats: 420 ms, then faster down to every 40 ms, so 5 to 169 takes about 8.5 s; End gets there in one key.
+- **A score swept** (`ScoreDial`, on a result that lands): 180 ms after the card's slam, the needle swings up from zero to score ÷ total of the way round, mapped to the dial's 0 to 2, through a smear fan. Upstream's thresholds escalate it. From 1.05 (53%) a redline grows behind the needle. From 1.4 (70%), Turbo: the dial squashes, two bolts and speed lines fly off it, and ครืน…. From 1.95 (98%, a full score in practice), Overdrive: the redline fills the dial, the readout turns accent, and a burst goes off behind it with backfire plumes, eight cubes, rim ticks and ครืน…. Above 0.75 (38%) the needle runs hot, shaking and throwing sparks, harder as it climbs; after 1 s `ScoreDial` sets `still` and it rests, so nothing loops.
 - **A switch flipped**: its 43 painted frames at 30 a second. Turning on, the knob smears across with a torn tail, slams into the end with a splash crown and カチッ!, and the track floods, sloshes and settles with a glint (1.4 s). Turning off, the dash plays back (0.4 s). The frames are raster, so they draw nothing on the canvas. With reduced motion the switch shows its end frame at once.
 
 The play moments fire from the play logic, beside the sound cue of the same moment (`sound.md`):
@@ -155,7 +159,7 @@ The play moments fire from the play logic, beside the sound cue of the same mome
 | --- | --- | --- |
 | The answer, or ดูคะแนน, ดูผล or the last ข้ามข้อนี้, that ends a play | `hit` | The element's full hit with ปัง!, whatever its variant, and a flag that the result should land |
 | A play that ends with no press (a timeout, the reveal switched off) | `expectLanding` | Nothing; the result lands |
-| The result heading shows | `resultLanding` (from `ResultHeading`) | 700 ms later, once ปัง! has mostly gone: a burst just past the end of the heading's last line, a fan of ticks, and a hollow ตึ้ง!! on the burst, kept inside the viewport. Only within 1.5 s of a finish, so a result restored after a refresh does not land |
+| A result's card shows | `resultLanding` (from `ResultCard`) | Upstream's Ground-Slam Dialog `open()`, played on the card with the same springs and timing. The card stays hidden for 1 s, until ปัง! (1.05 s, shrinking from 0.89 s) is half gone. Then it drops from 148px above as a tall, narrow slab turned away from the viewer (0.56 by 1.48, turned 28°), its content hidden, behind a vertical smear and ฟิ้ว. 145 ms later it slams flat on its bottom edge (1.24 by 0.5) and springs back: ground-slam smoke along its foot with crater bolts, three cubes off each side, and ตึ้ง!! 92px above it, kept on screen. Its content shows 95 ms into the rebound, and `afterLanding` settles 180 ms after the slam, for the dial. Only within 1.5 s of a finish and with motion allowed, so a result restored after a refresh, or under reduced motion, shows as it is. The card stays on the page: no backdrop, no focus trap, no buttons |
 
 The controls with no element draw through `SakugaFX`:
 
@@ -174,11 +178,12 @@ byou's squashes and pops are Web Animations, skipped under reduced motion. A dou
 
 ## Checking a change
 
-The effects are canvas drawing, so a unit test cannot see them. Drive the page in a real browser and shoot the viewport at chosen moments, about 110 ms after a press for its reaction and 900 ms after a finish for the landing. Check these points in both themes and at 390px:
+The effects are canvas drawing, so a unit test cannot see them. Drive the page in a real browser and shoot the viewport at chosen moments, about 110 ms after a press for its reaction. For the landing, wait for the card's `data-landing` to turn `dropping`, then `landed`: a screenshot slows the page's frames, so a fixed delay misses them. Check these points in both themes and at 390px:
 
 - The hit frame is clear, and ปัง! is whole on screen.
 - The words are Thai and in the theme's colours.
 - ตึ้ง!! lands after ปัง! has gone, not on top of it.
+- A restored result, and one under reduced motion, never hides or moves its card, and its dial shows the score at once.
 - Each effect leaves by shrinking.
 - The Thai marks sit right at size.
 - The page does not scroll sideways (`scrollWidth` equals the viewport width).

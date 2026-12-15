@@ -23,7 +23,7 @@
  *   stepper  repeat a cap while it is held
  *   stepper  a cap's hover follows the palette
  *   dial     `readonly`: no presets, no drag, role meter, no tab stop
- *   dial     `label` names it; `readout` replaces its tag; the readout is a part
+ *   dial     `label` names it; `readout` replaces its tag and is read out as its value; the readout is a part
  *   dial     a value set before the element is set up places the needle there
  *   dial     `still`, and reduced motion: no effects and no shake; reduced motion also snaps the needle
  *   dial     its smear, ghost and hover colours follow the palette
@@ -200,9 +200,12 @@ const PATCHES: Record<"core" | Component, readonly Patch[]> = {
       ],
     },
     {
-      why: "`label` names it, `readout` replaces its tag (\"1.4 · Turbo\") with its own text, and the readout is a part",
+      why: "`label` names it, `readout` replaces its tag (\"1.4 · Turbo\") with its own text and is read out as its value, and the readout is a part",
       edits: [
-        ['aria-label="Overdrive dial">', "aria-label=\"${fx.esc(this.getAttribute('label') || 'Overdrive dial')}\">"],
+        [
+          'aria-label="Overdrive dial">',
+          "aria-label=\"${fx.esc(this.getAttribute('label') || 'Overdrive dial')}\"${this.hasAttribute('readout') ? ` aria-valuetext=\"${fx.esc(this.getAttribute('readout'))}\"` : ''}>",
+        ],
         ['<div class="read">0.4 · Calm</div>', '<div class="read" part="readout">${fx.esc(this.tagFor(this.value))}</div>'],
         ["  tagFor(v) {\n", "  tagFor(v) {\n    if (this.hasAttribute('readout')) return this.getAttribute('readout');\n"],
       ],

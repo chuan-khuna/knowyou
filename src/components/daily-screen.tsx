@@ -35,7 +35,8 @@ import { expectLanding, fromButton, hit, press, type SakugaButtonElement } from 
 import { sound } from "@/lib/sound";
 import { BigButton, Shell } from "@/components/play-screen";
 import { SeedCodeField, SettingPicker } from "@/components/play-settings";
-import { ResultHeading } from "@/components/result-heading";
+import { ResultCard } from "@/components/result-card";
+import { ScoreDial } from "@/components/score-dial";
 import { TermNotes } from "@/components/glosses";
 import { TitleCard, cardMotion } from "@/components/title-card";
 import { SeedChip } from "@/components/seed-chip";
@@ -635,13 +636,10 @@ function Result({
 }) {
   return (
     <div>
-      <section className="sheet--gold mt-8 rounded-card p-6 sm:p-8">
+      <ResultCard>
         <p className="font-semibold">ตอบให้แรร์ · {thaiDate(play.log.startedAt)}</p>
-        <p className="guess">
-          {play.total}
-          <span className="text-2xl">/{MAX_POINTS}</span>
-        </p>
-        <ResultHeading className="mt-4 max-w-none text-3xl">{play.band.title}</ResultHeading>
+        <ScoreDial score={play.total} total={MAX_POINTS} className="mt-3" />
+        <h1 className="mt-4 max-w-none text-3xl">{play.band.title}</h1>
         <p className="mt-2 text-lg">{play.band.line}</p>
         <ol className="result-marks mt-5" aria-label="ความแรร์ที่ได้ในแต่ละข้อ">
           {play.asked.map((q) => (
@@ -664,7 +662,7 @@ function Result({
           <span className="count-chip">{selection}</span>
         </p>
         <p className="mt-3 text-sm">{practice ? "รอบซ้อม ไม่นับสตรีค" : "รอบนี้นับสตรีคแล้ว"}</p>
-      </section>
+      </ResultCard>
 
       {/* Not pinned: the reveal list is the result's reading, and a band stuck over it would cover the names. */}
       <BigButton onClick={onAgain}>

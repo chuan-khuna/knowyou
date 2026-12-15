@@ -47,8 +47,17 @@ const PALETTE_VARS = {
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 /** How long after the press that ends a play its result may still land. */
 const LANDING_WINDOW_MS = 1500;
-/** The result lands once the ending press's ปัง! has mostly gone, so the two words never stack. */
-const LANDING_DELAY_MS = 700;
+/**
+ * The result lands once the ending press's ปัง! has mostly gone, so the two
+ * words never stack: ปัง! lives 1.05 s and holds its size until 0.89 s, so at
+ * 1 s it is half its size and shrinking, gone before the slam.
+ */
+const LANDING_DELAY_MS = 1000;
+/** Upstream's dialog: the drop lasts this long before the slam. */
+const DROP_MS = 145;
+/** After the slam, the content shows as the slab rebounds (upstream's 95 ms), and a dial sweeps once it has. */
+const REVEAL_MS = 95;
+const SWEEP_MS = 180;
 /** Matches the CSS twinkle on a mock ad's art tile, so the sparkle lands as the tile settles. */
 const SPARKLE_DELAY_MS = 320;
 /** How long a mending title card takes to close before it snaps whole, in ms. Matches the mend in daily.css. */
@@ -56,6 +65,14 @@ const MEND_SNAP_MS = 240;
 
 type Palette = Record<keyof typeof PALETTE_VARS, string> & { sfx: [string, string] };
 type Colour = { col?: string; edge?: string };
+
+/** Upstream's spring: `step(dt)` moves `x` toward `to` and returns it. */
+interface Spring {
+  x: number;
+  v: number;
+  to: number;
+  step(dt: number): number;
+}
 
 /** The part of `window.SakugaFX` byou uses. */
 interface SakugaFX {
@@ -69,6 +86,16 @@ interface SakugaFX {
   lines(x: number, y: number, o?: { n?: number; dir?: number; len?: number; spread?: number; life?: number }): void;
   kira(x: number, y: number, o?: { r?: number; life?: number }): void;
   sfx(name: string, x: number, y: number, o?: { size?: number; rot?: number; life?: number } & Colour): void;
+  readonly Spring: new (x: number, k: number, d: number) => Spring;
+  /** Runs `run` after `ms` on the core's clock, in step with its frames. */
+  later(ms: number, run: () => void): void;
+  smearTrail(x: number, y: number, w: number, h: number, o?: { dir?: number; tail?: number; travel?: number; life?: number; vertical?: boolean }): void;
+  groundSlamSmoke(x: number, y: number, o?: { halfW?: number; height?: number; life?: number; bolts?: boolean }): void;
+  yutaponCubes(
+    x: number,
+    y: number,
+    o?: { n?: number; speed?: number; size?: number; life?: number; grav?: number; spread?: number; dir?: number; arc?: number; focal?: number },
+  ): void;
 }
 
 /** A defined `<sakuga-button>`: `impact()` plays the primary press's hit on either variant. */
@@ -232,35 +259,104 @@ export function fromButton(event: Event): boolean {
 // ───────── the result landing ─────────
 
 let landingAt = 0;
+/** Settles when the armed landing's slam has landed, or when it won't land. */
+let landed: { promise: Promise<void>; settle: () => void } | null = null;
 
 /** A play just finished, with no press to hit (a timeout, the reveal switched off): its result should land. */
 export function expectLanding(): void {
+  landed?.settle();
+  let settle = () => {};
+  const promise = new Promise<void>((resolve) => (settle = resolve));
+  landed = { promise, settle };
   landingAt = performance.now();
 }
 
 /**
- * The result heading just showed: a burst just past the end of its last line,
- * a fan of ticks, and a hollow ตึ้ง!! on the burst, if a play finished a
- * moment ago. A result restored after a refresh shows no landing.
+ * True while a result that shows now will land: a play finished within the
+ * last 1.5 s and motion is allowed. Safe to read while rendering, so a dial
+ * can start at rest and sweep once the result has landed (`afterLanding`).
  */
-export function resultLanding(el: Element | null): void {
-  if (!el || !landingAt || performance.now() - landingAt > LANDING_WINDOW_MS) return;
+export function landingDue(): boolean {
+  return landingAt > 0 && performance.now() - landingAt <= LANDING_WINDOW_MS && !calm();
+}
+
+/** Settles once the result that is landing has slammed down and shows its content. */
+export function afterLanding(): Promise<void> {
+  return landed?.promise ?? Promise.resolve();
+}
+
+/**
+ * A result's card just showed (`ResultCard`). If a play finished a moment
+ * ago, the card lands like upstream's Ground-Slam Dialog. It stays hidden
+ * until the ending press's ปัง! has mostly gone. Then it drops from above as
+ * a tall narrow slab, its content hidden, trailing a vertical smear and ฟิ้ว.
+ * After 145 ms it slams flat into a pancake, with ground-slam smoke, crater
+ * bolts, cubes and ตึ้ง!!, and springs back, its content showing as it
+ * rebounds. A result restored after a refresh, or with reduced motion, shows
+ * as it is. Call it before paint, so a card that will land never shows first.
+ */
+export function resultLanding(card: HTMLElement | null): void {
+  if (!card || !landingDue()) return;
   landingAt = 0;
+  const done = landed;
+  card.dataset.landing = "waiting";
   setTimeout(() => {
-    const range = document.createRange();
-    range.selectNodeContents(el);
-    const lines = range.getClientRects();
-    const end = lines[lines.length - 1];
-    draw(el, (fx, box) => {
-      const r = 38;
-      // Past the end of the last line, so it frames the words; kept inside the viewport.
-      const x = end ? Math.min(end.right + scrollX + r * 1.2, scrollX + innerWidth - r - 6) : box.cx;
-      const y = end ? end.top + scrollY + end.height / 2 : box.cy;
-      fx.burst(x, y, { r, spikes: 13, life: 0.4 });
-      fx.ticks(x, y, { n: 5, r: r + 4, len: 12, dir: -Math.PI / 2, fan: 0.55, life: 0.45 });
-      word(fx, "tueng", x, y - r * 0.7, 96, { rot: -0.12, life: 1, hollow: true });
+    void loadSakuga().then((fx) => {
+      if (fx && card.isConnected) return slam(fx, card, () => done?.settle());
+      delete card.dataset.landing;
+      done?.settle();
     });
   }, LANDING_DELAY_MS);
+}
+
+/** The drop and the slam, upstream's dialog `open()` with its springs, effects and timing, on `card`. */
+function slam(fx: SakugaFX, card: HTMLElement, onLanded: () => void): void {
+  const box = pageBox(card);
+  const spring = (x: number, k: number, d: number, to: number) => Object.assign(new fx.Spring(x, k, d), { to });
+  // The drop: a tall narrow slab, turned and tipped, falling fast from above.
+  const y = Object.assign(spring(-148, 380, 18, 0), { v: 680 });
+  const sx = spring(0.56, 440, 14, 0.64);
+  const sy = spring(1.48, 440, 14, 1.38);
+  const rx = spring(8, 320, 13, 6);
+  const ry = spring(-28, 340, 14, -24);
+  let slammed = false;
+  card.dataset.landing = "dropping";
+  fx.smearTrail(box.cx, box.top - 54, box.width * 0.52, 96, { dir: 1, tail: 196, travel: 76, life: 0.145, vertical: true });
+  word(fx, "fiw", box.cx - box.width * 0.4, box.top - 50, 104 * WORD_SCALE, { rot: -0.14, life: 0.14 });
+
+  fx.later(DROP_MS, () => {
+    // The slam: squashed flat and wide, tipped back, then springing up to rest.
+    slammed = true;
+    Object.assign(sx, { x: 1.24, to: 1 });
+    Object.assign(sy, { x: 0.5, to: 1 });
+    Object.assign(rx, { x: 14, to: 0 });
+    Object.assign(ry, { x: 0, to: 0 });
+    const floor = box.bottom - 2;
+    fx.groundSlamSmoke(box.cx, floor, { halfW: box.width * 0.48, height: 142, life: 0.4, bolts: true });
+    for (const [side, dir] of [[-1, -1.85], [1, -1.29]] as const) {
+      fx.yutaponCubes(box.cx + side * box.width * 0.21, floor - 76, { n: 3, speed: 245, size: 14, life: 0.4, grav: 250, spread: 30, dir, arc: 1.05, focal: 175 });
+    }
+    // Upstream's place, 92px above the card, kept on screen: a result's card is near the top of the page.
+    word(fx, "tueng", box.cx, Math.max(box.top - 92, scrollY + 44), 156 * WORD_SCALE, { rot: -0.06, life: 0.38 });
+    fx.later(REVEAL_MS, () => (card.dataset.landing = "landed"));
+    fx.later(SWEEP_MS, onLanded);
+  });
+
+  let last = performance.now();
+  const frame = (now: number) => {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    const [ty, sX, sY, rX, rY] = [y, sx, sy, rx, ry].map((s) => s.step(dt)) as [number, number, number, number, number];
+    if (slammed && Math.abs(ty) < 0.2 && Math.abs(sX - 1) < 0.002 && Math.abs(sY - 1) < 0.002 && Math.abs(rX) < 0.06 && Math.abs(rY) < 0.06) {
+      card.style.transform = "";
+      delete card.dataset.landing;
+      return;
+    }
+    card.style.transform = `perspective(520px) translateY(${ty.toFixed(1)}px) rotateY(${rY.toFixed(2)}deg) rotateX(${rX.toFixed(2)}deg) scale(${sX.toFixed(3)}, ${sY.toFixed(3)})`;
+    requestAnimationFrame(frame);
+  };
+  // The first frame now, so the card never paints at rest before it drops.
+  frame(last);
 }
 
 // ───────── the controls with no Sakuga element ─────────
