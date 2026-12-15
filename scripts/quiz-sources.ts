@@ -96,7 +96,8 @@ async function fetchPage(tmp: string, slug: string, pageUrl: string): Promise<vo
   const res = await politeFetch(`${api}?${query}`);
   const body = (await res.json()) as { parse?: { title: string; text: string }; error?: { info: string } };
   if (!body.parse) throw new Error(`${pageUrl}: ${body.error?.info ?? res.status}`);
-  const finalUrl = `https://${u.host}/wiki/${body.parse.title.replace(/ /g, "_")}`;
+  // A title may end in "?" ("What Should I Do Now?"); left bare, it would start a query string.
+  const finalUrl = `https://${u.host}/wiki/${body.parse.title.replace(/ /g, "_").replace(/\?/g, "%3F")}`;
   const dir = join(tmp, slug);
   mkdirSync(dir, { recursive: true });
   // A Wiktionary entry shares its title with the Wikipedia article, so it is named for its host too.

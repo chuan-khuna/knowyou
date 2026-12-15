@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { copyEffect } from "@/lib/anime-fx";
+import { copyEffect } from "@/lib/sakuga";
 import { sound } from "@/lib/sound";
 
 /**

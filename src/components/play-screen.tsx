@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState, type ReactNode, type Ref } from "react";
+import { useCallback, useEffect, useImperativeHandle, useRef, useState, type ReactNode, type Ref } from "react";
 import type { Cue, Engine, FinishedPlay, Play } from "@/games/engine";
-import { answerEffect, finishEffect, pressPoint, startEffect, warmEffects, type PagePoint } from "@/lib/anime-fx";
+import { hit, press, type SakugaButtonElement } from "@/lib/sakuga";
 import { sound } from "@/lib/sound";
 import { AdsCafe, AdsNightMarket } from "@/components/ads";
 import { ResetButton } from "@/components/reset-button";
@@ -82,20 +82,18 @@ export function PlayScreen<V, X, L, R>({ game, engine, title, intro, parseReveal
   }, [engine, storageKey]);
 
   const play = screen.kind === "playing" ? screen.play : null;
-  const startButton = useRef<HTMLButtonElement>(null);
+  const startButton = useRef<SakugaButtonElement>(null);
 
-  useEffect(warmEffects, []);
-
+  /** An answer from its option's button, which has drawn its own light press; the answer that finishes the play hits. */
   const choose = useCallback(
-    (key: string, press: Press = { el: optionButton(key) }) => {
+    (key: string, button: Element) => {
       if (play?.phase !== "asking") return;
       const next = engine.answer(play, key);
       if (next.phase === "finished") {
         sound.guess();
-        finishEffect(press.el, press.at);
+        hit(button);
       } else {
         sound.answer();
-        answerEffect(press.el, press.at);
       }
       setScreen({ kind: "playing", play: next, reveal: undefined });
     },
@@ -110,17 +108,15 @@ export function PlayScreen<V, X, L, R>({ game, engine, title, intro, parseReveal
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.altKey || event.ctrlKey || event.metaKey) return;
-      if (screen.kind === "intro" && event.key === "Enter") {
-        startEffect(startButton.current);
-        return start();
-      }
+      // A key presses the button a tap would, so it shows the same reaction and runs the same handler.
+      if (screen.kind === "intro" && event.key === "Enter") return press(startButton.current);
       if (play?.phase !== "asking") return;
       const option = play.question.options[Number(event.key) - 1];
-      if (option) choose(option.key);
+      if (option) press(optionButton(option.key));
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [screen.kind, play, start, choose]);
+  }, [screen.kind, play]);
 
   if (screen.kind === "checking") return <Shell>{null}</Shell>;
 
@@ -129,7 +125,7 @@ export function PlayScreen<V, X, L, R>({ game, engine, title, intro, parseReveal
       <Shell>
         <h1 className="mt-10 text-3xl sm:text-[2.75rem]">{title}</h1>
         <div className="mt-5 space-y-3 text-lg">{intro}</div>
-        <BigButton ref={startButton} onClick={start} fx={startEffect}>
+        <BigButton ref={startButton} onClick={start}>
           เริ่มเลย
         </BigButton>
         <AdsNightMarket />
@@ -166,10 +162,10 @@ export function PlayScreen<V, X, L, R>({ game, engine, title, intro, parseReveal
       <ol className="mt-8 grid gap-4">
         {current.question.options.map((option, i) => (
           <li key={option.key}>
-            <button
-              type="button"
-              onClick={(event) => choose(option.key, { el: event.currentTarget, at: pressPoint(event) })}
-              className="stock option"
+            <sakuga-button
+              variant="secondary"
+              onClick={(event) => choose(option.key, event.currentTarget)}
+              className="sk-option"
               data-option-key={option.key}
             >
               <kbd className="option-key">{i + 1}</kbd>
@@ -177,7 +173,7 @@ export function PlayScreen<V, X, L, R>({ game, engine, title, intro, parseReveal
                 <span className="block text-lg">{option.label}</span>
                 {option.hint ? <span className="block text-sm text-muted">{option.hint}</span> : null}
               </span>
-            </button>
+            </sakuga-button>
           </li>
         ))}
       </ol>
@@ -197,12 +193,12 @@ function CueText({ cue }: { cue: Cue }) {
 
 /**
  * `onReset` is given only while a play is in progress; it shows the reset button.
- * `crowded` hides the theme button on a phone, for a status too wide to leave it room.
+ * `crowded` hides the theme switch on a phone, for a status too wide to leave it room, and the switches' icons on the narrowest.
  */
 export function Shell({ status, onReset, crowded = false, children }: { status?: ReactNode; onReset?: () => void; crowded?: boolean; children: ReactNode }) {
   return (
     <main className="shell">
-      <header className="topbar">
+      <header className="topbar" data-crowded={crowded || undefined}>
         <Link href="/" className="wordmark">
           byou
         </Link>
@@ -228,60 +224,52 @@ export function Shell({ status, onReset, crowded = false, children }: { status?:
 export function PlayAgainBar({ onClick, pin = "bottom" }: { onClick: () => void; pin?: "top" | "bottom" }) {
   return (
     <div className={pin === "top" ? "play-again play-again--top" : "play-again"}>
-      <button
-        type="button"
-        onClick={(event) => {
-          startEffect(event.currentTarget, pressPoint(event));
-          onClick();
-        }}
-        className="stock stock--primary text-lg"
-      >
+      <sakuga-button onClick={onClick} className="sk-primary text-lg">
         เล่นอีกครั้ง
-      </button>
+      </sakuga-button>
     </div>
   );
 }
 
 /**
- * The primary button under a screen. `fx` is the drawn effect its press
- * throws, given the button and the press point (none for a key press).
+ * The butter button under a screen, a `<sakuga-button>`. Its press hits with
+ * a burst and ปัง!; a `light` one (ข้อต่อไป) only squashes and throws a few
+ * ticks, since a play may press it 45 times. `autoFocus` focuses it on mount.
  */
 export function BigButton({
   children,
   onClick,
-  fx,
+  light = false,
   ref,
   autoFocus,
   disabled,
 }: {
   children: ReactNode;
   onClick: () => void;
-  fx?: (el: Element, at?: PagePoint) => void;
-  ref?: Ref<HTMLButtonElement>;
+  light?: boolean;
+  ref?: Ref<SakugaButtonElement>;
   autoFocus?: boolean;
   disabled?: boolean;
 }) {
+  const own = useRef<SakugaButtonElement>(null);
+  // Set after mount, which is when this runs.
+  useImperativeHandle(ref, () => own.current!);
+  useEffect(() => {
+    if (autoFocus) own.current?.focus();
+  }, [autoFocus]);
   return (
-    <button
-      ref={ref}
-      type="button"
-      onClick={(event) => {
-        fx?.(event.currentTarget, pressPoint(event));
-        onClick();
-      }}
-      autoFocus={autoFocus}
+    <sakuga-button
+      // The element reads its variant once, when it is defined, so a change of variant is a new element.
+      key={light ? "light" : "hit"}
+      ref={own}
+      variant={light ? "secondary" : undefined}
+      onClick={onClick}
       disabled={disabled}
-      className="stock stock--primary mt-10 text-lg"
+      className="sk-primary mt-10 text-lg"
     >
       {children}
-    </button>
+    </sakuga-button>
   );
-}
-
-/** Where an answer was given: the option's button and, for a tap or click, the press point. */
-export interface Press {
-  el: Element | null;
-  at?: PagePoint;
 }
 
 /** An answer option's button, for a key press that answers without touching it. */

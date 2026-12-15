@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { AdsRamen, AdsSketchbook } from "@/components/ads";
 import { PlayAgainBar, type ResultControls } from "@/components/play-screen";
-import { ResultHeading } from "@/components/result-heading";
+import { ResultCard } from "@/components/result-card";
 import { PROVINCES, PROVINCE_IDS, REGION_NAMES, isProvinceId, toPersonaSource, type FinishedProvincePlay, type ProvinceId, type Region } from "@/games/province";
 import type { RevealParser } from "@/lib/play-record";
 import { sound } from "@/lib/sound";
@@ -44,13 +44,13 @@ export function ProvinceResult({
 
   return (
     <div>
-      <section className="sheet--gold mt-8 rounded-card p-6 sm:p-8">
-        <ResultHeading className="guess guess--words max-w-none">{play.guess.label}</ResultHeading>
+      <ResultCard>
+        <h1 className="guess guess--words max-w-none">{play.guess.label}</h1>
         <p className="num mt-6 flex flex-wrap gap-x-4 font-semibold">
           <span>ถาม {play.questionsAsked} ข้อ</span>
           <span>มั่นใจ {Math.round(play.confidence * 100)}%</span>
         </p>
-      </section>
+      </ResultCard>
 
       <section className="sheet mt-6 p-6">
         {reveal === undefined ? (
@@ -58,26 +58,26 @@ export function ProvinceResult({
             <p className="text-lg font-semibold">ทายถูกไหม?</p>
             <p className="text-sm text-muted">ตอบตามจังหวัดที่คุณโตมา</p>
             <div className="mt-5 grid grid-cols-2 gap-4">
-              <button
-                type="button"
+              <sakuga-button
+                variant="secondary"
                 onClick={() => {
                   sound.right();
                   setReveal({ kind: "right" });
                 }}
-                className="stock stock--primary text-lg"
+                className="sk-primary text-lg"
               >
                 ถูก
-              </button>
-              <button
-                type="button"
+              </sakuga-button>
+              <sakuga-button
+                variant="secondary"
                 onClick={() => {
                   sound.wrong();
                   setReveal({ kind: "wrong" });
                 }}
-                className="stock text-lg"
+                className="text-lg"
               >
                 ไม่ถูก
-              </button>
+              </sakuga-button>
             </div>
           </>
         ) : reveal.kind === "right" ? (
@@ -190,8 +190,8 @@ function PersonaRecorder({ play, real }: { play: FinishedProvincePlay; real: Pro
     setCopied(true);
   };
   return (
-    <button type="button" onClick={copy} className="stock mt-10 text-sm text-muted">
+    <sakuga-button variant="secondary" onClick={copy} className="mt-10 text-sm [--sk-ink:var(--color-muted)]">
       {copied ? "คัดลอกแล้ว" : `คัดลอกเป็นไฟล์ persona (${PROVINCES[real].name}), dev`}
-    </button>
+    </sakuga-button>
   );
 }

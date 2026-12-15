@@ -4,7 +4,7 @@ Status: done
 
 A second **Quiz** in the KnowYou app, beside the Prince of Tennis quiz. Terms follow `GLOSSARY.md`. The Prince of Tennis spec (`.scratch/how-well-do-you-know/spec.md`) is the precedent for every rule this spec doesn't restate. Its Out of Scope said "Generalising waits for a second title". This is the second title, so the quiz engine and screen become shared, and each title becomes its data plus its copy.
 
-The user supplied the question bank in chat: 67 researched questions and 45 glosses, in the format of `docs/documents/prince-of-tennis-quiz-format.md`.
+The user supplied the question bank in chat: 67 researched questions and 45 glosses, in the format of `docs/documents/anime-quiz-format.md` (then `prince-of-tennis-quiz-format.md`).
 
 ## Problem Statement
 
@@ -77,7 +77,7 @@ Under the hood, one shared quiz module plays any title, and one shared quiz scre
 
 ## Out of Scope
 
-- A research brief for new Naruto questions, like `prince-of-tennis-quiz-format.md`. Add one when the Naruto bank grows.
+- A research brief for new Naruto questions. `anime-quiz-format.md` now covers every anime title; add Naruto's notes under its Title notes when the Naruto bank grows.
 - Boruto, the films and the games.
 - Changes to how a quiz plays, scores or looks.
 - A generic `[quiz]` dynamic route or a quiz registry. Two static routes are simpler while there are two titles.

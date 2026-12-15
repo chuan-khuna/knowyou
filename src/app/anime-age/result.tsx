@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { AdsFigure, AdsNightMarket } from "@/components/ads";
 import { PlayAgainBar, type ResultControls } from "@/components/play-screen";
-import { ResultHeading } from "@/components/result-heading";
+import { ResultCard } from "@/components/result-card";
 import type { RevealParser } from "@/lib/play-record";
 import { sound } from "@/lib/sound";
 import { isHit, toPersonaSource, type AgeGuessValue, type FinishedAnimeAgePlay, type Stratum } from "@/games/anime-age";
@@ -49,13 +49,13 @@ export function AnimeAgeResult({
 
   return (
     <div>
-      <section className="sheet--gold mt-8 rounded-card p-6 sm:p-8">
-        <ResultHeading className="guess max-w-none">{play.guess.label}</ResultHeading>
+      <ResultCard>
+        <h1 className="guess max-w-none">{play.guess.label}</h1>
         <p className="num mt-6 flex flex-wrap gap-x-4 font-semibold">
           <span>ถาม {play.questionsAsked} ข้อ</span>
           <span>มั่นใจ {Math.round(play.confidence * 100)}%</span>
         </p>
-      </section>
+      </ResultCard>
 
       <section className="sheet mt-6 p-6">
         {reveal === undefined ? (
@@ -63,22 +63,26 @@ export function AnimeAgeResult({
             <p className="text-lg font-semibold">ทายถูกไหม?</p>
             <p className="text-sm text-muted">คลาดไม่เกิน 1 ปี นับว่าถูก</p>
             <div className="mt-5 grid grid-cols-2 gap-4">
-              <button type="button" onClick={() => {
+              <sakuga-button
+                variant="secondary"
+                onClick={() => {
                   sound.right();
                   setReveal({ kind: "right" });
-                }} className="stock stock--primary text-lg">
+                }}
+                className="sk-primary text-lg"
+              >
                 ถูก
-              </button>
-              <button
-                type="button"
+              </sakuga-button>
+              <sakuga-button
+                variant="secondary"
                 onClick={() => {
                   sound.wrong();
                   setReveal({ kind: "wrong", realAge: guess.age });
                 }}
-                className="stock text-lg"
+                className="text-lg"
               >
                 ไม่ถูก
-              </button>
+              </sakuga-button>
             </div>
           </>
         ) : reveal.kind === "right" ? (
@@ -165,16 +169,13 @@ function RealAgeStepper({
   );
 }
 
+/** A round − or +, named by slotted text, since an `aria-label` on a `<sakuga-button>` can't reach the button inside. */
 function StepButton({ label, onClick, children }: { label: string; onClick: () => void; children: string }) {
   return (
-    <button
-      type="button"
-      aria-label={label}
-      onClick={onClick}
-      className="stock size-14 rounded-full p-0 text-2xl"
-    >
-      {children}
-    </button>
+    <sakuga-button variant="secondary" onClick={onClick} className="sk-round">
+      <span aria-hidden="true">{children}</span>
+      <span className="sr-only">{label}</span>
+    </sakuga-button>
   );
 }
 
@@ -215,8 +216,8 @@ function PersonaRecorder({ play, reveal }: { play: FinishedAnimeAgePlay; reveal:
     setCopied(true);
   };
   return (
-    <button type="button" onClick={copy} className="stock mt-10 text-sm text-muted">
+    <sakuga-button variant="secondary" onClick={copy} className="mt-10 text-sm [--sk-ink:var(--color-muted)]">
       {copied ? "คัดลอกแล้ว" : `คัดลอกเป็นไฟล์ persona (อายุจริง ${realAge}), dev`}
-    </button>
+    </sakuga-button>
   );
 }

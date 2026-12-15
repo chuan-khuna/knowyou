@@ -11,7 +11,7 @@ One guessing game, defined by the hidden fact it guesses and its question bank. 
 _Avoid_: Mode, quiz
 
 **Quiz**:
-A set of questions about one title or topic that each have one right answer, ending in a score and the right answers. It guesses nothing about the player, so it is not a game. The titles are Bleach, Dragon Ball, Haikyu!!, Kuroko no Basket, Naruto, Prince of Tennis, Reborn and Solo Leveling, and the topic is Isan, in คุณเป็นคนอีสานเนทีฟรึป่าว.
+A set of questions about one title or topic that each have one right answer, ending in a score and the right answers. It guesses nothing about the player, so it is not a game. The titles are Attack on Titan, Bleach, Dragon Ball, Haikyu!!, Kuroko no Basket, Naruto, Prince of Tennis, Reborn and Solo Leveling, and the topic is Isan, in คุณเป็นคนอีสานเนทีฟรึป่าว.
 _Avoid_: Game, test, trivia game
 
 **Daily**:

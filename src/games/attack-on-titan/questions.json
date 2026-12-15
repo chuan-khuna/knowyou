@@ -1,0 +1,2768 @@
+[
+  {
+    "id": "colossus-shiganshina-gate",
+    "tier": "easy",
+    "prompt": "ในวันที่ไททันบุกเขตชิกันชินา ไททันตัวใดเตะประตูเขตจนพัง?",
+    "answer": "ไททันยักษ์มหึมา",
+    "decoys": [
+      "ไททันเกราะ",
+      "ไททันเพศหญิง",
+      "ไททันสัตว์ป่า"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/That_Day_(Chapter_2)",
+    "evidence": "The Colossus Titan kicks apart the Shiganshina District gate"
+  },
+  {
+    "id": "armored-wall-maria-gate",
+    "tier": "easy",
+    "prompt": "หลังเขตชิกันชินาแตก ไททันตัวใดทำลายประตูหลักของวอลล์มาเรีย?",
+    "answer": "ไททันเกราะ",
+    "decoys": [
+      "ไททันยักษ์มหึมา",
+      "ไททันเพศหญิง",
+      "ไททันสัตว์ป่า"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/That_Day_(Chapter_2)",
+    "evidence": "the Armored Titan appears and destroys the main gate of Wall Maria"
+  },
+  {
+    "id": "hannes-rescue",
+    "tier": "easy",
+    "prompt": "ใครพาเอเรนกับมิคาสะหนีไปขึ้นเรือ หลังแม่ของเอเรนติดอยู่ใต้ซากบ้าน?",
+    "answer": "ฮันเนส",
+    "decoys": [
+      "กริชา เยเกอร์",
+      "คีธ ซาดีส์",
+      "ดอท พิกซิส"
+    ],
+    "note": "ฮันเนสเป็นทหารกองทหารรักษาการณ์และเพื่อนของครอบครัวเยเกอร์",
+    "source": "https://attackontitan.fandom.com/wiki/Hannes",
+    "evidence": "was responsible for saving Mikasa and Eren's lives from a Titan"
+  },
+  {
+    "id": "eren-hometown",
+    "tier": "easy",
+    "prompt": "เอเรน มิคาสะ และอาร์มิน เติบโตมาในเขตใด?",
+    "answer": "เขตชิกันชินา",
+    "decoys": [
+      "เขตทรอสต์",
+      "เขตสโตเฮส",
+      "เขตคาราเนส"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Shiganshina_District",
+    "evidence": "is the hometown of Eren Yeager, Armin Arlert, and Mikasa Ackerman"
+  },
+  {
+    "id": "mikasa-top-cadet",
+    "tier": "easy",
+    "prompt": "ใครจบการฝึกเป็นอันดับหนึ่งของทหารฝึกหัดรุ่น 104?",
+    "answer": "มิคาสะ แอคเคอร์แมน",
+    "decoys": [
+      "ไรเนอร์ เบราน์",
+      "แอนนี่ เลออนฮาร์ท",
+      "เอเรน เยเกอร์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Training_Corps",
+    "evidence": "The only exception is Mikasa Ackerman, the number one."
+  },
+  {
+    "id": "top-ten-military-police",
+    "tier": "easy",
+    "prompt": "ทหารฝึกหัดที่จบในสิบอันดับแรกเท่านั้นที่มีสิทธิ์สมัครเข้าเหล่าทัพใด?",
+    "answer": "สารวัตรทหาร",
+    "decoys": [
+      "หน่วยสำรวจ",
+      "กองทหารรักษาการณ์",
+      "หน่วยปฏิบัติการพิเศษ"
+    ],
+    "note": "ได้สิทธิ์ใช้ชีวิตในเขตชั้นในที่ปลอดภัย",
+    "source": "https://attackontitan.fandom.com/wiki/Training_Corps",
+    "evidence": "Only the top ten graduates can apply to the Military Police Brigade, giving them the privilege of living in the Inner District."
+  },
+  {
+    "id": "annie-military-police",
+    "tier": "easy",
+    "prompt": "หลังจบการฝึก ทหารฝึกหัดรุ่น 104 คนใดเลือกเข้าสารวัตรทหาร?",
+    "answer": "แอนนี่ เลออนฮาร์ท",
+    "decoys": [
+      "แจน เคียร์ชไตน์",
+      "ไรเนอร์ เบราน์",
+      "ซาช่า เบลาส์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Training_Corps",
+    "evidence": "only Annie Leonhart applied to the Military Police"
+  },
+  {
+    "id": "keith-head-instructor",
+    "tier": "easy",
+    "prompt": "ใครเป็นครูฝึกใหญ่ของหน่วยทหารฝึกหัด?",
+    "answer": "คีธ ซาดีส์",
+    "decoys": [
+      "ฮันเนส",
+      "ดอท พิกซิส",
+      "ไนล์ ด็อก"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Keith_Shadis",
+    "evidence": "was the head instructor (教官 Kyōkan?) of the Military Training Corps"
+  },
+  {
+    "id": "survey-corps-emblem",
+    "tier": "easy",
+    "prompt": "ตราสัญลักษณ์ของหน่วยสำรวจคืออะไร?",
+    "answer": "ปีกแห่งอิสรภาพ",
+    "decoys": [
+      "ยูนิคอร์น",
+      "กุหลาบคู่",
+      "ดาบไขว้"
+    ],
+    "note": "ปีกคู่หนึ่ง ข้างหนึ่งสีน้ำเงิน อีกข้างสีขาว",
+    "source": "https://attackontitan.fandom.com/wiki/Military",
+    "evidence": "The symbol of the Survey Corps was a pair of wings, one blue and one white, also known as \"the wings of freedom\"."
+  },
+  {
+    "id": "military-police-emblem",
+    "tier": "easy",
+    "prompt": "ตราสัญลักษณ์ของสารวัตรทหารเป็นรูปอะไร?",
+    "answer": "ยูนิคอร์น",
+    "decoys": [
+      "ปีกแห่งอิสรภาพ",
+      "กุหลาบคู่",
+      "ดาบไขว้"
+    ],
+    "note": "ยูนิคอร์นสีเขียว",
+    "source": "https://attackontitan.fandom.com/wiki/Military",
+    "evidence": "The symbol of the Military Police Brigade was a green unicorn."
+  },
+  {
+    "id": "garrison-emblem",
+    "tier": "easy",
+    "prompt": "ตราสัญลักษณ์ของกองทหารรักษาการณ์เป็นรูปอะไร?",
+    "answer": "กุหลาบคู่",
+    "decoys": [
+      "ปีกแห่งอิสรภาพ",
+      "ยูนิคอร์น",
+      "ดาบไขว้"
+    ],
+    "note": "ดาบไขว้เป็นตราของหน่วยทหารฝึกหัด",
+    "source": "https://attackontitan.fandom.com/wiki/Military",
+    "evidence": "The symbol of the Garrison was a pair of roses."
+  },
+  {
+    "id": "survey-corps-role",
+    "tier": "easy",
+    "prompt": "เหล่าทัพใดออกไปสำรวจนอกกำแพงและสู้กับไททันโดยตรงมากที่สุด?",
+    "answer": "หน่วยสำรวจ",
+    "decoys": [
+      "สารวัตรทหาร",
+      "กองทหารรักษาการณ์",
+      "หน่วยทหารฝึกหัด"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Survey_Corps",
+    "evidence": "was the branch of the Military most actively involved in direct Titan combat, Titan study, human expansion, and outside exploration"
+  },
+  {
+    "id": "garrison-role",
+    "tier": "easy",
+    "prompt": "เหล่าทัพใดรับหน้าที่ป้องกัน ลาดตระเวน และซ่อมแซมกำแพง?",
+    "answer": "กองทหารรักษาการณ์",
+    "decoys": [
+      "หน่วยสำรวจ",
+      "สารวัตรทหาร",
+      "หน่วยทหารฝึกหัด"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Garrison",
+    "evidence": "The Garrison takes care of all defenses for the Walls whether it be patrols, repairs, or improvements."
+  },
+  {
+    "id": "levi-strongest-soldier",
+    "tier": "easy",
+    "prompt": "ใครได้ฉายาว่าทหารที่แข็งแกร่งที่สุดของมนุษยชาติ?",
+    "answer": "ลีไว",
+    "decoys": [
+      "เออร์วิน สมิธ",
+      "มิเกะ ซาคาริอัส",
+      "ฮันจิ โซเอะ"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Levi_Ackerman",
+    "evidence": "is widely known as humanity's strongest soldier"
+  },
+  {
+    "id": "erwin-commander",
+    "tier": "easy",
+    "prompt": "ใครเป็นผู้บัญชาการหน่วยสำรวจตอนที่ศาลทหารส่งตัวเอเรนให้หน่วยสำรวจ?",
+    "answer": "เออร์วิน สมิธ",
+    "decoys": [
+      "ดอท พิกซิส",
+      "ไนล์ ด็อก",
+      "ดาริอุส แซกเลย์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Still_Can't_See",
+    "evidence": "Commander Erwin makes a final proposal and Eren is turned over to the Survey Corps."
+  },
+  {
+    "id": "titan-nape",
+    "tier": "easy",
+    "prompt": "จุดที่ทหารต้องเฉือนเพื่อฆ่าไททันให้ตายอยู่ที่ใด?",
+    "answer": "ท้ายทอย",
+    "decoys": [
+      "หัวใจ",
+      "ศีรษะ",
+      "ดวงตา"
+    ],
+    "note": "ศีรษะที่ถูกตัดยังงอกใหม่ได้ ถ้าท้ายทอยไม่ถูกตัดไปด้วย",
+    "source": "https://attackontitan.fandom.com/wiki/Titan",
+    "evidence": "One of the only sure-fire ways to kill them was by slicing an area one meter long and 10 centimeters wide on their nape."
+  },
+  {
+    "id": "vme-grapple",
+    "tier": "easy",
+    "prompt": "อุปกรณ์ที่ทหารใช้ยิงตะขอเกี่ยว แล้วใช้แก๊สดึงตัวเองพุ่งเข้าหาเป้าหมาย ชื่ออะไร?",
+    "answer": "อุปกรณ์เคลื่อนย้ายสามมิติ",
+    "decoys": [
+      "หอกสายฟ้า",
+      "ปืนใหญ่",
+      "ปืนไรเฟิล"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Vertical_maneuvering_equipment",
+    "evidence": "The simplest move possible with the vertical equipment is simply aiming and firing the grapple hooks at an object and then activating the gas mechanism to reel oneself toward said object."
+  },
+  {
+    "id": "abnormal-titan",
+    "tier": "easy",
+    "prompt": "ไททันไร้สติชนิดที่พบไม่บ่อยและมีพฤติกรรมคาดเดาไม่ได้ เช่น วิ่งเร็วหรือกระโดดไกล เรียกว่าอะไร?",
+    "answer": "ไททันพิสดาร",
+    "decoys": [
+      "ไททันยักษ์มหึมา",
+      "ไททันเกราะ",
+      "ไททันเพศหญิง"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Abnormal",
+    "evidence": "was an uncommon type of Pure Titan which could possess unusual intelligence or perform unpredictable actions."
+  },
+  {
+    "id": "eren-saves-armin",
+    "tier": "easy",
+    "prompt": "ในการรบครั้งแรกที่เขตทรอสต์ เอเรนเหวี่ยงใครออกจากปากไททัน ก่อนตัวเองจะถูกกลืนแทน?",
+    "answer": "อาร์มิน อาร์เลิร์ท",
+    "decoys": [
+      "มิคาสะ แอคเคอร์แมน",
+      "โทมัส วากเนอร์",
+      "แจน เคียร์ชไตน์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Armin_Arlert",
+    "evidence": "Eren hurls Armin out of the Titan's mouth, but is eaten in his place as Armin screams in anguish."
+  },
+  {
+    "id": "mikasa-scarf",
+    "tier": "easy",
+    "prompt": "ใครมอบผ้าพันคอให้มิคาสะ ในวันที่เธอสูญเสียพ่อแม่?",
+    "answer": "เอเรน เยเกอร์",
+    "decoys": [
+      "อาร์มิน อาร์เลิร์ท",
+      "กริชา เยเกอร์",
+      "ฮันเนส"
+    ],
+    "note": "กริชารับมิคาสะเข้ามาอยู่ในครอบครัวในวันเดียวกัน",
+    "source": "https://attackontitan.fandom.com/wiki/The_World_that_the_Girl_Saw",
+    "evidence": "As a token of acceptance, Eren gives Mikasa his scarf and Grisha takes her into his family."
+  },
+  {
+    "id": "mikasa-kidnapper",
+    "tier": "easy",
+    "prompt": "ตอนเด็ก ใครแทงโจรลักพาตัวคนที่สามขณะที่มันกำลังบีบคอเอเรน?",
+    "answer": "มิคาสะ แอคเคอร์แมน",
+    "decoys": [
+      "กริชา เยเกอร์",
+      "อาร์มิน อาร์เลิร์ท",
+      "ฮันเนส"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/The_World_that_the_Girl_Saw",
+    "evidence": "She immediately stops shaking and stabs the man squarely in the heart, saving Eren."
+  },
+  {
+    "id": "trost-boulder",
+    "tier": "easy",
+    "prompt": "เอเรนในร่างไททันแบกอะไรไปอุดรูกำแพงที่เขตทรอสต์?",
+    "answer": "ก้อนหินยักษ์",
+    "decoys": [
+      "ประตูเหล็ก",
+      "เกวียนสินค้า",
+      "ซากเรือ"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Icon",
+    "evidence": "who will use his new power to carry a large boulder to plug the hole"
+  },
+  {
+    "id": "armin-trost-plan",
+    "tier": "easy",
+    "prompt": "ใครคิดแผนให้เอเรนในร่างไททันไปอุดรูกำแพงที่เขตทรอสต์?",
+    "answer": "อาร์มิน อาร์เลิร์ท",
+    "decoys": [
+      "เออร์วิน สมิธ",
+      "มิคาสะ แอคเคอร์แมน",
+      "ริโค เบรสก้า"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Icon",
+    "evidence": "Armin formulates a simple plan for Eren to plug up the hole in Trost."
+  },
+  {
+    "id": "marco-corpse",
+    "tier": "easy",
+    "prompt": "สองวันหลังอุดรูกำแพงที่ทรอสต์สำเร็จ แจนพบศพเพื่อนคนใด?",
+    "answer": "มาร์โค บ็อดท์",
+    "decoys": [
+      "โทมัส วากเนอร์",
+      "คอนนี่ สปริงเกอร์",
+      "ซาช่า เบลาส์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/What_Should_I_Do_Now%3F",
+    "evidence": "two days after the sealing of the breach in Trost District, Jean finds Marco's corpse."
+  },
+  {
+    "id": "jean-military-police",
+    "tier": "easy",
+    "prompt": "ตอนเป็นทหารฝึกหัด แจน เคียร์ชไตน์ ตั้งใจจะเข้าเหล่าทัพใดเพื่อให้ตัวเองปลอดภัย?",
+    "answer": "สารวัตรทหาร",
+    "decoys": [
+      "หน่วยสำรวจ",
+      "กองทหารรักษาการณ์",
+      "หน่วยปฏิบัติการพิเศษ"
+    ],
+    "note": "ภายหลังแจนเปลี่ยนใจเข้าหน่วยสำรวจ",
+    "source": "https://attackontitan.fandom.com/wiki/Delusions_of_Strength",
+    "evidence": "saying he is a coward only joining the Military Police Brigade for safety"
+  },
+  {
+    "id": "sasha-potato",
+    "tier": "easy",
+    "prompt": "ทหารฝึกหัดคนใดถูกลงโทษให้วิ่งรอบสนามเพราะกินมันฝรั่งต่อหน้าเพื่อน ๆ?",
+    "answer": "ซาช่า เบลาส์",
+    "decoys": [
+      "คอนนี่ สปริงเกอร์",
+      "คริสต้า เลนซ์",
+      "ยมีร์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/One_by_One",
+    "evidence": "the group of trainees observe Sasha running laps as her punishment for eating a potato in front of her peers"
+  },
+  {
+    "id": "levi-trial-kick",
+    "tier": "easy",
+    "prompt": "ใครเตะและทุบตีเอเรนกลางศาลทหาร?",
+    "answer": "ลีไว",
+    "decoys": [
+      "มิเกะ ซาคาริอัส",
+      "ไนล์ ด็อก",
+      "เออร์วิน สมิธ"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Still_Can't_See",
+    "evidence": "until he is kicked and beaten by Captain Levi"
+  },
+  {
+    "id": "hange-sonny-bean",
+    "tier": "easy",
+    "prompt": "ใครตั้งชื่อไททันสองตัวที่จับได้หลังยึดเขตทรอสต์คืนว่า ซอนนี่ กับ บีน?",
+    "answer": "ฮันจิ โซเอะ",
+    "decoys": [
+      "ลีไว",
+      "เออร์วิน สมิธ",
+      "มิเกะ ซาคาริอัส"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Sonny",
+    "evidence": "was the name given by Hange Zoë to a 4m Titan which was captured after the reconquest of Trost District"
+  },
+  {
+    "id": "female-titan-annie",
+    "tier": "easy",
+    "prompt": "ใครคือร่างจริงของไททันเพศหญิง?",
+    "answer": "แอนนี่ เลออนฮาร์ท",
+    "decoys": [
+      "คริสต้า เลนซ์",
+      "ซาช่า เบลาส์",
+      "มิคาสะ แอคเคอร์แมน"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Mercy",
+    "evidence": "That Annie is the Female Titan."
+  },
+  {
+    "id": "stohess-battle",
+    "tier": "easy",
+    "prompt": "การต่อสู้ครั้งที่สองระหว่างเอเรนกับไททันเพศหญิงเกิดขึ้นกลางเมืองในเขตใด?",
+    "answer": "เขตสโตเฮส",
+    "decoys": [
+      "เขตทรอสต์",
+      "เขตคาราเนส",
+      "เขตเออร์มิช"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Wall_(Chapter)",
+    "evidence": "The people of Stohess District watch as a new steam explosion appears in the city, caused by Eren's transformation."
+  },
+  {
+    "id": "squad-levi-killer",
+    "tier": "easy",
+    "prompt": "ไททันตัวใดฆ่าสมาชิกหน่วยลีไวชุดแรกต่อหน้าเอเรน?",
+    "answer": "ไททันเพศหญิง",
+    "decoys": [
+      "ไททันเกราะ",
+      "ไททันยักษ์มหึมา",
+      "ไททันสัตว์ป่า"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Choices_and_Consequences",
+    "evidence": "Oluo, Eld and Petra fight but they are eventually overpowered and killed by the Female Titan before Eren's very eyes."
+  },
+  {
+    "id": "titan-forest-trap",
+    "tier": "easy",
+    "prompt": "ระหว่างการสำรวจนอกกำแพงครั้งที่ 57 หน่วยสำรวจล่อไททันเพศหญิงเข้าไปติดกับดักที่ใด?",
+    "answer": "ป่าต้นไม้ยักษ์",
+    "decoys": [
+      "ปราสาทอุทการ์ด",
+      "เขตชิกันชินา",
+      "เขตคาราเนส"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Titan_Forest",
+    "evidence": "signaled the center column to enter the pathway to the Titan Forest"
+  },
+  {
+    "id": "mikasa-cuts-fingers",
+    "tier": "easy",
+    "prompt": "ใครฟันนิ้วของไททันเพศหญิงขณะที่มันกำลังปีนกำแพงหนี?",
+    "answer": "มิคาสะ แอคเคอร์แมน",
+    "decoys": [
+      "ลีไว",
+      "อาร์มิน อาร์เลิร์ท",
+      "ฮันจิ โซเอะ"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Wall_(Chapter)",
+    "evidence": "she is stopped by Mikasa who cuts off her fingers"
+  },
+  {
+    "id": "eren-rescued-forest",
+    "tier": "easy",
+    "prompt": "หลังไททันเพศหญิงจับตัวเอเรนไป ใครสองคนตามไปชิงตัวเขากลับมาได้?",
+    "answer": "ลีไว กับ มิคาสะ แอคเคอร์แมน",
+    "decoys": [
+      "เออร์วิน สมิธ กับ ฮันจิ โซเอะ",
+      "มิเกะ ซาคาริอัส กับ ฮันจิ โซเอะ",
+      "อาร์มิน อาร์เลิร์ท กับ แจน เคียร์ชไตน์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Losers",
+    "evidence": "Levi is left injured after Mikasa attempts to kill the Female Titan, but they successfully retrieve Eren."
+  },
+  {
+    "id": "survey-corps-cloak",
+    "tier": "easy",
+    "prompt": "เวลาออกปฏิบัติภารกิจนอกกำแพง ทหารหน่วยสำรวจมักสวมผ้าคลุมมีฮู้ดสีอะไร?",
+    "answer": "สีเขียว",
+    "decoys": [
+      "สีแดง",
+      "สีน้ำเงิน",
+      "สีน้ำตาล"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Military",
+    "evidence": "The Survey Corps members often wear a heavy, green, hip-length hooded cloak with the Wings of Freedom on the back, usually when conducting missions outside of human territory."
+  },
+  {
+    "id": "reiner-armored",
+    "tier": "medium",
+    "prompt": "ใครคือร่างจริงของไททันเกราะ?",
+    "answer": "ไรเนอร์ เบราน์",
+    "decoys": [
+      "แบร์โทลดท์ ฮูเวอร์",
+      "แจน เคียร์ชไตน์",
+      "คอนนี่ สปริงเกอร์"
+    ],
+    "note": "ไรเนอร์สารภาพกับเอเรนเองบนกำแพง",
+    "source": "https://attackontitan.fandom.com/wiki/Warrior_(Chapter)",
+    "evidence": "Reiner confesses to Eren that he is the Armored Titan and Bertolt is the Colossus Titan."
+  },
+  {
+    "id": "bertholdt-colossus",
+    "tier": "medium",
+    "prompt": "ในศึกเขตทรอสต์ ทหารฝึกหัดรุ่น 104 คนใดคือร่างจริงของไททันยักษ์มหึมา?",
+    "answer": "แบร์โทลดท์ ฮูเวอร์",
+    "decoys": [
+      "ไรเนอร์ เบราน์",
+      "มาร์โค บ็อดท์",
+      "แจน เคียร์ชไตน์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Bertolt_Hoover",
+    "evidence": "Bertolt transforms into the Colossus Titan at the entrance of Trost District."
+  },
+  {
+    "id": "ymir-titan-reveal",
+    "tier": "medium",
+    "prompt": "ใครกระโดดลงจากหลังคาแล้วกลายร่างเป็นไททัน เพื่อปกป้องคริสต้าและเพื่อนที่ไม่มีอุปกรณ์?",
+    "answer": "ยมีร์",
+    "decoys": [
+      "คอนนี่ สปริงเกอร์",
+      "ไรเนอร์ เบราน์",
+      "ซาช่า เบลาส์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Ymir_(Chapter)",
+    "evidence": "Ymir jumps off the roof and transforms into a Titan, much to everyone's shock."
+  },
+  {
+    "id": "beast-titan-gear",
+    "tier": "medium",
+    "prompt": "ไททันที่พูดได้ตัวใดถอดอุปกรณ์เคลื่อนย้ายสามมิติไปจากทหารที่มันจับได้ แล้วปล่อยให้ไททันตัวอื่นกิน?",
+    "answer": "ไททันสัตว์ป่า",
+    "decoys": [
+      "ไททันเกราะ",
+      "ไททันยักษ์มหึมา",
+      "ไททันเพศหญิง"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/The_Beast_Titan",
+    "evidence": "the Beast Titan takes it off his hips and leaves, telling the other Titans that they may do what they want with Mike"
+  },
+  {
+    "id": "mike-smell",
+    "tier": "medium",
+    "prompt": "ทหารหน่วยสำรวจคนใดจมูกดีจนดมกลิ่นไททันได้จากระยะไกล?",
+    "answer": "มิเกะ ซาคาริอัส",
+    "decoys": [
+      "ลีไว",
+      "ฮันจิ โซเอะ",
+      "นานาบะ"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Mike_Zacharias",
+    "evidence": "Mike had a remarkably good sense of smell, which allowed him to detect Titans from great distances."
+  },
+  {
+    "id": "hannes-death",
+    "tier": "medium",
+    "prompt": "ไททันที่เคยกินแม่ของเอเรน ฆ่าใครต่อหน้าเอเรนกับมิคาสะระหว่างศึกชิงตัวเอเรนคืน?",
+    "answer": "ฮันเนส",
+    "decoys": [
+      "เออร์วิน สมิธ",
+      "มิเกะ ซาคาริอัส",
+      "นานาบะ"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Abnormal",
+    "evidence": "Eren and Mikasa encounter the Smiling Titan after 5 years and witness it kill Hannes"
+  },
+  {
+    "id": "erwin-right-arm",
+    "tier": "medium",
+    "prompt": "ระหว่างบุกชิงตัวเอเรนคืน ใครเสียแขนขวาเพราะถูกไททันกัด?",
+    "answer": "เออร์วิน สมิธ",
+    "decoys": [
+      "ลีไว",
+      "ฮันจิ โซเอะ",
+      "แจน เคียร์ชไตน์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Erwin_Smith",
+    "evidence": "Erwin lost his right arm just below his shoulder as it was bitten off by a Titan."
+  },
+  {
+    "id": "nick-church",
+    "tier": "medium",
+    "prompt": "นิค ผู้สั่งห้ามไม่ให้แสงแดดส่องโดนไททันในกำแพง สังกัดกลุ่มใด?",
+    "answer": "ลัทธิกำแพง",
+    "decoys": [
+      "สารวัตรทหาร",
+      "กองทหารรักษาการณ์",
+      "หน่วยสำรวจ"
+    ],
+    "note": "ลัทธิที่บูชากำแพงว่าศักดิ์สิทธิ์ และรู้ความลับที่ปิดไว้จากประชาชน",
+    "source": "https://attackontitan.fandom.com/wiki/Nick",
+    "evidence": "was a high standing, devoted member of the Church of the Walls, a religion that worships the Walls and considers them to be holy."
+  },
+  {
+    "id": "nile-commander",
+    "tier": "medium",
+    "prompt": "ใครเป็นผู้บัญชาการสารวัตรทหาร?",
+    "answer": "ไนล์ ด็อก",
+    "decoys": [
+      "ดอท พิกซิส",
+      "เออร์วิน สมิธ",
+      "คีธ ซาดีส์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Nile_Dok",
+    "evidence": "was the former commander (師団長 Shidanchō?) of the Military Police Brigade"
+  },
+  {
+    "id": "zackly-trial",
+    "tier": "medium",
+    "prompt": "ในศาลทหาร ใครประกาศว่าอำนาจตัดสินชะตาของเอเรนอยู่ที่ตนแต่เพียงผู้เดียว?",
+    "answer": "ดาริอุส แซกเลย์",
+    "decoys": [
+      "ไนล์ ด็อก",
+      "เออร์วิน สมิธ",
+      "ดอท พิกซิส"
+    ],
+    "note": "แซกเลย์เป็นผู้บัญชาการสูงสุดของทั้งสามเหล่าทัพ",
+    "source": "https://attackontitan.fandom.com/wiki/Darius_Zackly",
+    "evidence": "announces that the sole right of judgment rests with himself"
+  },
+  {
+    "id": "erwin-scouting-formation",
+    "tier": "medium",
+    "prompt": "ใครคิดค้นการจัดขบวนสอดแนมระยะไกลของหน่วยสำรวจ?",
+    "answer": "เออร์วิน สมิธ",
+    "decoys": [
+      "ฮันจิ โซเอะ",
+      "ลีไว",
+      "คีธ ซาดีส์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Erwin_Smith",
+    "evidence": "During Erwin's career he developed the Long-Distance Enemy Scouting Formation"
+  },
+  {
+    "id": "mikasa-rear-guard",
+    "tier": "medium",
+    "prompt": "ในศึกเขตทรอสต์ ทหารฝึกหัดคนใดถูกส่งไปอยู่กับหน่วยหัวกะทิแนวหลัง ขณะที่เพื่อนคนอื่นอยู่แนวกลาง?",
+    "answer": "มิคาสะ แอคเคอร์แมน",
+    "decoys": [
+      "แอนนี่ เลออนฮาร์ท",
+      "ไรเนอร์ เบราน์",
+      "แจน เคียร์ชไตน์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Garrison",
+    "evidence": "The trainees, with the exception of Mikasa Ackerman, were allocated to the middle guard squads"
+  },
+  {
+    "id": "annie-teaches-eren",
+    "tier": "medium",
+    "prompt": "ช่วงฝึก ใครสอนวิชาต่อสู้มือเปล่าแบบเฉพาะตัวให้เอเรน?",
+    "answer": "แอนนี่ เลออนฮาร์ท",
+    "decoys": [
+      "มิคาสะ แอคเคอร์แมน",
+      "แจน เคียร์ชไตน์",
+      "คอนนี่ สปริงเกอร์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Annie_Leonhart",
+    "evidence": "She trains him in her unique fighting style"
+  },
+  {
+    "id": "nanaba-not-squad-levi",
+    "tier": "medium",
+    "prompt": "ใครไม่ได้เป็นสมาชิกหน่วยปฏิบัติการพิเศษชุดแรกของลีไว?",
+    "answer": "นานาบะ",
+    "decoys": [
+      "เพตรา รัล",
+      "โอลูโอ บอซาโด",
+      "กุนเธอร์ ชูลซ์"
+    ],
+    "note": "นานาบะอยู่หน่วยของมิเกะ",
+    "source": "https://attackontitan.fandom.com/wiki/Nanaba",
+    "evidence": "was a veteran member of the Survey Corps in Squad Mike."
+  },
+  {
+    "id": "utgard-shelter",
+    "tier": "medium",
+    "prompt": "ทหารใหม่ที่ไม่มีอุปกรณ์และทหารหน่วยของมิเกะ เข้าไปพักที่ใดหลังตามหารอยรั่วของกำแพงไม่พบ?",
+    "answer": "ปราสาทอุทการ์ด",
+    "decoys": [
+      "ป่าต้นไม้ยักษ์",
+      "เขตเออร์มิช",
+      "เขตทรอสต์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Utgard_Castle_(Chapter)",
+    "evidence": "Nanaba and Gelgar's squads have not found any breaches in the Wall and after the search they take shelter in Utgard Castle."
+  },
+  {
+    "id": "pixis-southern-territory",
+    "tier": "medium",
+    "prompt": "ใครเป็นผู้บัญชาการสูงสุดของกองทหารรักษาการณ์ในดินแดนทางใต้ ซึ่งรวมถึงเขตทรอสต์?",
+    "answer": "ดอท พิกซิส",
+    "decoys": [
+      "ไนล์ ด็อก",
+      "เออร์วิน สมิธ",
+      "คีธ ซาดีส์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Dot_Pixis",
+    "evidence": "was the Garrison's former Chief Official of the Southern Territories"
+  },
+  {
+    "id": "titans-sunlight",
+    "tier": "medium",
+    "prompt": "จากการทดลองกับไททันที่จับได้ ไททันได้พลังงานหลักมาจากอะไร?",
+    "answer": "แสงอาทิตย์",
+    "decoys": [
+      "เนื้อมนุษย์",
+      "น้ำ",
+      "แสงจันทร์"
+    ],
+    "note": "เมื่อขาดแสงแดด ไททันจะเฉื่อยและหยุดเคลื่อนไหว",
+    "source": "https://attackontitan.fandom.com/wiki/Titan",
+    "evidence": "Titans drew their primary source of energy from the sun, as they became inactive when deprived of sunlight."
+  },
+  {
+    "id": "reiss-royal-bloodline",
+    "tier": "medium",
+    "prompt": "ตระกูลใดคือสายเลือดราชวงศ์ที่แท้จริงภายในกำแพง?",
+    "answer": "ตระกูลไรซ์",
+    "decoys": [
+      "ตระกูลแอคเคอร์แมน",
+      "ตระกูลรีฟส์",
+      "ตระกูลอาซุมาบิโตะ"
+    ],
+    "note": "ความลับนี้รั่วออกมาระหว่างการสอบสวนสารวัตรทหารฝ่ายใน",
+    "source": "https://attackontitan.fandom.com/wiki/Pain_(Chapter)",
+    "evidence": "the Reiss family is the true royal bloodline"
+  },
+  {
+    "id": "kenny-raised-levi",
+    "tier": "medium",
+    "prompt": "ใครรับลีไวมาเลี้ยงและสอนวิธีเอาตัวรอดในเมืองใต้ดินให้ตั้งแต่เด็ก?",
+    "answer": "เคนนี แอคเคอร์แมน",
+    "decoys": [
+      "ฟาร์ลัน เชิร์ช",
+      "อุริ ไรซ์",
+      "เออร์วิน สมิธ"
+    ],
+    "note": "เคนนีเป็นพี่ชายของคูเชล แม่ของลีไว จึงเป็นลุงแท้ ๆ ของเขา",
+    "source": "https://attackontitan.fandom.com/wiki/Kenny_Ackerman",
+    "evidence": "He was the maternal uncle of Levi Ackerman and had taught the latter as a child on how to survive the Underground."
+  },
+  {
+    "id": "frieda-erased-memories",
+    "tier": "medium",
+    "prompt": "หญิงสาวผมดำที่สอนฮิสทอเรียอ่านเขียนตอนเด็ก แล้วลบความทรงจำเรื่องตัวเองออกจากฮิสทอเรีย คือใคร?",
+    "answer": "ฟรีดา ไรซ์",
+    "decoys": [
+      "ยมีร์",
+      "ไดนา ฟริทส์",
+      "คูเชล แอคเคอร์แมน"
+    ],
+    "note": "ฟรีดาเป็นพี่สาวต่างมารดาของฮิสทอเรีย",
+    "source": "https://attackontitan.fandom.com/wiki/Chains",
+    "evidence": "she also erased Historia's memories of her to possibly protect her"
+  },
+  {
+    "id": "eren-ate-grisha",
+    "tier": "medium",
+    "prompt": "คืนที่วอลล์มาเรียแตก เอเรนถูกฉีดเซรุ่มจนกลายเป็นไททันครั้งแรกในป่า แล้วกินใครเข้าไป?",
+    "answer": "กริชา เยเกอร์",
+    "decoys": [
+      "ฮันเนส",
+      "คีธ ซาดีส์",
+      "ฟรีดา ไรซ์"
+    ],
+    "note": "ความทรงจำนี้ผุดขึ้นเมื่อร็อดกับฮิสทอเรียแตะหลังเอเรนในถ้ำใต้โบสถ์",
+    "source": "https://attackontitan.fandom.com/wiki/Sin_(Chapter)",
+    "evidence": "Eren had eaten his own father"
+  },
+  {
+    "id": "historia-kills-rod",
+    "tier": "medium",
+    "prompt": "ใครเป็นผู้ฟันชิ้นท้ายทอยของไททันร็อด ไรซ์ จนเขาตาย?",
+    "answer": "ฮิสทอเรีย ไรซ์",
+    "decoys": [
+      "ลีไว",
+      "มิคาสะ แอคเคอร์แมน",
+      "เอเรน เยเกอร์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Ruler_of_the_Walls_(Chapter)",
+    "evidence": "Historia joins in the attack and cuts the right piece, killing Rod Reiss."
+  },
+  {
+    "id": "levi-serum-choice",
+    "tier": "medium",
+    "prompt": "หลังยุทธการที่ชิกันชินา ลีไวตัดสินใจใช้เซรุ่มไททันเพียงเข็มเดียวกับใคร?",
+    "answer": "อาร์มิน อาร์เลิร์ท",
+    "decoys": [
+      "เออร์วิน สมิธ",
+      "ซาช่า เบลาส์",
+      "ฮันจิ โซเอะ"
+    ],
+    "note": "เซรุ่มนี้เคนนีมอบให้ลีไวก่อนสิ้นใจ",
+    "source": "https://attackontitan.fandom.com/wiki/Titan_injection",
+    "evidence": "Ultimately, Levi chooses to save Armin with the injection"
+  },
+  {
+    "id": "hange-new-commander",
+    "tier": "medium",
+    "prompt": "หลังยุทธการยึดวอลล์มาเรียคืน ใครได้เป็นผู้บัญชาการหน่วยสำรวจคนใหม่?",
+    "answer": "ฮันจิ โซเอะ",
+    "decoys": [
+      "ลีไว",
+      "คีธ ซาดีส์",
+      "มิเกะ ซาคาริอัส"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/The_Basement_(Chapter)",
+    "evidence": "having to succeed Erwin as commander of the Survey Corps"
+  },
+  {
+    "id": "thunder-spear-origin",
+    "tier": "medium",
+    "prompt": "อาวุธใหม่ของหน่วยสำรวจที่สร้างจากบันทึกวิจัยซึ่งสารวัตรทหารบางคนแอบเก็บไว้ และใช้ระเบิดเกราะของไททันเกราะ คืออะไร?",
+    "answer": "หอกสายฟ้า",
+    "decoys": [
+      "อุปกรณ์เคลื่อนย้ายสามมิติต่อต้านบุคคล",
+      "เพชฌฆาตจากนรก",
+      "อุปกรณ์เคลื่อนย้ายสามมิติ"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Thunder_Spear",
+    "evidence": "The Thunder Spears are based on research records that had been preserved in secret by some inside the Military Police Brigade, despite their orders to wipe out any sign of technological innovation."
+  },
+  {
+    "id": "floch-erwin-serum",
+    "tier": "medium",
+    "prompt": "ทหารใหม่ผู้รอดชีวิตจากการบุกตามเออร์วิน ซึ่งยืนกรานว่าควรใช้เซรุ่มชุบชีวิตเออร์วิน คือใคร?",
+    "answer": "ฟล็อก ฟอร์สเตอร์",
+    "decoys": [
+      "มาร์โลว์ ฟรอยเดนเบิร์ก",
+      "แจน เคียร์ชไตน์",
+      "คอนนี่ สปริงเกอร์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Midnight_Sun_(Chapter)",
+    "evidence": "Floch, the surviving recruit, believes that Erwin deserves the second chance."
+  },
+  {
+    "id": "cart-titan-shiganshina",
+    "tier": "medium",
+    "prompt": "ไททันสี่ขาที่คอยขนเสบียงให้ซีค และพาซีคหนีไปได้ในยุทธการที่ชิกันชินา คือไททันใด?",
+    "answer": "ไททันเกวียน",
+    "decoys": [
+      "ไททันกราม",
+      "ไททันค้อนสงคราม",
+      "ไททันเพศหญิง"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Cart_Titan",
+    "evidence": "The Cart Titan rescues Zeke during the battle of Shiganshina District"
+  },
+  {
+    "id": "dina-ate-carla",
+    "tier": "medium",
+    "prompt": "ไททันที่กินคาร์ลา เยเกอร์ แม่ของเอเรน แท้จริงคือใคร?",
+    "answer": "ไดนา ฟริทส์",
+    "decoys": [
+      "ฟรีดา ไรซ์",
+      "ยมีร์",
+      "เฟย์ เยเกอร์"
+    ],
+    "note": "เอเรนรู้เรื่องนี้จากความทรงจำของกริชาหลังอ่านสมุดในห้องใต้ดิน",
+    "source": "https://attackontitan.fandom.com/wiki/Borderline",
+    "evidence": "However, he realizes that this dream is in fact his father's memories, and that the Titan who ate his mother was Dina all along."
+  },
+  {
+    "id": "owl-identity",
+    "tier": "medium",
+    "prompt": "สายลับในรัฐบาลมาร์เลย์ที่ใช้ชื่อรหัสว่า \"นกฮูก\" แท้จริงคือใคร?",
+    "answer": "เอเรน ครูเกอร์",
+    "decoys": [
+      "กรอส",
+      "ไกรซ์",
+      "ทอม เซเวอร์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/The_Attack_Titan",
+    "evidence": "The Owl formally introduced himself to Grisha as Eren Kruger, an Eldian and inheritor of one of the Nine Titans."
+  },
+  {
+    "id": "grisha-attack-titan",
+    "tier": "medium",
+    "prompt": "ไททันที่กริชารับช่วงต่อจากนกฮูกบนกำแพงชายแดน ชื่อว่าอะไร?",
+    "answer": "ไททันจู่โจม",
+    "decoys": [
+      "ไททันเกราะ",
+      "ไททันสัตว์ป่า",
+      "ไททันกราม"
+    ],
+    "note": "นกฮูกบอกว่าเป็นไททันที่มุ่งไปข้างหน้าเสมอเพื่อแสวงหาอิสรภาพ",
+    "source": "https://attackontitan.fandom.com/wiki/The_Attack_Titan",
+    "evidence": "which Kruger revealed is named the \"Attack Titan.\""
+  },
+  {
+    "id": "zeke-exposes-parents",
+    "tier": "medium",
+    "prompt": "ใครเป็นผู้นำแผนการของกริชาไปแจ้งทางการมาร์เลย์ จนกริชาถูกจับ?",
+    "answer": "ซีค เยเกอร์",
+    "decoys": [
+      "เอเรน ครูเกอร์",
+      "กรอส",
+      "ไกรซ์"
+    ],
+    "note": "ซีคทำเช่นนั้นตั้งแต่ยังเป็นเด็กในโครงการคัดเลือกนักรบ",
+    "source": "https://attackontitan.fandom.com/wiki/That_Day_(Chapter_86)",
+    "evidence": "However, when Zeke turned seven, he handed his parents and the Eldian Restorationists over to the Marleyans, who sent them all to Paradis Island to wander outside the Walls as Pure Titans."
+  },
+  {
+    "id": "keith-belt-sabotage",
+    "tier": "medium",
+    "prompt": "ใครแอบทำให้ขอเกี่ยวเข็มขัดอุปกรณ์เคลื่อนย้ายสามมิติของเอเรนชำรุดในการทดสอบทรงตัวสมัยฝึก?",
+    "answer": "คีธ ซาดีส์",
+    "decoys": [
+      "ไรเนอร์ เบราน์",
+      "แจน เคียร์ชไตน์",
+      "แอนนี่ เลออนฮาร์ท"
+    ],
+    "note": "เขาหวังให้เอเรนสอบตกและไม่ต้องออกไปตายนอกกำแพง",
+    "source": "https://attackontitan.fandom.com/wiki/Bystander_(Chapter)",
+    "evidence": "Keith decided to sabotage his balancing test by breaking the fittings of his vertical maneuvering equipment belt"
+  },
+  {
+    "id": "historia-punches-levi",
+    "tier": "medium",
+    "prompt": "ฮิสทอเรียกับเพื่อน ๆ ตามหาใคร เพื่อให้ฮิสทอเรียต่อยแล้วท้าให้เขาต่อยคืน?",
+    "answer": "ลีไว",
+    "decoys": [
+      "เอเรน เยเกอร์",
+      "แจน เคียร์ชไตน์",
+      "เออร์วิน สมิธ"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Friends_(Chapter)",
+    "evidence": "The group finds Levi leaving a room and Historia punches him in the shoulder."
+  },
+  {
+    "id": "levi-beast-ambush",
+    "tier": "medium",
+    "prompt": "ขณะที่เออร์วินนำทหารใหม่บุกตรงเข้าหาไททันสัตว์ป่าเพื่อเป็นเหยื่อล่อ ใครอ้อมไปจู่โจมซีคถึงตัว?",
+    "answer": "ลีไว",
+    "decoys": [
+      "มิคาสะ แอคเคอร์แมน",
+      "ฮันจิ โซเอะ",
+      "มาร์โลว์ ฟรอยเดนเบิร์ก"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/The_Nameless_Soldiers",
+    "evidence": "Levi advances his way to the Beast Titan's position, slaughtering mindless Titans as he goes"
+  },
+  {
+    "id": "ackerman-king-guards",
+    "tier": "medium",
+    "prompt": "ตระกูลใดเคยเป็นสายเลือดนักรบผู้ปกป้องกษัตริย์แห่งเอลเดีย ก่อนถูกกดขี่จนเกือบสูญสิ้น?",
+    "answer": "ตระกูลแอคเคอร์แมน",
+    "decoys": [
+      "ตระกูลไรซ์",
+      "ตระกูลไทเบอร์",
+      "ตระกูลอาซุมาบิโตะ"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Ackerman_clan",
+    "evidence": "Traditionally, they were a bloodline of warriors that protected Eldia's king, but were persecuted to the brink of extinction after refusing to follow Karl Fritz's ideology."
+  },
+  {
+    "id": "grisha-steals-founding",
+    "tier": "medium",
+    "prompt": "ในคืนที่วอลล์มาเรียแตก กริชาบุกเข้าไปในโบสถ์แห่งหนึ่ง แล้วชิงพลังไททันใดมา?",
+    "answer": "ไททันบรรพบุรุษ",
+    "decoys": [
+      "ไททันจู่โจม",
+      "ไททันเกราะ",
+      "ไททันกำแพง"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Founding_Titan",
+    "evidence": "their royal presence brings out the memories of his father, Grisha, taking the Founding Titan from Frieda five years before."
+  },
+  {
+    "id": "eren-cuts-bertolt",
+    "tier": "medium",
+    "prompt": "ใครฟันผู้ถือครองออกจากท้ายทอยไททันยักษ์มหึมา หลังอาร์มินยอมให้ไอน้ำเผาเพื่อถ่วงเวลา?",
+    "answer": "เอเรน เยเกอร์",
+    "decoys": [
+      "มิคาสะ แอคเคอร์แมน",
+      "ลีไว",
+      "แจน เคียร์ชไตน์"
+    ],
+    "note": "ไททันของเอเรนที่ล้มอยู่เป็นเพียงเปลือกที่ทำให้แข็งไว้หลอกแบร์โทลดท์",
+    "source": "https://attackontitan.fandom.com/wiki/Hero_(Chapter)",
+    "evidence": "As Eren ferociously cuts him out of his Titan's nape, Bertolt realizes that Armin's strategy had been to distract him while Eren flanked him and attacked his exposed nape."
+  },
+  {
+    "id": "grisha-joins-group",
+    "tier": "medium",
+    "prompt": "กลุ่มใต้ดินในเขตกักกันที่กริชาเข้าร่วมตอนหนุ่ม เพื่อฟื้นฟูชาติเอลเดีย ชื่อว่าอะไร?",
+    "answer": "กลุ่มฟื้นฟูเอลเดีย",
+    "decoys": [
+      "กลุ่มเยเกอริสต์",
+      "กลุ่มอาสาสมัครต่อต้านมาร์เลย์",
+      "หน่วยนักรบ"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/That_Day_(Chapter_86)",
+    "evidence": "When Grisha was eighteen, he learned of his sister's fate and joined the Eldian Restorationists, who desired to retrieve the Founding Titan and restore their nation."
+  },
+  {
+    "id": "corps-reach-ocean",
+    "tier": "medium",
+    "prompt": "เมื่อหน่วยสำรวจออกนอกวอลล์มาเรียได้อีกครั้ง พวกเขาไปถึงสิ่งใดที่อาร์มินเฝ้าฝันมาตลอด?",
+    "answer": "ทะเล",
+    "decoys": [
+      "น้ำเพลิง",
+      "แผ่นดินน้ำแข็ง",
+      "ทุ่งทรายหิมะ"
+    ],
+    "note": "ทั้งสี่อย่างคือสิ่งที่อาร์มินเคยเล่าว่าอยู่นอกกำแพง แต่ครั้งนี้พวกเขาได้เห็นเพียงทะเล",
+    "source": "https://attackontitan.fandom.com/wiki/To_the_Other_Side_of_the_Wall",
+    "evidence": "The Corps arrives at the site of the Eldians' transformations and the ocean in short order."
+  },
+  {
+    "id": "armin-saves-jean",
+    "tier": "medium",
+    "prompt": "ในเขตสโตเฮส ใครยิงสารวัตรทหารบนรถม้าเพื่อช่วยชีวิตแจนที่ลังเลจะลงมือ?",
+    "answer": "อาร์มิน อาร์เลิร์ท",
+    "decoys": [
+      "มิคาสะ แอคเคอร์แมน",
+      "ลีไว",
+      "ซาช่า เบลาส์"
+    ],
+    "note": "นับเป็นการฆ่าคนครั้งแรกของอาร์มิน",
+    "source": "https://attackontitan.fandom.com/wiki/Soul_of_a_Heretic",
+    "evidence": "Armin had saved Jean's life by shooting one of the Military Policeman on the carriage in Stohess."
+  },
+  {
+    "id": "pieck-cart-titan",
+    "tier": "medium",
+    "prompt": "พีก ฟิงเกอร์ เป็นผู้ถือครองไททันตัวใด?",
+    "answer": "ไททันเกวียน",
+    "decoys": [
+      "ไททันกราม",
+      "ไททันเพศหญิง",
+      "ไททันสัตว์ป่า"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Battle_of_Heaven_and_Earth",
+    "evidence": "Pieck Finger, the holder of the Cart Titan"
+  },
+  {
+    "id": "paths-world",
+    "tier": "medium",
+    "prompt": "โลกที่มีผืนดินขาวโพลนและเส้นแสงพาดผ่านท้องฟ้า ซึ่งเชื่อมชาวเอลเดียทุกคนเข้าด้วยกัน เรียกว่าอะไร?",
+    "answer": "สายธาร",
+    "decoys": [
+      "ห้องใต้ดิน",
+      "เมืองใต้ดิน",
+      "ปราสาทอุทการ์ด"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Path",
+    "evidence": "There, white soil covers the ground and paths manifest as trails of light in the sky, similar in appearance to an aurora."
+  },
+  {
+    "id": "falco-jaw-from-porco",
+    "tier": "medium",
+    "prompt": "ใครได้ไททันกรามต่อจากพอร์โก กัลเลียต?",
+    "answer": "ฟัลโก ไกรซ์",
+    "decoys": [
+      "กาบิ เบราน์",
+      "คอลท์ ไกรซ์",
+      "อูโด"
+    ],
+    "note": "ฟัลโกในร่างไททันไร้สติกินพอร์โกเข้าไปโดยไม่ได้ตั้งใจ",
+    "source": "https://attackontitan.fandom.com/wiki/Nine_Titans",
+    "evidence": "Falco gained the power of the Jaw Titan by inadvertently eating the previous holder, Porco Galliard."
+  },
+  {
+    "id": "marley-mid-east-war",
+    "tier": "medium",
+    "prompt": "ตอนต้นภาคมาร์เลย์ กองทัพมาร์เลย์ทำศึกชิงป้อมสลาวากับฝ่ายใด?",
+    "answer": "กองกำลังพันธมิตรตะวันออกกลาง",
+    "decoys": [
+      "ฮิซึรุ",
+      "พันธมิตรโลก",
+      "กลุ่มอาสาสมัครต่อต้านมาร์เลย์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/The_Other_Side_of_the_Ocean",
+    "evidence": "the Warriors of Marley besiege Fort Slava of the Mid-East Allied Forces"
+  },
+  {
+    "id": "willy-declares-war",
+    "tier": "medium",
+    "prompt": "ในงานเทศกาลที่ลิเบริโอ ใครขึ้นเวทีประกาศสงครามกับเกาะพาราดีส์?",
+    "answer": "วิลลี่ ไทเบอร์",
+    "decoys": [
+      "ธีโอ มากัธ",
+      "ซีค เยเกอร์",
+      "ลาร่า ไทเบอร์"
+    ],
+    "note": "เขาจงใจขึ้นเวทีเป็นเหยื่อล่อให้ฝ่ายพาราดีส์บุกเข้ามา",
+    "source": "https://attackontitan.fandom.com/wiki/Willy_Tybur",
+    "evidence": "Willy declares war on Paradis Island as the Attack Titan bursts out from the building behind him."
+  },
+  {
+    "id": "gabi-shoots-sasha",
+    "tier": "medium",
+    "prompt": "ใครยิงซาช่า เบลาส์ เสียชีวิตบนเรือเหาะหลังการบุกลิเบริโอ?",
+    "answer": "กาบิ เบราน์",
+    "decoys": [
+      "ฟัลโก ไกรซ์",
+      "พอร์โก กัลเลียต",
+      "ธีโอ มากัธ"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Assassin's_Bullet_(Chapter)",
+    "evidence": "Gabi rolls inside the airship and fires at the celebrating soldiers, hitting Sasha in the chest."
+  },
+  {
+    "id": "mikasa-kills-eren",
+    "tier": "medium",
+    "prompt": "ใครเป็นผู้ปลิดชีพเอเรน เยเกอร์ ในตอนจบ?",
+    "answer": "มิคาสะ แอคเคอร์แมน",
+    "decoys": [
+      "อาร์มิน อาร์เลิร์ท",
+      "ลีไว",
+      "ไรเนอร์ เบราน์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Battle_of_Heaven_and_Earth",
+    "evidence": "Once Eren Yeager is killed by Mikasa Ackerman, Ymir Fritz is freed and the Power of the Titans disappears."
+  },
+  {
+    "id": "levi-kills-zeke",
+    "tier": "medium",
+    "prompt": "ในศึกสวรรค์และปฐพี ใครเป็นผู้ตัดหัวซีค เยเกอร์?",
+    "answer": "ลีไว",
+    "decoys": [
+      "มิคาสะ แอคเคอร์แมน",
+      "อาร์มิน อาร์เลิร์ท",
+      "แจน เคียร์ชไตน์"
+    ],
+    "note": "ซีคออกมาจากร่างไททันบรรพบุรุษแล้วเรียกหาลีไวก่อนถูกตัดหัว",
+    "source": "https://attackontitan.fandom.com/wiki/Battle_of_Heaven_and_Earth",
+    "evidence": "Levi flies over and swiftly decapitates him before returning back to the Jaw Titan."
+  },
+  {
+    "id": "armin-survey-commander",
+    "tier": "medium",
+    "prompt": "เมื่อไททันกำแพงบุกถึงท่าเรือ ใครได้รับแต่งตั้งเป็นผู้บัญชาการหน่วยสำรวจคนใหม่?",
+    "answer": "อาร์มิน อาร์เลิร์ท",
+    "decoys": [
+      "แจน เคียร์ชไตน์",
+      "ลีไว",
+      "มิคาสะ แอคเคอร์แมน"
+    ],
+    "note": "ฮันจิต้านไททันกำแพงไว้จนเสียชีวิต",
+    "source": "https://attackontitan.fandom.com/wiki/Battle_of_Heaven_and_Earth",
+    "evidence": "They then appointed Armin as their successor and the newest Commander of the Survey Corps."
+  },
+  {
+    "id": "kiyomi-hizuru",
+    "tier": "medium",
+    "prompt": "คิโยมิ ทูตผู้เป็นพันธมิตรของชาวเอลเดียบนเกาะพาราดีส์ มาจากประเทศใด?",
+    "answer": "ฮิซึรุ",
+    "decoys": [
+      "มาร์เลย์",
+      "เอลเดีย",
+      "กองกำลังพันธมิตรตะวันออกกลาง"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Kiyomi_Azumabito",
+    "evidence": "is an ambassador of Hizuru and an ally to the Eldians on Paradis Island"
+  },
+  {
+    "id": "mikasa-azumabito",
+    "tier": "medium",
+    "prompt": "มิคาสะ แอคเคอร์แมน เป็นญาติกับตระกูลใด ซึ่งสืบเชื้อสายมาจากตระกูลโชกุนของต่างแดน?",
+    "answer": "ตระกูลอาซุมาบิโตะ",
+    "decoys": [
+      "ตระกูลไทเบอร์",
+      "ตระกูลไรซ์",
+      "ราชวงศ์ฟริทส์"
+    ],
+    "note": "คิโยมิ อาซุมาบิโตะ เป็นญาติของเธอ",
+    "source": "https://attackontitan.fandom.com/wiki/Mikasa_Ackerman",
+    "evidence": "She is the last descendant of the Shogun clan that stayed on Paradis Island, thereby related to the Azumabito family"
+  },
+  {
+    "id": "floch-yeagerist-leader",
+    "tier": "medium",
+    "prompt": "ใครเป็นผู้นำตัวจริงของกลุ่มเยเกอริสต์ โดยมีเอเรนเป็นผู้นำเชิงสัญลักษณ์?",
+    "answer": "ฟล็อก ฟอร์สเตอร์",
+    "decoys": [
+      "เยเลน่า",
+      "คีธ ซาดีส์",
+      "แจน เคียร์ชไตน์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Yeagerists",
+    "evidence": "the then group's leader Floch Forster proposed to the Anti-Marleyan Volunteers"
+  },
+  {
+    "id": "yelena-volunteers-leader",
+    "tier": "medium",
+    "prompt": "ใครเป็นผู้นำตัวจริงของกลุ่มอาสาสมัครต่อต้านมาร์เลย์ โดยมีซีคเป็นผู้นำเชิงสัญลักษณ์?",
+    "answer": "เยเลน่า",
+    "decoys": [
+      "โอนยังคอปฟ์",
+      "ธีโอ มากัธ",
+      "พีก ฟิงเกอร์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Anti-Marleyan_Volunteers",
+    "evidence": "Yelena (de-facto leader)"
+  },
+  {
+    "id": "rumbling-name",
+    "tier": "medium",
+    "prompt": "เหตุการณ์ที่ไททันกำแพงนับไม่ถ้วนเดินเหยียบย่ำโลกภายนอก เรียกว่าอะไร?",
+    "answer": "พสุธากัมปนาท",
+    "decoys": [
+      "สงครามไททันครั้งใหญ่",
+      "การบุกลิเบริโอ",
+      "ยุทธการยึดวอลล์มาเรียคืน"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Rumbling",
+    "evidence": "was a cataclysmic event involving Karl Fritz's Wall Titans marching across the earth, destroying all life upon it."
+  },
+  {
+    "id": "zeke-euthanasia-plan",
+    "tier": "medium",
+    "prompt": "แผนของซีคที่จะใช้พลังไททันบรรพบุรุษทำให้ชาวเอลเดียทั้งหมดมีลูกไม่ได้ เรียกว่าอะไร?",
+    "answer": "แผนการุณยฆาต",
+    "decoys": [
+      "พสุธากัมปนาท",
+      "ปฏิบัติการเกาะพาราดีส์",
+      "ยุทธการยึดวอลล์มาเรียคืน"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Above_and_Below_(Chapter)",
+    "evidence": "Yelena fills in the captured Survey Corps soldiers on the details of Zeke Yeager's euthanasia plan for the Subjects of Ymir."
+  },
+  {
+    "id": "reiner-liberio-basement",
+    "tier": "medium",
+    "prompt": "ระหว่างงานเทศกาลที่ลิเบริโอ เอเรนที่ปลอมตัวอยู่นั่งคุยกับใครในห้องใต้ถุนอาคาร ก่อนจะแปลงร่าง?",
+    "answer": "ไรเนอร์ เบราน์",
+    "decoys": [
+      "พอร์โก กัลเลียต",
+      "ซีค เยเกอร์",
+      "พีก ฟิงเกอร์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Good_to_See",
+    "evidence": "Reiner recognizes Kruger as Eren Yeager in disguise, who says that he is glad to see Reiner has made it home."
+  },
+  {
+    "id": "gabi-armored-candidate",
+    "tier": "medium",
+    "prompt": "กาบิ เบราน์ คือผู้สมัครนักรบที่มีแววจะได้สืบทอดไททันตัวใด?",
+    "answer": "ไททันเกราะ",
+    "decoys": [
+      "ไททันกราม",
+      "ไททันเกวียน",
+      "ไททันสัตว์ป่า"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Gabi_Braun",
+    "evidence": "that is likely to inherit the Armored Titan power"
+  },
+  {
+    "id": "eren-zeke-contact",
+    "tier": "medium",
+    "prompt": "เอเรนต้องสัมผัสตัวใครจึงใช้พลังของไททันบรรพบุรุษได้เต็มที่?",
+    "answer": "ซีค เยเกอร์",
+    "decoys": [
+      "ไรเนอร์ เบราน์",
+      "พีก ฟิงเกอร์",
+      "ลาร่า ไทเบอร์"
+    ],
+    "note": "ซีคมีสายเลือดราชวงศ์จากไดนา ฟริทส์ ผู้เป็นแม่",
+    "source": "https://attackontitan.fandom.com/wiki/Nine_Titans",
+    "evidence": "After coming into contact with his half-brother Zeke, Eren was able to obtain the full capabilities of the Founding Titan"
+  },
+  {
+    "id": "attack-titan-memories",
+    "tier": "medium",
+    "prompt": "ไททันตัวใดรับความทรงจำได้ทั้งจากผู้ถือครองในอดีตและในอนาคต?",
+    "answer": "ไททันจู่โจม",
+    "decoys": [
+      "ไททันบรรพบุรุษ",
+      "ไททันค้อนสงคราม",
+      "ไททันเพศหญิง"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Nine_Titans",
+    "evidence": "could receive memories from both past and future inheritors of the Titan"
+  },
+  {
+    "id": "jaw-swiftest",
+    "tier": "medium",
+    "prompt": "ไททันตัวใดว่องไวที่สุดในบรรดาไททันสติปัญญา?",
+    "answer": "ไททันกราม",
+    "decoys": [
+      "ไททันเพศหญิง",
+      "ไททันเกราะ",
+      "ไททันยักษ์มหึมา"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Nine_Titans",
+    "evidence": "was the swiftest of the Nine Titans and had sharp, hardened teeth and claws"
+  },
+  {
+    "id": "armin-liberio-harbor",
+    "tier": "medium",
+    "prompt": "ในการบุกลิเบริโอ ใครแปลงร่างจากเรือจนท่าเรือและกองเรือรบของมาร์เลย์พังพินาศ?",
+    "answer": "อาร์มิน อาร์เลิร์ท",
+    "decoys": [
+      "เอเรน เยเกอร์",
+      "ซีค เยเกอร์",
+      "ไรเนอร์ เบราน์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Assault_(Chapter)",
+    "evidence": "Marleyan battleships approaching the harbor are destroyed when Armin transforms into the Colossus Titan from a boat nearby."
+  },
+  {
+    "id": "annie-crystal-freed",
+    "tier": "medium",
+    "prompt": "เมื่อกำแพงทั้งสามพังลงและไททันกำแพงออกมา ใครหลุดออกจากผลึกที่ขังตัวเองไว้?",
+    "answer": "แอนนี่ เลออนฮาร์ท",
+    "decoys": [
+      "ยมีร์",
+      "ไรเนอร์ เบราน์",
+      "ฮิสทอเรีย ไรซ์"
+    ],
+    "note": "ไททันบรรพบุรุษคลายการทำให้แข็งไปพร้อมกับกำแพง",
+    "source": "https://attackontitan.fandom.com/wiki/Thaw_(Chapter)",
+    "evidence": "Armin realizes that this means Annie Leonhart is now free as well."
+  },
+  {
+    "id": "global-alliance",
+    "tier": "medium",
+    "prompt": "หลังการบุกลิเบริโอ ชาติต่าง ๆ รวมกำลังทหารกันเพื่อกวาดล้างชาวเอลเดียบนเกาะพาราดีส์ กองกำลังนี้เรียกว่าอะไร?",
+    "answer": "พันธมิตรโลก",
+    "decoys": [
+      "กองกำลังพันธมิตรตะวันออกกลาง",
+      "กลุ่มอาสาสมัครต่อต้านมาร์เลย์",
+      "กองทัพมาร์เลย์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Global_Alliance",
+    "evidence": "and wiping out all Eldians of Paradis Island"
+  },
+  {
+    "id": "zeke-titan-forest",
+    "tier": "medium",
+    "prompt": "หลังกลับจากลิเบริโอ ซีคถูกควบคุมตัวไว้ที่ใด โดยมีลีไวเฝ้าอยู่?",
+    "answer": "ป่าต้นไม้ยักษ์",
+    "decoys": [
+      "เมืองใต้ดิน",
+      "ปราสาทอุทการ์ด",
+      "ห้องใต้ดิน"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Visitor",
+    "evidence": "Zeke is taken to a Forest of Giant Trees to be held captive."
+  },
+  {
+    "id": "magath-warrior-commander",
+    "tier": "medium",
+    "prompt": "ใครเป็นผู้บัญชาการหน่วยนักรบของมาร์เลย์?",
+    "answer": "ธีโอ มากัธ",
+    "decoys": [
+      "วิลลี่ ไทเบอร์",
+      "ทอม เซเวอร์",
+      "กริชา เยเกอร์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Willy_Tybur",
+    "evidence": "speak with the program's head, Theo Magath"
+  },
+  {
+    "id": "eren-armor-vial",
+    "tier": "hard",
+    "prompt": "เอเรนกัดขวดเซรุ่มที่ติดป้ายว่าอะไร จึงทำให้ร่างไททันแข็งจนค้ำถ้ำที่กำลังถล่มไว้ได้?",
+    "answer": "เกราะ เบราน์",
+    "decoys": [
+      "ไททันที่แข็งแกร่งที่สุด",
+      "ไททันธรรมดา",
+      "ไททันยักษ์มหึมา"
+    ],
+    "note": "ขวดนี้หล่นออกมาจากกระเป๋าของร็อด ไรซ์ และทำให้เอเรนใช้การทำให้แข็งได้เป็นครั้งแรก",
+    "source": "https://attackontitan.fandom.com/wiki/Titan_injection",
+    "evidence": "Eren bites into an injection vial labeled \"Armor,\" granting him the ability to harden his Titan."
+  },
+  {
+    "id": "karanes-57th-expedition",
+    "tier": "hard",
+    "prompt": "การสำรวจนอกกำแพงครั้งที่ 57 ของหน่วยสำรวจออกเดินทางจากเขตใด?",
+    "answer": "เขตคาราเนส",
+    "decoys": [
+      "เขตทรอสต์",
+      "เขตสโตเฮส",
+      "เขตเออร์มิช"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Karanes_District",
+    "evidence": "The Survey Corps launches the 57th expedition from Karanes as a trial for a future mission"
+  },
+  {
+    "id": "rico-yellow-flare",
+    "tier": "hard",
+    "prompt": "เมื่อเอเรนอุดรูกำแพงที่เขตทรอสต์สำเร็จ ริโคยิงพลุควันสีใดเป็นสัญญาณ?",
+    "answer": "สีเหลือง",
+    "decoys": [
+      "สีแดง",
+      "สีเขียว",
+      "สีดำ"
+    ],
+    "note": "ก่อนหน้านั้นริโคเคยยิงพลุสีแดงเมื่อแผนดูจะล้มเหลว",
+    "source": "https://attackontitan.fandom.com/wiki/Primitive_Desire",
+    "evidence": "Rico shoots a yellow flare, signifying mission success."
+  },
+  {
+    "id": "black-flare-abnormal",
+    "tier": "hard",
+    "prompt": "ในการจัดขบวนสอดแนมระยะไกล พลุควันสีใดบอกว่ามีไททันพิสดารบุกเข้ามา?",
+    "answer": "สีดำ",
+    "decoys": [
+      "สีแดง",
+      "สีเขียว",
+      "สีเหลือง"
+    ],
+    "note": "สีแดงแจ้งว่าพบไททัน สีเขียวบอกทิศทางใหม่",
+    "source": "https://attackontitan.fandom.com/wiki/Long-Distance_Enemy_Scouting_Formation",
+    "evidence": "he sees a black smoke signal and sees that an abnormal Titan is making its way towards the center of the formation"
+  },
+  {
+    "id": "kitz-weilman-cannon",
+    "tier": "hard",
+    "prompt": "ในศึกเขตทรอสต์ ใครสั่งยิงปืนใหญ่ใส่เอเรน มิคาสะ และอาร์มิน?",
+    "answer": "คิทซ์ ไวล์แมน",
+    "decoys": [
+      "ดอท พิกซิส",
+      "ริโค เบรสก้า",
+      "ฮันเนส"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Where's_the_Left_Arm%3F",
+    "evidence": "Eren hesitates and answers that he is human, but Weilman signals the cannons to open fire."
+  },
+  {
+    "id": "sasha-arrows",
+    "tier": "hard",
+    "prompt": "ซาช่าใช้อาวุธใดสู้ไททันเพื่อช่วยเด็กหญิงในหมู่บ้านแห่งหนึ่ง?",
+    "answer": "ธนู",
+    "decoys": [
+      "ดาบ",
+      "ปืนไรเฟิล",
+      "ขวาน"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/I'm_Home_(Chapter)",
+    "evidence": "She shoots arrows at the Titan, one landing in its eye and she then stabs her last arrow in its other eye."
+  },
+  {
+    "id": "female-titan-ring",
+    "tier": "hard",
+    "prompt": "ตอนถูกรุมจับในร่างคน ไททันเพศหญิงใช้อะไรทำร้ายตัวเองเพื่อกลายร่าง?",
+    "answer": "แหวน",
+    "decoys": [
+      "มีดสั้น",
+      "ใบดาบ",
+      "เศษแก้ว"
+    ],
+    "note": "แหวนของพ่อที่มีหนามซ่อนอยู่",
+    "source": "https://attackontitan.fandom.com/wiki/Armin_Arlert",
+    "evidence": "Annie succeeds in injuring herself using a barb hidden in her father's ring, allowing her to transform."
+  },
+  {
+    "id": "thomas-belt",
+    "tier": "hard",
+    "prompt": "ในการทดสอบทรงตัวซ้ำ ครูฝึกสั่งให้ใครสลับเข็มขัดกับเอเรน?",
+    "answer": "โทมัส วากเนอร์",
+    "decoys": [
+      "อาร์มิน อาร์เลิร์ท",
+      "ไรเนอร์ เบราน์",
+      "แจน เคียร์ชไตน์"
+    ],
+    "note": "เข็มขัดของเอเรนชำรุด พอสลับแล้วเขาก็ทรงตัวได้",
+    "source": "https://attackontitan.fandom.com/wiki/Necessity",
+    "evidence": "the instructor orders Thomas to switch belts with Eren"
+  },
+  {
+    "id": "jean-disguised-eren",
+    "tier": "hard",
+    "prompt": "ในแผนล่อจับไททันเพศหญิงในเมือง ใครปลอมตัวเป็นเอเรนในขบวนคุมตัว?",
+    "answer": "แจน เคียร์ชไตน์",
+    "decoys": [
+      "อาร์มิน อาร์เลิร์ท",
+      "คอนนี่ สปริงเกอร์",
+      "ไรเนอร์ เบราน์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Stohess_District",
+    "evidence": "When a convoy takes Jean Kirstein (who is disguised as Eren) to the Imperial Capital for judgment"
+  },
+  {
+    "id": "gunther-killed-first",
+    "tier": "hard",
+    "prompt": "สมาชิกหน่วยลีไวคนใดถูกทหารปริศนาฆ่า ก่อนที่ทหารคนนั้นจะกลายร่างเป็นไททัน?",
+    "answer": "กุนเธอร์ ชูลซ์",
+    "decoys": [
+      "เอลด์ จินน์",
+      "เพตรา รัล",
+      "โอลูโอ บอซาโด"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Choices_and_Consequences",
+    "evidence": "They see an unknown soldier that quickly kills Gunther and then, much to their horror, transforms into the Female Titan."
+  },
+  {
+    "id": "supply-depot-rescue",
+    "tier": "hard",
+    "prompt": "ตอนบุกห้องเสบียงที่กองบัญชาการทรอสต์ ใครช่วยซาช่ากับคอนนี่ที่ฟันจุดตายไททันพลาด?",
+    "answer": "มิคาสะ แอคเคอร์แมน กับ แอนนี่ เลออนฮาร์ท",
+    "decoys": [
+      "ไรเนอร์ เบราน์ กับ แบร์โทลดท์ ฮูเวอร์",
+      "แจน เคียร์ชไตน์ กับ มาร์โค บ็อดท์",
+      "เอเรน เยเกอร์ กับ อาร์มิน อาร์เลิร์ท"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/The_Beating_of_a_Heart_Can_Be_Heard",
+    "evidence": "Sasha and Connie, who were unable to reach the Titans' weak spot, were saved by Mikasa and Annie."
+  },
+  {
+    "id": "eren-teaspoon",
+    "tier": "hard",
+    "prompt": "ระหว่างอยู่กับหน่วยลีไว เอเรนเผลอกลายร่างเป็นแขนไททันขณะเอื้อมมือไปหยิบอะไร?",
+    "answer": "ช้อนชา",
+    "decoys": [
+      "กุญแจ",
+      "ถ้วยชา",
+      "ไม้กวาด"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Bite",
+    "evidence": "when Eren reaches out to pick up a dropped teaspoon, a Titan arm is suddenly and violently generated"
+  },
+  {
+    "id": "krista-brings-horses",
+    "tier": "hard",
+    "prompt": "หลังรอดจากไททันเพศหญิง ใครนำม้ามาให้อาร์มิน แจน และไรเนอร์?",
+    "answer": "คริสต้า เลนซ์",
+    "decoys": [
+      "ซาช่า เบลาส์",
+      "ยมีร์",
+      "คอนนี่ สปริงเกอร์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/The_Titan_Forest",
+    "evidence": "Finally Krista Lenz appears with their horses and they start riding while following the formation."
+  },
+  {
+    "id": "bertholdt-evaluation",
+    "tier": "hard",
+    "prompt": "ในคำประเมินตอนจบการฝึก ครูฝึกว่าใครเชี่ยวชาญทุกทักษะที่สอน แต่ขาดความมุ่งมั่นและมักปล่อยให้คนอื่นตัดสินใจ?",
+    "answer": "แบร์โทลดท์ ฮูเวอร์",
+    "decoys": [
+      "ไรเนอร์ เบราน์",
+      "แจน เคียร์ชไตน์",
+      "คอนนี่ สปริงเกอร์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Training_Corps",
+    "evidence": "Bertolt Hoover - \"He's mastered every single skill that's been taught"
+  },
+  {
+    "id": "ian-alpha-squad",
+    "tier": "hard",
+    "prompt": "ใครได้รับมอบหมายให้นำหน่วยที่คุ้มกันเอเรนในภารกิจยึดเขตทรอสต์คืน?",
+    "answer": "เอียน ดีทริช",
+    "decoys": [
+      "คิทซ์ ไวล์แมน",
+      "ฮันเนส",
+      "มิเกะ ซาคาริอัส"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Ian_Dietrich",
+    "evidence": "Ian is placed in charge of the Alpha Squad assigned to protect Eren on his mission."
+  },
+  {
+    "id": "kenny-killed-mother",
+    "tier": "hard",
+    "prompt": "ใครเผยตัวกับฮิสทอเรียว่าเป็นคนที่ฆ่าแม่ของเธอ?",
+    "answer": "เคนนี แอคเคอร์แมน",
+    "decoys": [
+      "เจล ซานเนส",
+      "ไนล์ ด็อก",
+      "ดาริอุส แซกเลย์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Actors",
+    "evidence": "Sooner than they expected, Captain Ackerman from the First Interior Squad arrives, revealing himself to Historia to be the one from five years ago who killed her mother."
+  },
+  {
+    "id": "annie-marco-gear",
+    "tier": "hard",
+    "prompt": "ใครเป็นคนถอดอุปกรณ์เคลื่อนย้ายสามมิติออกจากตัวมาร์โค บ็อดท์?",
+    "answer": "แอนนี่ เลออนฮาร์ท",
+    "decoys": [
+      "ไรเนอร์ เบราน์",
+      "แบร์โทลดท์ ฮูเวอร์",
+      "ยมีร์"
+    ],
+    "note": "มาร์โคบังเอิญได้ยินไรเนอร์กับแบร์โทลดท์คุยกันเรื่องพลังไททัน",
+    "source": "https://attackontitan.fandom.com/wiki/The_World_They_Saw",
+    "evidence": "As Annie reluctantly takes Marco's equipment, a sobbing Marco begs her to stop."
+  },
+  {
+    "id": "pixis-false-breach",
+    "tier": "hard",
+    "prompt": "ใครบอกเหล่าขุนนางว่าตนเป็นผู้จัดฉากรายงานเท็จว่าวอลล์โรเซถูกเจาะ เพื่อทดสอบท่าทีของพวกเขา?",
+    "answer": "ดอท พิกซิส",
+    "decoys": [
+      "ไนล์ ด็อก",
+      "ริโค เบรสก้า",
+      "ฮันจิ โซเอะ"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Reply_(Chapter)",
+    "evidence": "Pixis tells the mortified nobles that he was the one who organized the plan, explaining that this was just a test to see how the nobility would react when human lives are placed in great danger."
+  },
+  {
+    "id": "armin-reiner-in-wall",
+    "tier": "hard",
+    "prompt": "ที่ชิกันชินา ใครคาดเดาได้ว่าไรเนอร์ซ่อนตัวอยู่ในโพรงภายในกำแพง?",
+    "answer": "อาร์มิน อาร์เลิร์ท",
+    "decoys": [
+      "เออร์วิน สมิธ",
+      "ฮันจิ โซเอะ",
+      "ลีไว"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Mission_Objectives",
+    "evidence": "Bewildered, the soldiers protest that they already have, but Armin tells them that they must search the inside of the Wall, because there must be a space inside the Wall for humans to hide."
+  },
+  {
+    "id": "mikasa-reiner-mouth",
+    "tier": "hard",
+    "prompt": "ใครยิงอาวุธระเบิดเข้าปากไททันเกราะ จนผู้ถือครองกระเด็นออกจากท้ายทอย?",
+    "answer": "มิคาสะ แอคเคอร์แมน",
+    "decoys": [
+      "ฮันจิ โซเอะ",
+      "แจน เคียร์ชไตน์",
+      "ซาช่า เบลาส์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Hero_(Chapter)",
+    "evidence": "Seizing her opportunity, Mikasa quickly moves in, and fires her Thunder Spear directly into Reiner's mouth, blowing the shocked Warrior out of his Titan's nape from the inside."
+  },
+  {
+    "id": "rod-titan-orvud",
+    "tier": "hard",
+    "prompt": "ไททันขนาดมหึมาของร็อด ไรซ์คลานมุ่งหน้าไปยังเขตใด จนหน่วยสำรวจต้องไปดักรอบนกำแพงเขตนั้น?",
+    "answer": "เขตออร์วุด",
+    "decoys": [
+      "เขตสโตเฮส",
+      "เขตทรอสต์",
+      "เขตคาราเนส"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Outside_the_Walls_of_Orvud_District_(Chapter)",
+    "evidence": "They then plan to kill Rod Reiss and station a base in Orvud District where he is being drawn toward."
+  },
+  {
+    "id": "reeves-fake-kidnap",
+    "tier": "hard",
+    "prompt": "ในเขตทรอสต์ องค์กรใดลักพาตัว \"เอเรนกับฮิสทอเรีย\" ที่แท้จริงเป็นตัวปลอม แล้วถูกหน่วยลีไวซุ่มจับ?",
+    "answer": "บริษัทรีฟส์",
+    "decoys": [
+      "หนังสือพิมพ์เบิร์ก",
+      "ลัทธิกำแพง",
+      "กองทหารรักษาการณ์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Location_of_the_Counterattack",
+    "evidence": "In Trost District, the Reeves Company men go to make sure their captured Eren and Historia are the real ones, but are ambushed by Levi and his squad."
+  },
+  {
+    "id": "armin-disguise-historia",
+    "tier": "hard",
+    "prompt": "ในเขตทรอสต์ ใครปลอมตัวเป็นฮิสทอเรียเพื่อให้ถูกลักพาตัวไปแทนตัวจริง?",
+    "answer": "อาร์มิน อาร์เลิร์ท",
+    "decoys": [
+      "แจน เคียร์ชไตน์",
+      "ซาช่า เบลาส์",
+      "คอนนี่ สปริงเกอร์"
+    ],
+    "note": "ส่วนแจนปลอมตัวเป็นเอเรน",
+    "source": "https://attackontitan.fandom.com/wiki/Smoke_Signal_(Chapter)",
+    "evidence": "However, it is revealed that the two kidnapped are respectively Jean and Armin in disguise."
+  },
+  {
+    "id": "sannes-nick",
+    "tier": "hard",
+    "prompt": "สารวัตรทหารฝ่ายในคนใดทรมานรัฐมนตรีนิคจนตาย แล้วอ้างว่าเป็นการปล้นที่ผิดพลาด?",
+    "answer": "เจล ซานเนส",
+    "decoys": [
+      "เคนนี แอคเคอร์แมน",
+      "ไนล์ ด็อก",
+      "ทราวเท คาเฟน"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Djel_Sannes",
+    "evidence": "Sannes and Ralph cover up the torture by claiming that Nick was killed during a burglary gone wrong."
+  },
+  {
+    "id": "kenny-uri-bodyguard",
+    "tier": "hard",
+    "prompt": "หลังถูกไว้ชีวิตจากการลอบสังหารที่ล้มเหลว เคนนีกลายเป็นองครักษ์และเพื่อนสนิทของใคร?",
+    "answer": "อุริ ไรซ์",
+    "decoys": [
+      "ฟรีดา ไรซ์",
+      "ฮิสทอเรีย ไรซ์",
+      "คาร์ล ฟริทส์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Kenny_Ackerman",
+    "evidence": "Kenny became Uri's bodyguard and close friend, and remained at his side until the latter's death."
+  },
+  {
+    "id": "historia-goddess",
+    "tier": "hard",
+    "prompt": "หลังรัฐประหาร ฮิสทอเรียดูแลเด็กกำพร้าในฟาร์ม จนประชาชนเรียกเธออย่างเอ็นดูว่าอะไร?",
+    "answer": "เทพธิดาเลี้ยงวัว",
+    "decoys": [
+      "ทหารที่แข็งแกร่งที่สุดของมนุษยชาติ",
+      "สาวมันฝรั่ง",
+      "นกฮูก"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/A_Dream_I_Once_Had",
+    "evidence": "This prompts people to affectionately call her the \"Cattle-Farming Goddess."
+  },
+  {
+    "id": "executioner-from-hell",
+    "tier": "hard",
+    "prompt": "เครื่องประหารไททันที่ฮันจิออกแบบโดยใช้การทำให้แข็งของเอเรน และภายหลังใช้กวาดล้างไททันในวอลล์มาเรีย ชื่อว่าอะไร?",
+    "answer": "เพชฌฆาตจากนรก",
+    "decoys": [
+      "หอกสายฟ้า",
+      "อุปกรณ์เคลื่อนย้ายสามมิติต่อต้านบุคคล",
+      "อุปกรณ์เคลื่อนย้ายสามมิติ"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/To_the_Other_Side_of_the_Wall",
+    "evidence": "That winter, the Executioner from Hell was used to eliminate all the Titans in Wall Maria, confirmed in the last weeks of the season."
+  },
+  {
+    "id": "kenny-squad-name",
+    "tier": "hard",
+    "prompt": "หน่วยพิเศษในสังกัดสารวัตรทหารที่เคนนี แอคเคอร์แมนเป็นหัวหน้า ชื่อว่าอะไร?",
+    "answer": "หน่วยเคลื่อนย้ายสามมิติต่อต้านบุคคล",
+    "decoys": [
+      "หน่วยปฏิบัติการพิเศษ",
+      "หน่วยนักรบ",
+      "กองทหารรักษาการณ์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Friends_(Chapter)",
+    "evidence": "Kenny starts his plan by becoming the captain of the Anti-Personnel Control Squad."
+  },
+  {
+    "id": "marlowe-transfer",
+    "tier": "hard",
+    "prompt": "สมาชิกสารวัตรทหารคนใดย้ายมาเข้าหน่วยสำรวจหลังรัฐประหาร และตื่นเต้นกับเครื่องประหารไททันของฮันจิ?",
+    "answer": "มาร์โลว์ ฟรอยเดนเบิร์ก",
+    "decoys": [
+      "ไนล์ ด็อก",
+      "เจล ซานเนส",
+      "ทราวเท คาเฟน"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/A_Dream_I_Once_Had",
+    "evidence": "Among those who have transferred is Marlowe Freudenberg, who is ecstatic over Hange's new Titan-executing ram."
+  },
+  {
+    "id": "jean-takes-command",
+    "tier": "hard",
+    "prompt": "ขณะไททันยักษ์มหึมาอาละวาดในชิกันชินา อาร์มินตัดสินใจออกไปสู้กับมัน และขอให้ใครนำทีมแทน?",
+    "answer": "แจน เคียร์ชไตน์",
+    "decoys": [
+      "มิคาสะ แอคเคอร์แมน",
+      "คอนนี่ สปริงเกอร์",
+      "ซาช่า เบลาส์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Perfect_Game_(Chapter)",
+    "evidence": "Realizing that a fight with Bertolt is unavoidable, Armin asks Jean to take charge, and lead them."
+  },
+  {
+    "id": "sasha-arrow-dimo",
+    "tier": "hard",
+    "prompt": "ระหว่างการซุ่มจับที่โกดังในเขตทรอสต์ ใครยิงธนูทะลุปืนพกที่หัวหน้ากลุ่มชักออกมา?",
+    "answer": "ซาช่า เบลาส์",
+    "decoys": [
+      "คอนนี่ สปริงเกอร์",
+      "มิคาสะ แอคเคอร์แมน",
+      "แจน เคียร์ชไตน์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Location_of_the_Counterattack",
+    "evidence": "In a flash, an arrow is shot by Sasha which pierces the gun and the threat is subdued."
+  },
+  {
+    "id": "nile-defies-assembly",
+    "tier": "hard",
+    "prompt": "เมื่อสภาสั่งปิดประตูวอลล์ชีนาไม่ให้ผู้อพยพเข้า ใครประกาศขัดคำสั่งเพื่อไม่ทอดทิ้งชาววอลล์โรเซ?",
+    "answer": "ไนล์ ด็อก",
+    "decoys": [
+      "คีธ ซาดีส์",
+      "เจล ซานเนส",
+      "ร็อด ไรซ์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Reply_(Chapter)",
+    "evidence": "Nile, however, vows not to abandon the citizens of Wall Rose and goes against the command of the Assembly."
+  },
+  {
+    "id": "curse-of-ymir",
+    "tier": "hard",
+    "prompt": "เมื่อกริชาถามว่าทำไมนกฮูกไม่ลงมือเอง นกฮูกตอบว่าผู้ได้รับพลังไททันสติปัญญามีเวลาจำกัด เพราะสิ่งใด?",
+    "answer": "คำสาปของยมีร์",
+    "decoys": [
+      "คำสาบานไม่ทำสงคราม",
+      "พิกัด",
+      "สายธาร"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/The_Attack_Titan",
+    "evidence": "Kruger explained that due to the \"Curse of Ymir,\" all inheritors of the Nine Titans die in 13 years, and his time has run out."
+  },
+  {
+    "id": "vow-renouncing-war",
+    "tier": "hard",
+    "prompt": "ตามที่นกฮูกเล่าให้กริชาฟัง กษัตริย์ฟริทส์ทำสิ่งใดไว้กับไททันบรรพบุรุษ?",
+    "answer": "คำสาบานไม่ทำสงคราม",
+    "decoys": [
+      "คำสาปของยมีร์",
+      "ถวายดวงใจ",
+      "พิกัด"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Meeting",
+    "evidence": "Kruger informed Grisha that King Fritz made a vow with the Founding Titan renouncing war"
+  },
+  {
+    "id": "gunpowder-rod",
+    "tier": "hard",
+    "prompt": "ตามแผนของเออร์วิน เอเรนในร่างไททันโยนอะไรเข้าปากไททันร็อด ไรซ์ จนหัวระเบิด?",
+    "answer": "ถังดินปืน",
+    "decoys": [
+      "ถังน้ำมัน",
+      "ถังน้ำ",
+      "ก้อนหิน"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Ruler_of_the_Walls_(Chapter)",
+    "evidence": "As Rod's Titan stumbles against the Wall, Eren follows Erwin's plan and throws the gunpowder barrels into the Titan's mouth."
+  },
+  {
+    "id": "ymir-letter-case",
+    "tier": "hard",
+    "prompt": "กล่องโลหะที่ไรเนอร์พยายามเอื้อมไปหยิบหลังพ่ายแพ้ที่ชิกันชินา บรรจุจดหมายของใครที่ต้องส่งถึงฮิสทอเรีย?",
+    "answer": "ยมีร์",
+    "decoys": [
+      "ฟรีดา ไรซ์",
+      "ร็อด ไรซ์",
+      "แอนนี่ เลออนฮาร์ท"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Cleaver",
+    "evidence": "While Mikasa treats Jean's wounds, Reiner tells Hange that the case contains a letter from Ymir that must be given to Historia."
+  },
+  {
+    "id": "oriental-clan",
+    "tier": "hard",
+    "prompt": "ตามคำเล่าของปู่ของเคนนี นอกจากตระกูลแอคเคอร์แมนแล้ว กลุ่มใดเป็นสายเลือดส่วนน้อยที่ความทรงจำไม่ถูกเปลี่ยนแปลง?",
+    "answer": "ตระกูลชาวตะวันออก",
+    "decoys": [
+      "ตระกูลไรซ์",
+      "ตระกูลรีฟส์",
+      "ตระกูลไทเบอร์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Dreams_and_Curses",
+    "evidence": "Kenny tells his grandfather's story that the Ackerman family and Asian clan are minority bloodlines and cannot have their memories manipulated."
+  },
+  {
+    "id": "nifa-killed",
+    "tier": "hard",
+    "prompt": "ทหารหน่วยสำรวจคนใดถูกเคนนียิงเสียชีวิตบนหลังคาในเขตสโตเฮส ขณะเฝ้าดูสารวัตรทหารอยู่กับลีไว?",
+    "answer": "นิฟา",
+    "decoys": [
+      "โมบลิท เบอร์เนอร์",
+      "เพตรา รัล",
+      "มาร์โลว์ ฟรอยเดนเบิร์ก"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Kenny_the_Ripper",
+    "evidence": "Without warning, Captain Kenny Ackerman appears, shooting at them and killing Nifa."
+  },
+  {
+    "id": "eren-kisses-hand",
+    "tier": "hard",
+    "prompt": "ในพิธีมอบรางวัล เอเรนจูบมือใครแล้วเห็นความทรงจำของกริชาจากคืนที่วอลล์มาเรียแตก?",
+    "answer": "ฮิสทอเรีย ไรซ์",
+    "decoys": [
+      "มิคาสะ แอคเคอร์แมน",
+      "ฮันจิ โซเอะ",
+      "ซาช่า เบลาส์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/To_the_Other_Side_of_the_Wall",
+    "evidence": "As he kisses Historia's hand, Eren is granted a vision of his father's memory from the night Wall Maria fell."
+  },
+  {
+    "id": "levi-kicks-door",
+    "tier": "hard",
+    "prompt": "เมื่อกุญแจของเอเรนไขประตูห้องใต้ดินไม่ได้ ใครเตะประตูจนเปิด?",
+    "answer": "ลีไว",
+    "decoys": [
+      "มิคาสะ แอคเคอร์แมน",
+      "เอเรน เยเกอร์",
+      "ฮันจิ โซเอะ"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/The_Basement_(Chapter)",
+    "evidence": "Levi, growing impatient, simply kicks through the door and forces it open, allowing them to enter."
+  },
+  {
+    "id": "lara-war-hammer",
+    "tier": "hard",
+    "prompt": "ก่อนเอเรน ใครคือผู้ถือครองไททันค้อนสงคราม?",
+    "answer": "ลาร่า ไทเบอร์",
+    "decoys": [
+      "วิลลี่ ไทเบอร์",
+      "พีก ฟิงเกอร์",
+      "เยเลน่า"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/The_War_Hammer_Titan_(Chapter)",
+    "evidence": "Lara Tybur reveals herself as the true holder of the War Hammer Titan"
+  },
+  {
+    "id": "tybur-honorary-nobles",
+    "tier": "hard",
+    "prompt": "หลังสงครามไททันครั้งใหญ่ ตระกูลเอลเดียใดได้เก็บไททันไว้และสาบานปกป้องมาร์เลย์ในฐานะขุนนางกิตติมศักดิ์?",
+    "answer": "ตระกูลไทเบอร์",
+    "decoys": [
+      "ตระกูลไรซ์",
+      "ตระกูลแอคเคอร์แมน",
+      "ราชวงศ์ฟริทส์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/War_Hammer_Titan",
+    "evidence": "who swore to defend the new nation of Marley as honorary Marleyan aristocrats"
+  },
+  {
+    "id": "great-titan-war-escaped",
+    "tier": "hard",
+    "prompt": "หลังสงครามไททันครั้งใหญ่ มาร์เลย์ยึดไททันสติปัญญาได้เจ็ดตัว ตัวใดที่หลุดมือไปพร้อมกับไททันบรรพบุรุษ?",
+    "answer": "ไททันจู่โจม",
+    "decoys": [
+      "ไททันค้อนสงคราม",
+      "ไททันยักษ์มหึมา",
+      "ไททันสัตว์ป่า"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Nine_Titans",
+    "evidence": "Marley seized control over seven of the Nine Titans, with only the Founding and Attack Titans escaping their grasp"
+  },
+  {
+    "id": "tom-ksaver-beast",
+    "tier": "hard",
+    "prompt": "ใครเป็นผู้ถือครองไททันสัตว์ป่าก่อนซีค เยเกอร์?",
+    "answer": "ทอม เซเวอร์",
+    "decoys": [
+      "เอเรน ครูเกอร์",
+      "มาร์เซล กัลเลียต",
+      "อุริ ไรซ์"
+    ],
+    "note": "ทอมรับไททันสัตว์ป่าไว้เพื่อศึกษาความทรงจำของไททัน",
+    "source": "https://attackontitan.fandom.com/wiki/Beast_Titan",
+    "evidence": "Zeke Yeager was chosen to inherit the power of the Beast Titan from Ksaver"
+  },
+  {
+    "id": "porco-jaw-from-ymir",
+    "tier": "hard",
+    "prompt": "พอร์โก กัลเลียต ได้รับไททันกรามต่อจากใคร?",
+    "answer": "ยมีร์",
+    "decoys": [
+      "มาร์เซล กัลเลียต",
+      "ไรเนอร์ เบราน์",
+      "แบร์โทลดท์ ฮูเวอร์"
+    ],
+    "note": "ยมีร์ตัดสินใจคืนพลังไททันให้มาร์เลย์",
+    "source": "https://attackontitan.fandom.com/wiki/Nine_Titans",
+    "evidence": "Porco Galliard received his Titan from Ymir, after she decided to return the Titan to Marley."
+  },
+  {
+    "id": "historia-beast-plan",
+    "tier": "hard",
+    "prompt": "ตามแผนของซีค ใครจะต้องเป็นผู้สืบทอดไททันสัตว์ป่าต่อจากเขา?",
+    "answer": "ฮิสทอเรีย ไรซ์",
+    "decoys": [
+      "มิคาสะ แอคเคอร์แมน",
+      "แจน เคียร์ชไตน์",
+      "กาบิ เบราน์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Beast_Titan",
+    "evidence": "According to Zeke's plan, Historia Reiss is supposed to inherit the Beast Titan."
+  },
+  {
+    "id": "colt-beast-successor",
+    "tier": "hard",
+    "prompt": "มาร์เลย์เลือกผู้สมัครนักรบคนใดให้เป็นผู้สืบทอดไททันสัตว์ป่าต่อจากซีค?",
+    "answer": "คอลท์ ไกรซ์",
+    "decoys": [
+      "ฟัลโก ไกรซ์",
+      "อูโด",
+      "กาบิ เบราน์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Beast_Titan",
+    "evidence": "Warrior candidate Colt Grice was selected by Marley to be Zeke's eventual successor as the Beast Titan"
+  },
+  {
+    "id": "gabi-armored-train",
+    "tier": "hard",
+    "prompt": "ในศึกที่ป้อมสลาวา ผู้สมัครนักรบคนใดอาสาเข้าไประเบิดรถไฟหุ้มเกราะที่บรรทุกปืนใหญ่ต่อต้านไททัน?",
+    "answer": "กาบิ เบราน์",
+    "decoys": [
+      "ฟัลโก ไกรซ์",
+      "อูโด",
+      "โซเฟีย"
+    ],
+    "note": "เธอแกล้งล้มลงแล้วโยนระเบิดลงบนราง",
+    "source": "https://attackontitan.fandom.com/wiki/The_Other_Side_of_the_Ocean",
+    "evidence": "Warrior candidate Gabi Braun offers to destroy the armored train carrying the artillery"
+  },
+  {
+    "id": "falco-kruger-letter",
+    "tier": "hard",
+    "prompt": "เอเรนที่ปลอมตัวเป็นทหารบาดเจ็บในลิเบริโอ ใช้ใครเป็นคนส่งจดหมายให้?",
+    "answer": "ฟัลโก ไกรซ์",
+    "decoys": [
+      "กาบิ เบราน์",
+      "อูโด",
+      "โซเฟีย"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/From_One_Hand_to_Another_(Chapter)",
+    "evidence": "Meanwhile, Falco delivers a letter from Mister Kruger."
+  },
+  {
+    "id": "zackly-assassinated",
+    "tier": "hard",
+    "prompt": "ผู้บัญชาการสูงสุดคนใดถูกลอบสังหารด้วยระเบิดในห้องทำงาน ขณะเอเรนถูกจองจำ?",
+    "answer": "ดาริอุส แซกเลย์",
+    "decoys": [
+      "ดอท พิกซิส",
+      "ไนล์ ด็อก",
+      "คีธ ซาดีส์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Counterfeit",
+    "evidence": "Shortly after leaving, an explosion occurs in Zackly's office, killing the Commander-in-Chief and three others."
+  },
+  {
+    "id": "niccolo-wine",
+    "tier": "hard",
+    "prompt": "ที่ร้านอาหาร ใครเตือนฮันจิว่าไวน์อาจมีน้ำไขสันหลังของซีคผสมอยู่?",
+    "answer": "นิโคโล",
+    "decoys": [
+      "อาร์มิน อาร์เลิร์ท",
+      "กาบิ เบราน์",
+      "มิคาสะ แอคเคอร์แมน"
+    ],
+    "note": "ไวน์นี้ถูกเสิร์ฟให้ผู้บังคับบัญชาระดับสูงของกองทัพด้วย",
+    "source": "https://attackontitan.fandom.com/wiki/Children_of_the_Forest_(Chapter)",
+    "evidence": "Niccolo asks Hange to wash out the unconscious Falco's mouth, because he suspects the wine has Zeke's spinal fluid in it."
+  },
+  {
+    "id": "magath-shadis-ship",
+    "tier": "hard",
+    "prompt": "ธีโอ มากัธ อยู่ต่อที่ท่าเรือกับใคร เพื่อระเบิดเรืออีกลำไม่ให้กลุ่มเยเกอริสต์ตามมาได้?",
+    "answer": "คีธ ซาดีส์",
+    "decoys": [
+      "ดอท พิกซิส",
+      "ฮันจิ โซเอะ",
+      "ไนล์ ด็อก"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Retrospective_(Chapter)",
+    "evidence": "Magath stays behind after the ship leaves and joins up with Keith Shadis to destroy the other ship at port so that the Yeagerists cannot follow."
+  },
+  {
+    "id": "onyankopon-pilot",
+    "tier": "hard",
+    "prompt": "ใครเป็นนักบินของเรือบินที่พากลุ่มของอาร์มินไล่ตามเอเรน?",
+    "answer": "โอนยังคอปฟ์",
+    "decoys": [
+      "เยเลน่า",
+      "ธีโอ มากัธ",
+      "ฟล็อก ฟอร์สเตอร์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Onyankopon",
+    "evidence": "later operated the flying boat that held the renegade Survey Corps and surviving Warriors in pursuit of Eren Yeager during the Rumbling"
+  },
+  {
+    "id": "odiha-flying-boat",
+    "tier": "hard",
+    "prompt": "เพราะไม่มีเวลาเตรียมเรือบินที่ท่าเรือบนเกาะ กลุ่มของฮันจิกับมากัธจึงลากเรือบินไปซ่อมบำรุงที่เมืองใดในมาร์เลย์?",
+    "answer": "โอดิฮา",
+    "decoys": [
+      "ลิเบริโอ",
+      "ป้อมสลาวา",
+      "ป้อมซัลตา"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Retrospective_(Chapter)",
+    "evidence": "they decide to steal a ship and tow the flying boat to Odiha in Marley where it can be serviced and prepared"
+  },
+  {
+    "id": "fort-salta-final-battle",
+    "tier": "hard",
+    "prompt": "ศึกสวรรค์และปฐพี ศึกสุดท้ายเพื่อหยุดเอเรน เกิดขึ้นที่ใด?",
+    "answer": "ป้อมซัลตา",
+    "decoys": [
+      "ป้อมสลาวา",
+      "โอดิฮา",
+      "ลิเบริโอ"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Battle_of_Heaven_and_Earth",
+    "evidence": "in a desperate attempt to bring an end to the Rumbling at Fort Salta"
+  },
+  {
+    "id": "jean-detonator",
+    "tier": "hard",
+    "prompt": "ในศึกสวรรค์และปฐพี ใครจุดระเบิดที่พันรอบคอจนหัวของไททันบรรพบุรุษหลุด?",
+    "answer": "แจน เคียร์ชไตน์",
+    "decoys": [
+      "คอนนี่ สปริงเกอร์",
+      "ไรเนอร์ เบราน์",
+      "พีก ฟิงเกอร์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Battle_of_Heaven_and_Earth",
+    "evidence": "Jean travels to it and curses Eren before detonating the explosives."
+  },
+  {
+    "id": "gabi-shoots-eren",
+    "tier": "hard",
+    "prompt": "ระหว่างที่มาร์เลย์บุกชิกันชินา ใครยิงเอเรนจนหัวขาด?",
+    "answer": "กาบิ เบราน์",
+    "decoys": [
+      "คอลท์ ไกรซ์",
+      "ไรเนอร์ เบราน์",
+      "ฟัลโก ไกรซ์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Battle_of_Heaven_and_Earth",
+    "evidence": "Warrior candidate Gabi Braun shot Eren in the neck and decapitated him"
+  },
+  {
+    "id": "armin-claims-kill",
+    "tier": "hard",
+    "prompt": "หลังศึกจบ ใครประกาศต่อหน้าทหารมาร์เลย์ว่าตนคือผู้สังหารเอเรน เยเกอร์?",
+    "answer": "อาร์มิน อาร์เลิร์ท",
+    "decoys": [
+      "มิคาสะ แอคเคอร์แมน",
+      "แจน เคียร์ชไตน์",
+      "ไรเนอร์ เบราน์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Toward_the_Tree_on_That_Hill_(Chapter)",
+    "evidence": "Armin claims that he is the man who killed Eren Yeager."
+  },
+  {
+    "id": "zeke-thunder-spear",
+    "tier": "hard",
+    "prompt": "ระหว่างถูกลีไวคุมตัวบนเกวียน ซีคจุดชนวนอาวุธใดที่ฝังอยู่ในท้องของตัวเอง?",
+    "answer": "หอกสายฟ้า",
+    "decoys": [
+      "เซรุ่มไททัน",
+      "อุปกรณ์เคลื่อนย้ายสามมิติต่อต้านบุคคล",
+      "หินน้ำแข็งระเบิด"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Sole_Salvation_(Chapter)",
+    "evidence": "Zeke triggers the Thunder Spear, detonating it and catching Levi by surprise."
+  },
+  {
+    "id": "ackerman-claim",
+    "tier": "hard",
+    "prompt": "ที่ร้านอาหาร เอเรนอ้างว่ามิคาสะคอยปกป้องเขาเพราะสายเลือดของตระกูลใด?",
+    "answer": "ตระกูลแอคเคอร์แมน",
+    "decoys": [
+      "ตระกูลไรซ์",
+      "ราชวงศ์ฟริทส์",
+      "ตระกูลไทเบอร์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Ignorance",
+    "evidence": "Mikasa for her Ackerman heritage"
+  },
+  {
+    "id": "mikasa-frees-ymir",
+    "tier": "hard",
+    "prompt": "ตามที่เอเรนเล่าในบทสุดท้าย ใครคือคนที่ยมีร์ ฟริทส์ รอคอยมาสองพันปีให้ปลดปล่อยเธอจากความรัก?",
+    "answer": "มิคาสะ แอคเคอร์แมน",
+    "decoys": [
+      "ฮิสทอเรีย ไรซ์",
+      "อาร์มิน อาร์เลิร์ท",
+      "กาบิ เบราน์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Toward_the_Tree_on_That_Hill_(Chapter)",
+    "evidence": "Then, that someone appeared. It was Mikasa."
+  },
+  {
+    "id": "panzer-unit",
+    "tier": "hard",
+    "prompt": "ทหารมาร์เลย์ที่ประจำปืนกลบนหลังไททันเกวียน เรียกว่าหน่วยใด?",
+    "answer": "หน่วยแพนเซอร์",
+    "decoys": [
+      "หน่วยนักรบ",
+      "หน่วยลีไว",
+      "หน่วยปฏิบัติการพิเศษ"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Marleyan_military",
+    "evidence": "turning them into mobile weapon platforms manned by Marleyan soldiers known as the Panzer Unit"
+  },
+  {
+    "id": "karl-fritz-helos",
+    "tier": "hard",
+    "prompt": "ตามประวัติศาสตร์ที่แท้จริง กษัตริย์องค์ใดเป็นผู้แต่งเรื่องวีรบุรุษเฮลอสของมาร์เลย์ขึ้นมา?",
+    "answer": "คาร์ล ฟริทส์",
+    "decoys": [
+      "อุริ ไรซ์",
+      "ร็อด ไรซ์",
+      "ฟรีดา ไรซ์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Great_Titan_War",
+    "evidence": "secretly a fabrication created by Karl Fritz and the Tyburs"
+  },
+  {
+    "id": "yelena-zeke-wine",
+    "tier": "hard",
+    "prompt": "ใครร่วมมือกับซีคส่งไวน์ผสมน้ำไขสันหลังของเขามายังเกาะพาราดีส์?",
+    "answer": "เยเลน่า",
+    "decoys": [
+      "โอนยังคอปฟ์",
+      "ธีโอ มากัธ",
+      "ฟล็อก ฟอร์สเตอร์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Yelena",
+    "evidence": "arranged with Zeke to have numerous bottles of wine mixed with his spinal fluid sent aboard the survey ships to Paradis"
+  },
+  {
+    "id": "ymir-slacks-for-krista",
+    "tier": "very-hard",
+    "prompt": "ใครแอบออมฝีมือตอนฝึก เพื่อให้คริสต้าได้ติดสิบอันดับแรก?",
+    "answer": "ยมีร์",
+    "decoys": [
+      "ไรเนอร์ เบราน์",
+      "ซาช่า เบลาส์",
+      "คอนนี่ สปริงเกอร์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Historia_Reiss",
+    "evidence": "Historia is a strong soldier who graduated tenth in her class, although Ymir slacked off to improve Historia's ranking."
+  },
+  {
+    "id": "daz-snow-mountain",
+    "tier": "very-hard",
+    "prompt": "ระหว่างการฝึกเดินทางบนภูเขาหิมะ คริสต้าพยายามลากเพื่อนทหารฝึกหัดคนใดกลับฐาน?",
+    "answer": "แดซ",
+    "decoys": [
+      "ซามูเอล",
+      "โทมัส วากเนอร์",
+      "มาร์โค บ็อดท์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Ymir_(Chapter)",
+    "evidence": "Krista is dragging Daz through the snow on a mountain tracing exercise."
+  },
+  {
+    "id": "ymir-sasha-dialect",
+    "tier": "very-hard",
+    "prompt": "ขณะช่วยเด็กหญิงจากไททัน ซาช่านึกถึงตอนที่ใครเคยติเรื่องวิธีพูดของเธอ?",
+    "answer": "ยมีร์",
+    "decoys": [
+      "คริสต้า เลนซ์",
+      "คอนนี่ สปริงเกอร์",
+      "แจน เคียร์ชไตน์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/I'm_Home_(Chapter)",
+    "evidence": "she remembers a time Krista's friend Ymir criticized her way of talking"
+  },
+  {
+    "id": "eren-well-test",
+    "tier": "very-hard",
+    "prompt": "ก่อนออกสำรวจ หน่วยลีไวให้เอเรนลองกลายร่างจากก้นอะไรเพื่อทดสอบ?",
+    "answer": "บ่อน้ำ",
+    "decoys": [
+      "หุบเหว",
+      "คุกใต้ดิน",
+      "หอคอย"
+    ],
+    "note": "ครั้งนั้นเอเรนกลายร่างไม่ได้",
+    "source": "https://attackontitan.fandom.com/wiki/Bite",
+    "evidence": "the squad made an attempt to have Eren transform from the bottom of a well for examination"
+  },
+  {
+    "id": "marlowe-in-charge",
+    "tier": "very-hard",
+    "prompt": "ทหารใหม่สารวัตรทหารคนใดถูกหัวหน้าโยนให้คุมภารกิจคุ้มกันขบวนของหน่วยสำรวจ เพียงเพราะเขาตั้งคำถาม?",
+    "answer": "มาร์โลว์ ฟรอยเดนเบิร์ก",
+    "decoys": [
+      "ฮิทช์ เดรย์เซ",
+      "บอริส ฟอยล์เนอร์",
+      "มาร์โค บ็อดท์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Grin",
+    "evidence": "Marlowe, a young soldier, is put in charge of the mission's details because his superior officer singled him out for asking a question."
+  },
+  {
+    "id": "connie-ragako",
+    "tier": "very-hard",
+    "prompt": "บ้านเกิดของคอนนี่ สปริงเกอร์ ที่เขาพบไททันนอนอยู่บนซากบ้านตัวเอง คือที่ใด?",
+    "answer": "หมู่บ้านรากาโกะ",
+    "decoys": [
+      "หมู่บ้านดาวเปอร์",
+      "เขตชิกันชินา",
+      "เขตทรอสต์"
+    ],
+    "note": "หมู่บ้านดาวเปอร์คือบ้านเกิดของซาช่า",
+    "source": "https://attackontitan.fandom.com/wiki/Ragako",
+    "evidence": "It is the hometown of Connie Springer and Ms. Springer, along with the rest of their deceased family."
+  },
+  {
+    "id": "eld-second-in-command",
+    "tier": "very-hard",
+    "prompt": "ใครเป็นรองหัวหน้าหน่วยปฏิบัติการพิเศษชุดแรกของลีไว?",
+    "answer": "เอลด์ จินน์",
+    "decoys": [
+      "เพตรา รัล",
+      "โอลูโอ บอซาโด",
+      "กุนเธอร์ ชูลซ์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Eld_Jinn",
+    "evidence": "He was hand-picked by Captain Levi and included in the Special Operations Squad of which he was second-in-command."
+  },
+  {
+    "id": "ness-siss",
+    "tier": "very-hard",
+    "prompt": "ระหว่างการสำรวจนอกกำแพงครั้งที่ 57 เพื่อนร่วมทีมสองคนของอาร์มินที่ล้มไททันพิสดารได้ ก่อนถูกไททันเพศหญิงฆ่า คือใคร?",
+    "answer": "ดีตา เนส กับ ลุค ซิส",
+    "decoys": [
+      "เอลด์ จินน์ กับ กุนเธอร์ ชูลซ์",
+      "เกลการ์ กับ นานาบะ",
+      "โทมัส วากเนอร์ กับ มาร์โค บ็อดท์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Long-Distance_Enemy_Scouting_Formation",
+    "evidence": "His teammates Ness and Siss succeed in defeating it before a Female Titan suddenly appears, killing them both."
+  },
+  {
+    "id": "traute-hooks-hange",
+    "tier": "very-hard",
+    "prompt": "ระหว่างบุกชิงตัวเอเรนคืนจากหน่วยของเคนนี ใครยิงขอเกี่ยวใส่ไหล่ฮันจิแล้วเหวี่ยงไปกระแทกเสา?",
+    "answer": "ทราวเท คาเฟน",
+    "decoys": [
+      "เคนนี แอคเคอร์แมน",
+      "เจล ซานเนส",
+      "ราล์ฟ"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Traute_Caven",
+    "evidence": "When Hange is in range Caven fires her mobility hook into Hange's shoulder and flings them into a pillar."
+  },
+  {
+    "id": "hitch-hits-jean",
+    "tier": "very-hard",
+    "prompt": "ขณะแจนแกล้งทำทีจะฆ่ามาร์โลว์เพื่อทดสอบใจ ใครคว้าไม้ฟาดหัวแจนจนล้ม?",
+    "answer": "ฮิทช์ เดรย์เซ",
+    "decoys": [
+      "ซาช่า เบลาส์",
+      "อาร์มิน อาร์เลิร์ท",
+      "ไนล์ ด็อก"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Soul_of_a_Heretic",
+    "evidence": "They both stop struggling when Hitch grabs a nearby stick and strikes Jean's head, sending him to the ground."
+  },
+  {
+    "id": "owl-save-mikasa-armin",
+    "tier": "very-hard",
+    "prompt": "นกฮูกบอกกริชาว่าต้องทำภารกิจให้สำเร็จ หากต้องการช่วยใคร?",
+    "answer": "มิคาสะกับอาร์มิน",
+    "decoys": [
+      "ซีคกับไดนา",
+      "ไรเนอร์กับแบร์โทลดท์",
+      "ฟัลโกกับกาบิ"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Meeting",
+    "evidence": "Kruger told Grisha that, in order to save Mikasa and Armin, his mission must be completed."
+  },
+  {
+    "id": "restorationists-cover",
+    "tier": "very-hard",
+    "prompt": "กลุ่มใต้ดินที่กริชาเข้าร่วมตอนหนุ่ม ดำเนินการโดยแฝงตัวเป็นอะไร?",
+    "answer": "ชมรมลีลาศ",
+    "decoys": [
+      "สมาคมวิจัยชีววิทยาไททัน",
+      "ร้านหนังสือ",
+      "คลินิกแพทย์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Eldian_Restorationists",
+    "evidence": "In this organization, run under the cover of being a social dancing club"
+  },
+  {
+    "id": "rod-serum-label",
+    "tier": "very-hard",
+    "prompt": "ขวดเซรุ่มที่ร็อด ไรซ์เตรียมไว้ให้ฮิสทอเรีย ติดป้ายเป็นอักษรคาตาคานะว่าอะไร?",
+    "answer": "ไททันที่แข็งแกร่งที่สุด",
+    "decoys": [
+      "เกราะ เบราน์",
+      "ไททันธรรมดา",
+      "ไททันยักษ์มหึมา"
+    ],
+    "note": "ไม่มีตัวละครใดอ่านป้ายนี้ในเรื่อง และสุดท้ายร็อดเป็นผู้กลืนเซรุ่มนี้เอง",
+    "source": "https://attackontitan.fandom.com/wiki/Chains",
+    "evidence": "the serum vial bears the katakana for \"Strongest Titan\""
+  },
+  {
+    "id": "gross-faye",
+    "tier": "very-hard",
+    "prompt": "บนกำแพงชายแดน กริชาจำได้ว่านายทหารมาร์เลย์คนใดคือผู้ที่ให้สุนัขกินน้องสาวของเขา?",
+    "answer": "กรอส",
+    "decoys": [
+      "เอเรน ครูเกอร์",
+      "ทอม เซเวอร์",
+      "ธีโอ มากัธ"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Borderline",
+    "evidence": "Grisha recognized Sergeant Major Gross as the man that fed his sister to dogs"
+  },
+  {
+    "id": "anka-false-report",
+    "tier": "very-hard",
+    "prompt": "ทหารกองทหารรักษาการณ์คนใดวิ่งเข้าไปรายงานเท็จต่อสภาว่าวอลล์โรเซถูกเจาะ?",
+    "answer": "อันคา ไรน์แบร์เกอร์",
+    "decoys": [
+      "ริโค เบรสก้า",
+      "ฮันเนส",
+      "ดอท พิกซิส"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Reply_(Chapter)",
+    "evidence": "Anka reports the false breach in Wall Rose"
+  },
+  {
+    "id": "ralph-script",
+    "tier": "very-hard",
+    "prompt": "ระหว่างการสอบสวนเจล ซานเนส สารวัตรทหารคนใดไม่ได้ถูกสอบสวนเลย แต่ถูกบังคับให้อ่านบทที่เขียนไว้ จนซานเนสเข้าใจว่าถูกหักหลัง?",
+    "answer": "ราล์ฟ",
+    "decoys": [
+      "ไนล์ ด็อก",
+      "มาร์โลว์ ฟรอยเดนเบิร์ก",
+      "ทราวเท คาเฟน"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Actors",
+    "evidence": "Sannes begins choking his comrade for betraying the king, but Hange reveals that Ralph has not been interrogated at all, the only thing he has been forced to do was to read from a script."
+  },
+  {
+    "id": "coordinate-theory",
+    "tier": "very-hard",
+    "prompt": "นกฮูกอธิบายให้กริชาฟังว่า ทฤษฎีล่าสุดเรียกสิ่งที่เชื่อมผู้สืบเชื้อสายของยมีร์ ฟริทส์ทั้งหมดเข้าด้วยกันว่าอะไร?",
+    "answer": "พิกัด",
+    "decoys": [
+      "คำสาปของยมีร์",
+      "คำสาบานไม่ทำสงคราม",
+      "การทำให้แข็ง"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/The_Attack_Titan",
+    "evidence": "Kruger explained to Grisha that the \"Coordinate\" was the Titan Biology Research Society's latest theory on what connected all Subjects of Ymir."
+  },
+  {
+    "id": "keith-finds-eren",
+    "tier": "very-hard",
+    "prompt": "ในคืนที่วอลล์มาเรียแตก ใครตามเข้าไปในป่าแล้วพบเอเรนนอนขดตัวอยู่ลำพัง จึงอุ้มกลับไปที่ศูนย์อพยพ?",
+    "answer": "คีธ ซาดีส์",
+    "decoys": [
+      "ฮันเนส",
+      "ดอท พิกซิส",
+      "เออร์วิน สมิธ"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Bystander_(Chapter)",
+    "evidence": "Keith enters a clearing to find Eren curled up on the ground and Grisha nowhere in sight."
+  },
+  {
+    "id": "moblit-well",
+    "tier": "very-hard",
+    "prompt": "ใครช่วยชีวิตฮันจิไว้จากแรงระเบิดตอนไททันยักษ์มหึมาปรากฏตัวที่ชิกันชินา?",
+    "answer": "โมบลิท เบอร์เนอร์",
+    "decoys": [
+      "นิฟา",
+      "ลีไว",
+      "มาร์โลว์ ฟรอยเดนเบิร์ก"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Hange_Zoë",
+    "evidence": "Hange is saved from the blast by Moblit, who pushes them into a well."
+  },
+  {
+    "id": "mikasa-keyhole",
+    "tier": "very-hard",
+    "prompt": "ในห้องใต้ดิน ใครพบรูกุญแจที่ข้างโต๊ะของกริชา ซึ่งไขได้ด้วยกุญแจของเอเรน?",
+    "answer": "มิคาสะ แอคเคอร์แมน",
+    "decoys": [
+      "ลีไว",
+      "ฮันจิ โซเอะ",
+      "เอเรน เยเกอร์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/The_Basement_(Chapter)",
+    "evidence": "Mikasa discovers a keyhole in the side of Dr. Yeager's desk, which fits Eren's key."
+  },
+  {
+    "id": "beast-throws-barrel",
+    "tier": "very-hard",
+    "prompt": "เมื่อได้ยินเสียงคำรามของไรเนอร์ ไททันใดขว้างถังที่แบร์โทลดท์ซ่อนอยู่เข้าไปในเขตชิกันชินา?",
+    "answer": "ไททันสัตว์ป่า",
+    "decoys": [
+      "ไททันเกวียน",
+      "ไททันเกราะ",
+      "ไททันกราม"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/The_World_They_Saw",
+    "evidence": "Hearing Reiner's roar, Zeke takes the barrel holding Bertolt from the quadrupedal Titan's back, and throws it towards Shiganshina."
+  },
+  {
+    "id": "hange-restrains-mikasa",
+    "tier": "very-hard",
+    "prompt": "ระหว่างการโต้เถียงเรื่องเซรุ่มบนหลังคา ใครดึงมิคาสะออกจากลีไวแล้วจับตัวเธอไว้?",
+    "answer": "ฮันจิ โซเอะ",
+    "decoys": [
+      "แจน เคียร์ชไตน์",
+      "คอนนี่ สปริงเกอร์",
+      "ฟล็อก ฟอร์สเตอร์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Midnight_Sun_(Chapter)",
+    "evidence": "Before Mikasa can react, she is pulled off of Levi and restrained by Hange, who has just arrived with the rest of Squad Levi."
+  },
+  {
+    "id": "levi-wine-bottle",
+    "tier": "very-hard",
+    "prompt": "ในร้านเหล้าที่ลีไวหลบหนีเคนนี ลีไวใช้เงาสะท้อนจากสิ่งใดเพื่อเล็งยิงเคนนี?",
+    "answer": "ขวดไวน์",
+    "decoys": [
+      "ใบดาบ",
+      "กระจกหน้าต่าง",
+      "แก้วเหล้า"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Gunshots",
+    "evidence": "using a reflection in the bottle of wine, Levi shoots Kenny"
+  },
+  {
+    "id": "reiner-targets-horses",
+    "tier": "very-hard",
+    "prompt": "ในยุทธการที่ชิกันชินา ไททันเกราะมุ่งโจมตีสิ่งใด เพื่อตัดทางถอยเพียงทางเดียวของหน่วยสำรวจ?",
+    "answer": "ม้า",
+    "decoys": [
+      "เกวียนเสบียง",
+      "ลิฟต์บนกำแพง",
+      "ถังแก๊ส"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/War_on_Two_Fronts",
+    "evidence": "While Reiner targets the Corps' horses in an attempt to take away their only means of retreat"
+  },
+  {
+    "id": "hannes-grisha-cell",
+    "tier": "very-hard",
+    "prompt": "ในความทรงจำของคีธ หลังกริชาถูกจับเพราะออกนอกกำแพงโดยไม่ได้รับอนุญาต ใครเฝ้าห้องขังของกริชาอยู่กับคีธ?",
+    "answer": "ฮันเนส",
+    "decoys": [
+      "เออร์วิน สมิธ",
+      "ไนล์ ด็อก",
+      "ดอท พิกซิส"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Bystander_(Chapter)",
+    "evidence": "while watching Grisha's cell with Hannes"
+  },
+  {
+    "id": "flegel-claims-company",
+    "tier": "very-hard",
+    "prompt": "หลังดิโมผู้เป็นพ่อถูกสังหาร ใครประกาศตนเป็นเจ้าของกิจการแทน?",
+    "answer": "เฟลเกล รีฟส์",
+    "decoys": [
+      "รอย",
+      "เพียวเร",
+      "ราล์ฟ"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Trust_(Chapter)",
+    "evidence": "Flegel then claims ownership over the Reeves Company"
+  },
+  {
+    "id": "cart-titan-crawl",
+    "tier": "very-hard",
+    "prompt": "การคงร่างไททันตัวใดนาน ๆ ทำให้ผู้ถือครองลืมวิธีเดินตามปกติและคลานแทน?",
+    "answer": "ไททันเกวียน",
+    "decoys": [
+      "ไททันกราม",
+      "ไททันสัตว์ป่า",
+      "ไททันเกราะ"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Cart_Titan",
+    "evidence": "the inheritor was liable to forget how to walk normally and would instead crawl like the Cart Titan"
+  },
+  {
+    "id": "ragako-gas",
+    "tier": "very-hard",
+    "prompt": "ในศึกสวรรค์และปฐพี คอนนี่สังเกตว่าแก๊สที่พวยพุ่งออกมาเหมือนกับที่เคยทำให้ชาวบ้านที่ใดกลายเป็นไททัน?",
+    "answer": "หมู่บ้านรากาโกะ",
+    "decoys": [
+      "เขตทรอสต์",
+      "เขตสโตเฮส",
+      "ปราสาทอุทการ์ด"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Battle_of_Heaven_and_Earth",
+    "evidence": "Connie notes that the gas is similar to the one expelled in Ragako that turned the village into Titans"
+  },
+  {
+    "id": "war-hammer-crystal-jaw",
+    "tier": "very-hard",
+    "prompt": "ในลิเบริโอ เอเรนยัดผลึกที่ห่อหุ้มผู้ถือครองไททันค้อนสงครามเข้าปากไททันตัวใด เพื่อบังคับให้ขบจนแตก?",
+    "answer": "ไททันกราม",
+    "decoys": [
+      "ไททันเกราะ",
+      "ไททันเกวียน",
+      "ไททันสัตว์ป่า"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/War_Hammer_Titan",
+    "evidence": "The Attack Titan jams the War Hammer crystal into Galliard's mouth and forces him to crush it."
+  },
+  {
+    "id": "magath-shoots-beast",
+    "tier": "very-hard",
+    "prompt": "ระหว่างที่มาร์เลย์บุกชิกันชินา ใครยิงทะลุท้ายทอยไททันสัตว์ป่าจนร่วงจากกำแพง?",
+    "answer": "ธีโอ มากัธ",
+    "decoys": [
+      "กาบิ เบราน์",
+      "คอลท์ ไกรซ์",
+      "ไรเนอร์ เบราน์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Cart_Titan",
+    "evidence": "General Magath shoots the Beast Titan through the nape, sending it plummeting down the Wall."
+  },
+  {
+    "id": "galliard-brothers-rescue",
+    "tier": "very-hard",
+    "prompt": "ในศึกสวรรค์และปฐพี ไททันที่ฟื้นคืนชีพของพี่น้องคู่ใดเข้ามาช่วยพีกกับแจนไว้?",
+    "answer": "มาร์เซล กัลเลียต กับ พอร์โก กัลเลียต",
+    "decoys": [
+      "ซีค เยเกอร์ กับ เอเรน เยเกอร์",
+      "ฟัลโก ไกรซ์ กับ คอลท์ ไกรซ์",
+      "อุริ ไรซ์ กับ ร็อด ไรซ์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Cart_Titan",
+    "evidence": "After she and Jean are saved by the Galliard brothers' Titans"
+  },
+  {
+    "id": "war-hammer-impales-pieck",
+    "tier": "very-hard",
+    "prompt": "ในศึกสวรรค์และปฐพี ขณะพีกกำลังจะจุดระเบิดที่ท้ายทอยของเอเรน เธอถูกแท่งแหลมของไททันชนิดใดเสียบ?",
+    "answer": "ไททันค้อนสงคราม",
+    "decoys": [
+      "ไททันยักษ์มหึมา",
+      "ไททันกราม",
+      "ไททันจู่โจม"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Battle_of_Heaven_and_Earth",
+    "evidence": "she is stabbed with several pikes made from former War Hammer Titans"
+  },
+  {
+    "id": "okapi-beast",
+    "tier": "very-hard",
+    "prompt": "ไททันสัตว์ป่าในอดีตที่กลืนอาร์มินเข้าไปในศึกสวรรค์และปฐพี มีรูปร่างคล้ายสัตว์ใด?",
+    "answer": "โอคาปิ",
+    "decoys": [
+      "ลิง",
+      "แกะเขาใหญ่",
+      "นก"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Battle_of_Heaven_and_Earth",
+    "evidence": "he is captured by another Beast Titan that was formed resembling an okapi"
+  },
+  {
+    "id": "ymir-fritz-pig",
+    "tier": "very-hard",
+    "prompt": "ยมีร์ ฟริทส์ ถูกไล่ล่าเพราะรับผิดแทนเรื่องสัตว์ชนิดใดที่หลุดหนีไป?",
+    "answer": "หมู",
+    "decoys": [
+      "ม้า",
+      "แกะ",
+      "วัว"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/From_You,_2,000_Years_Ago_(Chapter)",
+    "evidence": "When she took the blame for an escaped pig, his men hunted her for sport."
+  },
+  {
+    "id": "ymir-fritz-tree",
+    "tier": "very-hard",
+    "prompt": "ยมีร์ ฟริทส์ ตกลงไปในโพรงใต้สิ่งใด ก่อนจะกลายเป็นไททัน?",
+    "answer": "ต้นไม้ใหญ่",
+    "decoys": [
+      "ภูเขาไฟ",
+      "ปราสาท",
+      "กำแพง"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/From_You,_2,000_Years_Ago_(Chapter)",
+    "evidence": "She fell into a chasm beneath a tree while trying to find a safe place to hide"
+  },
+  {
+    "id": "ymir-fritz-daughters",
+    "tier": "very-hard",
+    "prompt": "ข้อใดไม่ใช่ชื่อลูกสาวของยมีร์ ฟริทส์?",
+    "answer": "ฟรีดา",
+    "decoys": [
+      "มาเรีย",
+      "โรเซ",
+      "ชีนา"
+    ],
+    "note": "ลูกสาวทั้งสามคือมาเรีย โรเซ และชีนา",
+    "source": "https://attackontitan.fandom.com/wiki/Ymir_Fritz",
+    "evidence": "her corpse was then forcibly cannibalized by their daughters, Maria, Rose, and Sheena."
+  },
+  {
+    "id": "eren-sent-dina",
+    "tier": "very-hard",
+    "prompt": "ตามที่เอเรนเผยในบทสุดท้าย ใครเป็นผู้ส่งไททันที่กินคาร์ลา เยเกอร์ ไปหาเธอ?",
+    "answer": "เอเรน เยเกอร์",
+    "decoys": [
+      "ซีค เยเกอร์",
+      "ไรเนอร์ เบราน์",
+      "กริชา เยเกอร์"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Toward_the_Tree_on_That_Hill_(Chapter)",
+    "evidence": "Eren reveals that he himself sent Dina Fritz's Titan to eat Carla Yeager the day Wall Maria fell"
+  },
+  {
+    "id": "armin-seashell",
+    "tier": "very-hard",
+    "prompt": "ในบทสนทนาครั้งสุดท้ายระหว่างอาร์มินกับเอเรน อาร์มินมอบสิ่งใดให้เอเรน?",
+    "answer": "เปลือกหอย",
+    "decoys": [
+      "กุญแจห้องใต้ดิน",
+      "หนังสือ",
+      "ปลอกแขน"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Toward_the_Tree_on_That_Hill_(Chapter)",
+    "evidence": "Armin gives Eren a seashell and thanks him for taking on the world's hatred for Paradis's sake."
+  },
+  {
+    "id": "shiganshina-bombed",
+    "tier": "very-hard",
+    "prompt": "ในฉากอนาคตที่เพิ่มเข้ามาในเล่ม 34 หลายปีหลังมิคาสะเสียชีวิต เขตใดถูกทิ้งระเบิดจนกลายเป็นซากปรักหักพัง?",
+    "answer": "เขตชิกันชินา",
+    "decoys": [
+      "เขตทรอสต์",
+      "เขตสโตเฮส",
+      "มิทราส"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Toward_the_Tree_on_That_Hill_(Chapter)",
+    "evidence": "Shiganshina is bombed into a desolate ruin"
+  },
+  {
+    "id": "end-titan-name",
+    "tier": "very-hard",
+    "prompt": "ร่างไททันบรรพบุรุษขนาดมหึมาของเอเรนในช่วงที่ไททันกำแพงเดินเหยียบโลก มีชื่อเรียกว่าอะไร?",
+    "answer": "ไททันอวสาน",
+    "decoys": [
+      "ไททันกำแพง",
+      "ไททันพิสดาร",
+      "ไททันไร้สติ"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Nine_Titans",
+    "evidence": "This form is known as the End Titan"
+  },
+  {
+    "id": "udo-trampled",
+    "tier": "very-hard",
+    "prompt": "ระหว่างการบุกลิเบริโอ ผู้สมัครนักรบคนใดถูกฝูงชนที่แตกตื่นเหยียบจนเสียชีวิต?",
+    "answer": "อูโด",
+    "decoys": [
+      "โซเฟีย",
+      "คอลท์ ไกรซ์",
+      "ฟัลโก ไกรซ์"
+    ],
+    "note": "โซเฟียเสียชีวิตเพราะถูกเศษซากทับ",
+    "source": "https://attackontitan.fandom.com/wiki/Udo",
+    "evidence": "he is trampled by the panicked audience members trying to escape Eren's Titan"
+  },
+  {
+    "id": "falco-zeke-memory",
+    "tier": "very-hard",
+    "prompt": "ฟัลโกเชื่อว่าจะทำให้ไททันของตนบินได้ หลังเห็นความทรงจำของใคร?",
+    "answer": "ซีค เยเกอร์",
+    "decoys": [
+      "เอเรน เยเกอร์",
+      "ไรเนอร์ เบราน์",
+      "ยมีร์ ฟริทส์"
+    ],
+    "note": "เพราะเขากลายเป็นไททันครั้งแรกจากน้ำไขสันหลังของซีค",
+    "source": "https://attackontitan.fandom.com/wiki/Sinners",
+    "evidence": "Falco Grice sees a memory from Zeke Yeager, which he attributes to the fact he first became a Titan through the use of Zeke's spinal fluid."
+  },
+  {
+    "id": "historia-true-plan",
+    "tier": "very-hard",
+    "prompt": "เอเรนเปิดเผยแผนการที่แท้จริงของตนให้ใครในข้อต่อไปนี้รู้ล่วงหน้า?",
+    "answer": "ฮิสทอเรีย ไรซ์",
+    "decoys": [
+      "แจน เคียร์ชไตน์",
+      "ลีไว",
+      "ฮันจิ โซเอะ"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/The_Dawn_of_Humanity_(Chapter)",
+    "evidence": "how he shared his true plan with Floch Forster and Historia Reiss"
+  },
+  {
+    "id": "war-hammer-cable-heel",
+    "tier": "very-hard",
+    "prompt": "เอเรนพบร่างจริงของผู้ใช้ไททันค้อนสงครามใต้ดิน โดยตามสายเนื้อที่ต่อออกมาจากส่วนใดของไททัน?",
+    "answer": "ส้นเท้าซ้าย",
+    "decoys": [
+      "ท้ายทอย",
+      "สันหลัง",
+      "ปาก"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/War_Hammer_Titan",
+    "evidence": "eventually notices a long cable stemming from the Titan's left heel"
+  },
+  {
+    "id": "zeke-restorationists",
+    "tier": "very-hard",
+    "prompt": "คิโยมิเล่าว่าแท้จริงแล้วซีคภักดีต่อกลุ่มใดมาตลอด?",
+    "answer": "กลุ่มฟื้นฟูเอลเดีย",
+    "decoys": [
+      "กลุ่มเยเกอริสต์",
+      "กองทัพมาร์เลย์",
+      "หน่วยสำรวจ"
+    ],
+    "source": "https://attackontitan.fandom.com/wiki/Visitor",
+    "evidence": "having always been loyal to the Eldian Restorationists, despite appearances"
+  }
+]

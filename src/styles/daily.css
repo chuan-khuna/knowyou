@@ -75,14 +75,13 @@
     color: color-mix(in oklch, var(--color-muted) 70%, var(--color-card));
   }
 
-  .answer-field .stock {
-    --drop-x: 2px;
-    --drop-y: 2px;
+  /* ส่ง, a sakuga-button inside the field: compact, on a smaller drop. */
+  .answer-field .sk-send {
+    --sk-min-h: 46px;
+    --sk-pad: 0 var(--space-md);
+    --sk-r: 10px;
+    --sk-btn-sh: 2px 2px 0 0 var(--sk-drop);
     flex: none;
-    width: auto;
-    min-height: 46px;
-    padding: 0 var(--space-md);
-    border-radius: 10px;
   }
 
   .answer-field[data-state="miss"] {
@@ -103,35 +102,6 @@
   }
 
   /* A "did you mean" name: small card stock, the bank's spelling over the canonical Thai name. */
-  .suggest-chip {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 6px 14px;
-    border: 2px solid var(--color-line);
-    border-radius: 12px;
-    background: var(--color-card);
-    color: var(--color-ink);
-    font-weight: 600;
-    line-height: 1.35;
-    text-align: left;
-    cursor: pointer;
-    box-shadow: 2px 3px 0 0 var(--color-drop);
-    transition:
-      translate var(--dur-micro) var(--ease-spring),
-      box-shadow var(--dur-micro) var(--ease-spring);
-  }
-
-  .suggest-chip:hover {
-    translate: -1px -1px;
-    box-shadow: 3px 4px 0 0 var(--color-drop);
-  }
-
-  .suggest-chip:active {
-    translate: 2px 3px;
-    box-shadow: none;
-  }
-
   .suggest-chip-sub {
     color: var(--color-muted);
     font-size: var(--text-xs);
@@ -517,7 +487,7 @@
   /* ขั้นสูง's title picker: each title an anime card (title-card.tsx, its shapes from crack.ts).
      Unpicked, the card is cracked card stock: a stub has broken off one end, hairlines run out
      of the impact and the fracture shows notches. Picked, the pieces mend into one whole ink card
-     with a snap. Unpicked again, a blast at the impact breaks it (breakEffect in anime-fx). */
+     with a snap. Unpicked again, a blast at the impact breaks it (breakEffect in src/lib/sakuga). */
   /* Unpicked, the cracked card is muted: the page's deepest paper, a muted outline and cracks, a
      fainter tone and a softer drop. It is never faded: its name stays at ink-2, and hover or focus
      lifts the card, not the name, to full card stock to invite a tap. Each colour mixes only tokens of one hue, so the

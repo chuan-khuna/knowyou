@@ -1,46 +1,64 @@
 "use client";
 
-import { useRef } from "react";
-import { dashEffect, switchEffect } from "@/lib/anime-fx";
-import { DASH_MS, flipFrames, SETTLE_MS } from "@/lib/anime-fx/knob";
+import type { ReactNode, Ref } from "react";
+import { press, type SakugaToggleElement } from "@/lib/sakuga";
 
 /**
- * A drawn on/off switch: a real `<input type="checkbox" role="switch">`,
- * transparent, over a track and a knob (`.switch` in controls.css). Put it in
- * a `<label>` with its text, as `.toggle-row` does.
+ * An on/off switch, a `<sakuga-toggle>`: upstream's painted flip, a knob that
+ * smears across, slams into the end and floods the track, with カチッ! painted
+ * in. Every byou switch is one: เฉลยทุกข้อ, the theme, and sound. `label` is
+ * its name for a screen reader.
  *
- * The state changes at once. A flip by the player then plays the knob's dash,
- * slam and settle from where it was (`flipFrames`), with speed lines, and the
- * slam throws its effect (`switchEffect`): turning on, a small impact, wedges
- * and ติ๊ง!; turning off, one small puff. With reduced motion nothing moves.
+ * Inside a `<label>`, a tap on the label's text flips it: the label clicks the
+ * host, and the host passes the click to the button inside. Before Sakuga has
+ * defined the element, a tap flips it here.
+ *
+ * Every switch looks the same, so one with no text beside it, in the top
+ * strip, takes an `icon` that says which it is: a label holding the icon and
+ * the switch, so a tap on the icon flips it too.
  */
-export function AnimeSwitch({ checked, onChange }: { checked: boolean; onChange: (checked: boolean) => void }) {
-  const knob = useRef<HTMLSpanElement>(null);
-
+export function AnimeSwitch({
+  label,
+  checked,
+  onChange,
+  title,
+  className,
+  icon,
+  ref,
+}: {
+  label: string;
+  checked: boolean;
+  /** The new state, and the switch, for a caller that draws from where it is. */
+  onChange: (checked: boolean, el: SakugaToggleElement) => void;
+  title?: string;
+  className?: string;
+  /** A small line icon, shown before the switch. */
+  icon?: ReactNode;
+  ref?: Ref<SakugaToggleElement>;
+}) {
+  const toggle = (
+    <sakuga-toggle
+      ref={ref}
+      label={label}
+      title={title}
+      checked={checked}
+      className={icon ? undefined : className}
+      onChange={(event) => onChange(event.currentTarget.checked, event.currentTarget)}
+      onClick={(event) => {
+        const host = event.currentTarget;
+        if (!customElements.get("sakuga-toggle")) onChange(!checked, host);
+        // A click on the host itself, from a label, never reached the button inside.
+        else if (event.nativeEvent.composedPath()[0] === host) press(host);
+      }}
+    />
+  );
+  if (!icon) return toggle;
   return (
-    <span className="switch">
-      <input
-        type="checkbox"
-        role="switch"
-        checked={checked}
-        onChange={(event) => {
-          const on = event.target.checked;
-          onChange(on);
-          const el = knob.current;
-          if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-          const dir = on ? 1 : -1;
-          el.animate(flipFrames(dir), { duration: DASH_MS + SETTLE_MS });
-          dashEffect(el, dir);
-          setTimeout(() => switchEffect(el, on), DASH_MS);
-        }}
-      />
-      <span className="switch-track" aria-hidden="true">
-        <span ref={knob} className="switch-knob">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M5 12.5l4.5 4.5L19 7" />
-          </svg>
-        </span>
-      </span>
-    </span>
+    <label className={className ? `strip-switch ${className}` : "strip-switch"} title={title}>
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        {icon}
+      </svg>
+      {toggle}
+    </label>
   );
 }

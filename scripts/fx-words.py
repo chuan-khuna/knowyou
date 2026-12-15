@@ -7,8 +7,8 @@
 Reads Playpen Sans Thai (OFL, scripts/fonts/) at weight 800, shapes each word
 with HarfBuzz so Thai marks stack on their base, then gives every cluster its
 own small tilt, size and bounce, so the word reads as lettering rather than
-type. Writes src/lib/anime-fx/words.ts as `[width, height, path]` per word,
-in the format the effects core draws.
+type. Writes src/lib/sakuga/words.ts as `[width, height, path]` per word,
+in the format Sakuga VFX's WORDS table takes.
 
     uv run scripts/fx-words.py
 """
@@ -27,7 +27,7 @@ from fontTools.varLib.instancer import instantiateVariableFont
 
 ROOT = Path(__file__).resolve().parent.parent
 FONT = ROOT / "scripts/fonts/PlaypenSansThai[wght].ttf"
-OUT = ROOT / "src/lib/anime-fx/words.ts"
+OUT = ROOT / "src/lib/sakuga/words.ts"
 
 WEIGHT = 800
 # Font units to word units: the words come out about 180 units tall, close to the
