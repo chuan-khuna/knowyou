@@ -1,4 +1,4 @@
-/* Controls: card-stock buttons, answer options, the province select and the icon button. */
+/* Controls: card-stock buttons, answer options, the province select, the icon button and the Sakuga elements' looks. */
 @layer components {
   /* Card stock, drawn: a 2px line and a flat shadow at --drop-x --drop-y. Hover lifts it off the shadow,
      a press sinks it into the shadow with a small squash, and release springs back. */
@@ -41,24 +41,6 @@
     transition-duration: 60ms;
   }
 
-  .stock:disabled {
-    cursor: not-allowed;
-    opacity: 0.5;
-    --drop-x: 0px;
-    --drop-y: 0px;
-    translate: 3px 4px;
-    scale: none;
-  }
-
-  /* A picked choice among several, such as the quiz's count presets: ink with paper type, pressed half into its shadow. */
-  .stock[aria-pressed="true"] {
-    --drop-x: 1px;
-    --drop-y: 2px;
-    background: var(--color-ink);
-    color: var(--color-paper);
-    translate: 2px 2px;
-  }
-
   /* A whole-row setting on card stock: the text on the left, a .switch on the right. */
   .toggle-row {
     display: flex;
@@ -86,9 +68,8 @@
 
   /* A drawn switch (src/components/anime-switch.tsx): a real checkbox, transparent, over a track and
      a knob. Off: a white track. On: a mint track and a tick on the knob. The knob's dash is a Web
-     Animation; KNOB_TRAVEL in src/lib/anime-fx/knob.ts is the track's inside width less the knob (52 - 2·2 - 2·2 - 22). */
+     Animation; KNOB_TRAVEL in src/lib/knob.ts is the track's inside width less the knob (52 - 2·2 - 2·2 - 22). */
   .switch {
-    --fx-tone: var(--color-mint-deep); /* the switch's effects' tone, src/lib/anime-fx */
     position: relative;
     display: inline-flex;
     flex: none;
@@ -189,54 +170,9 @@
     margin: 0;
   }
 
-  /* Inset 4px from the edge, so a hover fill never paints over the field's inset border. */
-  .stepper button {
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    margin: var(--space-2xs);
-    border: 0;
-    border-radius: calc(var(--radius-input) - var(--space-2xs));
-    background: transparent;
-    color: var(--color-muted);
-    cursor: pointer;
-    transition:
-      background-color var(--dur-micro) var(--ease-snap),
-      color var(--dur-micro) var(--ease-snap),
-      scale var(--dur-micro) var(--ease-spring);
-  }
-
   /* The seed code field has one button, on the right: keep the code centred by padding the left to match. */
   .seed-input input {
     padding-left: 52px;
-  }
-
-  .stepper button:hover:not(:disabled) {
-    background: var(--color-paper-2);
-    color: var(--color-ink);
-  }
-
-  .stepper button:active:not(:disabled) {
-    background: var(--color-paper-3);
-    scale: 1.08 0.88;
-  }
-
-  .stepper button:focus-visible {
-    outline: 2px solid var(--color-focus);
-    outline-offset: -2px;
-  }
-
-  .stepper button:disabled {
-    cursor: not-allowed;
-    opacity: 0.35;
-  }
-
-  .stock--primary {
-    --drop-tone: color-mix(in oklab, var(--color-accent-deep) 75%, var(--color-drop)); /* oklab: an oklch mix of yellow and blue swings through green */
-    background: var(--color-accent);
-    color: var(--color-accent-ink);
   }
 
   .option {
@@ -406,7 +342,6 @@
     cursor: pointer;
     user-select: none;
     box-shadow: inset 0 0 0 1px var(--color-rule);
-    --fx-tone: var(--color-mint-deep); /* the copy effect's tone, src/lib/anime-fx */
     transition:
       background-color var(--dur-micro) var(--ease-snap),
       box-shadow var(--dur-micro) var(--ease-snap);
@@ -457,7 +392,6 @@
     background: transparent;
     color: var(--color-muted);
     cursor: pointer;
-    --fx-tone: var(--color-accent-deep); /* the theme and sound effects' tone, src/lib/anime-fx */
     transition:
       background-color var(--dur-micro) var(--ease-snap),
       color var(--dur-micro) var(--ease-snap),
@@ -488,9 +422,8 @@
 
   /* The theme switch (src/components/theme-toggle.tsx): a white track by day and a night track
      by night, and a knob that is the sun or the moon, each a light tone, a shadow tone and a line. The knob's dash is a Web Animation;
-     KNOB_TRAVEL in src/lib/anime-fx/knob.ts is the track's inside width less the knob (52 - 2·2 - 2·2 - 22). */
+     KNOB_TRAVEL in src/lib/knob.ts is the track's inside width less the knob (52 - 2·2 - 2·2 - 22). */
   .theme-switch {
-    --fx-tone: var(--color-accent-deep); /* the dash and slam effects' tone, src/lib/anime-fx */
     --switch-line: var(--color-line);
     display: inline-flex;
     flex: none;
@@ -568,17 +501,6 @@
     scale: 1.08;
   }
 
-  .icon-button--armed,
-  .icon-button--armed:hover,
-  .icon-button--armed:active {
-    width: auto;
-    padding-inline: var(--space-sm);
-    background: var(--color-accent);
-    color: var(--color-accent-ink);
-    font-weight: 600;
-    white-space: nowrap;
-  }
-
   .game-card {
     flex-direction: column;
     align-items: flex-start;
@@ -621,5 +543,277 @@
     gap: var(--space-xs);
     font-size: var(--text-sm);
     font-weight: 600;
+  }
+
+  /* Sakuga elements (src/lib/sakuga). Colour reaches the inside only through the --sk-* variables
+     (tokens.css), so the element's own impact frame, ink for a fifth of a second, still shows. Shape
+     goes through ::part. A look class on the host (.sk-option, .sk-primary …) sets both. Before Sakuga
+     has defined the element, the host draws the same look from the same variables (:not(:defined)). */
+  sakuga-button {
+    --sk-justify: center;
+    --sk-min-h: 54px;
+    --sk-pad: var(--space-sm) var(--space-lg);
+    --sk-weight: 600;
+    --sk-align: center;
+    --sk-gap: var(--space-md);
+    /* A var() resolves where it is declared, so the shadows are declared again here, where a look's --sk-drop is. */
+    --sk-sh: 3px 4px 0 0 var(--sk-drop);
+    --sk-btn-sh: var(--sk-sh);
+    --sk-alt-sh: var(--sk-btn-sh);
+    --sk-alt-line: var(--sk-btn-line);
+    display: block;
+    color: var(--sk-ink);
+    font: inherit;
+  }
+
+  sakuga-button::part(button),
+  sakuga-button:not(:defined) {
+    display: flex;
+    align-items: center;
+    justify-content: var(--sk-justify);
+    gap: var(--sk-gap);
+    width: 100%;
+    min-height: var(--sk-min-h);
+    padding: var(--sk-pad);
+    font: inherit;
+    font-weight: var(--sk-weight);
+    letter-spacing: normal;
+    text-align: var(--sk-align);
+    transition: translate var(--dur-micro) var(--ease-spring);
+  }
+
+  sakuga-button:not(:defined) {
+    border: var(--sk-bw) solid var(--sk-btn-line);
+    border-radius: var(--sk-r);
+    background: var(--sk-card);
+    box-shadow: var(--sk-btn-sh);
+    cursor: pointer;
+  }
+
+  /* Hover lifts it off its shadow; a press sinks it in, while the element's own spring squashes it. */
+  sakuga-button:not([disabled]):hover {
+    --sk-btn-sh: 4px 5px 0 0 var(--sk-drop);
+  }
+
+  sakuga-button:not([disabled])::part(button):hover {
+    translate: -1px -1px;
+  }
+
+  sakuga-button:not([disabled]):active {
+    --sk-btn-sh: 0 0 0 0 var(--sk-drop);
+  }
+
+  sakuga-button:not([disabled])::part(button):active {
+    translate: 3px 4px;
+    transition-duration: 60ms;
+  }
+
+  sakuga-button[disabled] {
+    --sk-btn-sh: 0 0 0 0 var(--sk-drop);
+  }
+
+  sakuga-button::part(button):disabled {
+    translate: 3px 4px;
+  }
+
+  sakuga-button[disabled]:not(:defined) {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* An answer option: the label from the left, the key's number first on a wide screen. */
+  .sk-option {
+    --sk-justify: flex-start;
+    --sk-min-h: 64px;
+    --sk-pad: var(--space-sm) var(--space-md);
+    --sk-weight: 400;
+    --sk-align: left;
+  }
+
+  /* The butter button under a screen: เริ่มเลย, ข้อต่อไป, ดูคะแนน, เล่นอีกครั้ง, ถูก, ส่ง. */
+  .sk-primary {
+    --sk-card: var(--color-accent);
+    --sk-ink: var(--color-accent-ink);
+    --sk-drop: color-mix(in oklab, var(--color-accent-deep) 75%, var(--color-drop)); /* oklab: an oklch mix of yellow and blue swings through green */
+  }
+
+  /* A muted underlined word, as .text-button: ข้ามข้อนี้. */
+  .sk-text {
+    --sk-card: transparent;
+    --sk-btn-line: transparent;
+    --sk-drop: transparent;
+    --sk-ink: var(--color-muted);
+    --sk-min-h: 0;
+    --sk-pad: var(--space-xs);
+    display: inline-block;
+    font-size: var(--text-sm);
+    text-decoration: underline;
+    text-decoration-color: var(--color-rule);
+    text-underline-offset: 4px;
+  }
+
+  .sk-text:hover {
+    --sk-ink: var(--color-ink);
+    text-decoration-color: currentColor;
+  }
+
+  /* A did-you-mean chip, as .suggest-chip: the name, then its romaji in small type. */
+  .sk-chip {
+    --sk-justify: flex-start;
+    --sk-min-h: 0;
+    --sk-pad: 6px 14px;
+    --sk-align: left;
+    --sk-r: 12px;
+    --sk-sh: 2px 3px 0 0 var(--sk-drop);
+    --sk-btn-sh: var(--sk-sh);
+    display: inline-block;
+    line-height: 1.35;
+  }
+
+  .sk-chip::part(button),
+  .sk-chip:not(:defined) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  /* A button inside a .stepper: − and +, and the seed code's dice. Inset 4px, so a hover fill never paints over the field's border. */
+  .sk-step {
+    --sk-card: transparent;
+    --sk-btn-line: transparent;
+    --sk-drop: transparent;
+    --sk-ink: var(--color-muted);
+    --sk-bw: 0px;
+    --sk-r: calc(var(--radius-input) - var(--space-2xs));
+    --sk-min-h: 100%;
+    --sk-pad: 0;
+    display: flex;
+    flex: none;
+    width: 44px;
+    margin: var(--space-2xs);
+  }
+
+  .sk-step:not([disabled]):hover {
+    --sk-card: var(--color-paper-2);
+    --sk-ink: var(--color-ink);
+  }
+
+  .sk-step::part(button):hover,
+  .sk-step::part(button):active,
+  .sk-step::part(button):disabled {
+    translate: none;
+  }
+
+  .sk-step[disabled] {
+    opacity: 0.35;
+  }
+
+  /* A round − or + beside a big number, as the real age on the Anime Age result. */
+  .sk-round {
+    --sk-r: var(--radius-pill);
+    --sk-pad: 0;
+    --sk-min-h: 56px;
+    width: 56px;
+    font-size: var(--text-2xl);
+  }
+
+  /* An icon in the top strip, as .icon-button: the reset button. Armed, it widens to its words on butter. */
+  .sk-icon {
+    --sk-card: transparent;
+    --sk-btn-line: transparent;
+    --sk-drop: transparent;
+    --sk-ink: var(--color-muted);
+    --sk-bw: 0px;
+    --sk-r: var(--radius-input);
+    --sk-min-h: 44px;
+    --sk-pad: 0;
+    --sk-gap: 0;
+    display: inline-flex;
+    flex: none;
+    min-width: 44px;
+  }
+
+  .sk-icon:hover {
+    --sk-card: var(--color-paper-2);
+    --sk-ink: var(--color-ink);
+  }
+
+  .sk-icon::part(button):hover {
+    translate: none;
+  }
+
+  .sk-icon.sk-armed {
+    --sk-card: var(--color-accent);
+    --sk-ink: var(--color-accent-ink);
+    --sk-pad: 0 var(--space-sm);
+    white-space: nowrap;
+  }
+
+  /* A set of choices, one picked, as real radios (sakuga-radio): one card-stock pill per choice in a
+     row of --choices columns. The picked one shows a filled dot; the element styles its own rows. */
+  sakuga-radio {
+    display: block;
+    color: var(--color-ink);
+    font: inherit;
+  }
+
+  sakuga-radio::part(group),
+  sakuga-radio:not(:defined) {
+    display: grid;
+    grid-template-columns: repeat(var(--choices, 1), minmax(0, 1fr));
+    gap: var(--space-sm);
+  }
+
+  sakuga-radio::part(option),
+  sakuga-radio:not(:defined) option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    min-height: 54px;
+    padding: var(--space-xs) var(--space-sm);
+    border: 2px solid var(--color-line);
+    border-radius: var(--radius-stock);
+    background: var(--color-card);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 3px 4px 0 0 var(--color-drop);
+    transition:
+      translate var(--dur-micro) var(--ease-spring),
+      box-shadow var(--dur-micro) var(--ease-spring);
+  }
+
+  sakuga-radio::part(option):hover {
+    translate: -1px -1px;
+    box-shadow: 4px 5px 0 0 var(--color-drop);
+  }
+
+  sakuga-radio::part(dot),
+  sakuga-radio:not(:defined) option::before {
+    width: 26px;
+    height: 26px;
+  }
+
+  /* Before Sakuga loads: the same dot, empty, and filled on the picked choice. */
+  sakuga-radio:not(:defined) option::before {
+    content: "";
+    flex: none;
+    box-sizing: border-box;
+    border: var(--sk-bw) solid var(--sk-ink);
+    border-radius: 50%;
+    background: var(--sk-card);
+  }
+
+  sakuga-radio:not(:defined) option[data-picked]::before {
+    background: radial-gradient(circle, var(--sk-pri) 0 9px, var(--sk-card) 10px);
+  }
+
+  /* With reduced motion the elements keep still: no squash, no tilt, no pop. */
+  @media (prefers-reduced-motion: reduce) {
+    sakuga-button::part(button) {
+      transform: none !important;
+    }
   }
 }

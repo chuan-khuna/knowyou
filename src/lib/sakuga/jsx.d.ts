@@ -8,7 +8,7 @@ declare module "react" {
   namespace JSX {
     interface IntrinsicElements {
       /** Upstream button/README.md. The text inside is the label; `variant="secondary"` is the light reaction. */
-      "sakuga-button": Host<SakugaButtonElement, { variant?: "secondary"; type?: "button" | "submit"; disabled?: boolean }>;
+      "sakuga-button": Host<SakugaButtonElement, { variant?: "secondary"; disabled?: boolean }>;
       /** Upstream radio/README.md. The choices are `<option>`s inside it, read once when it is defined. */
       "sakuga-radio": Host<HTMLElement, { label: string; value?: string | number; disabled?: boolean }>;
     }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import { resultLanding } from "@/lib/anime-fx";
+import { resultLanding } from "@/lib/sakuga";
 
 /**
  * A result's `h1`. When a play has just finished, it lands with a burst and

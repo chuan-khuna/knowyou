@@ -31,7 +31,7 @@ import {
   type Rarity,
 } from "@/games/daily";
 import { SEED_CODE_LENGTH, seedCode, seedFromCode } from "@/games/quiz";
-import { answerEffect, finishEffect, nextEffect, pressPoint, startEffect, warmEffects, type PagePoint } from "@/lib/anime-fx";
+import { expectLanding, fromButton, hit, press, type SakugaButtonElement } from "@/lib/sakuga";
 import { sound } from "@/lib/sound";
 import { BigButton, Shell } from "@/components/play-screen";
 import { SeedCodeField, SettingPicker } from "@/components/play-settings";
@@ -134,7 +134,6 @@ export function DailyScreen({ daily }: DailyScreenProps) {
     setNow(at);
     setScreen(showing ? { kind: "playing", log } : { kind: "intro", at });
   }, [daily]);
-  useEffect(warmEffects, []);
 
   useEffect(() => {
     if (screen.kind === "checking") return;
@@ -163,7 +162,8 @@ export function DailyScreen({ daily }: DailyScreenProps) {
     record(daily.start(selection, seedAt(at), at), at);
   };
 
-  const answer = (text: string, el: Element | null, point?: PagePoint) => {
+  // The guess's button, ส่ง or a suggestion chip, has drawn its own light press.
+  const answer = (text: string) => {
     if (screen.kind !== "playing") return;
     const at = Date.now();
     const after = record(daily.answer(screen.log, text, at), at);
@@ -171,7 +171,6 @@ export function DailyScreen({ daily }: DailyScreenProps) {
     if (question?.status === "hit") {
       if (isPull(question.hit)) sound.rare();
       else sound.right();
-      answerEffect(el, point);
     } else if (question?.status === "open") {
       sound.wrong();
     }
@@ -184,6 +183,7 @@ export function DailyScreen({ daily }: DailyScreenProps) {
     const after = record(daily.next(skip ? daily.skip(screen.log, at) : screen.log, at), at);
     if (after.phase === "finished") {
       sound.guess();
+      expectLanding();
       setDays(countPlay(days, after));
     } else {
       sound.answer();
@@ -192,16 +192,15 @@ export function DailyScreen({ daily }: DailyScreenProps) {
 
   const reset = () => setScreen({ kind: "intro", at: Date.now() });
 
-  const startButton = useRef<HTMLButtonElement>(null);
+  const startButton = useRef<SakugaButtonElement>(null);
   useEffect(() => {
     if (screen.kind !== "intro") return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Enter" || event.altKey || event.ctrlKey || event.metaKey) return;
-      if (event.target instanceof HTMLButtonElement) return;
+      if (fromButton(event)) return;
       event.preventDefault();
-      if (selection.length === 0) return;
-      startEffect(startButton.current);
-      start();
+      // Enter presses เริ่มเลย as a tap would; a disabled one ignores it.
+      press(startButton.current);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -274,7 +273,7 @@ export function DailyScreen({ daily }: DailyScreenProps) {
             </div>
           </>
         ) : null}
-        <BigButton ref={startButton} onClick={start} fx={startEffect} disabled={selection.length === 0}>
+        <BigButton ref={startButton} onClick={start} disabled={selection.length === 0}>
           เริ่มเลย
         </BigButton>
       </Shell>
@@ -330,12 +329,13 @@ function QuestionView({
 }: {
   question: AskedQuestion;
   now: number;
-  onAnswer: (text: string, el: Element | null, point?: PagePoint) => void;
+  onAnswer: (text: string) => void;
   onMoveOn: (skip: boolean) => void;
 }) {
   const [text, setText] = useState("");
   const field = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
+  const send = useRef<SakugaButtonElement>(null);
   const misses = question.tries.filter((t) => t.kind === "miss");
   const lastTry = question.tries.at(-1);
   const open = question.status === "open";
@@ -353,9 +353,12 @@ function QuestionView({
     }
   }, [misses.length]);
 
+  const guess = () => {
+    if (text.trim() !== "") onAnswer(text);
+  };
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (text.trim() !== "") onAnswer(text, field.current);
+    guess();
   };
 
   const left = question.status === "open" ? question.deadline - now : question.status === "hit" ? question.deadline - question.hit.at : 0;
@@ -394,11 +397,18 @@ function QuestionView({
             spellCheck={false}
             enterKeyHint="send"
             autoFocus
+            // Enter presses ส่ง, as a tap would, so a typed guess shows the same reaction.
+            onKeyDown={(event) => {
+              if (event.key !== "Enter" || !send.current || event.nativeEvent.isComposing) return;
+              event.preventDefault();
+              press(send.current);
+            }}
           />
           {open ? (
-            <button type="submit" className="stock stock--primary">
+            // A click, not type="submit": the element's own submit needs it defined, and this works before that too.
+            <sakuga-button ref={send} variant="secondary" onClick={guess} className="sk-primary sk-send">
               ส่ง
-            </button>
+            </sakuga-button>
           ) : null}
         </div>
       </form>
@@ -415,18 +425,18 @@ function QuestionView({
                 <p className="text-sm">หรือหมายถึง</p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {lastTry.suggestions.map((s) => (
-                    <button
+                    <sakuga-button
                       key={s.text}
-                      type="button"
-                      className="suggest-chip"
-                      onClick={(event) => {
+                      variant="secondary"
+                      className="sk-chip"
+                      onClick={() => {
                         setText(s.text);
-                        onAnswer(s.text, event.currentTarget, pressPoint(event));
+                        onAnswer(s.text);
                       }}
                     >
-                      {s.text}
+                      <span>{s.text}</span>
                       {s.name !== s.text ? <span className="suggest-chip-sub">{s.name}</span> : null}
-                    </button>
+                    </sakuga-button>
                   ))}
                 </div>
               </div>
@@ -453,20 +463,20 @@ function QuestionView({
       {open ? (
         <div className="mt-10 flex items-center justify-between border-t border-rule pt-4">
           <span className="text-xs text-muted">ตอบผิดได้ไม่จำกัดจนกว่าจะหมดเวลา</span>
-          <button
-            type="button"
-            className="text-button"
+          <sakuga-button
+            variant="secondary"
+            className="sk-text"
             onClick={(event) => {
-              if (last) finishEffect(event.currentTarget, pressPoint(event));
-              else nextEffect(event.currentTarget);
+              // Skipping the last question ends the play, so it hits.
+              if (last) hit(event.currentTarget);
               onMoveOn(true);
             }}
           >
             ข้ามข้อนี้
-          </button>
+          </sakuga-button>
         </div>
       ) : (
-        <BigButton onClick={() => onMoveOn(false)} fx={last ? finishEffect : nextEffect} autoFocus>
+        <BigButton onClick={() => onMoveOn(false)} light={!last} autoFocus>
           {last ? "ดูผล" : "ข้อต่อไป"}
         </BigButton>
       )}
@@ -657,7 +667,7 @@ function Result({
       </section>
 
       {/* Not pinned: the reveal list is the result's reading, and a band stuck over it would cover the names. */}
-      <BigButton onClick={onAgain} fx={startEffect}>
+      <BigButton onClick={onAgain}>
         เล่นอีกครั้ง
       </BigButton>
 

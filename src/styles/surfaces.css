@@ -146,7 +146,6 @@
   .mock-ad {
     --ad-edge: var(--color-line);
     --ad-shadow: color-mix(in oklch, var(--ad-tone) 28%, var(--color-rule));
-    --fx-tone: var(--ad-tone); /* the drawn effects' tone, src/lib/anime-fx */
     position: relative;
     border: 2px solid var(--ad-edge);
     border-radius: var(--radius-stock);

@@ -1,8 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import { dashEffect, switchEffect } from "@/lib/anime-fx";
-import { DASH_MS, flipFrames, SETTLE_MS } from "@/lib/anime-fx/knob";
+import { dashEffect, switchEffect } from "@/lib/sakuga";
+import { DASH_MS, flipFrames, SETTLE_MS } from "@/lib/knob";
 
 /**
  * A drawn on/off switch: a real `<input type="checkbox" role="switch">`,

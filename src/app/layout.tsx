@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Mali, Noto_Sans_Thai_Looped } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { THEME_INIT_SCRIPT } from "@/lib/theme-script";
+import { SakugaLoader } from "@/components/sakuga-loader";
 import "@/styles/globals.css";
 
 const thai = Noto_Sans_Thai_Looped({
@@ -36,6 +37,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         {children}
+        {/* Defines the Sakuga elements and draws the effects, once the page has hydrated. */}
+        <SakugaLoader />
         {/* Page views for the Vercel dashboard; it reports only on a Vercel deployment. */}
         <Analytics />
       </body>

@@ -23,14 +23,14 @@ import {
   type Tier,
 } from "@/games/quiz";
 import { setRevealOn, useRevealOn } from "@/lib/quiz-reveal";
-import { answerEffect, expectLanding, finishEffect, nextEffect, pressPoint, startEffect, stepEffect, warmEffects } from "@/lib/anime-fx";
+import { expectLanding, fromButton, hit, press, type SakugaButtonElement } from "@/lib/sakuga";
 import { sound } from "@/lib/sound";
 import { AdsCafe, AdsFigure, AdsManga, AdsRamen, AdsSketchbook } from "@/components/ads";
-import { BigButton, optionButton, PlayAgainBar, Shell, type Press } from "@/components/play-screen";
+import { BigButton, optionButton, PlayAgainBar, Shell } from "@/components/play-screen";
 import { ResultHeading } from "@/components/result-heading";
 import { GlossLines, NameWithAka, TermNotes } from "@/components/glosses";
 import { AnimeSwitch } from "@/components/anime-switch";
-import { SeedCodeField, SettingPicker, fieldOf } from "@/components/play-settings";
+import { SeedCodeField, SettingPicker, fieldOf, popValue } from "@/components/play-settings";
 import { SeedChip } from "@/components/seed-chip";
 import { QuestionTimer } from "@/components/question-timer";
 
@@ -178,10 +178,8 @@ export function QuizScreen({ quiz, title, intro }: QuizScreenProps) {
   const reset = useCallback(() => setScreen({ kind: "intro" }), []);
 
   const play = screen.kind === "playing" ? screen.play : null;
-  const startButton = useRef<HTMLButtonElement>(null);
-  const advanceButton = useRef<HTMLButtonElement>(null);
-
-  useEffect(warmEffects, []);
+  const startButton = useRef<SakugaButtonElement>(null);
+  const advanceButton = useRef<SakugaButtonElement>(null);
 
   const revealing = revealOn && screen.kind === "playing" && screen.seen < screen.play.answered.length;
   const askedAt = screen.kind === "playing" ? screen.askedAt : null;
@@ -195,23 +193,25 @@ export function QuizScreen({ quiz, title, intro }: QuizScreenProps) {
     return () => clearInterval(timer);
   }, [askedAt]);
 
-  /** Moves to `next`, the play after an answer or a timeout: its reveal, or the next question with its clock. */
+  /**
+   * Moves to `next`, the play after an answer from `button` or a timeout: its
+   * reveal, or the next question with its clock. The option's button has drawn
+   * its own light press; the answer that ends the play hits.
+   */
   const moveTo = useCallback(
-    (from: QuizPlay, next: QuizPlay, press: Press | null) => {
+    (from: QuizPlay, next: QuizPlay, button: Element | null) => {
       if (revealOn) {
         if (next.answered.at(-1)!.correct) sound.right();
         else sound.wrong();
-        if (press) answerEffect(press.el, press.at);
         setScreen({ kind: "playing", play: next, seen: from.answered.length, askedAt: null });
         return;
       }
       if (next.phase === "finished") {
         sound.guess();
-        if (press) finishEffect(press.el, press.at);
+        if (button) hit(button);
         else expectLanding();
       } else {
         sound.answer();
-        if (press) answerEffect(press.el, press.at);
       }
       const at = Date.now();
       setNow(at);
@@ -221,9 +221,9 @@ export function QuizScreen({ quiz, title, intro }: QuizScreenProps) {
   );
 
   const choose = useCallback(
-    (key: string, press: Press = { el: optionButton(key) }) => {
+    (key: string, button: Element) => {
       if (play?.phase !== "asking" || revealing) return;
-      moveTo(play, quiz.answer(play, key), press);
+      moveTo(play, quiz.answer(play, key), button);
     },
     [quiz, play, revealing, moveTo],
   );
@@ -234,9 +234,13 @@ export function QuizScreen({ quiz, title, intro }: QuizScreenProps) {
     moveTo(play, quiz.timeOut(play), null);
   }, [left, play, revealing, quiz, moveTo]);
 
+  // ดูคะแนน hits by itself, as a full butter button; its result lands.
   const advance = useCallback(() => {
     if (!play || !revealing) return;
-    if (play.phase === "finished") sound.guess();
+    if (play.phase === "finished") {
+      sound.guess();
+      expectLanding();
+    }
     const at = Date.now();
     setNow(at);
     setScreen({ kind: "playing", play, seen: play.answered.length, askedAt: clockFrom(play, at) });
@@ -245,24 +249,20 @@ export function QuizScreen({ quiz, title, intro }: QuizScreenProps) {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.altKey || event.ctrlKey || event.metaKey) return;
-      // A focused button takes Enter itself, so a count preset picks its count rather than starting.
-      if (event.key === "Enter" && event.target instanceof HTMLButtonElement) return;
+      // A focused button takes Enter itself.
+      if (event.key === "Enter" && fromButton(event)) return;
+      // A key presses the button a tap would, so it shows the same reaction and runs the same handler.
       if (event.key === "Enter" && (screen.kind === "intro" || revealing)) {
         event.preventDefault();
-        if (screen.kind === "intro") {
-          if (countValid) startEffect(startButton.current);
-          return start();
-        }
-        if (play) (play.phase === "finished" ? finishEffect : nextEffect)(advanceButton.current);
-        return advance();
+        return press(screen.kind === "intro" ? startButton.current : advanceButton.current);
       }
       if (play?.phase !== "asking" || revealing) return;
       const option = play.question.options[Number(event.key) - 1];
-      if (option) choose(option.key);
+      if (option) press(optionButton(option.key));
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [screen.kind, play, revealing, countValid, start, choose, advance]);
+  }, [screen.kind, play, revealing]);
 
   if (screen.kind === "checking") return <Shell>{null}</Shell>;
 
@@ -294,7 +294,7 @@ export function QuizScreen({ quiz, title, intro }: QuizScreenProps) {
           </span>
           <AnimeSwitch checked={revealOn} onChange={setRevealOn} />
         </label>
-        <BigButton ref={startButton} onClick={start} fx={startEffect} disabled={!countValid}>
+        <BigButton ref={startButton} onClick={start} disabled={!countValid}>
           เริ่มเลย
         </BigButton>
         <AdsCafe />
@@ -318,7 +318,7 @@ export function QuizScreen({ quiz, title, intro }: QuizScreenProps) {
       <Shell status={status(last.question.number)} onReset={reset} crowded>
         <QuestionHeading card={last.question} />
         <Reveal answer={last} />
-        <BigButton ref={advanceButton} onClick={advance} fx={current.phase === "finished" ? finishEffect : nextEffect} autoFocus>
+        <BigButton ref={advanceButton} onClick={advance} light={current.phase !== "finished"} autoFocus>
           {current.phase === "finished" ? "ดูคะแนน" : "ข้อต่อไป"}
         </BigButton>
         <p className="mt-4 hidden select-none text-center text-sm text-muted sm:block">กด Enter เพื่อไปต่อ</p>
@@ -342,15 +342,15 @@ export function QuizScreen({ quiz, title, intro }: QuizScreenProps) {
       <ol className="mt-6 grid gap-4">
         {current.question.options.map((option, i) => (
           <li key={option.key}>
-            <button
-              type="button"
-              onClick={(event) => choose(option.key, { el: event.currentTarget, at: pressPoint(event) })}
-              className="stock option"
+            <sakuga-button
+              variant="secondary"
+              onClick={(event) => choose(option.key, event.currentTarget)}
+              className="sk-option"
               data-option-key={option.key}
             >
               <kbd className="option-key">{i + 1}</kbd>
               <OptionLabel option={option} />
-            </button>
+            </sakuga-button>
           </li>
         ))}
       </ol>
@@ -383,17 +383,18 @@ function CountField({ size, text, valid, onChange }: { size: number; text: strin
         จำนวนข้อ
       </label>
       <div className="stepper mt-3">
-        <button
-          type="button"
-          aria-label="ลดจำนวนข้อ"
+        <sakuga-button
+          variant="secondary"
+          className="sk-step"
           onClick={(event) => {
-            stepEffect(event.currentTarget, fieldOf(event.currentTarget), -1);
+            popValue(fieldOf(event.currentTarget));
             onChange((current) => String(step(current, -1)));
           }}
           disabled={Number(text) <= MIN_QUESTIONS_PER_PLAY}
         >
           <StepIcon plus={false} />
-        </button>
+          <span className="sr-only">ลดจำนวนข้อ</span>
+        </sakuga-button>
         <input
           id="count-field"
           type="number"
@@ -406,17 +407,18 @@ function CountField({ size, text, valid, onChange }: { size: number; text: strin
           aria-invalid={!valid}
           aria-describedby="count-range"
         />
-        <button
-          type="button"
-          aria-label="เพิ่มจำนวนข้อ"
+        <sakuga-button
+          variant="secondary"
+          className="sk-step"
           onClick={(event) => {
-            stepEffect(event.currentTarget, fieldOf(event.currentTarget), 1);
+            popValue(fieldOf(event.currentTarget));
             onChange((current) => String(step(current, 1)));
           }}
           disabled={Number(text) >= size}
         >
           <StepIcon plus />
-        </button>
+          <span className="sr-only">เพิ่มจำนวนข้อ</span>
+        </sakuga-button>
       </div>
       <p id="count-range" className={`mt-2 text-sm ${valid ? "text-muted" : "verdict--wrong"}`}>
         ใส่ได้ {MIN_QUESTIONS_PER_PLAY} ถึง {size} ข้อ (ทั้งหมด {size})

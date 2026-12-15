@@ -2,8 +2,8 @@
 
 import { useId, useRef } from "react";
 import { flushSync } from "react-dom";
-import { dashEffect, slamEffect } from "@/lib/anime-fx";
-import { DASH_MS, dashFrames, SETTLE_MS, settleFrames } from "@/lib/anime-fx/knob";
+import { dashEffect, slamEffect } from "@/lib/sakuga";
+import { DASH_MS, dashFrames, SETTLE_MS, settleFrames } from "@/lib/knob";
 import { toggleTheme, useTheme } from "@/lib/theme";
 
 const REVEAL_MS = 500;

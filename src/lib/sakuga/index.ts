@@ -27,6 +27,10 @@ export const UPSTREAM_WORDS = {
 
 /** Upstream's words are sized for a desktop gallery (ปัง! on a button is 176px wide); this brings them to byou's. */
 const WORD_SCALE = 0.55;
+/** ปัง! from a button's `impact()`, on screen: upstream's 176 at WORD_SCALE. */
+const IMPACT_WORD_PX = 176 * WORD_SCALE;
+/** How far either side of a button's centre `impact()` draws ปัง!. */
+const IMPACT_ROOM = IMPACT_WORD_PX / 2 + 24;
 /** The effects palette, as CSS custom properties on :root (tokens.css), resolved to colour strings for the canvas. */
 const PALETTE_VARS = {
   fill: "--sk-fx-fill",
@@ -179,10 +183,26 @@ export function press(host: Element | null | undefined): void {
 /**
  * The press that ends a play: the button's full hit, with ปัง!, whatever its
  * variant, and the result heading lands when it shows (`resultLanding`).
+ * `impact()` centres ปัง! on the button and can't move it, so a button too
+ * near the screen's edge for the word, such as ข้ามข้อนี้, gets the same hit
+ * drawn here, with the word kept on screen.
  */
 export function hit(host: Element | null | undefined): void {
   expectLanding();
-  if (host?.isConnected && "impact" in host) (host as SakugaButtonElement).impact();
+  if (!(host instanceof HTMLElement) || !host.isConnected) return;
+  const box = host.getBoundingClientRect();
+  const centre = box.left + box.width / 2;
+  if ("impact" in host && centre >= IMPACT_ROOM && centre <= innerWidth - IMPACT_ROOM) {
+    (host as SakugaButtonElement).impact();
+    return;
+  }
+  squash(host);
+  draw(host, (fx, page) => {
+    fx.burst(page.cx, page.cy, { r: 44, spikes: 14 });
+    fx.puff(page.cx, page.cy, { n: 6, size: 12, life: 0.8 });
+    fx.ticks(page.cx, page.cy, { n: 6, r: 30, len: 20, life: 0.45 });
+    word(fx, "pang", page.cx, page.cy - 70, IMPACT_WORD_PX, { rot: -0.12, life: 1.05 });
+  });
 }
 
 /** True when a key event started on a button, even one inside a Sakuga element's shadow root. */

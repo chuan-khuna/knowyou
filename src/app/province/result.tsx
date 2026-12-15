@@ -58,26 +58,26 @@ export function ProvinceResult({
             <p className="text-lg font-semibold">ทายถูกไหม?</p>
             <p className="text-sm text-muted">ตอบตามจังหวัดที่คุณโตมา</p>
             <div className="mt-5 grid grid-cols-2 gap-4">
-              <button
-                type="button"
+              <sakuga-button
+                variant="secondary"
                 onClick={() => {
                   sound.right();
                   setReveal({ kind: "right" });
                 }}
-                className="stock stock--primary text-lg"
+                className="sk-primary text-lg"
               >
                 ถูก
-              </button>
-              <button
-                type="button"
+              </sakuga-button>
+              <sakuga-button
+                variant="secondary"
                 onClick={() => {
                   sound.wrong();
                   setReveal({ kind: "wrong" });
                 }}
-                className="stock text-lg"
+                className="text-lg"
               >
                 ไม่ถูก
-              </button>
+              </sakuga-button>
             </div>
           </>
         ) : reveal.kind === "right" ? (
@@ -190,8 +190,8 @@ function PersonaRecorder({ play, real }: { play: FinishedProvincePlay; real: Pro
     setCopied(true);
   };
   return (
-    <button type="button" onClick={copy} className="stock mt-10 text-sm text-muted">
+    <sakuga-button variant="secondary" onClick={copy} className="mt-10 text-sm [--sk-ink:var(--color-muted)]">
       {copied ? "คัดลอกแล้ว" : `คัดลอกเป็นไฟล์ persona (${PROVINCES[real].name}), dev`}
-    </button>
+    </sakuga-button>
   );
 }

@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { breakEffect, mendEffect } from "@/lib/anime-fx";
+import { breakEffect, mendEffect } from "@/lib/sakuga";
 import { CARD_H, CARD_W, NAME, TONE, crackOf } from "@/lib/crack";
 
 /** NAME as insets in percent of the card, which keeps the viewBox's aspect ratio. */
