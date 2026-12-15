@@ -23,8 +23,8 @@ A Sakuga element replaces a byou control when it can do that control's whole job
 | เล่นอีกครั้ง | quiz and game results (`PlayAgainBar`), daily result | `sakuga-button` (primary) | The hit with ปัง!. |
 | ดูคะแนน, ดูผล | quiz reveal, daily | `sakuga-button` (primary) | This press ends the play, so it hits with ปัง!. |
 | ข้อต่อไป | quiz reveal, daily | `sakuga-button variant="secondary"`, primary look | Light, because a reveal play presses it up to 45 times. |
-| ส่ง | daily answer field | `sakuga-button variant="secondary" type="submit"`, primary look | Light: a play sends many guesses. |
-| ข้ามข้อนี้ | daily | `sakuga-button variant="secondary"`, text look | On the last question it ends the play, so it calls `impact()`. |
+| ส่ง | daily answer field | `sakuga-button variant="secondary"`, primary look | Light: a play sends many guesses. A click handler, not `type="submit"`: the element's submit works only once it is defined. |
+| ข้ามข้อนี้ | daily | `sakuga-button variant="secondary"`, text look | On the last question it ends the play, so it hits. It sits too near the edge for `impact()`'s ปัง!, so the same kind of hit is drawn by byou with the word kept on screen. |
 | Suggestion chip (หรือหมายถึง) | daily | `sakuga-button variant="secondary"`, chip look | |
 | − and + of the count field | quiz ขั้นสูง | `sakuga-button variant="secondary"` | The number still pops. |
 | Dice (สุ่มรหัส) | quiz ขั้นสูง | `sakuga-button variant="secondary"` | The die still tumbles. |
@@ -89,8 +89,8 @@ The moments keep their feel:
 
 ## Implementation Decisions
 
-- **Vendoring.** A script fetches the upstream files at a pinned commit and writes one bundle. The bundle holds the core once, then the button and radio components with their stamped core copies removed, and the MIT notice with the commit in its header. Each upstream file carries a whole copy of the core: stripped, the bundle is about 140 KB instead of 435 KB. The script empties upstream's katakana `WORDS` table, so no katakana ships even before byou's words are registered. It refuses a commit younger than 7 days unless told otherwise, and records the override in the header. It has a check mode that fails when the bundle is out of date.
-- **The pin.** v2 landed on 2026-12-10. On 2026-12-15 no v2 commit is 7 days old, and v1 has no `registerWords`, so v1 can't take Thai words. The pin is `44754e0`, the commit that added v2. The later commit `7528b25` changes only the gallery page, so the vendored files are the same at both. The script is run with its override, and the header records it. The pin turns 7 days old on 2026-12-17. From then on, a plain rerun passes and must give the same bytes.
+- **Vendoring.** A script fetches the upstream files at a pinned commit and writes one bundle. The bundle holds the core once, then the button and radio components with their stamped core copies removed, and the MIT notice with the commit in its header. Each upstream file carries a whole copy of the core: stripped, the bundle is about 140 KB instead of 435 KB. The script empties upstream's katakana `WORDS` table, so no katakana ships even before byou's words are registered, and makes `hollow()` fill with the palette's fill instead of white, so a hollow word follows the theme. It refuses a commit younger than 7 days unless told otherwise; the override is printed when the script runs, not written to the header, so the output depends only on the commit. It has a check mode that fails when the bundle is out of date.
+- **The pin.** v2 landed on 2026-12-10. On 2026-12-15 no v2 commit is 7 days old, and v1 has no `registerWords`, so v1 can't take Thai words. The pin is `44754e0`, the commit that added v2. The later commit `7528b25` changes only the gallery page, so the vendored files are the same at both. The script is run with its override. The pin turns 7 days old on 2026-12-17. From then on, a plain rerun passes and must give the same bytes.
 - **One boundary.** One client-only module under `src/lib/sakuga/` loads the bundle with a dynamic import, from a client component mounted in the root layout, after hydration. It never runs on the server. Once the bundle is loaded, it does four things in order: registers the Thai words, syncs the palette, sets the word size, and resolves a ready promise. Every moment helper waits on that promise. The helpers are `press`, `hit`, `resultLanding` and the plain controls' moments.
 - **Words.** byou's Thai words stay in the generated words module, which `scripts/fx-words.py` now writes under `src/lib/sakuga/`. The boundary registers each byou word under its own id. It also registers each upstream key a vendored component uses (`don`, `pon`) to a Thai word: `don` → ปัง!, `pon` → ป๊อก. The words are registered after every vendored file has run, because each extra component file calls `registerWords` with its own words when it loads.
 - **Word size.** Upstream's words are sized for a desktop gallery: ปัง! on a button is 176px wide. The boundary sets `tune.sfxSize` once, so the words land near the sizes byou used before (`pang` about 80 to 100px on a phone).
@@ -98,17 +98,17 @@ The moments keep their feel:
 - **Per-element tones go.** Upstream's effects read the palette while they draw, so two effects can't have two tones. The mock ads' own tones, the seed chip's mint and the top strip's gold no longer tint their effects. Everything draws in the one palette.
 - **Styling the elements.** A host class picks a look (`sk-option`, `sk-primary`, `sk-text`, `sk-chip`, `sk-step`, `sk-round`, `sk-icon`). Each look sets `--sk-*` variables for colour and layout variables for shape. Colours reach the inner button only through the variables, so upstream's one-frame impact inversion still shows. Layout goes through `::part(button)`. Before the element is defined, the host draws the same look from the same variables (`:not(:defined)`), so the server render looks right.
 - **Keys.** A key press finds the button and clicks the button inside its shadow root. The element runs its own reaction, and the click reaches React's handler as a tap would. Before the element is defined, the host itself is clicked.
-- **The ending press.** When an answer finishes a play, the play logic calls `hit(button)`. That calls the element's `impact()` and arms the result landing for 1.5 s.
+- **The ending press.** When an answer finishes a play, the play logic calls `hit(button)`. That calls the element's `impact()` and arms the result landing for 1.5 s. A button whose centre is too near the screen's edge for `impact()`'s ปัง! gets the same kind of hit drawn through `SakugaFX`, with the word kept on screen.
 - **The result landing.** It is drawn through `SakugaFX` past the end of the heading's last line, kept inside the viewport, with a hollow ตึ้ง!!. It waits until the ending press's ปัง! has mostly gone, so the two words don't stack.
 - **What survives from the fork.** The knob keyframes (`knob.ts`) stay, moved out of the fork. The theme switch and `AnimeSwitch` stay plain, and their flip is their feel. `place.ts`, which moved a word clear of text, goes. Upstream's elements put their words where they put them, and byou's own moments pick a spot that is clear by construction.
-- **React 19.** React 19 sets a custom element's known properties (`value`, `disabled`) and passes other props as attributes. Whether `onChange` reaches a custom element's `change` event is to be checked in the browser. If it doesn't, the component listens through a ref.
+- **React 19.** React 19 sets a custom element's known properties (`value`, `disabled`) and passes other props as attributes. Checked in Chrome: `onChange` on `<sakuga-radio>` receives the element's own `change` event, and `disabled` reaches the inner button.
 - **JSX types.** Each used element (`sakuga-button`, `sakuga-radio`) is declared in React's `JSX.IntrinsicElements` with its attributes.
 - **No sideways scroll.** A button's back canvas reaches 200px past its edges. `html` and `body` already clip overflow on the x axis.
 
 ## Assumptions
 
-- The mapping verdicts above. A control stays plain when its Sakuga counterpart breaks a player-facing goal from the brief, inside a shadow root byou cannot style or patch from outside. Vendoring with source patches would let more elements in. It was left out to keep the vendored code identical to upstream.
-- v2 is pinned 5 days after its release, against the 7-day rule, because no older commit has `registerWords`. The override is recorded in the bundle header, and a rerun after 2026-12-17 needs no override.
+- The mapping verdicts above. A control stays plain when its Sakuga counterpart breaks a player-facing goal from the brief, inside a shadow root byou cannot style or patch from outside. Vendoring with source patches would let more elements in. It was left out to keep the vendored code close to upstream: the script makes only two scripted changes, the emptied words and the hollow fill.
+- v2 is pinned 5 days after its release, against the 7-day rule, because no older commit has `registerWords`. The script prints the override when run, and a rerun after 2026-12-17 needs no override.
 - The vendored bundle includes only `button` and `radio` with the core. Other components come in when a control needs them.
 - `don` maps to ปัง! and `pon` to ป๊อก.
 - ข้อต่อไป, ส่ง, ถูก and ไม่ถูก use the light secondary reaction.
@@ -116,7 +116,7 @@ The moments keep their feel:
 - The reset button keeps its two-tap confirm. `sakuga-hold-button` would change it to press-and-hold, and it is 196px wide, too wide for the top strip.
 - The effects palette: fill is the card colour. Shade is `--color-accent-2` 20% into the card. Deep shade is the same tone at 40%. Line is `--color-line`. Accent is `--color-accent-2` 55% into the card. Ink is `--color-ink`.
 - Under reduced motion, upstream's one-frame inversion on a primary press still shows. It is a colour change, not motion.
-- Before the bundle loads, a `sakuga-button` is not in the tab order (about 100 to 300 ms after hydration on a fast connection). Number keys and Enter still work in that time.
+- Before the bundle loads, a `sakuga-button` is not in the tab order (locally the chunk is fetched about 50 ms after `DOMContentLoaded`). Taps, number keys and Enter still work in that time, and a tap on a preset still picks it.
 
 ## Testing Decisions
 
