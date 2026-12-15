@@ -26,6 +26,7 @@ const GAMES: readonly Card[] = [
 
 /** Quizzes ask about one title and end in a score. In href order. */
 const QUIZZES: readonly Card[] = [
+  { href: "/attack-on-titan", title: "คุณรู้จัก Attack on Titan ดีแค่ไหน", blurb: "จงถวายดวงใจ แล้วดูว่าเจ้าคือทหารระดับใด", ready: true },
   { href: "/bleach", title: "คุณรู้จัก Bleach ดีแค่ไหน", blurb: "จงปลดปล่อยความรู้ของเจ้า แล้วดูว่าเจ้าคือยมทูตระดับใด", ready: true },
   { href: "/dragon-ball", title: "คุณรู้จัก Dragon Ball ดีแค่ไหน", blurb: "รวบรวมพลังให้ถึงขีดสุด แล้วดูว่าเจ้าคือนักสู้ระดับใด", ready: true },
   { href: "/haikyu", title: "คุณรู้จัก Haikyu!! ดีแค่ไหน", blurb: "จงทะยานข้ามกำแพงตรงหน้า แล้วดูว่าเจ้าคือนักตบระดับใด", ready: true },

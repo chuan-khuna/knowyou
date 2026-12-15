@@ -1,0 +1,382 @@
+{
+  "กลุ่มฟื้นฟูเอลเดีย": {
+    "romaji": "Erudia Fukken-ha",
+    "kanji": "エルディア復権派",
+    "english": "Eldian Restorationists"
+  },
+  "กลุ่มเยเกอริสต์": {
+    "romaji": "Yēgā-ha",
+    "kanji": "イェーガー派",
+    "english": "Yeagerists"
+  },
+  "กลุ่มอาสาสมัครต่อต้านมาร์เลย์": {
+    "romaji": "Han Māre Giyūhei",
+    "kanji": "反マーレ義勇兵",
+    "english": "Anti-Marleyan Volunteers"
+  },
+  "กองกำลังพันธมิตรตะวันออกกลาง": {
+    "romaji": "Chūtō Rengō",
+    "kanji": "中東連合",
+    "english": "Mid-East Allied Forces"
+  },
+  "กองทหารรักษาการณ์": {
+    "romaji": "Chūton Heidan",
+    "kanji": "駐屯兵団",
+    "english": "Garrison"
+  },
+  "กองทัพมาร์เลย์": {
+    "romaji": "Māre-gun",
+    "kanji": "マーレ軍",
+    "english": "Marleyan military"
+  },
+  "การจัดขบวนสอดแนมระยะไกล": {
+    "romaji": "Chōkyori Sakuteki Jinkei",
+    "kanji": "長距離索敵陣形",
+    "english": "Long-Distance Enemy Scouting Formation"
+  },
+  "การทำให้แข็ง": {
+    "romaji": "Kōshitsuka",
+    "kanji": "硬質化",
+    "english": "Hardening"
+  },
+  "การบุกลิเบริโอ": {
+    "romaji": "Reberio no Kishū",
+    "kanji": "レベリオの奇襲",
+    "english": "Raid on Liberio"
+  },
+  "การสำรวจนอกกำแพงครั้งที่ 57": {
+    "romaji": "Dai 57 Kai Hekigai Chōsa",
+    "kanji": "第57回壁外調査",
+    "english": "57th Expedition Outside the Walls"
+  },
+  "เกราะ เบราน์": {
+    "romaji": "Yoroi Buraun",
+    "kanji": "ヨロイ ブラウン",
+    "english": "Armor Braun"
+  },
+  "เขตคาราเนส": {
+    "romaji": "Karanesu-ku",
+    "kanji": "カラネス区",
+    "english": "Karanes District"
+  },
+  "เขตชิกันชินา": {
+    "romaji": "Shiganshina-ku",
+    "kanji": "シガンシナ区",
+    "english": "Shiganshina District"
+  },
+  "เขตทรอสต์": {
+    "romaji": "Torosuto-ku",
+    "kanji": "トロスト区",
+    "english": "Trost District"
+  },
+  "เขตสโตเฮส": {
+    "romaji": "Sutohesu-ku",
+    "kanji": "ストヘス区",
+    "english": "Stohess District"
+  },
+  "เขตเออร์มิช": {
+    "romaji": "Erumiha-ku",
+    "kanji": "エルミハ区",
+    "english": "Ehrmich District"
+  },
+  "คำสาบานไม่ทำสงคราม": {
+    "romaji": "Fusen no Chigiri",
+    "kanji": "不戦の契り",
+    "english": "Vow renouncing war"
+  },
+  "คำสาปของยมีร์": {
+    "romaji": "Yumiru no Noroi",
+    "kanji": "ユミルの呪い",
+    "english": "Curse of Ymir"
+  },
+  "เซรุ่มไททัน": {
+    "romaji": "Kyojin no Chūsha",
+    "kanji": "巨人の注射",
+    "english": "Titan injection"
+  },
+  "ถวายดวงใจ": {
+    "romaji": "Shinzō o Sasageyo",
+    "kanji": "心臓を捧げよ",
+    "english": "Dedicate Your Heart"
+  },
+  "ทหารที่แข็งแกร่งที่สุดของมนุษยชาติ": {
+    "romaji": "Jinrui Saikyō no Heishi",
+    "kanji": "人類最強の兵士",
+    "english": "Humanity's Strongest Soldier"
+  },
+  "ทหารฝึกหัดรุ่น 104": {
+    "romaji": "Dai Hyakuyon-ki Kunren Heidan",
+    "kanji": "第104期訓練兵団",
+    "english": "104th Training Corps"
+  },
+  "เทพธิดาเลี้ยงวัว": {
+    "romaji": "Ushikai no Megami-sama",
+    "kanji": "牛飼いの女神様",
+    "english": "Cattle-farming goddess"
+  },
+  "ไททันกราม": {
+    "romaji": "Agito no Kyojin",
+    "kanji": "顎の巨人",
+    "english": "Jaw Titan"
+  },
+  "ไททันกำแพง": {
+    "romaji": "Kabe no Kyojin",
+    "kanji": "壁の巨人",
+    "english": "Wall Titan"
+  },
+  "ไททันเกราะ": {
+    "romaji": "Yoroi no Kyojin",
+    "kanji": "鎧の巨人",
+    "english": "Armored Titan"
+  },
+  "ไททันเกวียน": {
+    "romaji": "Shariki no Kyojin",
+    "kanji": "車力の巨人",
+    "english": "Cart Titan"
+  },
+  "ไททันค้อนสงคราม": {
+    "romaji": "Sentsui no Kyojin",
+    "kanji": "戦鎚の巨人",
+    "english": "War Hammer Titan"
+  },
+  "ไททันจู่โจม": {
+    "romaji": "Shingeki no Kyojin",
+    "kanji": "進撃の巨人",
+    "english": "Attack Titan"
+  },
+  "ไททันที่แข็งแกร่งที่สุด": {
+    "romaji": "Saikyō no Kyojin",
+    "kanji": "サイキョウノキョジン",
+    "english": "Strongest Titan"
+  },
+  "ไททันธรรมดา": {
+    "romaji": "Futsū no Kyojin",
+    "kanji": "フツウノキョジン",
+    "english": "Normal Titan"
+  },
+  "ไททันบรรพบุรุษ": {
+    "romaji": "Shiso no Kyojin",
+    "kanji": "始祖の巨人",
+    "english": "Founding Titan"
+  },
+  "ไททันพิสดาร": {
+    "romaji": "Kikō-shu",
+    "kanji": "奇行種",
+    "english": "Abnormal"
+  },
+  "ไททันเพศหญิง": {
+    "romaji": "Megata no Kyojin",
+    "kanji": "女型の巨人",
+    "english": "Female Titan"
+  },
+  "ไททันยักษ์มหึมา": {
+    "romaji": "Chō Ōgata Kyojin",
+    "kanji": "超大型巨人",
+    "english": "Colossus Titan"
+  },
+  "ไททันไร้สติ": {
+    "romaji": "Muku no Kyojin",
+    "kanji": "無垢の巨人",
+    "english": "Pure Titan"
+  },
+  "ไททันสติปัญญา": {
+    "romaji": "Kokonotsu no Kyojin",
+    "kanji": "九つの巨人",
+    "english": "Nine Titans"
+  },
+  "ไททันสัตว์ป่า": {
+    "romaji": "Kemono no Kyojin",
+    "kanji": "獣の巨人",
+    "english": "Beast Titan"
+  },
+  "ไททันอวสาน": {
+    "romaji": "Shūbi no Kyojin",
+    "kanji": "終尾の巨人",
+    "english": "End Titan"
+  },
+  "นกฮูก": {
+    "romaji": "Fukurō",
+    "kanji": "フクロウ",
+    "english": "The Owl"
+  },
+  "บริษัทรีฟส์": {
+    "romaji": "Rībusu Shōkai",
+    "kanji": "リーブス商会",
+    "english": "Reeves Company"
+  },
+  "ปฏิบัติการเกาะพาราดีส์": {
+    "romaji": "Paradi-tō Sakusen",
+    "kanji": "パラディ島作戦",
+    "english": "Paradis Island Operation"
+  },
+  "ปราสาทอุทการ์ด": {
+    "romaji": "Utogarudo-jō",
+    "kanji": "ウトガルド城",
+    "english": "Utgard Castle"
+  },
+  "ป่าต้นไม้ยักษ์": {
+    "romaji": "Kyodai-ju no Mori",
+    "kanji": "巨大樹の森",
+    "english": "Titan Forest"
+  },
+  "ปีกแห่งอิสรภาพ": {
+    "romaji": "Jiyū no Tsubasa",
+    "kanji": "自由の翼",
+    "english": "Wings of Freedom"
+  },
+  "ผู้สมัครนักรบ": {
+    "romaji": "Senshi Kōhosei",
+    "kanji": "戦士候補生",
+    "english": "Warrior candidate"
+  },
+  "พสุธากัมปนาท": {
+    "romaji": "Jinarashi",
+    "kanji": "地鳴らし",
+    "english": "Rumbling"
+  },
+  "พันธมิตรโลก": {
+    "romaji": "Sekai Rengō",
+    "kanji": "世界連合",
+    "english": "Global Alliance"
+  },
+  "พิกัด": {
+    "romaji": "Zahyō",
+    "kanji": "座標",
+    "english": "Coordinate"
+  },
+  "เพชฌฆาตจากนรก": {
+    "romaji": "Jigoku no Shokeinin",
+    "kanji": "地獄の処刑人",
+    "english": "Executioner from Hell"
+  },
+  "ยุทธการยึดวอลล์มาเรียคืน": {
+    "romaji": "Wōru Maria Dakkan Sakusen",
+    "kanji": "ウォール・マリア奪還作戦",
+    "english": "Operation to reclaim Wall Maria"
+  },
+  "เรือบิน": {
+    "romaji": "Hikōtei",
+    "kanji": "飛行艇",
+    "english": "Flying boat"
+  },
+  "ลัทธิกำแพง": {
+    "romaji": "Wōru-kyō",
+    "kanji": "壁教",
+    "english": "Church of the Walls"
+  },
+  "วอลล์มาเรีย": {
+    "romaji": "Wōru Maria",
+    "kanji": "ウォール・マリア",
+    "english": "Wall Maria"
+  },
+  "ศึกเขตทรอสต์": {
+    "romaji": "Torosuto-ku Kōbōsen",
+    "kanji": "トロスト区攻防戦",
+    "english": "Battle of Trost District"
+  },
+  "ศึกสวรรค์และปฐพี": {
+    "romaji": "Ten to Chi no Tatakai",
+    "kanji": "天と地の戦い",
+    "english": "Battle of Heaven and Earth"
+  },
+  "สงครามไททันครั้งใหญ่": {
+    "romaji": "Kyojin Taisen",
+    "kanji": "巨人大戦",
+    "english": "Great Titan War"
+  },
+  "สมาคมวิจัยชีววิทยาไททัน": {
+    "romaji": "Kyojin Kagaku Kenkyū Gakkai",
+    "kanji": "巨人化学研究学会",
+    "english": "Titan Biology Research Society"
+  },
+  "สายธาร": {
+    "romaji": "Michi",
+    "kanji": "道",
+    "english": "Paths"
+  },
+  "สารวัตรทหาร": {
+    "romaji": "Kenpeidan",
+    "kanji": "憲兵団",
+    "english": "Military Police Brigade"
+  },
+  "สารวัตรทหารฝ่ายใน": {
+    "romaji": "Chūō Dai-ichi Kenpeidan",
+    "kanji": "中央第一憲兵団",
+    "english": "First Interior Squad"
+  },
+  "สาวมันฝรั่ง": {
+    "romaji": "Imo Onna",
+    "kanji": "芋女",
+    "english": "Potato Girl"
+  },
+  "หน่วยเคลื่อนย้ายสามมิติต่อต้านบุคคล": {
+    "romaji": "Taijin Rittai Kidō Butai",
+    "kanji": "対人立体機動部隊",
+    "english": "Anti-Personnel Control Squad"
+  },
+  "หน่วยทหารฝึกหัด": {
+    "romaji": "Kunren Heidan",
+    "kanji": "訓練兵団",
+    "english": "Training Corps"
+  },
+  "หน่วยนักรบ": {
+    "romaji": "Senshi-tai",
+    "kanji": "戦士隊",
+    "english": "Warrior Unit"
+  },
+  "หน่วยปฏิบัติการพิเศษ": {
+    "romaji": "Tokubetsu Sakusen-han",
+    "kanji": "特別作戦班",
+    "english": "Special Operations Squad"
+  },
+  "หน่วยแพนเซอร์": {
+    "romaji": "Pantsā-tai",
+    "kanji": "パンツァー隊",
+    "english": "Panzer Unit"
+  },
+  "หน่วยลีไว": {
+    "romaji": "Rivai-han",
+    "kanji": "リヴァイ班",
+    "english": "Squad Levi"
+  },
+  "หน่วยสำรวจ": {
+    "romaji": "Chōsa Heidan",
+    "kanji": "調査兵団",
+    "english": "Survey Corps"
+  },
+  "หนังสือพิมพ์เบิร์ก": {
+    "romaji": "Beruku Shinbunsha",
+    "kanji": "ベルク新聞社",
+    "english": "Berg Newspapers"
+  },
+  "หมู่บ้านดาวเปอร์": {
+    "romaji": "Daupā-mura",
+    "kanji": "ダウパー村",
+    "english": "Dauper"
+  },
+  "หมู่บ้านรากาโกะ": {
+    "romaji": "Ragako-mura",
+    "kanji": "ラガコ村",
+    "english": "Ragako"
+  },
+  "หอกสายฟ้า": {
+    "romaji": "Raisō",
+    "kanji": "雷槍",
+    "english": "Thunder Spear"
+  },
+  "หินน้ำแข็งระเบิด": {
+    "romaji": "Hyōbakuseki",
+    "kanji": "氷爆石",
+    "english": "Iceburst stone"
+  },
+  "อุปกรณ์เคลื่อนย้ายสามมิติ": {
+    "romaji": "Rittai Kidō Sōchi",
+    "kanji": "立体機動装置",
+    "english": "Vertical maneuvering equipment"
+  },
+  "อุปกรณ์เคลื่อนย้ายสามมิติต่อต้านบุคคล": {
+    "romaji": "Taijin Rittai Kidō Sōchi",
+    "kanji": "対人立体機動装置",
+    "english": "Anti-personnel vertical maneuvering equipment"
+  }
+}

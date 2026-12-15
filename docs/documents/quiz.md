@@ -11,6 +11,7 @@ One quiz module plays every title, and one screen shows it. A title is data: its
 
 | Title | Module | Route |
 | --- | --- | --- |
+| คุณรู้จัก Attack on Titan ดีแค่ไหน | `src/games/attack-on-titan/` | `/attack-on-titan` |
 | คุณรู้จัก Bleach ดีแค่ไหน | `src/games/bleach/` | `/bleach` |
 | คุณรู้จัก Dragon Ball ดีแค่ไหน | `src/games/dragon-ball/` | `/dragon-ball` |
 | คุณรู้จัก Haikyu!! ดีแค่ไหน | `src/games/haikyu/` | `/haikyu` |
@@ -120,6 +121,16 @@ A title's content may set `questionMs`, each question's time limit in millisecon
 ## Score bands
 
 Each title's `bands.ts` holds its bands for a score out of 20, lowest first. `bandFor(bands, score)` returns the one band that holds the score. A play of any other count is scaled first: its band is the one for `Math.round(score * 20 / total)`, so 40 of 50 earns the 16 band and 49 of 50 the 20 band.
+
+**Attack on Titan** (`SCORE_BANDS` in `src/games/attack-on-titan/bands.ts`), as soldier ranks:
+
+| Score | Title | Line |
+| --- | --- | --- |
+| 0–4 | ชาวบ้านในกำแพง | ยังไม่เคยมองข้ามกำแพงออกไปเลย ลองย้อนดูตั้งแต่ตอนแรกอีกครั้งนะ |
+| 5–8 | ทหารฝึกหัดรุ่น 104 | ผ่านการฝึกมาแล้ว แต่ยังต้องหัดบินระหว่างหลังคาอีกเยอะ |
+| 9–12 | ทหารหน่วยสำรวจ | กล้าออกไปนอกกำแพงแล้ว พร้อมถวายดวงใจเพื่อมวลมนุษยชาติ |
+| 13–16 | หน่วยลีไว | ฝีมือระดับนี้ หัวหน้าลีไวเลือกคุณเข้าหน่วยแน่นอน |
+| 17–20 | ทหารที่แข็งแกร่งที่สุดของมนุษยชาติ | คุณรู้ความลับทุกอย่างตั้งแต่กำแพงจนถึงห้องใต้ดิน ไม่มีไททันตัวไหนรอดไปได้ |
 
 **Bleach** (`SCORE_BANDS` in `src/games/bleach/bands.ts`), as Soul Society ranks:
 
@@ -249,6 +260,7 @@ The same rules as the games' saved play (`play-screen.md`), in the quiz's own `r
 ## How to add a question
 
 1. Find a page that confirms the answer, such as the series wiki or Wikipedia. Keep to the title's scope:
+   - Attack on Titan: the whole manga, chapters 1–139 with the volume 34 extra pages, and the TV anime (four seasons and the *Final Chapters* specials) where it adapts the manga; where the anime changes the manga, the manga wins. No OADs, spin-off manga, light novels, live-action or recap films, *The Last Attack*, games or stage plays. Ask about the Nine Titans and their holders, Titan kinds, branches and squads, walls, districts and countries, gear, nicknames and story events; no ages, heights, Titan heights, kill counts, dates or personal trivia. Source the Attack on Titan wiki's main pages (`attackontitan.fandom.com`), not its `(Anime)` pages. Thai names follow Thai Wikipedia's ผ่าพิภพไททัน (ไททันจู่โจม, หน่วยสำรวจ, พสุธากัมปนาท); write Levi as ลีไว, so no option gives away the Ackerman name. Glosses cover Titans, branches and squads, gear, story terms and katakana place names. The intro warns that the quiz spoils the whole story. The spec is `.scratch/attack-on-titan-quiz/spec.md`.
    - Bleach: the manga (686 chapters), the TV anime (366 episodes) and the *Thousand-Year Blood War* anime; where TYBW changes the manga, the manga wins. No filler arcs, films, novels, games, musicals or the *No Breaths From Hell* one-shot. Ask only about zanpakutō and releases, kidō, techniques, divisions and groups, ranks, places, nicknames and story events. Source the Bleach wiki (`bleach.fandom.com`). Glosses cover Japanese names and the Spanish and German Hollow and Quincy terms. The spec is `.scratch/bleach-quiz/spec.md`.
    - Dragon Ball: the manga and the TV anime Dragon Ball and Dragon Ball Z, canon story only, up to the end of the Majin Buu arc. No filler, films, OVAs, GT, Super, Daima or games. Ask only about named moves, transformations and items, places and groups, teachers and rivals, aliases, and story events. Glosses cover techniques, transformations, fusions and named items, and characters whose other Thai names (a TV dub's, an older edition's) are sourced in `.scratch/quiz-aka/spec.md`, such as โกคู (โงกุน). Keep only the best-known other name, not every spelling.
    - Haikyu!!: the whole manga, chapters 1–402 (the Kamomedai match, the timeskip and the pro and Olympic chapters included), and the anime (four TV seasons and *The Dumpster Battle*) where it adapts the manga. No OVAs, recap films, novels, *Haikyū-bu!!*, games or stage plays. Ask about schools, positions, plays, nicknames, matches and story events, and a few jersey numbers the story turns on (Hinata's #10); no scores, heights, stats, birthdays or personal trivia. Source the Haikyu!! wiki (`haikyuu.fandom.com`). Thai names follow the Siam Inter Comics edition where its blurbs or chapter titles show them (คาราสุโนะ, เนโคมะ, บอลเร็วประหลาด, ราชาเจ้าคอร์ต). Glosses cover schools, plays and nicknames whose kanji a page gives. The spec is `.scratch/haikyu-quiz/spec.md`.
