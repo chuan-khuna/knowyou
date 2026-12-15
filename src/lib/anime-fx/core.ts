@@ -31,7 +31,7 @@
  * scrolls with what it belongs to.
  */
 
-import { WORDS, type WordId } from "@/lib/anime-fx/words";
+import { WORDS, type WordId } from "@/lib/sakuga/words";
 
 /** The colours one effect draws in, as canvas colour strings. */
 export interface Palette {

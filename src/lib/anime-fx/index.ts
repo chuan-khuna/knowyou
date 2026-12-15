@@ -21,9 +21,9 @@
 
 import type { Palette } from "@/lib/anime-fx/core";
 import { clearSpot, union, type Box } from "@/lib/anime-fx/place";
-import type { WordId } from "@/lib/anime-fx/words";
+import type { WordId } from "@/lib/sakuga/words";
 
-export type { WordId } from "@/lib/anime-fx/words";
+export type { WordId } from "@/lib/sakuga/words";
 
 type Core = typeof import("@/lib/anime-fx/core");
 
